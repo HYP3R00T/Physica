@@ -32,14 +32,14 @@
     "clsx": "^2.1.1",
     "fuse.js": "^7.5.0",
     "katex": "^0.19.1",
-    "lucide-react": "^1.72.0",
+    "lucide-react": "^1.89.0",
     "radix-ui": "^1.8.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rehype-katex": "^7.0.1",
     "rehype-pretty-code": "^0.14.5",
     "remark-math": "^6.0.0",
-    "shadcn": "^4.23.0",
+    "shadcn": "^4.24.1",
     "sharp": "^0.35.5",
     "shiki": "^4.6.0",
     "tailwind-merge": "^3.7.0",
@@ -49,6 +49,6 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.7",
-    "globals": "^17.14.0"
+    "globals": "^17.15.0"
   }
 }
