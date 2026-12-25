@@ -4,6 +4,9 @@ allowBuilds:
   msw: true
   sharp: true
 
+catalog:
+  katex: ^0.19.1
+
 # Keep the math renderer on the same version as the imported KaTeX styles.
 overrides:
-  rehype-katex>katex: $katex
+  rehype-katex>katex: "catalog:"
