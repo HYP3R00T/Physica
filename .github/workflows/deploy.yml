@@ -24,6 +24,9 @@ jobs:
           ref: ${{ github.event.workflow_run.head_sha }}
       - name: Install, build, and upload your site
         uses: withastro/action@v6
+        with:
+          cache-dir: apps/site/node_modules/.astro
+          out-dir: apps/site/dist
 
   deploy:
     needs: build

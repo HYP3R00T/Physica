@@ -2,13 +2,13 @@
 
 # download-icon.sh
 # Usage: ./download-icon.sh 511075/more-grid-small
-# Downloads an SVG from https://www.svgrepo.com/show/<ID>/<name>.svg into src/assets/icons/
+# Downloads an SVG from https://www.svgrepo.com/show/<ID>/<name>.svg into apps/site/src/assets/icons/
 
 set -euo pipefail
 
 USAGE="Usage: $(basename "$0") <ID/slug> [output-name.svg]
 Example: $(basename "$0") 511075/more-grid-small
-This saves to src/assets/icons/more-grid-small.svg"
+This saves to apps/site/src/assets/icons/more-grid-small.svg"
 
 if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
   echo "$USAGE" >&2
@@ -22,7 +22,7 @@ INPUT="$1"
 # Accept either: ID/slug or slug (slug includes both ID and name)
 
 # Directory for icons
-ICON_DIR="$(pwd)/src/assets/icons"
+ICON_DIR="$(cd "$(dirname "$0")/.." && pwd)/apps/site/src/assets/icons"
 
 mkdir -p "$ICON_DIR"
 

@@ -33,7 +33,7 @@ body:
     attributes:
       label: Scope of Change
       description: What parts of the project would this affect? (e.g., components, layouts, config, Tailwind, CI/CD)
-      placeholder: "This would add a new layout in `src/layouts/` and update Tailwind config for theme support."
+      placeholder: "This would add a new layout in `apps/site/src/layouts/` and update Tailwind config for theme support."
     validations:
       required: false
 

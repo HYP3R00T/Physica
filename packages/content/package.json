@@ -1,0 +1,28 @@
+{
+  "name": "@physica/content",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "What a piece of Physica content is, how it is checked and ordered, and how its Markdown is rendered",
+  "exports": {
+    "./schemas": "./src/schemas.ts",
+    "./lessons": "./src/lessons.ts",
+    "./roadmap": "./src/roadmap/index.ts",
+    "./markdown": "./src/markdown/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "katex": "catalog:",
+    "rehype-katex": "^7.0.1",
+    "rehype-pretty-code": "^0.14.6",
+    "remark-math": "^6.0.0",
+    "shiki": "^4.8.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

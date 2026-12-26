@@ -1,0 +1,9 @@
+{
+  "name": "@physica/theme",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Physica's colours and type, and how a lesson's text and code look. Plain CSS for Tailwind, with no framework",
+  "exports": {
+    "./*.css": "./*.css"
+  }
+}

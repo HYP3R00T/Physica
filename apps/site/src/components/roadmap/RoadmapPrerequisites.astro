@@ -1,0 +1,29 @@
+---
+import { Icon } from "astro-icon/components"
+import type { RoadmapSegment } from "@physica/content/roadmap"
+
+interface Props {
+  segmentId: string
+  prerequisites: RoadmapSegment[]
+}
+
+const { segmentId, prerequisites } = Astro.props
+const labelId = `prerequisites-${segmentId.toLowerCase()}`
+---
+
+{prerequisites.length > 0 && (
+  <nav data-roadmap-prerequisites class="prose mb-8 pb-6" aria-labelledby={labelId}>
+    <h2 id={labelId} class="mt-0! mb-4!">Prerequisites</h2>
+    <p class="mt-2 text-[.8rem] leading-[1.6] text-foreground-2">Cover these segments before starting this one.</p>
+    <ul class="mt-4 grid list-none gap-2 p-0">
+      {prerequisites.map(segment => (
+        <li class="m-0!">
+          <a class="grain-surface grain-surface--hover grid grid-cols-[minmax(0,1fr)_auto] items-center gap-[.6rem] rounded-lg bg-background-1 px-4 py-3 text-[.85rem] leading-[1.6] text-foreground-1! no-underline transition-colors duration-300 hover:bg-background-2/70 hover:text-accent-1! focus-visible:bg-background-2/70 focus-visible:text-accent-1! motion-reduce:transition-none" style="--grain-position: 15% 80%; --grain-strength: 13%;" href={`#segment-${segment.id.toLowerCase()}`}>
+            <span>{segment.title}</span>
+            <Icon name="arrow-up-right" class="size-[1.1rem] shrink-0" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

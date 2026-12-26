@@ -1,10 +1,23 @@
 # Physica
 
-Physica uses the shared layout, theme, effects, and search from the Notes project, with its own branding and an additional article collection.
+Physica is a place to study physics. This repository holds its content and the website that shows it.
 
-- `pnpm dev` starts the development server.
-- `pnpm build` generates the static site.
-- `pnpm astro check` validates Astro and TypeScript files.
+| Folder | What it holds |
+| --- | --- |
+| `content` | Notes, posts, the roadmap and authors. No code |
+| `packages/content` | What each kind of content is, how it is checked and ordered, and how its Markdown is rendered |
+| `packages/theme` | Colours, type and the look of lesson text |
+| `apps/site` | The Astro website |
+
+## Commands
+
+Run these from the top of the repository, after `pnpm install`.
+
+- `mise run dev` starts the website at <http://localhost:4321> and updates it as files change.
+- `mise run preview` builds the website and shows the finished result.
+- `mise run check` checks style, types and tests.
+
+Without mise, use `pnpm dev`, `pnpm build`, `pnpm preview`, `pnpm lint`, `pnpm typecheck` and `pnpm test`.
 
 ## Content
 

@@ -2,11 +2,13 @@
 
 ## Project context
 
-Physica is an educational site built with Astro, MDX, React and Tailwind CSS. Use pnpm for package management.
+Physica is an educational project: its content, and a static website that shows it. The website uses Astro, MDX, React and Tailwind CSS. It is a pnpm workspace on Node.js.
 
 - `content/posts`, `content/notes` and `content/roadmap` hold educational content.
-- `src/content.config.ts` defines content collections; `astro.config.mjs` configures Markdown processing.
-- `src/components` holds reusable components; `src/styles` holds shared CSS and theme tokens.
+- `packages/content` defines what each kind of content is, checks and orders it, and renders its Markdown. It must not import Astro's `astro:content` or anything from an app, so that other apps can use it.
+- `packages/theme` holds colours, type and the look of lesson text, as plain CSS.
+- `apps/site` is the website. It reads `content` and must not hold content itself. `src/content.config.ts` connects the two.
+- Readers should download as little as possible. Render at build time, and use a `client:` directive only where a page can't work without it.
 
 ## Working boundaries
 
@@ -18,6 +20,6 @@ Physica is an educational site built with Astro, MDX, React and Tailwind CSS. Us
 
 ## Verification and delivery
 
-- Use `pnpm astro check`, `pnpm build` and `node --experimental-strip-types --test tests/*.test.mjs` as relevant to the change.
+- Use `pnpm typecheck`, `pnpm test`, `pnpm lint` and `pnpm build` from the root as relevant to the change. Tests use Vitest and sit in each package's `test` folder.
 - Inspect visual changes in the browser. Report what was checked and any remaining limitations accurately.
 - Keep responses concise. Commit, push or deploy only when requested, grouping authorised changes logically.

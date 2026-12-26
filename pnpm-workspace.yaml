@@ -1,3 +1,7 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
 allowBuilds:
   core-js: true
   esbuild: true
@@ -6,6 +10,7 @@ allowBuilds:
 
 catalog:
   katex: ^0.19.1
+  typescript: ^6.0.3
 
 # Keep the math renderer on the same version as the imported KaTeX styles.
 overrides:
