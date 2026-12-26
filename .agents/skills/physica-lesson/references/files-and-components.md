@@ -1,27 +1,75 @@
 # Files and components
 
-This describes `dev` on 26 December 2026. The shared lesson components and figure kit are still being built there, so look at the folders below before relying on this page, and correct it when it is behind.
+This describes `dev` on 26 December 2026. "Lessons" in the root README lists every component with an example, and `lessonSchema` in `packages/content/src/schemas.ts` lists every field. When they and this page disagree, follow them and correct this page.
+
+Copy the shape of `content/lessons/oscillations/pendulum-period.mdx`, not its physics: it is still a draft.
 
 ## Where a lesson lives
 
-`content/notes/<module>/<number>-<slug>.mdx`, for example `content/notes/physical-quantities-and-measurement/010-quantities-and-units.mdx`.
+`content/lessons/<roadmap unit>/<name>.mdx`
 
-- The number sets the order inside the module and isn't part of the address. Leave gaps of ten.
-- The slug is the public address. It must be unique across all notes and modules. Use it for `.agents/work/<slug>/` too.
-- `index.mdx` introduces the module. Its `roadmap` field names the roadmap segment the module covers.
+- The folder is the file name of a unit in `content/roadmap`.
+- The name is the permanent address, `/lessons/<name>`. It must be unique across all lessons. Choose it once, in plain words, and use it for `.agents/work/<name>/` too.
 
-The fields a note may have are defined in `packages/content/src/schemas.ts`. Today that means `title`, `description`, `authors` (needed to publish), `tags`, `related`, `created`, `updated`, `draft` and `hide`. `draft: true` only labels a note as unfinished, and readers can still see it. `hide: true` keeps it off the site. New lessons get both.
+`content/notes` holds older pages with other components and fields. Don't put new lessons there.
 
-What a lesson needs, its check question, its sources and its open question's destination have no fields yet. Until they do, put them in an MDX comment under the frontmatter, headed "Notes for the author". Don't invent fields: unknown ones are dropped without a warning.
+## The top of the file
 
-## Writing it
+An unknown field stops the build, so don't invent any.
 
-- Lessons use components without importing them. The list is the automatic imports in `apps/site/astro.config.mjs`, today `Callout`, `Definition` and `Video`. Open each file for its props, and use what exists before asking for a new one.
+| Field | What goes in it |
+| --- | --- |
+| `title`, `description`, `created` | Always needed. The title is the reader's question |
+| `authors` | File names from `content/authors` |
+| `updated` | The date of a later change to the lesson |
+| `state` | `draft`, which the page shows. Only a person who has checked the physics changes it to `reviewed` |
+| `figure` | The main figure, which stays beside the text |
+| `needs` | What the lesson truly uses. A lesson's name, or plain words while there is no such lesson |
+| `follows` | The one lesson before it on the path. It must exist, so leave the field out until it does |
+| `leadsTo` | Where the path goes next. Names or plain words, as for `needs` |
+| `sources` | `id`, `by`, `title`, `url`, and in `supports` the claim it backs |
+| `check` | One `question` and its `answer`. The page doesn't show it; the studio asks it |
+| `leftOpen` | Private. Which later lesson takes up the open question |
+| `notes` | Private list: the wrong idea behind the lesson, doubts, and what a person must still check |
+
+A draft has a public page once it is built. Nothing hides a lesson, so don't commit one that would mislead a reader.
+
+Symbols have no field. Explain them in the text.
+
+## The text
+
+Components need no import. `Callout`, `Definition` and `Video` belong to the older notes and stop the build here.
+
+- **A beat is one or more `<Step>`s.** Each names the view its figure turns to. Add `kind` when the kind of physics changes. `formula` is allowed there too, but the text must still say what sort of equation it is.
+- **A guess** shows the same contents whichever answer is picked. Use them to send the reader to the figure. Put what the guess reveals in the next `<Step>`, which may use the same view, and answer the reason behind each choice there.
+- **`<Answer>`** folds away the working of an exercise.
+- **`<LeftOpen>`** appears once at most and has no answer after it.
+- **`<Cite source="id" />`** sits at the claim.
+- **`<Part>`, `<Control>` and `<Value>`** belong to the figure of the step they are in. Their names come from that figure's `about.ts`.
+- Links between lessons go in `needs`, `follows` and `leadsTo`. An echo, a crossing or a limit is an ordinary sentence with a link to `/lessons/<name>`.
 - Equations use `$...$` in a line and `$$` on lines of their own.
 - Start at `##`. The page prints the title.
 - MDX reads `{` and `<` as code outside equations. Write "less than" or put it in an equation.
-- A figure that doesn't exist yet is a separate piece of work. Describe it fully in the lesson and tell the author.
+
+## Figures
+
+A figure is a folder in `packages/figures/src`. Look there first: a new view of a figure that exists is less work than a new figure.
+
+- `about.ts` holds its words: views, controls, readouts and parts.
+- `scene.ts` draws it. Keep the physics in a file of its own, as `pendulum/physics.ts` does, so that it can be tested in `packages/figures/test`.
+- Register it in `about.ts`, `scenes.ts` and `lesson.ts` beside the folders.
+
+A view's description is what agents and people who can't see it get, and it comes before the text of its step. Say what is drawn and what can be changed. Never say what the lesson is about to ask.
+
+A lesson can't name a figure or view that isn't built. While one is missing, describe it in `plan.md` and tell the author. Build it only if that is part of what they asked for.
 
 ## Checks
 
-From the repository root: `pnpm test`, `pnpm typecheck` and `pnpm build`. The build catches broken MDX, equations and duplicate addresses. It can't catch wrong physics. To see the page, run `mise run dev` and open `http://localhost:4321/<slug>`. A hidden lesson has no page there either, so remove `hide` while you look and put it back before committing.
+From the repository root:
+
+1. `pnpm lesson <name>` takes about a second. It names the first mistake, or prints the lesson as agents get it, without the private fields. Read that text: it should make sense without the pictures.
+2. `pnpm build` also checks `follows`, names used twice, and that no page or script is over 30 KB compressed.
+3. After changing a figure, `pnpm test` and `pnpm typecheck`.
+4. `mise run dev`, then look at `http://localhost:4321/lessons/<name>`, at phone width too. Press every control.
+
+None of these can catch wrong physics.

@@ -44,7 +44,7 @@ Some lessons need another shape:
 
 ### The guess
 
-Build it on a wrong idea people really hold, and ask before showing anything that gives it away. Offer the tempting wrong answer as an equal choice. Reply to each answer with a reason. A guess is always answered in the same lesson.
+Build it on a wrong idea people really hold, and ask before showing anything that gives it away. Offer the tempting wrong answer as an equal choice. Every reader sees the same reply, so the part that follows must speak to the reason behind each choice. A guess is always answered in the same lesson.
 
 ### The picture ladder
 
@@ -56,7 +56,7 @@ Five rungs: the real thing, the simplified model, the quantities drawn on it, th
 - Say what the picture gets wrong, in a line.
 - Animate only when motion carries the idea. Leave out decoration.
 - Scrolling alone must tell the story. Touching a figure adds to it.
-- Describe in words what each figure shows and what changes in it. People who can't see it and agents both rely on this. Don't let the description give away a guess.
+- Describe in words what each figure shows and what can be changed. People who can't see it and agents both rely on this. Don't let the description give away a guess.
 
 ### Kinds of physics
 

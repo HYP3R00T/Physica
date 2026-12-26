@@ -28,7 +28,7 @@ Search the web. Memory is fine for deciding what to look for, never for what you
 
 ## What to leave behind
 
-Write `.agents/work/<lesson-slug>/evidence.md`:
+Write `.agents/work/<name>/evidence.md`:
 
 ```markdown
 # <The question the lesson answers>

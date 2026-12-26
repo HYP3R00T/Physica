@@ -37,13 +37,13 @@ The author decides three times: the topic, the plan, and whether the lesson is r
 
 ## Working files
 
-Keep them in `.agents/work/<lesson-slug>/`, which git ignores. Use the slug the lesson will have on the site:
+Keep them in `.agents/work/<name>/`, which git ignores. Use the file name the lesson will have, since that is its permanent address:
 
 - `evidence.md`: claims, sources, wrong ideas
 - `plan.md`: what the lesson will do
 - `review.md`: findings and what was decided about each
 
-They are scratch. Anything that must last goes into the lesson itself: its sources, what it needs, and where an open question is taken up.
+They are scratch. Anything that must last goes into the fields at the top of the lesson: its sources, what it needs, where an open question is taken up, and notes for the next author.
 
 ## Shared rules
 
