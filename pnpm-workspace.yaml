@@ -9,9 +9,6 @@ allowBuilds:
   sharp: true
 
 catalog:
-  katex: ^0.19.1
+  # The renderer and its CSS must be the same version.
+  temml: ^0.14.1
   typescript: ^6.0.3
-
-# Keep the math renderer on the same version as the imported KaTeX styles.
-overrides:
-  rehype-katex>katex: "catalog:"

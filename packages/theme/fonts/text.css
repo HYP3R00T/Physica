@@ -1,0 +1,73 @@
+/* Written by scripts/build-fonts.py. Change the parts there, not here. */
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./barlow-400-basic.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0, U+B0-B3, U+B7, U+BC-BD, U+D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+2212;
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./barlow-400-more.woff2") format("woff2");
+  unicode-range: U+0, U+D, U+A1-AF, U+B4-B6, U+B8-BB, U+BE-D6, U+D8-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+201A, U+201E, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2215;
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./barlow-600-basic.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0, U+B0-B3, U+B7, U+BC-BD, U+D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+2212;
+}
+
+@font-face {
+  font-family: "Barlow";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./barlow-600-more.woff2") format("woff2");
+  unicode-range: U+0, U+D, U+A1-AF, U+B4-B6, U+B8-BB, U+BE-D6, U+D8-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+201A, U+201E, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2215;
+}
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./barlow-semi-condensed-600-basic.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0, U+B0-B3, U+B7, U+BC-BD, U+D7, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+2212;
+}
+
+@font-face {
+  font-family: "Barlow Semi Condensed";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("./barlow-semi-condensed-600-more.woff2") format("woff2");
+  unicode-range: U+0, U+D, U+A1-AF, U+B4-B6, U+B8-BB, U+BE-D6, U+D8-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+201A, U+201E, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2215;
+}
+
+@font-face {
+  font-family: "STIX Two Text";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./stix-two-text-400-italic-basic.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0, U+B0-B3, U+B7, U+BC-BD, U+D7, U+2009, U+2013-2014, U+2018-2019, U+201C-201D, U+2022, U+2026, U+2212;
+}
+
+@font-face {
+  font-family: "STIX Two Text";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./stix-two-text-400-italic-more.woff2") format("woff2");
+  unicode-range: U+A1-AF, U+B4-B6, U+B8-BB, U+BE-D6, U+D8-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+329, U+2002, U+200B, U+201A, U+201E, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2215;
+}

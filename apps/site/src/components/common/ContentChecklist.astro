@@ -17,7 +17,7 @@
       if (input.closest("[data-segment-panel]")) continue;
       const item = input.closest("li")?.cloneNode(true) as HTMLElement | undefined;
       item?.querySelectorAll("ul, ol, input").forEach((child) => child.remove());
-      item?.querySelectorAll(".katex").forEach((math) => {
+      item?.querySelectorAll("math").forEach((math) => {
         const text = math.querySelector("annotation")?.textContent ?? "equation";
         math.replaceWith(document.createTextNode(text));
       });

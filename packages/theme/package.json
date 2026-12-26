@@ -5,5 +5,8 @@
   "description": "Physica's colours and type, and how a lesson's text and code look. Plain CSS for Tailwind, with no framework",
   "exports": {
     "./*.css": "./*.css"
+  },
+  "dependencies": {
+    "temml": "catalog:"
   }
 }

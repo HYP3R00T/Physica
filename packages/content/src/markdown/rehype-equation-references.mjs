@@ -1,25 +1,8 @@
+import { displayMathIn, hasClass, textOf } from "./hast.mjs"
+
 const LABEL_PATTERN = /\\label\{([^{}]+)\}/g
 const REFERENCE_PATTERN = /\\eqref\(([^()]+)\)/g
 const VALID_LABEL = /^[A-Za-z][A-Za-z0-9:._-]*$/
-
-const classesOf = (node) => {
-  const className = node?.properties?.className
-  return Array.isArray(className) ? className : []
-}
-
-const hasClass = (node, className) => classesOf(node).includes(className)
-
-const textOf = (node) => {
-  if (node.type === "text") return node.value
-  if (!Array.isArray(node.children)) return ""
-  return node.children.map(textOf).join("")
-}
-
-const displayMathIn = (node) => {
-  if (hasClass(node, "math-display")) return node
-  if (node.tagName !== "pre" || !Array.isArray(node.children)) return undefined
-  return node.children.find((child) => child.type === "element" && hasClass(child, "math-display"))
-}
 
 const fail = (file, message, node) => {
   file.fail(message, node.position)
@@ -151,7 +134,7 @@ export default function rehypeEquationReferences() {
           } else {
             const numbered = /^\s*\\begin\{equation\}/.test(value)
             const record = register(value, numbered)
-            // Our caption supplies the number; disable KaTeX's local counter.
+            // Our caption supplies the number; disable the renderer's own counter.
             displayMath.children = [
               { type: "text", value: record.source.replace(/\\(begin|end)\{equation\}/g, "\\$1{equation*}") },
             ]
@@ -229,50 +212,4 @@ const splitAlignRows = (source) => {
   }
   if (source.slice(cursor).trim()) rows.push({ source: source.slice(cursor), separator: "" })
   return rows
-}
-
-// Run after KaTeX: attach targets to rendered row tags without enabling trusted HTML.
-export function rehypeEquationAnchors() {
-  return (tree, file) => {
-    const visit = (node) => {
-      const records = node.data?.equationRows
-      if (records) {
-        const remaining = new Map(records.map((row) => [`(${row.number})`, row]))
-        const attach = (child, inTag = false) => {
-          const isTag = inTag || hasClass(child, "katex-tag") || hasClass(child, "tag")
-          const record = isTag && hasClass(child, "text") && remaining.get(textOf(child))
-          if (record) {
-            if (record.label) child.properties.id = record.label
-            child.properties.dataEquationNumber = String(record.number)
-            child.properties.className.push("equation-row-target")
-            remaining.delete(`(${record.number})`)
-          }
-          for (const descendant of child.children ?? []) attach(descendant, isTag)
-        }
-        attach(node)
-        // KaTeX emits empty MathML number cells with a CSS counter. Supply the
-        // actual page numbers so assistive technology agrees with the HTML.
-        let rowIndex = 0
-        const numberMathML = (child) => {
-          if (hasClass(child, "mml-eqn-num")) {
-            const record = records[rowIndex++]
-            child.properties.className = classesOf(child).filter((name) => name !== "mml-eqn-num")
-            child.children = [
-              {
-                type: "element",
-                tagName: "mtext",
-                properties: {},
-                children: [{ type: "text", value: `(${record.number})` }],
-              },
-            ]
-          }
-          for (const descendant of child.children ?? []) numberMathML(descendant)
-        }
-        numberMathML(node)
-        if (remaining.size) fail(file, "Could not attach a reference target to an aligned equation", node)
-      }
-      for (const child of node.children ?? []) visit(child)
-    }
-    visit(tree)
-  }
 }

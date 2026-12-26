@@ -1,14 +1,14 @@
 import assert from "node:assert/strict"
 import { unified } from "@astrojs/markdown-remark"
-import rehypeKatex from "rehype-katex"
 import remarkMath from "remark-math"
 import { test } from "vitest"
 import rehypeCodeBlocks from "../src/markdown/rehype-code-blocks.mjs"
-import rehypeEquationReferences, { rehypeEquationAnchors } from "../src/markdown/rehype-equation-references.mjs"
+import rehypeEquationReferences from "../src/markdown/rehype-equation-references.mjs"
+import rehypeMath from "../src/markdown/rehype-math.mjs"
 
 const processor = unified({
   remarkPlugins: [remarkMath],
-  rehypePlugins: [rehypeEquationReferences, rehypeKatex, rehypeEquationAnchors, rehypeCodeBlocks],
+  rehypePlugins: [rehypeEquationReferences, rehypeMath, rehypeCodeBlocks],
 })
 const renderer = await processor.createRenderer({ syntaxHighlight: false })
 
@@ -35,7 +35,7 @@ See \eqref(first). Inline $x$ remains inline.`
   assert.equal((code.match(/class="equation-number"/g) ?? []).length, 2)
   assert.match(code, /href="#second"[^>]*>\(2\)<\/a>/)
   assert.match(code, /href="#first"[^>]*>\(1\)<\/a>/)
-  assert.doesNotMatch(code, /katex-error/)
+  assert.doesNotMatch(code, /temml-error/)
 })
 
 test("equation references reject missing and duplicate labels", async () => {
@@ -60,7 +60,7 @@ test("MDX supports the same equation wrappers and references", async () => {
   const result = await mdx.process("$$\nx=1\\label{one}\n$$\n\nSee \\eqref(one).", "/sample.mdx", {})
   assert.match(result.code, /equation-scroll/)
   assert.match(result.code, /href: "#one"/)
-  assert.doesNotMatch(result.code, /katex-error/)
+  assert.doesNotMatch(result.code, /temml-error/)
 })
 
 test("equation/split and align share a counter and references target individual rows", async () => {
@@ -89,7 +89,7 @@ $$
 y=1\label{last}
 $$`
   const { code } = await renderer.render(source)
-  assert.doesNotMatch(code, /katex-error/)
+  assert.doesNotMatch(code, /temml-error/)
   for (const [label, number] of [
     ["energy", 1],
     ["velocity", 2],
@@ -101,8 +101,7 @@ $$`
   assert.match(code, /href="#position"[^>]*>\(3\)<\/a>/)
   assert.equal((code.match(/id="position"/g) ?? []).length, 1)
   assert.match(code, /equation-row-target/)
-  assert.match(code, /<mtext>\(3\)<\/mtext>/)
-  assert.doesNotMatch(code, /mml-eqn-num/)
+  assert.match(code, /<mtext[^>]*id="position"[^>]*>\(3\)<\/mtext>/)
 })
 
 test("align* stays unnumbered except labelled rows and rejects ambiguous labels", async () => {
@@ -115,7 +114,7 @@ $$
 
 See \eqref(chosen).`)
   assert.match(code, /id="chosen"[^>]*data-equation-number="1"/)
-  assert.doesNotMatch(code, /katex-error/)
+  assert.doesNotMatch(code, /temml-error/)
   await assert.rejects(
     renderer.render(String.raw`$$
 \begin{align}
@@ -154,5 +153,5 @@ $$`,
   )
   assert.match(result.code, /id: "second"/)
   assert.match(result.code, /href: "#second"/)
-  assert.doesNotMatch(result.code, /katex-error/)
+  assert.doesNotMatch(result.code, /temml-error/)
 })

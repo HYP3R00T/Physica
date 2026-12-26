@@ -5,7 +5,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro"
 import AuthorLinks from "@/components/content/AuthorLinks.astro"
 import ReadingToc from "@/components/content/ReadingToc.astro"
 import { formatDateUppercase, estimateReadTime } from "@/lib/utils"
-import "katex/dist/katex.min.css"
+import "@physica/theme/math.css"
 
 const { title, description, pubDatetime, category, tags, authors, cover, coverAlt, headings = [], body } = Astro.props
 const tableOfContents = headings.filter(({ depth }: { depth: number }) => depth === 2 || depth === 3)

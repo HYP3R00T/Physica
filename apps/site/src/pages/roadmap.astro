@@ -4,7 +4,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro"
 import RoadmapExplorer from "@/components/roadmap/RoadmapExplorer"
 import RoadmapPanel from "@/components/roadmap/RoadmapPanel.astro"
 import { getRoadmap } from "@/lib/roadmap"
-import "katex/dist/katex.min.css"
+import "@physica/theme/math.css"
 
 const { entries: roadmapEntries, segments, strands, modulesBySegment, overviews: subjectEntries } = await getRoadmap()
 const subjectOverviews = subjectEntries.map(entry => ({ id: `${entry.data.domain}/${entry.data.strand}`, title: entry.data.title }))

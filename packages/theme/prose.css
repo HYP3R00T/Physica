@@ -1,10 +1,10 @@
-/* Prose formatting stops at KaTeX; math keeps its own internal styles. */
+/* Prose formatting stops at equations, which keep their own styles from math.css. */
 @layer base {
   .prose {
     @apply text-foreground-2 w-full max-w-none font-sans text-[1.0625rem] leading-[1.75];
   }
 
-  .prose :not(:where(.katex, .katex *, .katex-display, .katex-display *)) {
+  .prose :not(:where(math, math *)) {
 
     &:is(a) {
       @apply text-accent-1 decoration-accent-1 relative font-medium underline underline-offset-4 transition-colors;
@@ -306,10 +306,7 @@
   scroll-margin-top: 7rem;
 }
 
-.prose .equation-aligned .katex-html {
-  min-width: max-content;
-}
-
-.prose .equation-aligned .katex-tag {
-  right: 0.15em !important;
+/* Rows with their own numbers fill the line, so the numbers sit at its end. */
+.prose .equation-aligned math > mtable {
+  width: 100%;
 }
