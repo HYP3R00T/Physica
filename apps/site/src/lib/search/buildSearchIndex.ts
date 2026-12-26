@@ -1,4 +1,5 @@
 import { getCollection } from "astro:content"
+import { lessonText } from "@physica/content/lesson-text"
 import {
   getModuleFolder,
   getModuleSlug,
@@ -7,6 +8,8 @@ import {
   isModule,
   validateContent,
 } from "@physica/content/lessons"
+import { about } from "@physica/figures/about"
+import { getLessons } from "@/lib/lessons"
 import { getRoadmap } from "@/lib/roadmap"
 import type { SearchIndex, SearchItem, SearchItemType } from "@/lib/search/types"
 import type { LearningEntry } from "@/lib/types"
@@ -45,6 +48,19 @@ export async function buildSearchIndex(): Promise<SearchIndex> {
       description: entry.data.description,
       tags: entry.data.tags,
       body: searchableBody(entry),
+    })
+  }
+
+  for (const { slug, unit, data, body } of await getLessons()) {
+    items.push({
+      id: `lesson:${slug}`,
+      type: "note",
+      url: `/lessons/${slug}`,
+      title: data.title,
+      moduleTitle: unit.title,
+      description: data.description,
+      tags: [unit.id],
+      body: lessonText(data, body ?? "", about).replace(/\s+/g, " "),
     })
   }
 

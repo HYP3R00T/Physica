@@ -4,9 +4,10 @@ Physica is a place to study physics. This repository holds its content and the w
 
 | Folder | What it holds |
 | --- | --- |
-| `content` | Notes, posts, the roadmap and authors. No code |
+| `content` | Lessons, notes, posts, the roadmap and authors. No code |
 | `packages/content` | What each kind of content is, how it is checked and ordered, and how its Markdown is rendered |
-| `packages/theme` | Colours, type and the look of lesson text |
+| `packages/figures` | The live figures in lessons, drawn on a canvas with a small kit of our own |
+| `packages/theme` | Colours, type and the look of lessons |
 | `apps/site` | The Astro website |
 
 ## Commands
@@ -15,11 +16,34 @@ Run these from the top of the repository, after `pnpm install`.
 
 - `mise run dev` starts the website at <http://localhost:4321> and updates it as files change.
 - `mise run preview` builds the website and shows the finished result.
+- `mise run lesson <name>` checks one lesson in about a second and prints it as plain text.
 - `mise run check` checks style, types and tests.
 
-Without mise, use `pnpm dev`, `pnpm build`, `pnpm preview`, `pnpm lint`, `pnpm typecheck` and `pnpm test`.
+Without mise, use `pnpm dev`, `pnpm build`, `pnpm preview`, `pnpm lesson <name>`, `pnpm lint`, `pnpm typecheck` and `pnpm test`.
 
-## Content
+## Lessons
+
+A lesson is one MDX file at `content/lessons/<roadmap unit>/<name>.mdx`. Its file name is its permanent address, `/lessons/<name>`. Start from `oscillations/pendulum-period.mdx`. The top of the file holds the title, what the lesson needs, where it leads, its sources and a check question; `lessonSchema` in `packages/content/src/schemas.ts` lists every field.
+
+These components need no import, and a mistake in one stops the build with a reason:
+
+| Component | What it does |
+| --- | --- |
+| `<Step view="graph" kind="quantity">` | One screen of text. The main figure, named by `figure` at the top of the file, turns to this view |
+| `<Figure name="pendulum" view="graph">` | One more figure, inside the text |
+| `<Part name="bob">the weight</Part>` | Words that light up a part of the figure |
+| `<Control name="length" />` | A slider or a choice that changes the figure |
+| `<Value name="period" />` | A number from the figure, kept up to date |
+| `<Guess question="…" options={["…", "…"]}>` | Asks first. What is inside shows after the reader picks |
+| `<Answer>` | An answer the reader opens after trying |
+| `<LeftOpen>` | A question left unanswered on purpose, at most one per lesson. `leftOpen` at the top notes which lesson takes it up |
+| `<Cite source="nasa-moon" />` | A numbered link to one of the sources at the top |
+
+A figure is a folder in `packages/figures/src`: `scene.ts` draws it and `about.ts` holds its words, including the description that agents and screen readers get. Add it to `about.ts`, `scenes.ts` and `lesson.ts` beside those folders. A figure's code is loaded only when a reader comes near it.
+
+The build also writes each lesson as plain Markdown at `/lessons/<name>.md`, and packs it for the Physica studio in `/studio`: `lessons.json` lists every lesson with a version, and `<name>.json` holds its page, its text and the files it needs. A page or a script that grows past 30 KB compressed stops the build.
+
+## Other content
 
 Articles remain in `content/posts`. Draft articles are excluded from public routes and search.
 

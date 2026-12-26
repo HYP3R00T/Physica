@@ -52,6 +52,47 @@ export const learningSchema = <Author extends z.ZodType>({ author }: { author: A
     hide: z.boolean().optional().default(false),
   })
 
+const date = z.coerce.date()
+
+export const lessonSchema = <Author extends z.ZodType>({ author }: { author: Author }) =>
+  z.strictObject({
+    title: z.string().min(1),
+    description: z.string().min(1),
+    authors: z.array(author).default([]),
+    created: date,
+    updated: date.optional(),
+    /** `draft` until a person has checked the physics. The page says so. */
+    state: z.enum(["draft", "reviewed"]).default("draft"),
+    /** The main figure, which stays on screen while the steps go by. */
+    figure: slug.optional(),
+    /** What a reader must already know. Each is the file name of a lesson, or plain words while there's no such lesson. */
+    needs: z.array(z.string().min(1)).default([]),
+    /** The lesson that comes before this one in the recommended order. */
+    follows: z.string().min(1).optional(),
+    /** Where the path goes from here. More than one means it splits. */
+    leadsTo: z.array(z.string().min(1)).default([]),
+    /** What `<Cite source="…">` points to, in the order of the numbers readers see. */
+    sources: z
+      .array(
+        z.strictObject({
+          id: slug,
+          title: z.string().min(1),
+          by: z.string().min(1),
+          url: z.url(),
+          supports: z.string().min(1),
+        }),
+      )
+      .default([]),
+    /** One question that shows whether the lesson worked. The studio asks it; the page doesn't show it. */
+    check: z.strictObject({ question: z.string().min(1), answer: z.string().min(1) }).optional(),
+    /** Which later lesson takes up the question this one leaves open. Readers never see this. */
+    leftOpen: z.string().min(1).optional(),
+    /** For authors. Readers never see these. */
+    notes: z.array(z.string().min(1)).default([]),
+  })
+
+export type LessonData = z.output<ReturnType<typeof lessonSchema<z.ZodString>>>
+
 const roadmapMetadata = z.object({
   title: z.string().min(1),
   domain: z.enum(["mathematics", "physics"]),

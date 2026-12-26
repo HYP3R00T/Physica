@@ -57,6 +57,9 @@ test("MDX supports the same equation wrappers and references", async () => {
     { syntaxHighlight: false },
     { srcDir: new URL("../src/", import.meta.url), sourcemap: false },
   )
+  const inside = await mdx.process("<Step>\n\n$$\nx=1\\label{in}\n$$\n\nSee \\eqref(in).\n\n</Step>", "/step.mdx", {})
+  assert.match(inside.code, /equation-scroll/)
+  assert.match(inside.code, /href: "#in"/)
   const result = await mdx.process("$$\nx=1\\label{one}\n$$\n\nSee \\eqref(one).", "/sample.mdx", {})
   assert.match(result.code, /equation-scroll/)
   assert.match(result.code, /href: "#one"/)

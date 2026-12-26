@@ -1,0 +1,17 @@
+---
+// A number from the figure, kept up to date as the reader changes it.
+import { scenes } from "@physica/figures/scenes"
+
+interface Props {
+  name: string
+  /** Filled in from the step or figure around it. */
+  figure: string
+  view: string
+}
+
+const { name, figure, view } = Astro.props
+const { values, views, readouts } = scenes[figure]
+const text = readouts?.[name]({ ...values, ...views[view].set })
+---
+
+<b class="value" data-value={name}>{text}</b>

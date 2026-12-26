@@ -1,0 +1,758 @@
+/* The Plate look for lessons: white page, one pale sheet for figures, ink, and red for what the reader follows. */
+@import "./fonts/text.css";
+@import "./math.css";
+
+:root {
+  --film: #e6e9e3;
+  --ink: #17191b;
+  --quiet: #565c5f;
+  --rule: #c3c9c1;
+  --red: #b82d0f;
+  --bar: 60px;
+  --gutter: max(40px, 5vw);
+  --narrow: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+  color-scheme: light;
+  scroll-padding-top: calc(var(--bar) + 20px);
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 18px / 1.55 Barlow, "Arial Narrow", Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+button,
+input {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.skip {
+  position: fixed;
+  z-index: 9;
+  top: -80px;
+  left: 12px;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: #fff;
+
+  &:focus {
+    top: 8px;
+  }
+}
+
+.top {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: var(--bar);
+  padding: 0 20px 0 var(--gutter);
+  background: #fff;
+  font-size: 16px;
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font: 600 23px var(--narrow);
+    text-decoration: none;
+  }
+
+  svg {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.6;
+  }
+
+  circle {
+    fill: var(--red);
+    stroke: none;
+  }
+
+  .place {
+    margin: 0 auto 0 0;
+    padding-left: 20px;
+    border-left: 1px solid var(--rule);
+    color: var(--quiet);
+  }
+
+  .path {
+    font-weight: 600;
+  }
+}
+
+/* The figure comes first in the page, so that it sits above the text on a phone. */
+.lesson.has-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+
+  article {
+    grid-area: 1 / 1;
+    padding: 0 56px 0 var(--gutter);
+  }
+
+  .stage {
+    grid-column: 2;
+  }
+}
+
+.lesson:not(.has-stage) article {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.stage {
+  position: sticky;
+  top: var(--bar);
+  height: calc(100vh - var(--bar));
+  padding: 0 20px 20px 0;
+
+  .figure {
+    height: 100%;
+  }
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 18px;
+  font: 600 clamp(30px, 3.1vw, 42px) / 1.08 var(--narrow);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(36px, 4.2vw, 58px);
+}
+
+h3 {
+  font-size: 24px;
+}
+
+.opening {
+  padding: 64px 0 0;
+}
+
+.draft {
+  margin: 0 0 14px;
+  color: var(--red);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.needs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  margin: 0;
+  font-size: 17px;
+
+  dt {
+    color: var(--quiet);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 88vh;
+  padding: 64px 0;
+
+  & + & {
+    border-top: 1px solid var(--rule);
+  }
+
+  .opening + & {
+    justify-content: start;
+    min-height: 70vh;
+    padding-top: 40px;
+  }
+}
+
+.lesson :is(p, ul, ol, table) {
+  max-width: 60ch;
+  margin: 0 0 16px;
+  text-wrap: pretty;
+}
+
+.lesson :is(ul, ol) {
+  padding-left: 22px;
+}
+
+.lesson li + li {
+  margin-top: 8px;
+}
+
+.lesson .kind {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  color: var(--quiet);
+  font-size: 15px;
+  font-weight: 600;
+
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.lesson table {
+  width: 100%;
+  margin: 8px 0 24px;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+
+.lesson :is(th, td) {
+  padding: 9px 16px 9px 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.lesson th {
+  border-bottom-color: var(--ink);
+  font-weight: 600;
+}
+
+/* Barlow's letters are narrower and a little smaller than Inter's. */
+.lesson math {
+  font-size: 1.08em;
+}
+
+.equation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 24px;
+}
+
+.equation-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 6px 0;
+
+  math {
+    width: auto;
+    font-size: 1.7em;
+  }
+}
+
+.equation-aligned math > mtable {
+  width: 100%;
+}
+
+.part {
+  padding: 0;
+  border: 0;
+  border-bottom: 1.5px dotted;
+  background: none;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+
+  &:is(:hover, :focus-visible) {
+    border-bottom-style: solid;
+    color: var(--red);
+  }
+}
+
+.cite {
+  color: var(--quiet);
+  font-size: 0.85em;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.value {
+  color: var(--red);
+  font-variant-numeric: tabular-nums;
+}
+
+fieldset {
+  min-width: 0;
+  max-width: 60ch;
+  margin: 6px 0 20px;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.guess {
+  label {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    margin-bottom: 8px;
+    padding: 6px 18px;
+    border: 1px solid;
+    border-radius: 2px;
+    font-size: 17px;
+    line-height: 1.3;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--film);
+    }
+
+    &:has(:checked) {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    &:has(:focus-visible) {
+      outline: 3px solid var(--red);
+      outline-offset: 2px;
+    }
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  /* The space is kept, so nothing jumps when the reply appears. */
+  .reply {
+    visibility: hidden;
+    padding-top: 8px;
+  }
+
+  &:has(:checked) .reply {
+    visibility: visible;
+  }
+
+  .reply p {
+    margin: 0;
+  }
+}
+
+.control {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 60ch;
+  margin: 10px 0 20px;
+  font-weight: 600;
+
+  output {
+    color: var(--red);
+    font-variant-numeric: tabular-nums;
+  }
+
+  [type="range"] {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    appearance: none;
+    background: none;
+  }
+
+  [type="range"]::-webkit-slider-runnable-track {
+    height: 2px;
+    background: currentColor;
+  }
+
+  [type="range"]::-moz-range-track {
+    height: 2px;
+    background: currentColor;
+  }
+
+  [type="range"]::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+    margin-top: -10px;
+    border-radius: 50%;
+    appearance: none;
+    background: currentColor;
+  }
+
+  [type="range"]::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border: 0;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+.choices {
+  justify-content: start;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-right: 24px;
+    font-weight: 400;
+    cursor: pointer;
+  }
+
+  input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--ink);
+  }
+}
+
+.answer {
+  max-width: 60ch;
+  margin: 0 0 20px;
+  border: solid var(--ink);
+  border-width: 1px 0;
+
+  summary {
+    padding: 11px 0;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+
+.left-open {
+  max-width: 560px;
+  margin: 40px 0;
+
+  svg {
+    display: block;
+    max-width: 100%;
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 2.5;
+  }
+
+  p {
+    margin: 16px 0 10px;
+    font: italic clamp(25px, 2.2vw, 31px) / 1.28 "STIX Two Text", "Times New Roman", serif;
+    text-wrap: balance;
+  }
+
+  small {
+    color: var(--quiet);
+    font-size: 16px;
+  }
+}
+
+.ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  padding: 32px 0;
+  border-top: 1px solid var(--rule);
+
+  > * {
+    min-height: 72px;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  > p {
+    border-style: dashed;
+    border-color: var(--quiet);
+  }
+
+  .next {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  small {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 15px;
+    font-weight: 400;
+  }
+}
+
+.sources {
+  padding: 40px 0 72px;
+  border-top: 1px solid var(--rule);
+  font-size: 16px;
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 24px;
+  }
+}
+
+.figure {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: min(70vh, 460px);
+  margin: 0;
+  border: 1px solid var(--ink);
+  background: var(--film);
+
+  .picture {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    margin: 22px 14px 10px 26px;
+  }
+
+  .picture > * {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  canvas {
+    opacity: 0;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  canvas.is-held {
+    cursor: grabbing;
+  }
+
+  &.is-live canvas {
+    opacity: 1;
+  }
+
+  &.is-live .picture svg {
+    visibility: hidden;
+  }
+
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    min-height: 60px;
+    border-top: 1px solid;
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  /* Buttons take their place at once but wait for something to control. */
+  &:not(.is-live) .tools {
+    visibility: hidden;
+  }
+
+  button {
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid;
+    border-radius: 0;
+    background: none;
+    font-size: 15px;
+    font-weight: 600;
+
+    &:hover {
+      background: #fff;
+    }
+
+    &:disabled {
+      color: var(--quiet);
+      cursor: default;
+    }
+
+    &:is([aria-pressed="true"], [data-play]) {
+      background: var(--ink);
+      color: #fff;
+    }
+  }
+
+  [data-play] {
+    min-width: 92px;
+  }
+
+  .sides {
+    display: flex;
+
+    button + button {
+      border-left: 0;
+    }
+  }
+
+  .caption {
+    min-width: 0;
+    padding: 9px 18px;
+    border-left: 1px solid;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .caption > * {
+    display: block;
+  }
+
+  .caption span {
+    color: var(--quiet);
+  }
+}
+
+/* The numbered edge of a drawing sheet. */
+.zones {
+  --mark: var(--ink) 0 1px, transparent 1px;
+  position: absolute;
+  inset: 0;
+  color: var(--quiet);
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+
+  .columns,
+  .rows {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+  }
+
+  .columns {
+    width: 100%;
+    background: repeating-linear-gradient(90deg, var(--mark) calc(100% / 6)) 0 0 / 100% 9px no-repeat;
+  }
+
+  .rows {
+    flex-direction: column;
+    height: calc(100% - 60px);
+    background: repeating-linear-gradient(var(--mark) 25%) 0 0 / 9px 100% no-repeat;
+  }
+
+  span {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding: 6px 8px;
+  }
+}
+
+@media (max-width: 860px) {
+  :root {
+    --bar: 56px;
+    --gutter: 20px;
+  }
+
+  .top {
+    padding-right: 12px;
+
+    .place {
+      display: none;
+    }
+
+    .path {
+      margin-left: auto;
+    }
+  }
+
+  .lesson.has-stage {
+    display: block;
+
+    article {
+      padding: 0 20px;
+    }
+  }
+
+  .stage {
+    z-index: 2;
+    height: 47vh;
+    padding: 0 8px 8px;
+    background: #fff;
+  }
+
+  .opening {
+    padding-top: 24px;
+  }
+
+  .step,
+  .opening + .step {
+    min-height: 0;
+    padding: 30px 0 22vh;
+  }
+
+  .figure {
+    .picture {
+      margin: 6px;
+    }
+
+    figcaption {
+      min-height: 52px;
+    }
+
+    .tools {
+      padding: 4px;
+      gap: 4px;
+    }
+
+    button {
+      padding: 0 10px;
+      font-size: 14px;
+    }
+
+    [data-play] {
+      min-width: 76px;
+    }
+  }
+
+  .zones,
+  .figure .caption {
+    display: none;
+  }
+}

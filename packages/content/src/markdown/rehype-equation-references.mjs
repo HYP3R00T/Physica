@@ -71,8 +71,6 @@ export default function rehypeEquationReferences() {
 
       for (let index = 0; index < node.children.length; index += 1) {
         const child = node.children[index]
-        if (child.type !== "element") continue
-
         if (hasClass(child, "math-inline")) {
           const value = textOf(child)
           if (LABEL_PATTERN.test(value)) fail(file, "Equation labels can only be used in display math", child)
@@ -181,7 +179,6 @@ export default function rehypeEquationReferences() {
           continue
         }
 
-        if (child.type !== "element") continue
         if (child.tagName === "a" || child.tagName === "code" || child.tagName === "pre") continue
         if (hasClass(child, "math-inline") || hasClass(child, "math-display")) continue
         replaceReferences(child)

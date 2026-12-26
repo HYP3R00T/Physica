@@ -1,0 +1,19 @@
+{
+  "name": "@physica/figures",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The live figures in lessons: a small drawing kit, the figures made with it, and the script that joins them to a page. No framework and no 3D library",
+  "exports": {
+    "./about": "./src/about.ts",
+    "./lesson": "./src/lesson.ts",
+    "./still": "./src/kit/still.ts",
+    "./scenes": "./src/scenes.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

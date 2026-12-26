@@ -3,11 +3,13 @@
 import { unified } from "@astrojs/markdown-remark"
 import mdx from "@astrojs/mdx"
 import react from "@astrojs/react"
-import { rehypePlugins, remarkPlugins } from "@physica/content/markdown"
+import { rehypePlugins, remarkLesson, remarkPlugins } from "@physica/content/markdown"
+import { about } from "@physica/figures/about"
 import tailwindcss from "@tailwindcss/vite"
 import { defineConfig } from "astro/config"
 import AutoImport from "astro-auto-import"
 import icon from "astro-icon"
+import studio from "./src/integrations/studio.ts"
 
 export default defineConfig({
   site: "https://physica.hyperoot.dev",
@@ -20,7 +22,7 @@ export default defineConfig({
   },
 
   markdown: {
-    processor: unified({ remarkPlugins, rehypePlugins }),
+    processor: unified({ remarkPlugins: [...remarkPlugins, [remarkLesson, { figures: about }]], rehypePlugins }),
     syntaxHighlight: false,
   },
 
@@ -55,6 +57,7 @@ export default defineConfig({
     }),
     mdx(),
     react(),
+    studio(),
   ],
 
   vite: {

@@ -1,0 +1,18 @@
+---
+import { render } from "astro:content"
+import { components } from "@/components/lesson"
+import LessonLayout from "@/layouts/LessonLayout.astro"
+import { getLessons } from "@/lib/lessons"
+
+export async function getStaticPaths() {
+  return (await getLessons()).map((lesson) => ({ params: { slug: lesson.slug }, props: { lesson } }))
+}
+
+const { lesson } = Astro.props
+const { Content } = await render(lesson)
+const view = lesson.body?.match(/<Step\s[^>]*view="([^"]+)"/)?.[1]
+---
+
+<LessonLayout lesson={lesson} view={view}>
+  <Content components={components} />
+</LessonLayout>

@@ -37,6 +37,10 @@ run = "pnpm --filter @physica/site preview --host 0.0.0.0"
 description = "Run the tests of every package"
 run = "pnpm test"
 
+[tasks.lesson]
+description = "Check one lesson and print it as plain text, for example: mise run lesson pendulum-period"
+run = "pnpm lesson"
+
 [tasks.typecheck]
 description = "Check the types of every package"
 run = "pnpm typecheck"

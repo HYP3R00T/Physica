@@ -1,0 +1,10 @@
+---
+// Words that light up the matching part of the figure while the reader points at them.
+interface Props {
+  name: string
+}
+
+const { name } = Astro.props
+---
+
+<button type="button" class="part" data-part={name}><slot /></button>

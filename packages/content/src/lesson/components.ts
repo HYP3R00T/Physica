@@ -1,0 +1,135 @@
+// The components a lesson may use, and a check that it uses them correctly. The website and the plain text both start
+// from here, so a lesson that builds is also one that an agent can read.
+import type { Root } from "mdast"
+import type { About } from "./figures.ts"
+import "mdast-util-mdx"
+
+export type Figures = Record<string, About>
+export type Source = { id: string; title: string; by: string; url: string; supports: string }
+/** The parts of a lesson's frontmatter that its components depend on. */
+export type LessonFacts = { figure?: string; sources?: Source[] }
+
+export const KINDS = [
+  "phenomenon",
+  "quantity",
+  "experiment",
+  "concept",
+  "model",
+  "law",
+  "principle",
+  "theory",
+  "formula",
+] as const
+
+type Rule = { needs?: string[]; takes?: string[] }
+const rules: Record<string, Rule> = {
+  Step: { needs: ["view"], takes: ["kind"] },
+  Figure: { needs: ["name", "view"] },
+  Part: { needs: ["name"] },
+  Control: { needs: ["name"] },
+  Value: { needs: ["name"] },
+  Guess: { needs: ["question", "options"] },
+  Answer: {},
+  LeftOpen: {},
+  Cite: { needs: ["source"] },
+}
+
+export type Fail = (message: string, node: { position?: unknown }) => void
+type Attributes = Record<string, string>
+
+export const attributesOf = (node: { attributes: { type: string; name?: unknown; value?: unknown }[] }) => {
+  const found: Attributes = {}
+  for (const { name, value } of node.attributes) {
+    if (typeof name !== "string") continue
+    found[name] = typeof value === "string" ? value : ((value as { value?: string } | null)?.value ?? "")
+  }
+  return found
+}
+
+/** The answers of a `<Guess>`, written as options={["…", "…"]}. */
+export const optionsOf = (value: string): string[] => {
+  const options: unknown = JSON.parse(value.replace(/,\s*\]$/, "]"))
+  if (!Array.isArray(options) || options.length < 2 || options.some((option) => typeof option !== "string")) {
+    throw new Error("not a list of words")
+  }
+  return options as string[]
+}
+
+/** Check every component in a lesson, and write onto each what it needs to know from around it. */
+export function prepareLesson(tree: Root, facts: LessonFacts, figures: Figures, fail: Fail) {
+  const sources = facts.sources ?? []
+  const main = facts.figure
+  if (main && !figures[main]) fail(`There is no figure "${main}"`, tree)
+
+  type Around = { figure?: string; view?: string }
+  // biome-ignore lint/suspicious/noExplicitAny: a syntax tree of many node types, narrowed by `type` below
+  const walk = (node: any, around: Around) => {
+    let inside = around
+    if (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement") inside = check(node, around)
+    for (const child of node.children ?? []) walk(child, inside)
+  }
+
+  // biome-ignore lint/suspicious/noExplicitAny: as above
+  const check = (node: any, around: Around): Around => {
+    const name: string = node.name ?? ""
+    if (/^[a-z]/.test(name)) return around
+    const rule = rules[name]
+    if (!rule) {
+      fail(`Lessons have no <${name}>. They have: ${Object.keys(rules).join(", ")}`, node)
+      return around
+    }
+    const given = attributesOf(node)
+    const allowed = [...(rule.needs ?? []), ...(rule.takes ?? [])]
+    for (const key of rule.needs ?? []) if (!given[key]) fail(`<${name}> needs ${key}="…"`, node)
+    for (const key of Object.keys(given)) {
+      if (!allowed.includes(key)) fail(`<${name}> has no "${key}". It takes: ${allowed.join(", ") || "nothing"}`, node)
+    }
+    const add = (extra: Attributes) => {
+      for (const [key, value] of Object.entries(extra))
+        node.attributes.push({ type: "mdxJsxAttribute", name: key, value })
+    }
+
+    if (name === "Step" || name === "Figure") {
+      const figure = name === "Figure" ? given.name : main
+      if (!figure) fail('<Step> needs a main figure: write "figure: …" at the top of the lesson', node)
+      else if (!figures[figure]) fail(`There is no figure "${figure}"`, node)
+      else if (!figures[figure].views[given.view]) {
+        fail(
+          `The figure "${figure}" has no view "${given.view}". It has: ${Object.keys(figures[figure].views).join(", ")}`,
+          node,
+        )
+      }
+      if (given.kind && !(KINDS as readonly string[]).includes(given.kind)) {
+        fail(`Unknown kind "${given.kind}". Use one of: ${KINDS.join(", ")}`, node)
+      }
+      if (name === "Step" && figure) add({ figure })
+      return { figure, view: given.view }
+    }
+
+    if (name === "Part" || name === "Control" || name === "Value") {
+      const list = { Part: "parts", Control: "controls", Value: "readouts" }[name] as "parts" | "controls" | "readouts"
+      const known = figures[around.figure ?? ""]?.[list]
+      if (!known) fail(`<${name}> must sit inside a <Step> or a <Figure>`, node)
+      else if (!known[given.name]) {
+        fail(
+          `The figure "${around.figure}" has no ${list.slice(0, -1)} "${given.name}". It has: ${Object.keys(known).join(", ")}`,
+          node,
+        )
+      } else if (name !== "Part") add({ figure: around.figure ?? "", view: around.view ?? "" })
+    }
+    if (name === "Guess") {
+      try {
+        optionsOf(given.options)
+      } catch {
+        fail('Write the answers of a <Guess> as options={["one", "two"]}, in double quotes', node)
+      }
+    }
+    if (name === "Cite") {
+      const at = sources.findIndex(({ id }) => id === given.source)
+      if (at < 0) fail(`There is no source "${given.source}" at the top of the lesson`, node)
+      else add({ number: String(at + 1), url: sources[at].url, title: `${sources[at].by}, ${sources[at].title}` })
+    }
+    return around
+  }
+  walk(tree, {})
+}

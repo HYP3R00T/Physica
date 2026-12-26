@@ -1,0 +1,45 @@
+---
+// A figure in its drawing-sheet frame. Readers first get a still picture that is part of the page. The live one is
+// fetched when they come near it.
+import { about } from "@physica/figures/about"
+import { scenes } from "@physica/figures/scenes"
+import { still } from "@physica/figures/still"
+import { wordsFor } from "@/lib/figures"
+
+interface Props {
+  name: string
+  view: string
+  /** True for the one that stays beside the text and follows its steps. */
+  stage?: boolean
+}
+
+const { name, view, stage = false } = Astro.props
+const { title, note, description } = about[name].views[view]
+const columns = ["1", "2", "3", "4", "5", "6"]
+const rows = ["A", "B", "C", "D"]
+---
+
+<figure class="figure" data-figure={name} data-view={view} data-words={wordsFor(name, view)} data-stage={stage || undefined}>
+  <div class="zones" aria-hidden="true">
+    <div class="columns">{columns.map((column) => <span>{column}</span>)}</div>
+    <div class="rows">{rows.map((row) => <span>{row}</span>)}</div>
+  </div>
+  <div class="picture">
+    <Fragment set:html={still(scenes[name], view, `${name}-${view}`)} />
+    <canvas role="img" tabindex="0" aria-label={description} aria-describedby="figure-help"></canvas>
+  </div>
+  <figcaption>
+    <div class="tools">
+      <button type="button" data-play>Play</button>
+      <button type="button" data-restart>Start again</button>
+      <span class="sides" role="group" aria-label="See it as" data-sides hidden>
+        <button type="button" data-side="object">Object</button><button type="button" data-side="graph">Graph</button>
+      </span>
+    </div>
+    <div class="caption">
+      <strong data-title>{title}</strong>
+      <span data-note>{note}</span>
+    </div>
+  </figcaption>
+  <slot />
+</figure>

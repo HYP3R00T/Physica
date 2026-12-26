@@ -12,7 +12,18 @@ export type LearningEntry = {
   }
 }
 
-const RESERVED_SLUGS = new Set(["404", "api", "assets", "_astro", "post", "components", "roadmap", "modules"])
+const RESERVED_SLUGS = new Set([
+  "404",
+  "api",
+  "assets",
+  "_astro",
+  "post",
+  "components",
+  "roadmap",
+  "modules",
+  "lessons",
+  "studio",
+])
 const withoutExtension = (id: string) => id.replace(/\.(?:md|mdx)$/, "")
 const pathParts = (entry: LearningEntry) => withoutExtension(entry.id).split("/")
 

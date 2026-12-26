@@ -1,0 +1,37 @@
+---
+// Lets the reader change one value of the figure.
+import { about } from "@physica/figures/about"
+import { scenes } from "@physica/figures/scenes"
+
+interface Props {
+  name: string
+  /** Filled in from the step or figure around it. */
+  figure: string
+  view: string
+}
+
+const { name, figure, view } = Astro.props
+const { label, min, max, step, unit, options } = about[figure].controls[name]
+const { values, views } = scenes[figure]
+const value = views[view].set?.[name] ?? values[name]
+---
+
+{
+  options ? (
+    <fieldset class="control choices">
+      <legend>{label}</legend>
+      {options.map((option) => (
+        <label>
+          <input type="radio" name={`${figure}-${name}`} value={option.value} checked={option.value === value} data-control={name} />
+          {option.label}
+        </label>
+      ))}
+    </fieldset>
+  ) : (
+    <label class="control">
+      <span>{label}</span>
+      <output>{value}{unit}</output>
+      <input type="range" min={min} max={max} step={step} value={value} data-control={name} data-unit={unit} />
+    </label>
+  )
+}

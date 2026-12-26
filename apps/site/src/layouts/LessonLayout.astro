@@ -1,0 +1,90 @@
+---
+// The Plate look: text on the left, and on the right one figure that stays in view and follows it.
+import "@physica/theme/lesson.css"
+import HeadSEO from "@/components/core/HeadSEO.astro"
+import Figure from "@/components/lesson/Figure.astro"
+import { getLessons, type Lesson, neighbour } from "@/lib/lessons"
+
+interface Props {
+  lesson: Lesson
+  /** The view that the lesson opens with. */
+  view?: string
+}
+
+const { lesson, view } = Astro.props
+const { data, unit, slug } = lesson
+const lessons = await getLessons()
+const needs = data.needs.map((name) => neighbour(lessons, name))
+const before = data.follows && neighbour(lessons, data.follows)
+const next = data.leadsTo.map((name) => neighbour(lessons, name))
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <HeadSEO title={`${data.title} | Physica`} description={data.description} contentType="article" />
+    <link rel="alternate" type="text/markdown" href={`/lessons/${slug}.md`} title="This lesson as plain text" />
+  </head>
+  <body>
+    <a class="skip" href="#lesson">Skip to the lesson</a>
+    <header class="top">
+      <a class="brand" href="/">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+          <path d="M4 3h18M13 3 6.5 18.500"></path>
+          <circle cx="5.6" cy="20.6" r="3"></circle>
+          <path d="M13 3v20" stroke-dasharray="2.5 2.5"></path>
+        </svg>
+        Physica
+      </a>
+      <p class="place">{unit.subject} <span aria-hidden="true">/</span> {unit.title}</p>
+      <a class="path" href={`/roadmap#segment-${unit.id}`}>See the path</a>
+    </header>
+    <main id="lesson" tabindex="-1" class:list={["lesson", { "has-stage": data.figure }]}>
+      {data.figure && view && <div class="stage"><Figure name={data.figure} view={view} stage /></div>}
+      <article>
+        <header class="opening">
+          <h1>{data.title}</h1>
+          {data.state === "draft" && <p class="draft">First draft. Nobody has checked the physics yet.</p>}
+          {
+            needs.length > 0 && (
+              <dl class="needs">
+                <dt>Needs</dt>
+                {needs.map(({ title, href }) => <dd>{href ? <a href={href}>{title}</a> : title}</dd>)}
+              </dl>
+            )
+          }
+        </header>
+        <slot />
+        {
+          (before || next.length > 0) && (
+            <nav class="ways" aria-label="Before and after">
+              {before && <a href={before.href}><small>Before this</small>{before.title}</a>}
+              {next.map(({ title, href }) =>
+                href ? <a class="next" href={href}><small>Next</small>{title}</a> : <p><small>Next, not written yet</small>{title}</p>,
+              )}
+            </nav>
+          )
+        }
+        {
+          data.sources.length > 0 && (
+            <footer class="sources">
+              <h2>Sources</h2>
+              <ol>
+                {data.sources.map(({ id, by, title, url, supports }) => (
+                  <li id={`source-${id}`}>{by}, <a href={url}>{title}</a>. {supports}</li>
+                ))}
+              </ol>
+            </footer>
+          )
+        }
+      </article>
+      <p id="figure-help" hidden>Drag the figure, or use the arrow keys, to look from another side.</p>
+    </main>
+    <script>
+      import { startLesson } from "@physica/figures/lesson"
+
+      const lesson = document.querySelector<HTMLElement>("#lesson")
+      if (lesson) startLesson(lesson)
+    </script>
+  </body>
+</html>
