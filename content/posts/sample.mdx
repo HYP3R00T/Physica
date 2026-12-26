@@ -11,7 +11,7 @@ cover: "./images/docker.png"
 coverAlt: Sample cover image
 ---
 
-This page collects examples for checking our content styles. Compare them in light and dark mode, on a narrow screen and on a wide screen.
+This page collects examples for checking our content styles. Compare them on a narrow screen and on a wide screen.
 
 ## Text and headings
 
@@ -104,69 +104,21 @@ A second paragraph checks the spacing inside the callout.
 
 </Callout>
 
-### Callout colours and icons
+### Warnings
 
-Use `color` to choose a palette colour and `icon` to choose an SVG from `apps/site/src/assets/icons`, without its `.svg` extension. Omitting them gives a neutral callout with the information icon.
+Use `color="red"` for something a reader must not miss. Every other callout is drawn in ink, so that a warning stands out.
 
 ```mdx
-<Callout title="Explore further" color="purple" icon="arrow-up-right">
+<Callout title="Check the conditions" color="red">
 
-Follow this connection when you are ready.
+This holds only for small angles.
 
 </Callout>
 ```
 
-<Callout title="Red callout" color="red" icon="arrow-left">
+<Callout title="Check the conditions" color="red">
 
-Revisit an earlier assumption.
-
-</Callout>
-
-<Callout title="Orange callout" color="orange" icon="arrow-right">
-
-Check the conditions before continuing.
-
-</Callout>
-
-<Callout title="Yellow callout" color="yellow" icon="arrow-right">
-
-Keep this detail in mind.
-
-</Callout>
-
-<Callout title="Green callout" color="green" icon="arrow-right">
-
-Continue when you have covered these topics.
-
-</Callout>
-
-<Callout title="Teal callout" color="teal" icon="arrow-up-right">
-
-Connect this idea to another subject.
-
-</Callout>
-
-<Callout title="Cyan callout" color="cyan" icon="arrow-up-right">
-
-Explore a related example.
-
-</Callout>
-
-<Callout title="Blue callout" color="blue" icon="arrow-right">
-
-Read the accompanying explanation.
-
-</Callout>
-
-<Callout title="Purple callout" color="purple" icon="arrow-up-right">
-
-Follow a route into further study.
-
-</Callout>
-
-<Callout title="Pink callout" color="pink" icon="github">
-
-Discuss an improvement to the material.
+This holds only for small angles.
 
 </Callout>
 

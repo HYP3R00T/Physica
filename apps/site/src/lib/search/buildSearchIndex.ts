@@ -72,7 +72,7 @@ export async function buildSearchIndex(): Promise<SearchIndex> {
       type: "article",
       url,
       title: post.data.title,
-      moduleTitle: "Blogs",
+      moduleTitle: "Articles",
       description: post.data.description,
       tags: post.data.tags,
       body: post.body?.replace(/\s+/g, " ").trim() ?? "",

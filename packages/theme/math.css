@@ -2,10 +2,10 @@
 @import "./fonts/math.css";
 @import "temml/dist/Temml-Local.css";
 
-/* STIX Two sits next to Inter, which has taller lowercase letters. */
+/* STIX Two looks a little smaller than Barlow at the same size. */
 math {
   font-family: "STIX Two Math", math;
-  font-size: 1.15em;
+  font-size: 1.08em;
 }
 
 /* Temml has its own small font for these two; STIX Two already holds both shapes. */
@@ -21,13 +21,4 @@ math .mathscr {
 math mo.tml-prime {
   font-family: inherit;
   font-feature-settings: "ss04";
-}
-
-/* Tailwind's reset removes the spacing that browsers give these. */
-:where(math mtd) {
-  padding: 0.5ex 0.4em;
-}
-
-:where(math mfrac) {
-  padding-inline: 1px;
 }

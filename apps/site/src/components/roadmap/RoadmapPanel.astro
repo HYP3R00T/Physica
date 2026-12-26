@@ -1,53 +1,46 @@
 ---
 import { render } from "astro:content"
-import Callout from "@/components/common/Callout.astro"
-import { Icon } from "astro-icon/components"
-import { buttonVariants } from "@/components/ui/button"
 import { getModuleSlug } from "@physica/content/lessons"
-import type { LearningEntry } from "@/lib/types"
-import RoadmapPrerequisites from "./RoadmapPrerequisites.astro"
 import type { RoadmapSegment } from "@physica/content/roadmap"
+import type { Lesson } from "@/lib/lessons"
 import type { RoadmapEntry } from "@/lib/roadmap"
+import type { LearningEntry } from "@/lib/types"
 
 interface Props {
-  module?: LearningEntry
   entry: RoadmapEntry
-  initial: boolean
-  prerequisites: RoadmapSegment[]
+  module?: LearningEntry
+  lessons: Lesson[]
+  needs: RoadmapSegment[]
+  leadsTo: RoadmapSegment[]
 }
 
-const { entry, initial, prerequisites, module } = Astro.props
+const { entry, module, lessons, needs, leadsTo } = Astro.props
 const { Content } = await render(entry)
+const name = entry.id.toLowerCase()
+const ways = [
+  { label: "Needs", stops: needs, none: "Nothing. You can start here." },
+  { label: "Leads to", stops: leadsTo, none: "Nothing further on this path yet." },
+]
 ---
 
-<article
-  id={`panel-${entry.id.toLowerCase()}`}
-  data-segment-panel={entry.id}
-  hidden={!initial}
-  aria-labelledby={`title-${entry.id.toLowerCase()}`}
-  tabindex="-1"
->
-  <header class="prose mb-8">
-    <h1 id={`title-${entry.id.toLowerCase()}`}>{entry.data.title}</h1>
-  </header>
-  {entry.data.draft && (
-    <div class="prose mb-8">
-      <Callout title="Draft content" color="yellow">
-        <p>This content is still being revised. Explanations and references may change as we review it.</p>
-      </Callout>
-    </div>
-  )}
-  {module && (
-    <section data-roadmap-module class="grain-surface grain-surface--always mb-8 rounded-xl bg-background-1 p-6" aria-labelledby={`module-${entry.id}`}>
-      <h2 id={`module-${entry.id}`} class="font-display text-2xl leading-tight font-semibold text-foreground-0">{module.data.title}</h2>
-      <div class="mt-5">
-        <a href={`/${getModuleSlug(module)}`} class={buttonVariants({ variant: "default" })}>
-          Open module
-          <Icon name="arrow-right" class="size-4" aria-hidden="true" />
-        </a>
-      </div>
-    </section>
-  )}
-  <RoadmapPrerequisites segmentId={entry.id} prerequisites={prerequisites} />
-  <div class="prose mt-0 [&_:is(pre,table)]:max-w-full [&_:is(pre,table)]:overflow-x-auto [&_a]:wrap-anywhere"><Content /></div>
+<article id={`panel-${name}`} data-segment-panel={entry.id} hidden aria-labelledby={`title-${name}`} tabindex="-1">
+  <h1 id={`title-${name}`}>{entry.data.title}</h1>
+  {entry.data.draft && <p class="draft">First draft. It may change as we review it.</p>}
+  {
+    (module || lessons.length > 0) && (
+      <p class="read">
+        {lessons.map(({ slug, data }) => <a class="button solid" href={`/lessons/${slug}`}>Lesson: {data.title}</a>)}
+        {module && <a data-roadmap-module class="button" href={`/${getModuleSlug(module)}`}>Notes: {module.data.title}</a>}
+      </p>
+    )
+  }
+  <div class="around">
+    {ways.map(({ label, stops, none }) => (
+      <nav aria-label={label}>
+        <h2>{label}</h2>
+        {stops.length === 0 ? <p>{none}</p> : <ul>{stops.map(({ id, title }) => <li><a href={`#segment-${id.toLowerCase()}`}>{title}</a></li>)}</ul>}
+      </nav>
+    ))}
+  </div>
+  <div class="prose"><Content /></div>
 </article>

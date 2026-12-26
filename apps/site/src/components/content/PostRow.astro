@@ -1,0 +1,20 @@
+---
+import type { PostEntry } from "@/lib/types"
+import { formatDate } from "@/lib/utils"
+import AuthorLinks from "./AuthorLinks.astro"
+
+interface Props {
+  post: PostEntry
+}
+
+const { id, data } = Astro.props.post
+---
+
+<li>
+  <time class="label" datetime={data.pubDatetime.toISOString()}>{formatDate(data.pubDatetime)}</time>
+  <div>
+    <a class="title" href={`/post/${id}`}>{data.title}</a>
+    <p>{data.description}</p>
+  </div>
+  {data.authors.length > 0 && <span class="note"><AuthorLinks authors={data.authors} /></span>}
+</li>

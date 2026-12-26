@@ -1,7 +1,10 @@
 ---
 import { getCollection, render } from "astro:content";
 import type { PostEntry, PostPath, PostDetailPageProps } from "@/lib/types";
-import PostLayout from "@/layouts/PostLayout.astro";
+import { Image } from "astro:assets";
+import AuthorLinks from "@/components/content/AuthorLinks.astro";
+import ReadingLayout from "@/layouts/ReadingLayout.astro";
+import { estimateReadTime, formatDate } from "@/lib/utils";
 
 export async function getStaticPaths() {
   const posts = await getCollection("posts", ({ data }) => !data.draft);
@@ -14,14 +17,22 @@ export async function getStaticPaths() {
   return posts_;
 }
 const { entry, headings } = Astro.props as PostDetailPageProps;
+const { title, description, pubDatetime, tags, authors, cover, coverAlt } = entry.data;
 const { Content } = await render(entry);
-const idAndData = {
-  headings,
-  body: entry.body,
-  ...entry.data,
-};
 ---
 
-<PostLayout {...idAndData}>
+<ReadingLayout title={title} description={description} image={cover} imageAlt={coverAlt} headings={headings} contentsTitle="In this article">
+  <Fragment slot="opening">
+    <p class="place"><a href="/post">Articles</a></p>
+    <h1>{title}</h1>
+    <p class="lead">{description}</p>
+    <p class="facts">
+      {authors.length > 0 && <><AuthorLinks authors={authors} />. </>}
+      <time datetime={pubDatetime.toISOString()}>{formatDate(pubDatetime)}</time>. {estimateReadTime(entry.body ?? "")} minutes to read.
+      {tags.length > 0 && <><br />About {tags.join(", ")}.</>}
+    </p>
+    <Image src={cover} alt={coverAlt || title} class="cover sheet" />
+  </Fragment>
   <Content />
-</PostLayout>
+  <p slot="after"><a class="button" href="/post">All articles</a></p>
+</ReadingLayout>

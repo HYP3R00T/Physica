@@ -1,0 +1,767 @@
+/* The parts every page is made of. Start a new page from these before writing any styles for it. */
+
+/* Header, on every page. */
+
+.skip {
+  position: fixed;
+  z-index: 9;
+  top: -80px;
+  left: 12px;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: var(--paper);
+
+  &:focus {
+    top: 8px;
+  }
+}
+
+.top {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: var(--bar);
+  padding: 0 20px 0 var(--gutter);
+  background: var(--paper);
+  font-size: var(--size-note);
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: var(--press);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .brand {
+    gap: 10px;
+    margin-right: auto;
+    font: 600 23px var(--narrow);
+  }
+
+  svg {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.6;
+  }
+
+  circle {
+    fill: var(--red);
+    stroke: none;
+  }
+
+  /* On a phone this opens from a button. Here it sits in the header like anything else. */
+  nav {
+    position: static;
+    display: flex;
+    gap: 32px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: visible;
+  }
+
+  .menu-button {
+    display: none;
+  }
+
+  [aria-current] {
+    font-weight: 600;
+    text-decoration: underline var(--red) 3px;
+    text-underline-offset: 8px;
+  }
+}
+
+/* Footer, on every page. */
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px 48px;
+  padding: 44px var(--gutter);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--size-note);
+
+  p {
+    margin: 0;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  :focus-visible {
+    outline-color: var(--paper);
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--press);
+  padding: 0 16px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--paper);
+  font-size: var(--size-note);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--film);
+  }
+
+  &:is([aria-pressed="true"], .solid) {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+
+.field {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--paper);
+  font-size: var(--size-note);
+  text-overflow: ellipsis;
+}
+
+/* The pale sheet that figures and maps sit on. */
+.sheet {
+  border: 1px solid var(--ink);
+  background: var(--film);
+}
+
+.opening {
+  padding: 64px 0 0;
+}
+
+/* Where this page sits, above its title. */
+.place {
+  margin: 0 0 14px;
+  color: var(--quiet);
+  font-size: var(--size-note);
+
+  a:not(:hover) {
+    text-decoration-color: var(--rule);
+  }
+}
+
+.lead {
+  font-size: var(--size-lead);
+  line-height: 1.5;
+}
+
+.facts {
+  color: var(--quiet);
+  font-size: var(--size-note);
+}
+
+.cover {
+  width: 100%;
+  margin: 28px 0 8px;
+}
+
+.draft {
+  margin: 0 0 14px;
+  color: var(--red);
+  font-size: var(--size-note);
+  font-weight: 600;
+}
+
+/* Two columns: text on the left, and what it is about on the right. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+/* A page that is one column, from margin to margin. */
+.plain {
+  max-width: var(--page);
+  padding: 0 var(--gutter) 96px;
+}
+
+.section {
+  margin-top: 72px;
+}
+
+/* A list of things to open: a quiet label, a title with a line of text, and a note at the end. */
+.rows {
+  margin: 28px 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--rule);
+  list-style: none;
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr) auto;
+    gap: 4px 28px;
+    align-items: baseline;
+    padding: 18px 0 20px;
+    border-top: 1px solid var(--rule);
+
+    &:first-child {
+      border-top-color: var(--ink);
+    }
+
+    &:hover {
+      background: linear-gradient(var(--film), var(--film));
+    }
+  }
+
+  .title {
+    font: 600 var(--size-3) / 1.15 var(--narrow);
+    text-decoration: none;
+
+    /* The whole row opens the page. */
+    &::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+    }
+  }
+
+  li:hover .title {
+    text-decoration: underline;
+  }
+
+  p {
+    margin: 6px 0 0;
+    font-size: var(--size-note);
+  }
+
+  .label,
+  .note {
+    color: var(--quiet);
+    font-size: var(--size-note);
+  }
+
+  /* A second link in a row stays above the one that fills it. */
+  a:not(.title) {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* The pages on either side of this one. */
+.ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 48px;
+  padding: 32px 0;
+  border-top: 1px solid var(--rule);
+
+  > * {
+    max-width: none;
+    min-height: 72px;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid;
+    font-size: var(--size-note);
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+
+  > a:hover {
+    background: var(--film);
+  }
+
+  > p {
+    border-style: dashed;
+    border-color: var(--quiet);
+  }
+
+  .next {
+    background: var(--ink);
+    color: var(--paper);
+
+    &:hover {
+      background: var(--ink);
+      text-decoration: underline;
+    }
+  }
+
+  small {
+    display: block;
+    margin-bottom: 4px;
+    font-size: var(--size-small);
+    font-weight: 400;
+  }
+}
+
+/* A long read with its contents beside it. */
+.reading {
+  display: grid;
+  grid-template-columns: minmax(0, 44rem) minmax(260px, 380px);
+  justify-content: space-between;
+  gap: 56px;
+  max-width: var(--page);
+  padding: 0 20px 72px var(--gutter);
+
+  .prose {
+    margin-top: 36px;
+  }
+
+  .contents {
+    position: sticky;
+    top: var(--bar);
+    max-height: calc(100vh - var(--bar) - 20px);
+    padding: 20px 24px 24px;
+    overflow-y: auto;
+  }
+
+  details.contents {
+    display: none;
+  }
+}
+
+.contents {
+  align-self: start;
+  font-size: var(--size-note);
+  line-height: 1.3;
+
+  :is(h2, summary) {
+    margin: 0;
+    padding: 8px 0 12px;
+    font: 600 var(--size-4) / 1.2 var(--narrow);
+  }
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    padding: 8px 0;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .pages > li {
+    border-top: 1px solid var(--rule);
+  }
+
+  .pages > li > [aria-current] {
+    font-weight: 600;
+  }
+
+  .parts {
+    margin-bottom: 10px;
+    border-left: 1px solid var(--quiet);
+    font-size: var(--size-small);
+
+    a {
+      margin-left: -2px;
+      padding: 5px 0 5px 14px;
+      border-left: 3px solid transparent;
+    }
+
+    .deeper {
+      padding-left: 30px;
+    }
+
+    [aria-current] {
+      border-left-color: var(--red);
+      color: var(--red);
+      font-weight: 600;
+    }
+  }
+}
+
+/* The search box, opened from the header. */
+.search {
+  width: min(720px, calc(100vw - 24px));
+  max-width: none;
+  max-height: min(720px, 82vh);
+  margin: 9vh auto auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &::backdrop {
+    background: color-mix(in srgb, var(--ink) 45%, transparent);
+  }
+
+  .ask {
+    display: flex;
+    gap: 12px;
+    align-items: end;
+    padding: 18px 20px 16px;
+    border-bottom: 1px solid var(--ink);
+    background: var(--film);
+  }
+
+  label {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+  }
+
+  .field {
+    display: block;
+    margin-top: 6px;
+    font-size: var(--size-body);
+  }
+
+  .button {
+    min-height: 46px;
+  }
+
+  /* The browser's own clear button is blue. */
+  ::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  .kinds {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 20px 0;
+  }
+
+  .found {
+    flex: 1;
+    min-height: 200px;
+    overflow-y: auto;
+    padding: 14px 20px 20px;
+  }
+
+  h2 {
+    margin: 18px 0 6px;
+    font-size: var(--size-4);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    display: block;
+    padding: 9px 10px;
+    border-top: 1px solid var(--rule);
+    line-height: 1.3;
+    text-decoration: none;
+
+    &:hover {
+      background: var(--film);
+    }
+  }
+
+  li strong {
+    display: block;
+    font-weight: 600;
+  }
+
+  li span,
+  [role="status"] {
+    margin: 0;
+    color: var(--quiet);
+    font-size: var(--size-small);
+  }
+}
+
+/* The numbered edge of a drawing sheet. */
+.zones {
+  --mark: var(--ink) 0 1px, transparent 1px;
+  position: absolute;
+  inset: 0;
+  color: var(--quiet);
+  font-size: var(--size-mark);
+  line-height: 1;
+  pointer-events: none;
+
+  .columns,
+  .rows-edge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+  }
+
+  .columns {
+    width: 100%;
+    background: repeating-linear-gradient(90deg, var(--mark) calc(100% / 6)) 0 0 / 100% 9px no-repeat;
+  }
+
+  .rows-edge {
+    flex-direction: column;
+    height: calc(100% - 60px);
+    background: repeating-linear-gradient(var(--mark) 25%) 0 0 / 9px 100% no-repeat;
+  }
+
+  span {
+    display: grid;
+    flex: 1;
+    place-items: center;
+    padding: 6px 8px;
+  }
+}
+
+/* A figure in its drawing-sheet frame. */
+.figure {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: min(70vh, 460px);
+  margin: 0;
+  border: 1px solid var(--ink);
+  background: var(--film);
+
+  .picture {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    margin: 22px 14px 10px 26px;
+  }
+
+  .picture > * {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  canvas {
+    opacity: 0;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+
+  canvas.is-held {
+    cursor: grabbing;
+  }
+
+  &.is-live canvas {
+    opacity: 1;
+  }
+
+  &.is-live .picture svg {
+    visibility: hidden;
+  }
+
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    min-height: 60px;
+    border-top: 1px solid;
+  }
+
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  /* Buttons take their place at once but wait for something to control. */
+  &:not(.is-live) .tools {
+    visibility: hidden;
+  }
+
+  button {
+    min-height: var(--press);
+    padding: 0 14px;
+    border: 1px solid;
+    border-radius: 0;
+    background: none;
+    font-size: var(--size-small);
+    font-weight: 600;
+
+    &:hover {
+      background: var(--paper);
+    }
+
+    &:disabled {
+      color: var(--quiet);
+      cursor: default;
+    }
+
+    &:is([aria-pressed="true"], [data-play]) {
+      background: var(--ink);
+      color: var(--paper);
+    }
+  }
+
+  [data-play] {
+    min-width: 92px;
+  }
+
+  .sides {
+    display: flex;
+
+    button + button {
+      border-left: 0;
+    }
+  }
+
+  .caption {
+    min-width: 0;
+    padding: 8px 18px;
+    border-left: 1px solid;
+    font-size: var(--size-small);
+    line-height: 1.4;
+  }
+
+  .caption > * {
+    display: block;
+  }
+
+  .caption span {
+    color: var(--quiet);
+  }
+}
+
+@media (max-width: 1100px) {
+  .reading {
+    display: block;
+    padding-right: var(--gutter);
+
+    aside.contents {
+      display: none;
+    }
+
+    details.contents {
+      position: static;
+      display: block;
+      max-height: none;
+      margin-top: 28px;
+      padding: 0 18px;
+    }
+
+    details.contents[open] {
+      padding-bottom: 12px;
+    }
+
+    summary {
+      padding: 12px 0;
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  .top {
+    gap: 8px;
+    padding-right: 12px;
+
+    nav {
+      position: fixed;
+      inset: var(--bar) 0 auto;
+      width: 100%;
+      padding: 4px 20px 20px;
+      border-block: 1px solid var(--ink);
+      background: var(--paper);
+      color: inherit;
+
+      &:not(:popover-open) {
+        display: none;
+      }
+
+      &:popover-open {
+        display: block;
+      }
+
+      a {
+        min-height: 56px;
+        border-bottom: 1px solid var(--rule);
+        font-size: var(--size-lead);
+      }
+    }
+
+    .button {
+      padding: 0 12px;
+    }
+
+    .menu-button {
+      display: inline-flex;
+    }
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .opening {
+    padding-top: 24px;
+  }
+
+  .split {
+    display: block;
+  }
+
+  .section {
+    margin-top: 48px;
+  }
+
+  .plain {
+    padding-bottom: 56px;
+  }
+
+  .rows li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .figure {
+    .picture {
+      margin: 6px;
+    }
+
+    figcaption {
+      min-height: 52px;
+    }
+
+    .tools {
+      padding: 4px;
+      gap: 4px;
+    }
+
+    button {
+      padding: 0 10px;
+    }
+
+    [data-play] {
+      min-width: 76px;
+    }
+  }
+
+  .zones,
+  .figure .caption {
+    display: none;
+  }
+}

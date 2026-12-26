@@ -15,29 +15,27 @@ export const SITE: SiteConfig = {
   lang: "en",
 }
 
+// "inside" lists the addresses that belong to each place, so the header can mark where the reader is.
 export const navItems: NavItem[] = [
-  { href: "/modules", label: "Modules" },
-  { href: "/roadmap", label: "Roadmap" },
-  { href: "/post", label: "Blog" },
+  { href: "/modules", label: "Lessons", inside: ["/modules", "/lessons"] },
+  { href: "/roadmap", label: "Roadmap", inside: ["/roadmap"] },
+  { href: "/post", label: "Articles", inside: ["/post"] },
 ]
 
 export const SOCIAL_LINKS = [
   {
-    name: "github",
+    name: "GitHub",
     href: "https://github.com/HYP3R00T",
     active: true,
-    linkTitle: "Visit my GitHub profile",
   },
   {
-    name: "linkedin",
+    name: "LinkedIn",
     href: "https://linkedin.com/in/rajesh-kumar-das",
     active: true,
-    linkTitle: "Connect with me on LinkedIn",
   },
   {
-    name: "mail",
+    name: "Email",
     href: "mailto:hello@rajeshdas.dev",
     active: true,
-    linkTitle: "Send me an email",
   },
 ]

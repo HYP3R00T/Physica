@@ -1,0 +1,99 @@
+/* Plain elements, before any page or component adds to them. */
+:root {
+  color-scheme: light;
+  scroll-padding-top: calc(var(--bar) + 20px);
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--size-body) / 1.55 var(--text);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+
+button,
+select,
+summary,
+[type="checkbox"],
+[type="radio"],
+[type="range"] {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 2px;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img,
+iframe {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 18px;
+  font: 600 var(--size-step) / 1.08 var(--narrow);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: var(--size-1);
+}
+
+h3 {
+  font-size: var(--size-3);
+}
+
+h4 {
+  font-size: var(--size-4);
+}
+
+p {
+  max-width: var(--measure);
+  margin: 0 0 16px;
+  text-wrap: pretty;
+}

@@ -46,7 +46,9 @@ export default function studio(): AstroIntegration {
         for (const lesson of list.lessons) {
           const page = await read(`lessons/${lesson.slug}.html`)
           const html = page.slice(page.indexOf("<main"), page.lastIndexOf("</main>") + "</main>".length)
-          const packed = { html, text: await read(`lessons/${lesson.slug}.md`), files: await needed(page) }
+          // The website's own header and footer stay behind, and so do the files only they use.
+          const head = page.slice(0, page.indexOf("</head>"))
+          const packed = { html, text: await read(`lessons/${lesson.slug}.md`), files: await needed(head + html) }
           lesson.version = createHash("sha256")
             .update(JSON.stringify([lesson, packed]))
             .digest("hex")

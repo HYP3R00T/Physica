@@ -2,12 +2,12 @@
 
 ## Project context
 
-Physica is an educational project: its content, and a static website that shows it. The website uses Astro, MDX, React and Tailwind CSS. It is a pnpm workspace on Node.js.
+Physica is an educational project: its content, and a static website that shows it. The website uses Astro and MDX, with React only for the roadmap's map. It is a pnpm workspace on Node.js.
 
 - `content/lessons`, `content/posts`, `content/notes` and `content/roadmap` hold educational content.
 - `packages/content` defines what each kind of content is, checks and orders it, and renders its Markdown. It must not import Astro's `astro:content` or anything from an app, so that other apps can use it.
 - `packages/figures` holds the live figures in lessons. No framework and no 3D library. Build-time words stay in `about.ts`, out of the code readers download.
-- `packages/theme` holds colours, type and the look of lessons, as plain CSS.
+- `packages/theme` holds the design of every page, as plain CSS. Colours, typefaces, text sizes and shared measures are named in `tokens.css` and nowhere else; a test checks it. Build a page from the pieces in `parts.css` before writing styles for it. The website has one light look, with no dark mode.
 - `apps/site` is the website. It reads `content` and must not hold content itself. `src/content.config.ts` connects the two.
 - Readers should download as little as possible. Render at build time, and use a `client:` directive only where a page can't work without it.
 - Equations are LaTeX in the source and MathML in the page, made by Temml at build time.

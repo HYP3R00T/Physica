@@ -13,7 +13,7 @@ export const remarkPlugins: RemarkPlugins = [remarkMath]
 export const rehypePlugins: RehypePlugins = [
   rehypeEquationReferences,
   rehypeMath,
-  [rehypeCodeBlocks, { theme: { light: "github-light", dark: "github-dark-default" } }],
+  [rehypeCodeBlocks, { theme: "github-light" }],
   // Scope roadmap heading links to each segment’s descriptive slug.
   rehypeRoadmapContent,
 ]

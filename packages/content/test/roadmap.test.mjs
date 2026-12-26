@@ -118,18 +118,11 @@ test("leaves notes and posts unchanged", () => {
   assert.deepEqual(tree, before)
 })
 
-test("assigns colors by first strand appearance and cycles after pink", () => {
+test("lists each strand once, in the order they first appear", () => {
   const names = Array.from({ length: 11 }, (_, i) => `strand-${i}`)
-  const strands = getRoadmapStrands([{ strand: names[0] }, ...names.map((strand) => ({ strand }))])
   assert.deepEqual(
-    strands.map(({ id }) => id),
-    names,
-  )
-  assert.deepEqual(
-    strands.map(({ color }) => color),
-    ["red", "orange", "yellow", "green", "teal", "cyan", "blue", "purple", "pink", "red", "orange"].map(
-      (name) => `var(--${name}-0)`,
-    ),
+    getRoadmapStrands([{ strand: names[0] }, ...names.map((strand) => ({ strand }))]),
+    names.map((id) => ({ id })),
   )
   assert.deepEqual(getRoadmapStrands([]), [])
 })

@@ -1,0 +1,37 @@
+---
+import { getEntry } from "astro:content"
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import type { PostsPageProps } from "@/lib/types"
+import PostRow from "./PostRow.astro"
+
+interface Props extends PostsPageProps {
+  authorId?: string
+}
+
+const { page, totalPages = 1, featured, authorId } = Astro.props
+const author = authorId ? (await getEntry("authors", authorId))?.data : undefined
+const title = author ? `Articles by ${author.name}` : "Articles"
+const posts = featured && page.currentPage === 1 ? [featured, ...page.data] : page.data
+---
+
+<BaseLayout
+  title={`${title} | Physica`}
+  description={author ? `Articles written or co-written by ${author.name}.` : "Articles on ideas in physics and on ways to learn it."}
+>
+  <header class="opening">
+    {author && <p class="place"><a href="/post">Articles</a></p>}
+    <h1>{title}</h1>
+    <p class="lead">{author ? `Everything ${author.name} has written or co-written for Physica.` : "Ideas in physics, ways to learn it, and how to build a feeling for it through practice."}</p>
+  </header>
+  <ul class="rows">
+    {posts.map((post) => <PostRow post={post} />)}
+  </ul>
+  {
+    totalPages > 1 && (
+      <nav class="ways" aria-label="More articles">
+        {page.url.prev && <a href={page.url.prev}><small>Newer</small>Page {page.currentPage - 1} of {totalPages}</a>}
+        {page.url.next && <a href={page.url.next}><small>Older</small>Page {page.currentPage + 1} of {totalPages}</a>}
+      </nav>
+    )
+  }
+</BaseLayout>

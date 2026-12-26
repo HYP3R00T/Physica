@@ -11,9 +11,9 @@ test("curves retain source lanes through branching and merging", () => {
   ]
   const edges = getRoadmapEdges(segments, [{ id: "math" }, { id: "physics" }])
   assert.deepEqual(edges, [
-    { source: "a", target: "b", lane: "math", d: "M 12 48 L 12 96 C 12 120, 12 120, 12 144" },
-    { source: "a", target: "c", lane: "math", d: "M 12 48 L 12 192 C 12 216, 27 216, 27 240" },
-    { source: "b", target: "c", lane: "math", d: "M 12 144 L 12 192 C 12 216, 27 216, 27 240" },
+    { source: "a", target: "b", lane: "math", d: "M 12 32 L 12 64 C 12 80, 12 80, 12 96" },
+    { source: "a", target: "c", lane: "math", d: "M 12 32 L 12 112 C 12 136, 27 136, 27 160" },
+    { source: "b", target: "c", lane: "math", d: "M 12 96 L 12 128 C 12 144, 27 144, 27 160" },
   ])
 })
 
@@ -35,8 +35,8 @@ test("same-strand siblings fork without passing through each other's nodes", () 
   assert.equal(laneCount, 2)
   assert.notEqual(nodeX.get("circular"), nodeX.get("collisions"))
   assert.equal(nodeX.get("rotation"), nodeX.get("circular"))
-  assert.equal(edges.find((edge) => edge.target === "collisions").d, "M 12 48 C 12 72, 27 72, 27 96 L 27 240")
-  assert.equal(edges.find((edge) => edge.source === "collisions").d, "M 27 240 L 27 288 C 27 312, 12 312, 12 336")
+  assert.equal(edges.find((edge) => edge.target === "collisions").d, "M 12 32 C 12 56, 27 56, 27 80 L 27 160")
+  assert.equal(edges.find((edge) => edge.source === "collisions").d, "M 27 160 L 27 192 C 27 208, 12 208, 12 224")
   assert.ok(edges.every((edge) => edge.lane === "mechanics"))
 })
 

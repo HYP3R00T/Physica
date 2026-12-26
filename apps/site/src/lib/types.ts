@@ -12,11 +12,6 @@ export interface HeadSEOProps {
   noIndex?: boolean
 }
 
-export interface BaseLayoutProps extends HeadSEOProps {
-  showFooterBorder?: boolean
-  layout?: "default" | "focused" | "notes"
-}
-
 export interface SiteConfig {
   website?: string
   pageSize?: number
@@ -34,15 +29,7 @@ export interface SiteConfig {
 export interface NavItem {
   href: string
   label: string
-  special?: boolean
-  blank?: boolean
-}
-
-export interface SocialLink {
-  name: string
-  href: string
-  active: boolean
-  linkTitle?: string
+  inside: string[]
 }
 
 // Posts / content types
@@ -74,8 +61,4 @@ export interface PostPath {
 export interface PostDetailPageProps {
   entry: PostEntry
   headings: MarkdownHeading[]
-}
-
-export interface PostCardProps {
-  post: PostEntry
 }

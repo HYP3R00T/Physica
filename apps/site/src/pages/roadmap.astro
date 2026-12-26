@@ -1,23 +1,37 @@
 ---
-import RoadmapSubjectPanel from "@/components/roadmap/RoadmapSubjectPanel.astro"
-import BaseLayout from "@/layouts/BaseLayout.astro"
 import RoadmapExplorer from "@/components/roadmap/RoadmapExplorer"
 import RoadmapPanel from "@/components/roadmap/RoadmapPanel.astro"
+import RoadmapSubjectPanel from "@/components/roadmap/RoadmapSubjectPanel.astro"
+import "@/components/roadmap/roadmap.css"
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import { getLessons } from "@/lib/lessons"
 import { getRoadmap } from "@/lib/roadmap"
-import "@physica/theme/math.css"
 
-const { entries: roadmapEntries, segments, strands, modulesBySegment, overviews: subjectEntries } = await getRoadmap()
-const subjectOverviews = subjectEntries.map(entry => ({ id: `${entry.data.domain}/${entry.data.strand}`, title: entry.data.title }))
-const byId = new Map(segments.map(segment => [segment.id, segment]))
+const { entries, segments, strands, modulesBySegment, overviews } = await getRoadmap()
+const lessons = await getLessons()
+const subjectOverviews = overviews.map(({ data }) => ({ id: `${data.domain}/${data.strand}`, title: data.title }))
 ---
-<BaseLayout title="Physics roadmap — Physica" description="Follow physics from its mathematical foundations through connected subjects, notes and further study.">
-  <div class="site-grid-frame w-full">
-    {segments.length ? <RoadmapExplorer client:load segments={segments} strands={strands} subjectOverviews={subjectOverviews}>
-      <div>
-        {subjectEntries.map(entry => <RoadmapSubjectPanel entry={entry} />)}
-        {roadmapEntries.map((entry, index) => <RoadmapPanel module={modulesBySegment.get(entry.id)} entry={entry} initial={index === 0} prerequisites={entry.data.dependencies.map(id => byId.get(id)!)} />)}
-      </div>
-    </RoadmapExplorer> : <p class="p-10">No roadmap segments available yet.</p>}
-    <noscript><p class="p-6">Enable JavaScript to select segments and explore their connections. The initial segment and full route are shown above.</p></noscript>
-  </div>
+
+<BaseLayout class="roadmap-page" title="Roadmap | Physica" description="See how the topics of physics and its mathematics connect, what each one needs, and where it leads.">
+  <noscript>
+    <style is:inline>
+      .roadmap-page [hidden] { display: revert !important; }
+      .roadmap .map, .roadmap .tabs { display: none !important; }
+      .roadmap .about { display: block !important; }
+    </style>
+  </noscript>
+  <RoadmapExplorer client:load segments={segments} strands={strands} subjectOverviews={subjectOverviews}>
+    <div>
+      {overviews.map((entry) => <RoadmapSubjectPanel entry={entry} />)}
+      {entries.map((entry) => (
+        <RoadmapPanel
+          entry={entry}
+          module={modulesBySegment.get(entry.id)}
+          lessons={lessons.filter(({ unit }) => unit.id === entry.id)}
+          needs={segments.filter(({ id }) => entry.data.dependencies.includes(id))}
+          leadsTo={segments.filter(({ dependencies }) => dependencies.includes(entry.id))}
+        />
+      ))}
+    </div>
+  </RoadmapExplorer>
 </BaseLayout>

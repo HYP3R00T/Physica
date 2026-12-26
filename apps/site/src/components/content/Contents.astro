@@ -1,0 +1,77 @@
+---
+// What stands beside a long read: the pages it belongs to, and the sections of this one, marked as the reader moves.
+interface Heading {
+  depth: number
+  slug: string
+  text: string
+}
+
+interface Props {
+  headings: Heading[]
+  title: string
+  /** The other pages it belongs with. Leave them out for a page that stands alone. */
+  pages?: { title: string; href: string; current: boolean }[]
+  /** Beside the text on a wide screen, or folded away above it on a narrow one. */
+  form: "side" | "fold"
+}
+
+const { title, pages, form } = Astro.props
+const sections = Astro.props.headings.filter(({ depth }) => depth === 2 || depth === 3)
+const Frame = form === "side" ? "aside" : "details"
+const Title = form === "side" ? "h2" : "summary"
+---
+
+{(pages || sections.length > 0) && (
+  <Frame class="contents sheet" data-contents aria-label={title}>
+    <Title>{title}</Title>
+    <ol class="pages">
+      {(pages ?? [{ title: "", href: "", current: true }]).map((page) => (
+        <li>
+          {page.title && <a href={page.href} aria-current={page.current ? "page" : undefined}>{page.title}</a>}
+          {page.current && sections.length > 0 && (
+            <ol class="parts">
+              {sections.map(({ depth, slug, text }) => <li><a class:list={[{ deeper: depth === 3 }]} href={`#${slug}`}>{text}</a></li>)}
+            </ol>
+          )}
+        </li>
+      ))}
+    </ol>
+  </Frame>
+)}
+
+<script>
+  const lists = document.querySelectorAll("[data-contents]")
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-contents] .parts a")]
+  const targets = new Map(links.map((link) => [link.hash, document.getElementById(decodeURIComponent(link.hash.slice(1)))]))
+  let frame = 0
+
+  const mark = () => {
+    frame = 0
+    let current = ""
+    for (const [hash, target] of targets) if (target && target.getBoundingClientRect().top <= innerHeight * 0.35) current = hash
+    for (const link of links) {
+      if (link.hash === current) {
+        if (link.hasAttribute("aria-current")) continue
+        link.setAttribute("aria-current", "location")
+        const list = link.closest("aside")
+        if (list) list.scrollTop = link.offsetTop - list.clientHeight / 2
+      } else link.removeAttribute("aria-current")
+    }
+  }
+  const soon = () => {
+    frame ||= requestAnimationFrame(mark)
+  }
+
+  if (links.length > 0) {
+    addEventListener("scroll", soon, { passive: true })
+    addEventListener("resize", soon)
+    mark()
+  }
+  // On a phone the list opens above the text, so it folds away once the reader has chosen.
+  for (const list of lists) {
+    if (list instanceof HTMLDetailsElement)
+      list.addEventListener("click", (event) => {
+        if ((event.target as Element).closest("a")) list.open = false
+      })
+  }
+</script>

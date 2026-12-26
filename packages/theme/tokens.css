@@ -1,0 +1,44 @@
+/* Physica's design in one place. Every colour, typeface, text size and shared measure is named here, and every page uses
+   these names. A test stops any other stylesheet or component from adding its own. */
+:root {
+  /* White page, one pale sheet for figures, ink for text, and red for what the reader follows. */
+  --paper: #fff;
+  --film: #e6e9e3;
+  --ink: #17191b;
+  --quiet: #565c5f;
+  --rule: #c3c9c1;
+  --red: #b82d0f;
+
+  --text: Barlow, "Arial Narrow", Arial, sans-serif;
+  --narrow: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+  --serif: "STIX Two Text", "Times New Roman", serif;
+  --code: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --size-mark: 13px;
+  --size-small: 15px;
+  --size-note: 17px;
+  --size-body: 18px;
+  --size-lead: 20px;
+  --size-4: 20px;
+  --size-3: 24px;
+  --size-2: 30px;
+  --size-step: clamp(30px, 3.1vw, 42px);
+  --size-1: clamp(36px, 4.2vw, 58px);
+  --size-cover: clamp(42px, 5.2vw, 76px);
+  --size-open: clamp(25px, 2.2vw, 31px);
+
+  /* The header's height, the page's side margin, and how wide text and a page may grow. */
+  --bar: 60px;
+  --gutter: max(40px, 5vw);
+  --measure: 60ch;
+  --page: 1560px;
+  /* The smallest height of anything to press. */
+  --press: 44px;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --bar: 56px;
+    --gutter: 20px;
+  }
+}

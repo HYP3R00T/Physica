@@ -1,65 +1,31 @@
 ---
-import "@/styles/global.css";
-// Supports weights 100-900
-import "@fontsource-variable/inter/wght.css";
-// Supports weights 300-700
-import "@fontsource-variable/space-grotesk/wght.css";
-// Supports weights 100-800
-import "@fontsource-variable/jetbrains-mono/wght.css";
+// Every page of the website: the same header, footer and design.
+import "@physica/theme/plate.css"
+import HeadSEO from "@/components/core/HeadSEO.astro"
+import Footer from "@/components/core/Footer.astro"
+import Header from "@/components/core/Header.astro"
+import { SITE } from "@/config"
+import type { HeadSEOProps } from "@/lib/types"
 
-import { ClientRouter } from "astro:transitions";
-import { SITE } from "@/config";
-import Header from "@/components/core/Header.astro";
-import HeadSEO from "@/components/core/HeadSEO.astro";
-import type { BaseLayoutProps } from "@/lib/types";
-import Footer from "@/components/core/Footer.astro";
-import CodeCopyButton from "@/components/common/CodeCopyButton.astro";
-import ContentChecklist from "@/components/common/ContentChecklist.astro";
+interface Props extends HeadSEOProps {
+  /** What kind of page this is, as a class from the theme: "plain", "reading" or "lesson". */
+  class?: string
+}
 
-const { title, description, image, imageAlt, contentType, layout = "default", showFooterBorder = layout === "notes" } = Astro.props as BaseLayoutProps;
+const { class: kind = "plain", ...seo } = Astro.props
 ---
 
-<html lang=`${SITE.lang ?? "en"}`>
+<!doctype html>
+<html lang={SITE.lang}>
   <head>
-    <HeadSEO title={title} description={description} image={image} imageAlt={imageAlt} contentType={contentType} />
-    <ClientRouter />
+    <HeadSEO {...seo} />
+    <slot name="head" />
   </head>
-
-  <body class="relative flex min-h-screen flex-col" data-layout={layout}>
-    <a
-      href="#main-content"
-      class="sr-only fixed top-4 left-4 z-100 rounded-md bg-foreground-0 px-4 py-3 text-sm font-medium text-background-0 focus:not-sr-only"
-    >
-      Skip to content
-    </a>
+  <body>
     <Header />
-    <div class="flex flex-1">
-      <main id="main-content" class="flex h-full w-full justify-center" tabindex="-1">
-        <div class="flex w-full flex-col justify-center">
-          <slot />
-        </div>
-      </main>
-    </div>
-    <Footer showTopBorder={showFooterBorder} />
-    <CodeCopyButton />
-    <ContentChecklist />
+    <main id="main" class={kind} tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>
-
-<script is:inline>
-  (() => {
-    const applyTheme = () => {
-      const savedTheme = localStorage.getItem("theme");
-      const theme = savedTheme === "light" || savedTheme === "dark" || savedTheme === "system" ? savedTheme : "system";
-      const isDark =
-        theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-
-      document.documentElement.classList.toggle("dark", isDark);
-      document.documentElement.style.colorScheme = isDark ? "dark" : "light";
-    };
-
-    applyTheme();
-    document.addEventListener("astro:after-swap", applyTheme);
-
-  })();
-</script>

@@ -1,0 +1,10 @@
+---
+// The numbered edge of a drawing sheet. It is there to be looked at, so screen readers skip it.
+const columns = ["1", "2", "3", "4", "5", "6"]
+const rows = ["A", "B", "C", "D"]
+---
+
+<div class="zones" aria-hidden="true">
+  <div class="columns">{columns.map((column) => <span>{column}</span>)}</div>
+  <div class="rows-edge">{rows.map((row) => <span>{row}</span>)}</div>
+</div>

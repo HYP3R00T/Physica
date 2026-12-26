@@ -7,7 +7,7 @@ Physica is a place to study physics. This repository holds its content and the w
 | `content` | Lessons, notes, posts, the roadmap and authors. No code |
 | `packages/content` | What each kind of content is, how it is checked and ordered, and how its Markdown is rendered |
 | `packages/figures` | The live figures in lessons, drawn on a canvas with a small kit of our own |
-| `packages/theme` | Colours, type and the look of lessons |
+| `packages/theme` | The design of every page: colours, type, spacing and the pieces pages are made of |
 | `apps/site` | The Astro website |
 
 ## Commands
@@ -42,6 +42,16 @@ These components need no import, and a mistake in one stops the build with a rea
 A figure is a folder in `packages/figures/src`: `scene.ts` draws it and `about.ts` holds its words, including the description that agents and screen readers get. Add it to `about.ts`, `scenes.ts` and `lesson.ts` beside those folders. A figure's code is loaded only when a reader comes near it.
 
 The build also writes each lesson as plain Markdown at `/lessons/<name>.md`, and packs it for the Physica studio in `/studio`: `lessons.json` lists every lesson with a version, and `<name>.json` holds its page, its text and the files it needs. A page or a script that grows past 30 KB compressed stops the build.
+
+## Design
+
+Every page draws on `packages/theme`, so a change there shows everywhere:
+
+- `tokens.css` names every colour, typeface, text size and shared measure. Change one here to change it on the whole website.
+- `parts.css` holds the pieces pages are made of, such as the header, buttons, lists, sheets and figures.
+- `prose.css` styles written text in lessons, notes, articles and the roadmap, and `lesson.css` adds what only lessons have.
+
+A test fails when any other stylesheet or component uses a colour, a typeface or a text size of its own.
 
 ## Other content
 

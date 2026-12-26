@@ -1,0 +1,53 @@
+---
+// The search box. Its code and the list of pages are fetched only when a reader opens it.
+import { filters } from "@/lib/search/find"
+---
+
+<button type="button" class="button" data-search title="Search (Ctrl K or ⌘ K)"><span>Search<span class="wide"> topics</span></span></button>
+<dialog id="search" class="search" aria-label="Search Physica">
+  <div class="ask">
+    <label>
+      What are you looking for?
+      <input class="field" type="search" autocomplete="off" spellcheck="false" placeholder="pendulum, energy, vectors" />
+    </label>
+    <button type="button" class="button" data-close>Close</button>
+  </div>
+  <div class="kinds" role="group" aria-label="Show">
+    {filters.map(({ value, label }) => <button type="button" class="button" data-filter={value} aria-pressed={value === "all" ? "true" : "false"}>{label}</button>)}
+  </div>
+  <div class="found">
+    <p role="status">Getting the list of pages…</p>
+    <div data-results></div>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#search")
+  let started = false
+  const open = async () => {
+    if (!dialog || dialog.open) return
+    dialog.showModal()
+    if (started) return
+    started = true
+    try {
+      const { start } = await import("@/lib/search/palette")
+      await start(dialog)
+    } catch (error) {
+      started = false
+      console.error("Search could not start", error)
+      const status = dialog.querySelector("[role=status]")
+      if (status) status.textContent = "Search is not working right now. Close it and try again."
+    }
+  }
+  document.querySelector("[data-search]")?.addEventListener("click", open)
+  document.addEventListener("keydown", (event) => {
+    if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return
+    event.preventDefault()
+    if (dialog?.open) dialog.close()
+    else open()
+  })
+  // The page behind the box is part of the dialog element itself, so a click on it lands on the dialog.
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog || (event.target as Element).closest("[data-close]")) dialog.close()
+  })
+</script>

@@ -2,7 +2,7 @@ import type { RoadmapStrand } from "./strands.ts"
 
 export type GraphSegment = { id: string; strand: string; dependencies: string[]; follows?: string }
 
-export const ROADMAP_ROW_HEIGHT = 96
+export const ROADMAP_ROW_HEIGHT = 64
 export interface RoadmapEdge {
   source: string
   target: string

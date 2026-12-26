@@ -1,312 +1,242 @@
-/* Prose formatting stops at equations, which keep their own styles from math.css. */
-@layer base {
-  .prose {
-    @apply text-foreground-2 w-full max-w-none font-sans text-[1.0625rem] leading-[1.75];
+/* Written text: lessons, notes, articles and the roadmap. The selectors count for little, so that any component inside
+   the text keeps its own look. */
+:where(.prose) {
+  h1 {
+    font-size: var(--size-1);
   }
 
-  .prose :not(:where(math, math *)) {
+  h2 {
+    margin: 56px 0 16px;
+    font-size: var(--size-2);
+    line-height: 1.12;
+  }
 
-    &:is(a) {
-      @apply text-accent-1 decoration-accent-1 relative font-medium underline underline-offset-4 transition-colors;
-    }
+  h3 {
+    margin: 36px 0 12px;
+  }
 
-    &:is(a:hover) {
-      @apply text-accent-2 decoration-accent-2;
-    }
+  :is(h4, h5, h6) {
+    margin: 28px 0 8px;
+    font: 600 var(--size-4) / 1.2 var(--narrow);
+  }
 
-    &:is(h1) {
-      @apply text-foreground-0 font-display mt-0 mb-6 text-4xl leading-tight font-semibold tracking-tight md:text-5xl;
-    }
+  :is(h2, h3, h4):hover .heading-permalink,
+  .heading-permalink:focus-visible {
+    opacity: 1;
+  }
 
-    &:is(h2) {
-      @apply text-foreground-0 font-display mt-18 mb-6 scroll-mt-28 text-3xl leading-tight font-semibold tracking-tight;
-    }
+  .heading-permalink {
+    margin-left: 10px;
+    color: var(--red);
+    text-decoration: none;
+    opacity: 0;
 
-    &:is(h3) {
-      @apply text-foreground-1 font-display mt-12 mb-4 scroll-mt-28 text-2xl leading-tight font-semibold;
-    }
-
-    &:is(h4) {
-      @apply text-accent-2 font-display mt-8 mb-3 text-xl leading-snug font-semibold;
-    }
-
-    &:is(h5) {
-      @apply text-foreground-1 mt-6 mb-1 text-base font-semibold tracking-wide uppercase;
-    }
-
-    &:is(h6) {
-      @apply text-foreground-1 mt-6 mb-1 text-sm font-semibold tracking-wide uppercase;
-    }
-
-    &:is(:is(h2, h3, h4)) {
-      @apply relative;
-    }
-
-    &:is(.heading-permalink) {
-      @apply ml-2 inline-flex text-foreground-3 no-underline opacity-0 transition-opacity hover:text-accent-1 focus-visible:opacity-100;
-    }
-
-    &:is(.heading-permalink)::before {
+    &::before {
       content: "#";
     }
+  }
 
-    &:is(:is(h2, h3, h4):hover .heading-permalink) {
-      @apply opacity-100;
-    }
+  :is(ul, ol) {
+    max-width: var(--measure);
+    margin: 0 0 16px;
+    padding-left: 22px;
+  }
 
-    &:is(p) {
-      @apply my-5 font-sans text-foreground-2;
-    }
+  li + li,
+  li > :is(ul, ol) {
+    margin-top: 8px;
+  }
 
-    &:is(p:first-child) {
-      @apply mt-0;
-    }
+  li > :is(ul, ol) {
+    margin-bottom: 0;
+  }
 
-    &:is(p+p) {
-      @apply mt-5;
-    }
+  li > p {
+    margin-bottom: 8px;
+  }
 
-    &:is(p+ :is(ul, ol, blockquote, pre, table, hr, div, a)),
-    &:is(:is(ul, ol, blockquote, pre, table, hr, div, a)+p),
-    &:is(:is(ul, ol, blockquote, pre, table, hr, div, a)+ :is(ul, ol, blockquote, pre, table, hr, div, a)) {
-      @apply mt-7;
-    }
+  table {
+    width: 100%;
+    margin: 8px 0 24px;
+    border-collapse: collapse;
+    font-size: var(--size-note);
+  }
 
-    &:is(strong) {
-      @apply font-semibold text-foreground-0;
-    }
+  :is(th, td) {
+    padding: 9px 16px 9px 0;
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    vertical-align: baseline;
+  }
 
-    &:is(ul),
-    &:is(ol) {
-      @apply my-0 space-y-2;
-    }
+  th {
+    border-bottom-color: var(--ink);
+    font-weight: 600;
+  }
 
-    &:is(ul) {
-      @apply list-disc pl-6;
-    }
+  blockquote {
+    max-width: var(--measure);
+    margin: 24px 0;
+    padding-left: 20px;
+    border-left: 1px solid var(--ink);
+  }
 
-    &:is(ol) {
-      @apply list-decimal pl-6;
-    }
+  hr {
+    margin: 40px 0;
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
 
-    &:is(li) {
-      @apply font-sans leading-[1.75] text-foreground-2;
-    }
+  img,
+  iframe {
+    margin: 24px 0;
+    border: 1px solid var(--ink);
+  }
 
-    &:is(li)::marker {
-      @apply text-foreground-3;
-    }
+  iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
 
-    &:is(li+li) {
-      @apply mt-1;
-    }
+  dl {
+    max-width: var(--measure);
+    margin: 24px 0;
+  }
 
-    &:is(li ul),
-    &:is(li ol) {
-      @apply mt-2 mb-0;
-    }
+  dt {
+    font-weight: 600;
+  }
 
-    &:is(blockquote) {
-      @apply my-0 rounded-lg border border-border/80 bg-background-1 px-6 py-5 text-foreground-1;
-    }
+  dd {
+    margin: 4px 0 16px 20px;
+  }
 
-    &:is(blockquote p) {
-      @apply my-0 text-foreground-1;
-    }
+  details {
+    max-width: var(--measure);
+    margin: 0 0 20px;
+    border: solid var(--ink);
+    border-width: 1px 0;
+  }
 
-    &:is(blockquote h2),
-    &:is(blockquote h3),
-    &:is(blockquote h4),
-    &:is(blockquote h5) {
-      @apply mt-0;
-    }
-
-    &:is(.callout) {
-      @apply my-7 grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-lg border bg-transparent px-5 py-4;
-      border-color: var(--callout-accent, var(--foreground-2));
-    }
-
-    &:is(.callout-title) {
-      @apply m-0 font-mono text-sm font-semibold tracking-normal;
-      color: var(--callout-accent, var(--foreground-2));
-    }
-
-    &:is(.callout-icon) {
-      @apply mt-0.5 size-5 shrink-0;
-      color: var(--callout-accent, var(--foreground-2));
-    }
-
-    &:is(.callout-content) {
-      @apply min-w-0;
-    }
-
-    &:is(.callout-body) {
-      @apply mt-2 text-foreground-1;
-    }
-
-    &:is(.callout-body> :first-child) {
-      @apply mt-0;
-    }
-
-    &:is(.callout-body> :last-child) {
-      @apply mb-0;
-    }
-
-    &:is(code) {
-      @apply rounded-sm bg-background-2 px-2 py-0.5 font-mono text-[0.92rem] font-medium text-foreground-0;
-    }
-
-    &:is(:is(h1, h2, h3, h4, h5, h6) code) {
-      font-size: 0.78em;
-      line-height: 1;
-      padding: 0.08em 0.3em;
-      vertical-align: 0.08em;
-    }
-
-    &:is(pre code) {
-      @apply bg-transparent p-0 text-inherit;
-    }
-
-    &:is(pre) {
-      @apply my-0 overflow-x-auto rounded-lg border border-border/80 bg-background-2/70 px-6 py-5 text-[0.98rem] leading-7 text-foreground-0;
-    }
-
-    /* .astro-code {
-        @apply bg-background-0 my-8 px-6 py-5 font-mono text-base;
-      } */
-
-    &:is(table) {
-      @apply my-0 w-full overflow-hidden rounded-lg border border-border/80 bg-background-1 font-sans text-base;
-    }
-
-    &:is(th) {
-      @apply border-border/80 border-b bg-background-2 px-4 py-3 text-left font-semibold text-foreground-0;
-    }
-
-    &:is(td) {
-      @apply border-border/80 border-b px-4 py-3 align-top text-foreground-2;
-    }
-
-    &:is(tr:last-child td) {
-      @apply border-b-0;
-    }
-
-    &:is(img) {
-      @apply my-0 rounded-lg border border-border/80;
-    }
-
-    &:is(iframe) {
-      @apply my-0 aspect-video w-full rounded-lg border border-border/80;
-    }
-
-    &:is(hr) {
-      @apply my-0 border-border/80;
-    }
-
-    &:is(.equation) {
-      @apply my-8 grid w-full min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 scroll-mt-28;
-    }
-
-    &:is(.equation-aligned) {
-      @apply grid-cols-1;
-    }
-
-    &:is(.equation-scroll) {
-      @apply min-w-0 overflow-x-auto py-2;
-    }
-
-    &:is(.equation-scroll:focus-visible) {
-      @apply outline-2 outline-offset-2 outline-ring;
-    }
-
-    &:is(.equation-number) {
-      @apply m-0 font-mono text-sm text-foreground-3;
-    }
-
-    &:is(.equation-number a) {
-      @apply font-normal text-foreground-3 no-underline hover:text-accent-1;
-    }
-
-    &:is(.equation-reference) {
-      @apply font-mono font-normal whitespace-nowrap no-underline hover:no-underline;
-    }
-    &:is(dl) {
-      @apply my-7;
-    }
-
-    &:is(dt) {
-      @apply font-semibold text-foreground-0;
-    }
-
-    &:is(dd) {
-      @apply mt-1 ml-5;
-    }
-
-    &:is(dd + dt) {
-      @apply mt-5;
-    }
-
-    &:is(details) {
-      @apply my-7 rounded-lg border border-border px-5 py-4;
-    }
-
-    &:is(summary) {
-      @apply cursor-pointer font-medium text-foreground-0;
-    }
-
-    &:is(.task-list-item) {
-      @apply relative mb-[.85rem] list-none pl-[1.6rem];
-    }
-
-    &:is(.contains-task-list) {
-      @apply list-none p-0;
-    }
-
-    &:is(.task-list-item input[type="checkbox"]) {
-      @apply absolute top-[calc((1lh-0.875rem)/2+1px)] left-0 size-3.5 cursor-pointer appearance-none rounded-sm border border-input bg-background p-0 shadow-xs transition-colors;
-    }
-
-    &:is(.task-list-item input[type="checkbox"]:hover) {
-      @apply border-primary;
-    }
-
-    &:is(.task-list-item input[type="checkbox"]:checked) {
-      @apply border-primary bg-primary;
-    }
-
-    &:is(.task-list-item input[type="checkbox"]:focus-visible) {
-      @apply outline-2 outline-offset-2 outline-ring ring-3 ring-ring/50;
-    }
-
-    &:is(.task-list-item input[type="checkbox"])::after {
-      @apply absolute top-px left-0.75 h-2 w-1.25 rotate-45 border-r-2 border-b-2 border-primary-foreground opacity-0 content-[''];
-    }
-
-    &:is(.task-list-item input[type="checkbox"]:checked)::after {
-      @apply opacity-100;
-    }
-
-    &:is(.task-list-item:has(> input:checked), .task-list-item:has(> p > input:checked)) {
-      @apply text-foreground-3/75;
-    }
-
-    @media (forced-colors: active) {
-      &:is(.task-list-item input[type="checkbox"]) {
-        appearance: auto;
-      }
-
-      &:is(.task-list-item input[type="checkbox"])::after {
-        display: none;
-      }
-    }
+  summary {
+    padding: 11px 0;
+    font-weight: 600;
   }
 }
 
-.prose .equation-row-target {
-  scroll-margin-top: 7rem;
+/* A table too wide for a phone scrolls by itself. */
+@media (max-width: 860px) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+.equation {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: var(--measure);
+  margin: 12px 0 24px;
+}
+
+.equation-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 6px 0;
+
+  math {
+    width: auto;
+    font-size: 1.35em;
+  }
 }
 
 /* Rows with their own numbers fill the line, so the numbers sit at its end. */
-.prose .equation-aligned math > mtable {
+.equation-aligned math > mtable {
   width: 100%;
+}
+
+.equation-number {
+  color: var(--quiet);
+  font-size: var(--size-small);
+
+  a {
+    text-decoration: none;
+  }
+}
+
+.equation-reference {
+  white-space: nowrap;
+}
+
+/* A box beside the main line of thought. Red marks one that a reader must not miss. */
+.callout {
+  max-width: var(--measure);
+  margin: 28px 0;
+  padding: 14px 18px;
+  border: 1px solid;
+
+  &.is-warning {
+    border-color: var(--red);
+
+    .callout-title {
+      color: var(--red);
+    }
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.callout-title {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.definition {
+  max-width: var(--measure);
+  margin: 28px 0;
+  padding: 14px 18px;
+  background: var(--film);
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.definition-title {
+  margin-bottom: 6px;
+  font: 600 var(--size-4) / 1.2 var(--narrow);
+
+  span {
+    margin-right: 8px;
+    color: var(--quiet);
+  }
+}
+
+/* A list to tick off. */
+.contains-task-list {
+  padding: 0;
+  list-style: none;
+}
+
+.task-list-item {
+  position: relative;
+  padding-left: 32px;
+
+  input {
+    position: absolute;
+    top: 4px;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--ink);
+  }
+
+  &:is(:has(> input:checked), :has(> p > input:checked)) {
+    color: var(--quiet);
+  }
 }

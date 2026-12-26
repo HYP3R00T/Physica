@@ -4,6 +4,7 @@
 import { about } from "@physica/figures/about"
 import { scenes } from "@physica/figures/scenes"
 import { still } from "@physica/figures/still"
+import Zones from "@/components/common/Zones.astro"
 import { wordsFor } from "@/lib/figures"
 
 interface Props {
@@ -15,15 +16,10 @@ interface Props {
 
 const { name, view, stage = false } = Astro.props
 const { title, note, description } = about[name].views[view]
-const columns = ["1", "2", "3", "4", "5", "6"]
-const rows = ["A", "B", "C", "D"]
 ---
 
 <figure class="figure" data-figure={name} data-view={view} data-words={wordsFor(name, view)} data-stage={stage || undefined}>
-  <div class="zones" aria-hidden="true">
-    <div class="columns">{columns.map((column) => <span>{column}</span>)}</div>
-    <div class="rows">{rows.map((row) => <span>{row}</span>)}</div>
-  </div>
+  <Zones />
   <div class="picture">
     <Fragment set:html={still(scenes[name], view, `${name}-${view}`)} />
     <canvas role="img" tabindex="0" aria-label={description} aria-describedby="figure-help"></canvas>

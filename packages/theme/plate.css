@@ -1,0 +1,8 @@
+/* The Plate look, on every page. Order matters: later files build on earlier ones. */
+@import "./tokens.css";
+@import "./fonts/text.css";
+@import "./math.css";
+@import "./base.css";
+@import "./prose.css";
+@import "./code.css";
+@import "./parts.css";

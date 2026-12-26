@@ -5,10 +5,8 @@ import mdx from "@astrojs/mdx"
 import react from "@astrojs/react"
 import { rehypePlugins, remarkLesson, remarkPlugins } from "@physica/content/markdown"
 import { about } from "@physica/figures/about"
-import tailwindcss from "@tailwindcss/vite"
 import { defineConfig } from "astro/config"
 import AutoImport from "astro-auto-import"
-import icon from "astro-icon"
 import studio from "./src/integrations/studio.ts"
 
 export default defineConfig({
@@ -27,27 +25,6 @@ export default defineConfig({
   },
 
   integrations: [
-    {
-      name: "search-on-interaction",
-      hooks: {
-        "astro:config:setup": ({ addClientDirective }) => {
-          addClientDirective({ name: "search", entrypoint: "./src/directives/search.ts" })
-        },
-      },
-    },
-    icon({
-      iconDir: "src/assets/icons",
-      svgoOptions: {
-        plugins: [
-          {
-            name: "convertColors",
-            params: {
-              currentColor: true,
-            },
-          },
-        ],
-      },
-    }),
     AutoImport({
       imports: [
         "./src/components/common/Video.astro",
@@ -59,8 +36,4 @@ export default defineConfig({
     react(),
     studio(),
   ],
-
-  vite: {
-    plugins: [tailwindcss()],
-  },
 })

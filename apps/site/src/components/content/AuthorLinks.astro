@@ -1,14 +1,12 @@
 ---
 import { getEntries } from "astro:content"
 import type { CollectionEntry } from "astro:content"
-import AuthorPreview from "./AuthorPreview.astro"
 
 interface Props {
   authors: CollectionEntry<"posts">["data"]["authors"]
 }
 
-const { authors } = Astro.props as Props
-const profiles = await getEntries(authors)
+const authors = await getEntries(Astro.props.authors)
 ---
 
-{profiles.length > 0 && <span>By {profiles.map((author, index) => <><AuthorPreview author={author} />{index < profiles.length - 1 && ", "}</>)}</span>}
+{authors.length > 0 && <span>By {authors.map(({ id, data }, index) => <>{index > 0 && ", "}<a href={`/author/${id}`}>{data.name}</a></>)}</span>}
