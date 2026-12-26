@@ -147,3 +147,6 @@ vite.config.ts.timestamp-*
 
 # rumdl cache
 .rumdl_cache
+
+# Working files of the lesson skills
+.agents/work/
