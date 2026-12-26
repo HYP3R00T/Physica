@@ -1,0 +1,71 @@
+---
+import type { CollectionEntry } from "astro:content"
+import { Icon } from "astro-icon/components"
+
+interface Props {
+  author: CollectionEntry<"authors">
+}
+
+const { author: { id, data: author } } = Astro.props
+const initials = author.name.split(" ").map((part) => part[0]).slice(0, 2).join("")
+---
+
+{/* Only spans and links: an author line can sit inside a paragraph. */}
+<span data-author-preview><a href={`/author/${id}`} class="text-foreground-2 underline-offset-2 hover:text-accent-1 hover:underline focus-visible:text-accent-1 focus-visible:underline">{author.name}</a><span popover="manual" class="fixed inset-auto m-0 w-72 max-w-[calc(100vw-2rem)] rounded-lg border border-border bg-background-0 p-5 text-left font-sans text-base text-foreground-1 shadow-xl">
+  <span class="flex items-start gap-3">
+    <span aria-hidden="true" class="flex size-11 shrink-0 items-center justify-center rounded-full border border-border bg-background-1 font-display text-sm font-semibold text-accent-1">{initials}</span>
+    <span>
+      <span class="block font-display text-base font-semibold text-foreground-0">{author.name}</span>
+      <span class="mt-0.5 block text-xs text-foreground-3">{author.role ?? "Physica contributor"}</span>
+    </span>
+  </span>
+  {author.links.length > 0 && <span class="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-3 text-xs">
+    {author.links.map((link) => <a href={link.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-accent-1 hover:text-accent-2 hover:underline"><Icon name={link.icon} class="size-3.5" aria-hidden="true" />{link.label}<Icon name="arrow-up-right" class="size-3" aria-hidden="true" /></a>)}
+  </span>}
+  <a href={`/author/${id}`} class="mt-4 inline-flex items-center gap-1.5 text-xs text-foreground-2 hover:text-accent-1 hover:underline">View author page <Icon name="arrow-right" class="size-3.5" aria-hidden="true" /></a>
+</span></span>
+
+<script>
+  // The card opens in the browser's top layer, so a clipped container can't cut it off.
+  const GAP = 8
+  let open: HTMLElement | undefined
+  let timer: number | undefined
+
+  const partsOf = (target: EventTarget | null) => {
+    const root = target instanceof Element ? target.closest<HTMLElement>("[data-author-preview]") : null
+    return root ? { link: root.querySelector("a"), card: root.querySelector<HTMLElement>("[popover]") } : undefined
+  }
+  const hide = () => {
+    clearTimeout(timer)
+    if (open?.matches(":popover-open")) open.hidePopover()
+    open = undefined
+  }
+  const show = (link: Element, card: HTMLElement) => {
+    if (open === card) return
+    hide()
+    open = card
+    card.showPopover()
+    const at = link.getBoundingClientRect()
+    const below = at.bottom + GAP + card.offsetHeight <= innerHeight || at.top < card.offsetHeight + GAP
+    card.style.top = `${below ? at.bottom + GAP : at.top - GAP - card.offsetHeight}px`
+    card.style.left = `${Math.max(GAP, Math.min(at.left, document.documentElement.clientWidth - card.offsetWidth - GAP))}px`
+  }
+
+  document.addEventListener("pointerover", (event) => {
+    if (event.pointerType !== "mouse") return
+    const parts = partsOf(event.target)
+    clearTimeout(timer)
+    if (parts?.link && parts.card) {
+      const { link, card } = parts
+      timer = window.setTimeout(() => show(link, card), 180)
+    } else if (open) timer = window.setTimeout(hide, 200)
+  })
+  document.addEventListener("focusin", (event) => {
+    const parts = partsOf(event.target)
+    if (!parts) hide()
+    else if (parts.link && parts.card && parts.link.matches(":focus-visible")) show(parts.link, parts.card)
+  })
+  document.addEventListener("keydown", (event) => event.key === "Escape" && hide())
+  document.addEventListener("scroll", () => open && hide(), { passive: true })
+  document.addEventListener("astro:before-swap", hide)
+</script>
