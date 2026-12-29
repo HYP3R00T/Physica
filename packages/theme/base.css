@@ -126,12 +126,8 @@ summary {
   }
 }
 
-/* One page gives way to the next, and what both have stays where it is. */
+/* One page gives way to the next, and what both have stays where it is. BaseLayout turns this on. */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {

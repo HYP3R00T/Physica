@@ -24,8 +24,8 @@ const joint = (index: number, count: number) => (index === count - 1 ? "." : ind
 
 <RoadmapLayout title={subject.title} subject={subject.id} description={`${subject.title} in ${subject.units.length} units, in the order to study them, with what it grows from and leads to.`}>
   <Fragment slot="opening">
-    <p class="place to-contents"><a href="/roadmap#subjects">Contents</a></p>
-    <h1>{subject.title}</h1>
+    <p class="place"><a href={`/roadmap#${subject.slug}`}>All subjects</a></p>
+    <h1 data-grow={subject.slug}>{subject.title}</h1>
     {relations.length > 0 && (
       <p class="relations">
         {relations.map(({ words, others }) => (
@@ -34,6 +34,6 @@ const joint = (index: number, count: number) => (index === count - 1 ? "." : ind
       </p>
     )}
   </Fragment>
-  <UnitList units={subject.units} note="after" />
+  <UnitList units={subject.units} after />
   {about && <div class="prose section"><about.Content components={{ a: RoadmapLink }} /></div>}
 </RoadmapLayout>

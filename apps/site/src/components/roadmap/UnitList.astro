@@ -6,11 +6,11 @@ import { listed } from "@/lib/utils"
 
 interface Props {
   units: RoadmapSegment[]
-  /** What stands at the end of each line: the subject a unit belongs to, or the other subjects it comes after. */
-  note: "subject" | "after"
+  /** Say at the end of each line which other subjects the unit comes after. Without it the lines are close together. */
+  after?: boolean
 }
 
-const { units, note } = Astro.props
+const { units, after: roomy = false } = Astro.props
 const { segments, subjects } = await getRoadmap()
 const byId = new Map(segments.map((unit) => [unit.id, unit]))
 const names = new Map(subjects.map(({ id, title }) => [id, title]))
@@ -29,11 +29,11 @@ const touches = (unit: RoadmapSegment) => {
 }
 ---
 
-<ol class="units">
+<ol class={roomy ? "units" : "units is-close"}>
   {units.map((unit) => (
     <li data-subject={unit.strand}>
       <a href={unitAddress(unit)} data-touches={touches(unit)}>
-        {unit.title}<small>{note === "after" ? after(unit) : names.get(unit.strand)}</small>
+        <span data-grow={unitAddress(unit).slice("/roadmap/".length)}>{unit.title}</span>{roomy && <small>{after(unit)}</small>}
       </a>
     </li>
   ))}

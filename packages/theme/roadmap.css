@@ -13,6 +13,10 @@
     padding-top: clamp(12px, 3vh, 28px);
   }
 
+  &.is-start > article {
+    max-width: calc(1080px + 2 * var(--gutter));
+  }
+
   h1 {
     margin-bottom: 14px;
   }
@@ -171,6 +175,66 @@
   }
 }
 
+/* The whole roadmap: each subject with its units under it. */
+.groups {
+  margin-top: 36px;
+  container-type: inline-size;
+
+  section {
+    padding: 12px 0 16px;
+    border-top: 1px solid var(--rule);
+  }
+
+  h2 {
+    margin: 0;
+
+    a {
+      display: block;
+      width: fit-content;
+      padding: 4px 0;
+      color: var(--subject);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline 1px;
+      }
+    }
+  }
+}
+
+/* With room to spare, its name stands beside its units. */
+@container (min-width: 940px) {
+  .groups section {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: 0 40px;
+    align-items: baseline;
+  }
+}
+
+/* What was chosen keeps its shape while it moves from one page to the next. */
+[data-grow] {
+  width: fit-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(.grow) {
+    animation-duration: 0.5s;
+    animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  /* First the rest leaves, then what was chosen moves, and what is new comes last, so that no words cross. */
+  html:active-view-transition-type(fold) {
+    &::view-transition-old(root) {
+      animation-duration: 0.14s;
+    }
+
+    &::view-transition-new(root) {
+      animation-delay: 0.32s;
+    }
+  }
+}
+
 /* A numbered line for each unit. */
 .units {
   margin: 0;
@@ -208,6 +272,26 @@
     color: var(--quiet);
     font-size: var(--size-small);
     text-align: right;
+  }
+}
+
+/* Close together, in two columns. */
+.units.is-close {
+  columns: 2 300px;
+  column-gap: 36px;
+
+  li {
+    border: 0;
+    break-inside: avoid;
+  }
+
+  a {
+    grid-template-columns: 26px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0;
+    min-height: 0;
+    padding: 4px 0;
+    font-size: var(--size-note);
   }
 }
 
@@ -434,7 +518,7 @@
         padding-bottom: 0;
       }
 
-      :is(.key, .first) {
+      :is(.key, .groups) {
         display: none;
       }
     }
@@ -455,12 +539,21 @@
     padding: 0 var(--gutter) 60px;
 
     a {
+      justify-content: space-between;
       width: 100%;
       font-size: var(--size-4);
       letter-spacing: -0.01em;
       line-height: 1.2;
       white-space: normal;
     }
+  }
+
+  .subjects small {
+    flex: none;
+    margin-left: 16px;
+    color: var(--quiet);
+    font-size: var(--size-small);
+    font-style: normal;
   }
 
   .units a {
@@ -494,7 +587,7 @@
 }
 
 @media (min-width: 861px) {
-  .to-contents {
-    display: none !important;
+  .subjects small {
+    display: none;
   }
 }

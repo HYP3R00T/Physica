@@ -18,10 +18,42 @@ const near = (ids: string[]) => ids.map((id) => numbers.get(id)).join(" ")
 ---
 
 <BaseLayout class={subject ? "roadmap" : "roadmap is-start"} title={`${title} | Physica`} {...seo}>
-  <slot name="head" slot="head" />
+  <Fragment slot="head">
+    <slot name="head" />
+    <script is:inline>
+      // Going from the whole roadmap to a subject, or on to a unit, folds the rest away and lets what was chosen grow into its
+      // place. Going back out unfolds it. Both pages name the same words, and the browser moves them.
+      {
+        const steps = (address) => new URL(address, location.href).pathname.replace(/\.html$/, "").split("/").filter(Boolean)
+        const clear = () => {
+          for (const words of document.querySelectorAll("[data-grow]")) words.removeAttribute("style")
+        }
+        const name = (transition, other) => {
+          clear()
+          if (!transition || !other) return
+          const [short, long] = [steps(location.href), steps(other)].sort((a, b) => a.length - b.length)
+          if (short.length === long.length || short.some((step, index) => step !== long[index])) return
+          const subject = long[1]
+          const found = new Map()
+          for (const words of document.querySelectorAll("[data-grow]")) {
+            const { grow } = words.dataset
+            // The list on the left has the same names. Where both show, the page itself has the later one.
+            if ((grow === subject || grow.startsWith(`${subject}/`)) && words.checkVisibility()) found.set(grow, words)
+          }
+          for (const [grow, words] of found)
+            words.style.cssText = `view-transition-name: at-${grow.replace("/", "-")}; view-transition-class: grow`
+          transition.types?.add("fold")
+          transition.finished.then(clear, clear)
+        }
+        addEventListener("pageswap", (event) => name(event.viewTransition, event.activation?.entry?.url))
+        addEventListener("pagereveal", (event) => name(event.viewTransition, window.navigation?.activation?.from?.url))
+      }
+    </script>
+    <link rel="expect" href="#whole" blocking="render" />
+  </Fragment>
   <nav class="subjects" id="subjects" aria-label="Subjects" style={`--count: ${subjects.length}`}>
     <ol data-subjects>
-      {subjects.map(({ id, slug, title: name, from, to }) => (
+      {subjects.map(({ id, slug, title: name, units, from, to }) => (
         <li>
           <a
             href={`/roadmap/${slug}`}
@@ -29,7 +61,7 @@ const near = (ids: string[]) => ids.map((id) => numbers.get(id)).join(" ")
             data-from={near(from)}
             data-to={near(to)}
             aria-current={id === subject ? "true" : undefined}
-          >{name}</a>
+          ><span data-grow={slug}>{name}</span><small>{units.length} {units.length === 1 ? "unit" : "units"}</small></a>
         </li>
       ))}
       <li class="join" aria-hidden="true"></li>
@@ -39,6 +71,7 @@ const near = (ids: string[]) => ids.map((id) => numbers.get(id)).join(" ")
     <header class="opening"><slot name="opening" /></header>
     <slot />
   </article>
+  <i id="whole" hidden></i>
 </BaseLayout>
 
 <script>

@@ -10,13 +10,17 @@ const places = segments.map(({ id, strand }) => ({ id, strand }))
 <RoadmapLayout title="Roadmap" description="Every subject of physics and its mathematics in one order of study, with what each one grows from and leads to.">
   <Fragment slot="opening">
     <h1>The roadmap</h1>
-    <p class="lead">{subjects.length} subjects and {segments.length} units, in one order of study that begins with the first measurement. Choose a subject to see its units.</p>
+    <p class="lead">{subjects.length} subjects and {segments.length} units, in one order of study that begins with the first measurement. Choose a subject to see only that one.</p>
     <p class="key">Point at a subject and the list answers: <span>a full dot</span> is something it grows from, <span class="open">an open dot</span> is something it leads to.</p>
   </Fragment>
-  <section class="section first" aria-labelledby="first">
-    <h2 id="first">The first units to study</h2>
-    <UnitList units={segments.slice(0, 10)} note="subject" />
-  </section>
+  <div class="groups">
+    {subjects.map(({ id, slug, title, units }) => (
+      <section id={slug} aria-labelledby={`${slug}-title`}>
+        <h2 id={`${slug}-title`} data-subject={id}><a href={`/roadmap/${slug}`} data-grow={slug}>{title}</a></h2>
+        <UnitList units={units} />
+      </section>
+    ))}
+  </div>
 </RoadmapLayout>
 
 <script is:inline type="application/json" id="places" set:html={JSON.stringify(places)} />
