@@ -370,7 +370,7 @@ test("addresses from when the roadmap was one page lead to the right page", () =
     assert.equal(forward(search, hash), undefined)
 })
 
-test("a unit's list of topics becomes names to open, in two columns", () => {
+test("a unit's list of topics becomes names to open, in groups", () => {
   const text = (value) => ({ type: "text", value })
   const tag = (tagName, children, properties = {}) => ({ type: "element", tagName, properties, children })
   const item = (name) =>
@@ -394,16 +394,19 @@ test("a unit's list of topics becomes names to open, in two columns", () => {
     changed.children.map(({ tagName }) => tagName),
     ["div", "h2"],
   )
-  const [left, right] = changed.children[0].children
+  const [first, second] = changed.children[0].children
   assert.deepEqual(
-    left.children[0].children.map(({ tagName, properties }) => [tagName, properties.id]),
+    first.children.map(({ tagName }) => tagName),
+    ["h2", "div"],
+  )
+  assert.deepEqual(
+    first.children[1].children.map(({ tagName, properties }) => [tagName, properties.id]),
     [
-      ["h2", undefined],
       ["details", "newtons-rings"],
       ["details", "lenses"],
     ],
   )
-  assert.equal(right.children[0].children.length, 2)
+  assert.equal(second.children[1].children.length, 1)
   const note = tree()
   rehypeRoadmapTopics()(note, { path: "/project/content/notes/light.mdx" })
   assert.deepEqual(note, tree())

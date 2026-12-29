@@ -1,18 +1,14 @@
 ---
-// The two views of the whole roadmap. On every other page of it, they are the way back, each to where the reader came from.
+// The two views of the whole roadmap.
 interface Props {
-  /** The view this page is, if it is one of them. */
-  now?: "subjects" | "units"
-  /** The subject to come back to among the units. */
-  subject?: string
+  now: "subjects" | "units"
 }
 
-const { now, subject } = Astro.props
+const { now } = Astro.props
 const current = (view: string) => (view === now ? "page" : undefined)
 ---
 
 <nav class="views" aria-label="Views of the roadmap">
   <a href="/roadmap" aria-current={current("subjects")}>Subjects</a>
-  <a href={`/roadmap/units${subject ? `#${subject}` : ""}`} aria-current={current("units")}>Units</a>
-  <slot />
+  <a href="/roadmap/units" aria-current={current("units")}>Units</a>
 </nav>

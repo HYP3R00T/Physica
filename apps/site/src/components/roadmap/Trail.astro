@@ -1,0 +1,17 @@
+---
+// The way back out of the roadmap, one level at a time. Every page has one place above it, whichever page the reader came from.
+interface Props {
+  /** The subject above a unit, and the unit to come back to in its list. */
+  subject?: { id: string; slug: string; title: string }
+  unit?: string
+  /** The subject to come back to among all of them. */
+  from?: string
+}
+
+const { subject, unit, from } = Astro.props
+---
+
+<nav class="views is-trail" aria-label="Back">
+  <a href={`/roadmap${from ? `#${from}` : ""}`}>Roadmap</a>
+  {subject && <a href={`/roadmap/${subject.slug}#${unit}`} data-subject={subject.id}><span data-grow={subject.slug}>{subject.title}</span></a>}
+</nav>

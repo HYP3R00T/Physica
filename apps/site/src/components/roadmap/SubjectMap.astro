@@ -22,7 +22,7 @@ const bends = joins.map(({ from, to, row }) => {
   ))}
   <ol>
     {rows.map(({ id, domain, dependencies, subject }, row) => (
-      <li class={domain === "mathematics" ? "is-maths" : undefined} data-subject={id} data-row={row} data-needs={dependencies.map((other) => place.get(other)).join(" ")} style={`--lane: ${lane.get(id)}`}>
+      <li id={subject.slug} class={domain === "mathematics" ? "is-maths" : undefined} data-subject={id} data-row={row} data-needs={dependencies.map((other) => place.get(other)).join(" ")} style={`--lane: ${lane.get(id)}`}>
         <a href={`/roadmap/${subject.slug}`}><span data-grow={subject.slug}>{subject.title}</span><small>{subject.units.length}<span class="word"> {subject.units.length === 1 ? "unit" : "units"}</span></small></a>
       </li>
     ))}

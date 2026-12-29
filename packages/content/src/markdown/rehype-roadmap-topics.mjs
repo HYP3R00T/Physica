@@ -24,7 +24,7 @@ const topic = (item) => {
   ])
 }
 
-/** Lists of topics become names to open, in two columns that stay where they are when one of them opens. */
+/** Lists of topics become names to open, in one column, with the name of each group before its own topics. */
 export default function rehypeRoadmapTopics() {
   return (tree, file) => {
     if (!/\/content\/roadmap\//.test(String(file.path ?? "").replaceAll("\\", "/"))) return
@@ -34,30 +34,28 @@ export default function rehypeRoadmapTopics() {
     const end = after < 0 ? tree.children.length : after
 
     const groups = []
+    const begin = (heading) => {
+      const list = element("div", {}, [])
+      groups.push(element("section", {}, [...heading, list]))
+      return list
+    }
+    let list
     for (const node of tree.children.slice(start + 1, end)) {
       if (isSpace(node)) continue
-      if (isTag(node, "h3") || groups.length === 0) groups.push(element("section", {}, []))
-      const group = groups.at(-1)
       // The page's title is the only heading above these.
-      if (isTag(node, "h3")) group.children.push({ ...node, tagName: "h2" })
-      else if (isTag(node, "h4")) group.children.push({ ...node, tagName: "h3" })
+      if (isTag(node, "h3")) {
+        list = begin([{ ...node, tagName: "h2" }])
+        continue
+      }
+      list ??= begin([])
+      if (isTag(node, "h4")) list.children.push({ ...node, tagName: "h3" })
       else if (isTag(node, "ul") && node.children.some(isTopic)) {
-        group.children.push(
+        list.children.push(
           ...node.children.filter((item) => !isSpace(item)).map((item) => (isTopic(item) ? topic(item) : item)),
         )
-      } else group.children.push(node)
+      } else list.children.push(node)
     }
-
-    const height = (list) => list.reduce((sum, { children }) => sum + children.length + 1, 0)
-    const taller = (split) => Math.max(height(groups.slice(0, split)), height(groups.slice(split)))
-    let split = groups.length
-    for (let index = 1; index < groups.length; index += 1) if (taller(index) < taller(split)) split = index
-    const columns = [groups.slice(0, split), groups.slice(split)].filter((list) => list.length > 0)
-    const topics = element(
-      "div",
-      { className: ["topics"] },
-      columns.map((list) => element("div", {}, list)),
-    )
+    const topics = element("div", { className: ["topics"] }, groups)
     tree.children.splice(start, end - start, topics)
   }
 }

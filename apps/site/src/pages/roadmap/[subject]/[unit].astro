@@ -1,62 +1,56 @@
 ---
 import { render } from "astro:content"
 import { getModuleSlug } from "@physica/content/lessons"
-import { type RoadmapSegment, unitAddress, wayTo } from "@physica/content/roadmap"
+import { type RoadmapSegment, readTopics, unitAddress } from "@physica/content/roadmap"
 import RoadmapLink from "@/components/roadmap/RoadmapLink.astro"
-import UnitLinks from "@/components/roadmap/UnitLinks.astro"
-import Views from "@/components/roadmap/Views.astro"
+import Trail from "@/components/roadmap/Trail.astro"
 import RoadmapLayout from "@/layouts/RoadmapLayout.astro"
 import { getLessons } from "@/lib/lessons"
-import { getRoadmap, type RoadmapEntry } from "@/lib/roadmap"
+import { getRoadmap, type RoadmapEntry, type Subject } from "@/lib/roadmap"
 
 export async function getStaticPaths() {
-  const { entries, segments } = await getRoadmap()
-  return segments.map((unit, index) => ({
-    params: { subject: unit.strand.split("/").at(-1), unit: unit.id },
-    props: { unit, entry: entries[index], index },
-  }))
+  const { entries, subjects } = await getRoadmap()
+  const byId = new Map(entries.map((entry) => [entry.id, entry]))
+  return subjects.flatMap((subject) =>
+    subject.units.map((unit, index) => ({
+      params: { subject: subject.slug, unit: unit.id },
+      props: { subject, unit, index, entry: byId.get(unit.id) },
+    })),
+  )
 }
 
-const { unit, entry, index } = Astro.props as { unit: RoadmapSegment; entry: RoadmapEntry; index: number }
-const { segments, subjects, modulesBySegment } = await getRoadmap()
+const { subject, unit, index, entry } = Astro.props as {
+  subject: Subject
+  unit: RoadmapSegment
+  index: number
+  entry: RoadmapEntry
+}
+const { modulesBySegment } = await getRoadmap()
 const { Content } = await render(entry)
-const subject = subjects.find(({ id }) => id === unit.strand)
-const names = new Map(subjects.map(({ id, title }) => [id, title]))
 const lessons = (await getLessons()).filter((lesson) => lesson.unit.id === unit.id)
 const module = modulesBySegment.get(unit.id)
-const linked = (units: RoadmapSegment[]) =>
-  units.map((other) => ({ href: unitAddress(other), title: other.title, strand: other.strand, subject: names.get(other.strand) }))
-const needs = linked(segments.filter(({ id }) => unit.dependencies.includes(id)))
-const opens = linked(segments.filter(({ dependencies }) => dependencies.includes(unit.id)))
-const way = wayTo(segments, unit.id)
-const before = segments[index - 1]
-const next = segments[index + 1]
+const { length } = readTopics(entry.body ?? "")
+const before = subject.units[index - 1]
+const next = subject.units[index + 1]
 ---
 
-<RoadmapLayout title={unit.title} description={`What to study in ${unit.title}, what to read first and where it leads.`}>
+<RoadmapLayout title={unit.title} description={`The topics of ${unit.title}, a unit of ${subject.title}, in the order to study them.`}>
   <Fragment slot="opening">
-    <Views subject={subject?.slug}><a href={`/roadmap/${subject?.slug}`} data-subject={unit.strand} data-grow={subject?.slug}>{subject?.title}</a></Views>
+    <Trail subject={subject} unit={unit.id} />
+    <h1 data-grow={unitAddress(unit).slice("/roadmap/".length)}>{unit.title}</h1>
   </Fragment>
-  <div class="near is-unit" data-subject={unit.strand}>
-    <h1><span data-grow={unitAddress(unit).slice("/roadmap/".length)}><span class="words">{unit.title}</span></span></h1>
-    <UnitLinks side="in" label="Read first" links={needs} none="Nothing. You can start here." />
-    <UnitLinks side="out" label="Leads to" links={opens} none="Nothing further yet." />
-    <div class="about">
-    {way.length > unit.dependencies.length && (
-      <details class="way">
-        <summary>The whole way here, {way.length} units</summary>
-        <ol>{way.map((other) => <li><a href={unitAddress(other)} data-subject={other.strand}>{other.title}</a></li>)}</ol>
-      </details>
-    )}
+  <div class="unit" data-subject={unit.strand}>
+    <p class="count">{length} {length === 1 ? "topic" : "topics, in order"}</p>
     {lessons.map(({ slug, data }) => <a class="taught" href={`/lessons/${slug}`}><small>Read the lesson</small>{data.title}</a>)}
     {module && <a class="taught" href={`/${getModuleSlug(module)}`}><small>Read the notes</small>{module.data.title}</a>}
     <div class="prose" data-unit={unit.id}><Content components={{ a: RoadmapLink }} /></div>
     {unit.draft && <p class="draft">This list is a first draft. It may change as we review it.</p>}
-    <nav class="ways" aria-label="Before and after">
-      {before && <a href={unitAddress(before)}><small>Page before</small>{before.title}</a>}
-      {next && <a class="next" href={unitAddress(next)}><small>Next page</small>{next.title}</a>}
-    </nav>
-    </div>
+    {(before || next) && (
+      <nav class="ways" aria-label={`Other units of ${subject.title}`}>
+        {before && <a href={unitAddress(before)}><small>Unit before</small>{before.title}</a>}
+        {next && <a class="next" href={unitAddress(next)}><small>Next unit</small>{next.title}</a>}
+      </nav>
+    )}
   </div>
 </RoadmapLayout>
 
