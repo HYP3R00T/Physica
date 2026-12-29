@@ -24,20 +24,28 @@ LITERATA = "https://registry.npmjs.org/@fontsource-variable/literata/-/literata-
 
 # Each character goes to the first part that lists it. What no part lists goes to the last one.
 MATH_PARTS = {
-    # Letters, digits, Greek and the everyday signs. Most pages need only this. (210E is the italic h.)
+    # Letters, digits, Greek and the everyday signs. Most pages need only this. (210E is the italic h.) A browser
+    # stretches a bracket, an arrow or a large sign only from this part, so anything that grows belongs here.
     "core": (
-        "20-7E,A0,B0,B1,B7,D7,F7,2C6,2C7,2D9,2DC,302-308,20D7,391-3A9,3B1-3C9,3D1,3D5,3D6,3F1,3F5,2009-200B,2013,"
-        "2014,2016,2020,2026,2032-2034,203E,2061-2064,210E,210F,2102,2113,2115,211A,211D,2124,2190-2194,21A6,21D2,21D4,"
-        "2200,2202,2203,2205-2209,220F,2211-2213,2215,2218,221A,221D,221E,2220,2225,2227-222E,223C,2243,2245,2248,"
-        "2260,2261,2264,2265,226A,226B,2282,2286,2295,2297,22A5,22C5,22EE,22EF,22F1,2308-230B,23DE,23DF,27E8,27E9,"
-        "27F5-27FA,1D434-1D467,1D6A4,1D6A5,1D6E2-1D71B"
+        "20-7E,A0,B0,B1,B7,D7,F7,2C6,2C7,2D8-2DA,2DC,302-308,30A,30C,338,20D7,391-3A9,3B1-3C9,3D1,3D5,3D6,3F1,3F5,"
+        "2009-200B,2013,2014,2016,2020,2026,2032-2034,203E,2061-2064,210E,210F,2102,2113,2115,211A,211D,2124,"
+        "2190-2194,21A6,21A9,21AA,21BC,21C0,21CC,21D0,21D2,21D4,2200,2202-2209,220F-2213,2215,2218,221A,221D,221E,"
+        "2220,2223,2225,2227-2230,2234,2235,223C,2243,2245,2248,2250,2254,2260-2262,2264,2265,226A,226B,2272,2273,"
+        "2282,2286,2295,2297,22A5,22C0-22C5,22EE,22EF,22F1,2308-230B,23B4,23B5,23DE,23DF,27E6-27E9,27F5-27FA,"
+        "2A00-2A02,2A04,2A06,1D434-1D467,1D6A4,1D6A5,1D6E2-1D71B"
     ),
-    # Bold letters, for vectors.
+    # Bold letters, for vectors, and the slanted bold ones.
     "bold": "1D400-1D433",
+    "bold-italic": "1D468-1D49B,1D71C-1D755",
     # Script capitals (Lagrangian), sans-serif letters (dimensions), bold Greek and bold digits.
     "styled": "210B,2110,2112,211B,2130,2131,2133,1D49C-1D4B5,1D5A0-1D5D3,1D6A8-1D6E1,1D7CE-1D7D7",
+    # Number sets and unit operators; Lie algebras, and the real and imaginary parts.
+    "double": "210D,2119,1D538-1D56B,1D7D8-1D7E1",
+    "fraktur": "210C,2111,211C,2128,212D,1D504-1D537",
     # Every other alphabet.
-    "letters": "2100-214F,1D468-1D7FF,1EE00-1EEFF",
+    "letters": "2100-214F,1D49C-1D7FF,1EE00-1EEFF",
+    # The rarer arrows, relations and operators.
+    "signs": "2190-23FF,25A0-25FF,27C0-27FF,2900-2AFF",
 }
 TEXT_PARTS = {
     "basic": "20-7E,A0,B0-B3,B7,BC,BD,D7,2009-200A,2011,2013,2014,2018,2019,201C,201D,2022,2026,2212",
@@ -75,6 +83,34 @@ def unicode_range(codes: set[int]) -> str:
     return ", ".join(f"U+{a:X}" if a == b else f"U+{a:X}-{b:X}" for a, b in spans)
 
 
+def with_pieces(font: TTFont, codes: set[int]) -> set[str]:
+    """The larger shapes these characters grow into and the pieces those are built from, followed to the end.
+
+    The subsetter follows them only once. A piece that can itself grow is then left pointing at shapes that are gone, and
+    browsers answer by ignoring the font's whole table for mathematics: no bracket, root or integral grows any more.
+    """
+    variants = font["MATH"].table.MathVariants
+    grows: dict[str, set[str]] = {}
+    for coverage, constructions in (
+        (variants.VertGlyphCoverage, variants.VertGlyphConstruction),
+        (variants.HorizGlyphCoverage, variants.HorizGlyphConstruction),
+    ):
+        for glyph, construction in zip(coverage.glyphs, constructions, strict=True):
+            shapes = grows.setdefault(glyph, set())
+            shapes |= {record.VariantGlyph for record in construction.MathGlyphVariantRecord}
+            if construction.GlyphAssembly:
+                shapes |= {part.glyph for part in construction.GlyphAssembly.PartRecords}
+
+    names = font.getBestCmap()
+    found: set[str] = set()
+    waiting = {names[code] for code in codes}
+    while waiting:
+        glyph = waiting.pop()
+        found.add(glyph)
+        waiting |= grows.get(glyph, set()) - found
+    return found
+
+
 def split(source: bytes, name: str, face: str, parts: dict[str, str], last: str, features: list[str]) -> list[str]:
     """Write one file for each part of a font and return the CSS that names them."""
     left = set(TTFont(io.BytesIO(source)).getBestCmap())
@@ -89,8 +125,14 @@ def split(source: bytes, name: str, face: str, parts: dict[str, str], last: str,
         options = subset.Options(flavor="woff2", hinting=False, layout_features=features)
         font = subset.load_font(io.BytesIO(source), options)
         subsetter = subset.Subsetter(options)
-        subsetter.populate(unicodes=codes)
+        subsetter.populate(unicodes=codes, glyphs=with_pieces(font, codes) if "MATH" in font else ())
         subsetter.subset(font)
+        if "MATH" in font:
+            math_table = font["MATH"].table.MathVariants
+            kept = set(font.getGlyphOrder())
+            for construction in (*math_table.VertGlyphConstruction, *math_table.HorizGlyphConstruction):
+                pieces = construction.GlyphAssembly.PartRecords if construction.GlyphAssembly else []
+                assert {piece.glyph for piece in pieces} <= kept, f"{part} lost a piece of a shape that grows"
         file = FOLDER / f"{name}-{part}.woff2"
         subset.save_font(font, str(file), options)
         print(f"{file.name}: {len(codes)} characters, {file.stat().st_size / 1000:.0f} KB")
