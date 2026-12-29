@@ -59,6 +59,36 @@ describe("LaTeX that notes need", () => {
   })
 })
 
+describe("set as a good book sets it", () => {
+  test("a bracket and a full stop stay with the equation they touch", async () => {
+    const code = await page("Say ($x$), or $y$ here.")
+    expect(code).toMatch(/Say <span class="equation-tied">\(<math.*?<\/math>\),<\/span> or <math/)
+    expect(code).toMatch(/<\/math> here\./)
+  })
+
+  test("signs in limits and powers are tight, and in a line are not", async () => {
+    expect(await page(display(String.raw`\sum_{n=0}^N a`))).toMatch(/<mo lspace="0.05em" rspace="0.05em">=</)
+    expect(await page("$n=0$")).toContain("<mo>=</mo>")
+  })
+
+  test("a list of numbers is a list, and a long number stays one", async () => {
+    expect(await page("$n=1,2,3$")).toMatch(/<mn>1<\/mn><mo separator="true">,<\/mo><mn>2<\/mn>/)
+    expect(await page("$1,234,567$")).toContain("<mn>1,234,567</mn>")
+  })
+
+  test("a differential has one thin space before it, and none where a line starts", async () => {
+    const spaces = async (latex) => (await page(`$${latex}$`)).match(/<mspace width="0.1667em">/g)?.length ?? 0
+    expect(await spaces(String.raw`f\dd{x}`)).toBe(1)
+    expect(await spaces(String.raw`f\,\dd{x}`)).toBe(1)
+    expect(await spaces(String.raw`\dd{x}`)).toBe(0)
+  })
+
+  test("words beside a step are its reason", async () => {
+    const code = await page(display(String.raw`\begin{align}a &= b && \text{by symmetry}\end{align}`))
+    expect(code).toMatch(/<mtd class="tml-left equation-reason"/)
+  })
+})
+
 describe("references", () => {
   test("take the braces of LaTeX in Markdown and in MDX", async () => {
     const source = `See \\eqref{one} and \\ref{one}.\n\n${display("x = 1 \\label{one}")}`

@@ -3,6 +3,29 @@ import { classesOf, displayMathIn, hasClass, textOf } from "./hast.mjs"
 import { renderMath } from "./math-render.mjs"
 import { wordsToText } from "./words.ts"
 
+/** Keeps an opening bracket and a full stop on the line of the equation they touch, which browsers don't do. */
+function tieToEquations(node) {
+  const children = node.children ?? []
+  const isText = (child) => child?.type === "text"
+  for (let index = 0; index < children.length; index++) {
+    const math = children[index]
+    if (math.tagName !== "math" || math.properties.display === "block") continue
+    const [before, after] = [children[index - 1], children[index + 1]]
+    const opening = (isText(before) && before.value.match(/[([“‘]+$/)?.[0]) || ""
+    const closing = (isText(after) && after.value.match(/^[,.;:!?)\]”’]+/)?.[0]) || ""
+    if (!opening && !closing) continue
+    if (opening) before.value = before.value.slice(0, -opening.length)
+    if (closing) after.value = after.value.slice(closing.length)
+    const parts = [{ type: "text", value: opening }, math, { type: "text", value: closing }]
+    children[index] = {
+      type: "element",
+      tagName: "span",
+      properties: { className: ["equation-tied"] },
+      children: parts.filter((part) => part.value !== ""),
+    }
+  }
+}
+
 export default function rehypeMath() {
   return (tree, file) => {
     const render = (node, displayMode, latex, at) => {
@@ -42,6 +65,7 @@ export default function rehypeMath() {
           node.children[index] = math
         } else walk(child)
       }
+      tieToEquations(node)
     }
     walk(tree)
   }

@@ -8,6 +8,136 @@ math {
   font-size: 1.08em;
 }
 
+/* Words inside an equation are the words of the page, with small letters as high as those of the equation. A size of
+   their own would stop them from shrinking in an index. */
+mtext {
+  font-family: var(--text);
+  font-size-adjust: 0.475;
+}
+
+/* An equation in a sentence leaves the lines around it where they are. Temml gives it space above and below in Chrome. */
+math:not([display="block"]) {
+  margin-block: -0.2em -0.06em;
+
+  > mrow {
+    padding-block: 0;
+  }
+}
+
+/* A bracket or full stop stays on the line of the equation it touches. */
+.equation-tied {
+  white-space: nowrap;
+
+  /* A long equation may still break after one of its signs. */
+  math:has(> :nth-child(2)) {
+    white-space: normal;
+  }
+}
+
+/* The equation stands in the middle, as in most books, and its number at the end of the line. The empty space before it
+   is as wide as the number, and gives way first when the equation is long. */
+.equation:has(> .equation-number)::before {
+  flex: 1 1 0;
+  content: "";
+}
+
+.equation-scroll {
+  flex: 0 1 auto;
+  margin-inline: auto;
+}
+
+.equation-number {
+  flex: 1 0 0;
+  min-width: max-content;
+  padding-left: 12px;
+  text-align: right;
+}
+
+.equation-aligned {
+  .equation-scroll {
+    flex: 1;
+  }
+}
+
+/* An equation wider than its place fades out on the side where there is more of it. */
+@supports (animation-timeline: scroll(self inline)) {
+  .equation-scroll {
+    mask: linear-gradient(to right, transparent, var(--ink) var(--fade-start) calc(100% - var(--fade-end)), transparent);
+    animation-name: equation-fade;
+    animation-timing-function: linear;
+  }
+
+  /* On its own, because the build would fold it into a shorthand that Chrome can't read. */
+  .equation > .equation-scroll {
+    animation-timeline: scroll(self inline);
+  }
+}
+
+/* In a browser that can't tie the fade to scrolling, a soft shade marks the side, and paper that moves with the equation
+   covers it at each end. */
+@supports not (animation-timeline: scroll(self inline)) {
+  .equation-scroll {
+    --shade: color-mix(in oklab, var(--edge) 45%, transparent);
+    background:
+      linear-gradient(to right, var(--paper) 50%, transparent) left / 48px 100% no-repeat local,
+      linear-gradient(to left, var(--paper) 50%, transparent) right / 48px 100% no-repeat local,
+      linear-gradient(to right, var(--shade), transparent) left / 16px 100% no-repeat scroll,
+      linear-gradient(to left, var(--shade), transparent) right / 16px 100% no-repeat scroll;
+  }
+}
+
+@property --fade-start {
+  inherits: false;
+  initial-value: 0px;
+  syntax: "<length>";
+}
+
+@property --fade-end {
+  inherits: false;
+  initial-value: 0px;
+  syntax: "<length>";
+}
+
+@keyframes equation-fade {
+  0% {
+    --fade-start: 0px;
+    --fade-end: 40px;
+  }
+
+  12%,
+  88% {
+    --fade-start: 40px;
+    --fade-end: 40px;
+  }
+
+  100% {
+    --fade-start: 40px;
+    --fade-end: 0px;
+  }
+}
+
+/* The rows of a derivation have air between them, and more where they are tall. */
+mtable.tml-jot > mtr > mtd {
+  padding-block: 0.4em;
+}
+
+/* Firefox has more space of its own there, and none between the rows of a matrix. */
+@supports (-moz-appearance: none) {
+  mtable.tml-jot > mtr > mtd {
+    padding-block: 0.22em;
+  }
+
+  mtable:not(.tml-jot, .tml-small) > mtr > mtd {
+    padding-block: 0.08em;
+  }
+}
+
+/* Why a step holds, beside it. */
+.equation-reason {
+  color: var(--quiet);
+  font-size: 0.86em;
+}
+
 /* Temml has its own small font for these two; STIX Two already holds both shapes. */
 math .mathcal {
   font-feature-settings: normal;
@@ -36,7 +166,7 @@ math .mathscr {
 }
 
 .equation-words mtd {
-  padding-block: 0.6em;
+  padding: 0.6em 0;
   text-align: left;
   text-align: -webkit-left;
 }
@@ -45,6 +175,22 @@ math .mathscr {
 :is(.tml-overline, .tml-underline) {
   padding: 0;
   border: 0;
+}
+
+/* Firefox puts what stands at the foot of an integral too far to the right, and doubles the space after sin. */
+@supports (-moz-appearance: none) {
+  .integral-foot {
+    margin-left: -0.55em;
+  }
+
+  .function-space {
+    margin-left: -0.1667em;
+  }
+
+  /* With this, words in an index come out at full size. */
+  mtext {
+    font-size-adjust: none;
+  }
 }
 
 /* A vector's arrow, brought down to its letter. */

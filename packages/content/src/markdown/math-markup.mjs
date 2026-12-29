@@ -41,11 +41,40 @@ const joinStaggered = (children) => {
   return joined
 }
 
+/** The thin space that Temml puts before a differential. */
+const isThin = (node) => isTag(node, "mspace") && node.properties.width === THIN
+/** Signs between two things: relations, arrows and the likes of + and ×. */
+const JOINS = /^[=≠≡<>≤≥≪≫~∼≃≅≈∝∈∉⊂⊆→←↔⇒↦+\u2212±∓×⋅·∘⊗⊕/]$/
+/** Where each kind of element holds what is set small. */
+const SMALL = { msub: [1], msup: [1], msubsup: [1, 2], munder: [1], mover: [1], munderover: [1, 2] }
+
 export function repairMath(math) {
-  const visit = (node, parent) => {
+  const visit = (node, parent, small = false) => {
     if (node.type !== "element") return
-    for (const child of node.children) visit(child, node)
+    for (const [index, child] of node.children.entries()) {
+      visit(child, node, small || SMALL[node.tagName]?.includes(index))
+    }
     node.children = joinStaggered(node.children)
+
+    // LaTeX sets the sum over n=0 and the power n-1 tight. Browsers keep the full space around the sign.
+    if (small && isTag(node, "mo") && JOINS.test(textOf(node))) {
+      node.properties.lspace ??= "0.05em"
+      node.properties.rspace ??= "0.05em"
+    }
+
+    // Temml reads the list 1,2,3 as one number. Only groups of three digits are.
+    if (isTag(node, "mn") && /^\d+(,\d+)+$/.test(textOf(node)) && !/^\d{1,3}(,\d{3})+$/.test(textOf(node))) {
+      const parts = textOf(node).split(",")
+      const text = (value) => [{ type: "text", value }]
+      const list = parts.flatMap((part, index) => [
+        ...(index > 0 ? [element("mo", text(","), { separator: "true" })] : []),
+        element("mn", text(part)),
+      ])
+      Object.assign(node, element("mrow", list))
+    }
+
+    // An author who wrote \, before a differential gets one space, not two.
+    node.children = node.children.filter((child, index) => !(isThin(child) && isThin(node.children[index - 1])))
 
     // Browsers move a script away from a tall or a deep letter. LaTeX does not, so that d^2 and x^2, or g_\mu and T_\mu,
     // stand at one height. A base that says it is low and flat gives the same.
@@ -63,12 +92,42 @@ export function repairMath(math) {
       }
     }
 
+    // Firefox puts a space of its own after the name of a function, so the stylesheet takes this one away there.
+    for (const [index, child] of node.children.entries()) {
+      const [name, applied] = node.children.slice(Math.max(0, index - 2), index)
+      if (isThin(child) && isTag(name, "mi") && isTag(applied, "mo") && textOf(applied) === "\u2061") {
+        child.properties.className = ["function-space"]
+      }
+    }
+
+    // An integral leans over what is integrated, so it needs less space behind it.
+    if (scripts?.sub && isTag(scripts.base, "mo") && /^[∫∬∭∮∯∰]$/.test(textOf(scripts.base))) {
+      scripts.base.properties.rspace ??= "0.05em"
+      const { sub } = scripts
+      node.children[1] = element("mrow", [sub], { className: ["integral-foot"] })
+    }
+
     // In physics these point a spin up or down, and are letters rather than signs between two things.
     if (isTag(node, "mo") && /^[↑↓]$/.test(textOf(node))) Object.assign(node.properties, { lspace: "0", rspace: "0" })
 
-    // A differential keeps its distance from what comes before it, and in a fraction nothing does.
-    if (isTag(parent, "mfrac") && isTag(node, "mrow") && isTag(node.children[0], "mspace")) {
-      if (node.children[0].properties.width === THIN) node.children.shift()
+    // A differential keeps its distance from what comes before it. At the start of a fraction or a sentence's equation
+    // nothing does, and a sign such as the dot of a product has its own space.
+    if (isTag(node, "mrow") && isTag(parent, "mfrac", "math") && isThin(node.children[0])) node.children.shift()
+    // Nor does a function such as cos need space behind it when nothing follows.
+    if (isTag(node, "mrow") && isTag(parent, "math") && isThin(node.children.at(-1))) node.children.pop()
+    node.children = node.children.filter((child, index) => {
+      const before = node.children[index - 1]
+      return !(isThin(child) && isTag(before, "mo") && /^[=+\u2212×⋅·∧]$/.test(textOf(before)))
+    })
+
+    // A cell of words beside a step says why it holds.
+    if (isTag(node, "mtr") && parent?.properties.className?.includes("tml-jot")) {
+      for (const cell of node.children.slice(1)) {
+        const first = isTag(cell.children[0], "mrow") ? cell.children[0].children[0] : cell.children[0]
+        if (isTag(first, "mtext") && !hasClass(cell, "tml-tag") && /\p{L}{2}/u.test(textOf(first))) {
+          cell.properties.className = [...classesOf(cell), "equation-reason"]
+        }
+      }
     }
 
     // The stylesheet draws Feynman's slash over the letter, and needs a box around it to draw in.
