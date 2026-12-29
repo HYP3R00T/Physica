@@ -1,15 +1,18 @@
 ---
 title: Measurement uncertainty
-description: Why careful people get different answers, and how to be honest about it.
+description: Careful measuring gives a different answer every time. This note is about saying how far an answer can be trusted, and carrying that through a calculation.
+needs:
+    - dimensions
+buildsOn: There a formula could be tested without a measurement. Here we measure, and ask how much of the number to believe.
 topics:
     - measurement-uncertainty
 parts:
     Instrument resolution: would-a-better-clock-help
     Accuracy and precision: two-ways-to-be-wrong
     Random and systematic errors: two-ways-to-be-wrong
-    Absolute and relative uncertainty: is-one-millimetre-a-lot
-    Significant figures and rounding: which-digits-mean-something
-    Elementary uncertainty propagation: doubt-travels
+    Absolute and relative uncertainty: how-large-is-one-millimetre
+    Significant figures and rounding: digits-that-mean-something
+    Elementary uncertainty propagation: doubt-in-a-calculation
 authors:
     - rajesh
 tags:
@@ -21,8 +24,6 @@ tags:
     - significant figures
 created: 2026-12-29
 state: draft
-form: quantity
-figure: uncertainty
 sources:
     - id: vim-measurement
       by: Joint Committee for Guides in Metrology
@@ -36,174 +37,198 @@ leftOpen: Not chosen. A later note on statistics or on quantum measurement could
 notes:
     - The wrong ideas this note works on are that an error is a mistake, that careful measuring gives one exact answer, and that more digits mean more truth.
     - Relative uncertainties are added, which gives the most that two of them can do together. The note says that independent ones are usually combined in a gentler way, without giving the rule.
-    - The forty times are made up by the page and the note says so.
+    - The six times are made up, and so are the forty in the figure. The note says so for both. The six have a mean of 1.24 s and a standard deviation of 0.055 s, which the note rounds to 0.05 s without naming it.
     - Nobody has checked the physics yet. The sources were read by an agent, so a person should open them.
 ---
 
-<Step view="time" mark="question">
+<Label is="question" />
 
-How long does the ball take to roll from the first post to the second?
+<Aside drawing="six-times">The six readings. We made them up, but any stopwatch gives you a set like it.</Aside>
 
-Press once to let it go. Press again as it passes the first post, and again as it passes the second.
+A ball rolls along a track past two posts, and you time it with a stopwatch. You do it six times. The ball is let go in the same way each time, and you take the same care each time:
 
-<Control name="tap" />
+$$
+1.17,\ \ 1.31,\ \ 1.22,\ \ 1.28,\ \ 1.19,\ \ 1.27\ \unit{s}
+$$
 
-<Say name="times" />
+Six careful measurements gave six answers. Which one is right?
 
-Do it three times or more. The ball does exactly the same thing every time, and you were careful every time.
-
-**So why did you get different answers? And which one is right?**
-
-</Step>
-
-<Step view="clock" mark="try">
+<Label is="try" />
 
 ## Would a better clock help?
 
-Read the same times from a coarser clock.
+Suppose the stopwatch had shown whole seconds only. Before you read on, think what the six readings would have been.
 
-<Control name="clock" />
+<Drawing name="three-clocks">The same six times on three clocks. Each block shows all the times that the clock would give the same reading.</Drawing>
 
-<Say name="read" />
+All six would have read 1 s. It looks like perfect agreement, and it is only a blunt clock. The smallest step that an instrument can show is its **resolution**, and differences smaller than that are invisible.
 
-With the clock that shows only whole seconds, your times probably all read the same. It looks like a perfect measurement. But nothing got better. The clock is simply too blunt to show that they differ.
+A finer clock helps until you begin to see your own thumb. After that it shows the thumb in more detail, and says nothing new about the ball. So when repeated readings agree exactly, be a little suspicious.
 
-The smallest step an instrument can show is its **resolution**. Finer is better, up to a point. Once the clock shows hundredths, you see your own thumb. A clock with millionths would show your thumb in greater detail, and tell you no more about the ball.
-
-So when repeated readings agree exactly, be a little suspicious. It may only mean that your instrument can't see the difference.
-
-</Step>
-
-<Step view="spread" mark="happens">
+<Label is="idea" />
 
 ## Two ways to be wrong
 
-Now forty people time the same ball.
+<Aside kind="concept" name="Error">The gap between a reading and the true value. It isn't a mistake that somebody made.</Aside>
+
+Your thumb is sometimes early and sometimes late, with no pattern. That is **random error**. The early readings and the late ones partly undo each other, so the mean of many readings is better than a single one. Here the mean is $\qty{1.24}{s}$.
+
+There is another kind. You may see the ball coming and press on time at the first post, but always wait a moment at the second. Then every reading is too long by about the same amount. That is **systematic error**. It survives in the mean, even of a million readings.
+
+In the figure forty people time one ball. The true time is hidden, as it always is in a real experiment. Make everyone agree, and decide whether they are right before you show it.
+
+<Figure name="uncertainty" view="spread">
 
 <Control name="shake" />
 
-They differ because no thumb is perfect. Sometimes early, sometimes late, with no pattern. That is **random error**. It has a friendly side: the early ones and the late ones undo each other, so the mean of many readings is better than any single one.
-
 <Control name="late" />
-
-This is another kind. Suppose everyone waits to *see* the ball at the second post before they press, but guesses ahead at the first. Then every time is shifted the same way, towards too long. That is **systematic error**. Take the mean of a million readings and it is still there.
 
 <Control name="truth" />
 
 <Say name="off" />
 
-There is a word for each. Readings that agree with each other are **precise**. Readings that agree with the truth are **accurate** <Cite source="vim-measurement" />.
+</Figure>
 
-<Task name="fooled">
+<Label is="means" />
 
-Make forty people agree almost perfectly on a time that is wrong. Then hide the true time and look again.
+## Precise is not the same as accurate
 
-</Task>
+Readings that agree with each other are **precise**. A result that is close to the true value is **accurate** <Cite source="vim-measurement" />. The dots can show you the first. They can never show you the second.
 
-That last picture is the one to remember. With the truth hidden, nothing in the dots warns you. You see precision by repeating a measurement. To find a systematic error you have to measure in a *different way*.
+This is why repeating a measurement isn't enough. Repeating reveals random error. To find a systematic one you have to measure in a different way, with another clock, another person or another method, and see whether the answer moves.
 
-</Step>
+<Label is="idea" />
 
-<Step view="size" mark="try">
+## How large is one millimetre?
 
-## Is one millimetre a lot?
+<Aside drawing="one-millimetre">A grain of rice and a pencil, not to the same scale. The red part is the uncertainty.</Aside>
 
-"Error" here doesn't mean that somebody blundered. It is the gap between what you measured and the true value. You can shrink it, but you can never be sure that it's zero. The honest thing is to say how big it might be. We write
-
-$$
-\ell=\live{whole}\,\mathrm{cm}\pm0.1\,\mathrm{cm}
-$$
-
-and call the second number the **uncertainty**. It means: the true value is probably somewhere in this range.
-
-Your ruler is good to a millimetre. Is that good? Change what you measure.
-
-<Control name="long" />
-
-The millimetre stays a millimetre. That is the **absolute uncertainty**. But as a share of the whole, it is <Value name="share" />. That is the **relative uncertainty**, and it is the one that tells you how good the measurement is:
+We can't know the error, because we don't know the true value. We can say how large it may well be. That is the **uncertainty**, and it is written after the value:
 
 $$
-\text{relative uncertainty}=\frac{\text{uncertainty}}{\text{value}}
+t\pm\Delta t=\qty{1.24}{s}\pm\qty{0.05}{s}
 $$
 
-A millimetre is hopeless for a grain of rice and superb for a football pitch.
+Here $\Delta$ means "the uncertainty of", and not "the change in" as it did for a displacement.
 
-</Step>
+This says that the true time probably lies between $\qty{1.19}{s}$ and $\qty{1.29}{s}$. We chose $\qty{0.05}{s}$ because a typical reading lies about that far from the mean. That is cautious, since the mean of six readings can be trusted more than one of them. And it covers only the random error.
 
-<Step view="digits" mark="maths">
+Whether an uncertainty is large depends on what it belongs to. A millimetre is a sixth of a grain of rice and less than a hundredth of a pencil. The millimetre itself is the **absolute uncertainty**. Its share of the value is the **relative uncertainty**:
 
-## Which digits mean something?
-
-You take the mean of your times and the calculator says 1.2437 s. Four decimals look impressive. Do you believe them?
-
-That depends on how unsure you are, and the spread of your times gives you a fair idea. Try a few values.
-
-<Control name="doubt" />
-
-The faded digits are smaller than your own doubt. They came from the calculator, not from the ball. So leave them out:
+<Key role="definition" says="The relative uncertainty is the uncertainty over the value, so it has no unit.">
 
 $$
-t=\live{rounded}
+\frac{\Delta t}{t}=\frac{\qty{0.05}{s}}{\qty{1.24}{s}}=0.04
 $$
 
-The digits you keep are the **significant figures**. The rule is short. Round the uncertainty to one digit, or two if it starts with a 1. Then round the value so that it stops at the same place.
+</Key>
 
-It works the other way too. If someone tells you a length is 2.50 m, that zero is a promise. It says they know it to about a centimetre. "2.5 m" promises less.
+For our ball it is 4%.
 
-</Step>
+<Label is="maths" />
 
-<Step view="combine" mark="maths">
+## Digits that mean something
 
-## Doubt travels
+A calculator divides 1.50 by 1.24 and shows 1.2096774. It would show as many digits for a careless measurement as for a good one. Most of them came from the calculator, and none of those tell us about the ball.
 
-The posts are 1.50 m apart, and the ball takes 1.24 s. So its speed is
+The digits that carry information are the **significant figures**. A simple way to keep only those:
+
+1. Round the uncertainty to one digit, or to two if the first is a 1.
+2. Round the value so that it stops at the same place.
+
+So $\num{1.2437}\pm\num{0.0482}$ becomes $\num{1.24}\pm\num{0.05}$. The last digit you keep is the first one that you doubt.
+
+A zero at the end can be such a digit. A length given as $\qty{2.50}{m}$ claims to be known to about a centimetre. $\qty{2.5}{m}$ claims less.
+
+<Label is="maths" />
+
+## Doubt in a calculation
+
+The posts are $d=\qty{1.50}{m}\pm\qty{0.03}{m}$ apart, and the ball took $t=\qty{1.24}{s}\pm\qty{0.05}{s}$. Its speed is $v=d/t=\qty{1.21}{m/s}$. How far can we trust that?
+
+<Drawing name="speed-box">The measurement lies somewhere in the blue box. A line from zero to a point in it has the speed as its slope.</Drawing>
+
+### 1. Find the worst case
+
+The speed comes out largest when the distance is as long and the time as short as we allow. That is the top left corner of the box:
 
 $$
-v=\frac{d}{t}=\frac{1.50\,\mathrm{m}}{1.24\,\mathrm{s}}=1.21\,\mathrm{m/s}
+v+\Delta v=\frac{d+\Delta d}{t-\Delta t}
 $$
 
-But you're unsure of the distance, and of the time. How unsure should you be of the speed?
+### 2. Bring out the relative uncertainties
 
-<Control name="far" />
-<Control name="slow" />
-
-The true point is somewhere in the box. The speed is the steepness of the line from zero to that point. It is greatest at the top left corner, where the distance is long and the time is short, and least at the opposite one. That gives a speed <Value name="range" />.
-
-You don't need to draw a box each time. For small uncertainties there is a shortcut: when you multiply or divide, **the relative uncertainties add**.
+We want to see how much this differs from $v=d/t$, so we take $d$ and $t$ outside:
 
 $$
-\frac{\Delta v}{v}=\frac{\Delta d}{d}+\frac{\Delta t}{t}
+v+\Delta v=\frac{d}{t}\cdot\frac{1+\Delta d/d}{1-\Delta t/t}
 $$
 
-Here that is
+### 3. Use that they are small
+
+For a small number $b$, dividing by $1-b$ is almost the same as multiplying by $1+b$, because $(1-b)(1+b)=1-b^2$ and $b^2$ is tiny. With $b=0.04$ it is 0.0016. So
 
 $$
-\live{dshare}\,\%+\live{tshare}\,\%=\live{vshare}\,\%
+\begin{align*}
+v+\Delta v&\approx v\left(1+\frac{\Delta d}{d}\right)\left(1+\frac{\Delta t}{t}\right)\\
+&\approx v\left(1+\frac{\Delta d}{d}+\frac{\Delta t}{t}\right) && \text{small times small is tiny}
+\end{align*}
 $$
 
-So the speed is <Value name="speed" />. When you add or subtract quantities instead, the absolute uncertainties add.
+### 4. Compare the two sides
 
-Look for the larger of the two percentages. That is where your next hour of work should go. If it is much larger, improving the other one hardly helps.
+Take $v$ away on both sides, and divide by it:
 
-This is the cautious answer, where both errors push the same way. Often one will partly undo the other, and there are gentler rules for that.
+<Key role="approximation" says="Good while both uncertainties are small. It gives the worst case.">
 
-</Step>
+$$
+\frac{\Delta v}{v}\approx\frac{\Delta d}{d}+\frac{\Delta t}{t}
+$$
 
-<Step view="spread" mark="check">
+</Key>
 
-## What did they find?
+When we divide, the relative uncertainties add. The same holds when we multiply. When we add or subtract two quantities, the absolute uncertainties add.
 
-<Check
-  question="Ten people measure a table with the same tape. All ten get 1.532 m. What do you know now?"
-  options={["The table is 1.532 m long", "They are precise, and might still be wrong", "The measurement has no uncertainty"]}
-  right="2"
-  why={["You know that they agree. If the tape was made 1% too short, all ten would agree on the same wrong length.", "They shared the tape, so they share whatever is wrong with it. Try another tape, made by somebody else.", "It has at least the resolution of the tape. Everyone reading the same mark means that the differences are smaller than the tape can show."]}
-/>
+For the ball, 2% and 4% make 6%, and 6% of $\qty{1.21}{m/s}$ is $\qty{0.07}{m/s}$:
 
-</Step>
+$$
+v=\qty{1.21}{m/s}\pm\qty{0.07}{m/s}
+$$
+
+<Label is="means" />
+
+## Where to put the next hour
+
+The rule does more than give an error bar. It shows which measurement to improve. Here the time contributes 4% and the distance only 2%. A perfect tape measure would still leave us with 4%. A longer track would do more, because the same thumb would then be a smaller share of a longer time.
+
+<Label is="limit" />
+
+## The worst case is rare
+
+We assumed that the distance is wrong in one direction and the time in the other, both by the full amount. If the two have nothing to do with each other, that is unlikely. Often one partly undoes the other. The usual rule for independent errors allows for this and gives a somewhat smaller answer. Ours is the cautious one.
+
+And no rule of this kind sees a systematic error that you don't know about.
+
+<Label is="check" />
+
+## Ten people and one table
+
+Ten people measure a table with the same tape, and all of them read $\qty{1.532}{m}$. What do you know now?
+
+<Answer>
+
+You know that they are precise, to about the resolution of the tape. If the tape was made 1% too short, all ten are wrong by the same amount, and nothing in their readings can tell you. Try another tape, from another maker.
+
+</Answer>
 
 <LeftOpen>
 
-This page knows the true time, because the page rolled the ball. In nature nobody can turn that switch. If you never get to see the true value, how do you know there is one?
+Nobody ever gets to see the true value. How do we know that there is one?
 
 </LeftOpen>
+
+<Next>
+
+Sometimes we need no careful measurement at all, because the right number of zeros is enough. How far can you get with that? [Physical scales and estimates](/notes/physical-scales-and-estimates) finds out.
+
+</Next>

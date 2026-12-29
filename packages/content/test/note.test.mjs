@@ -23,7 +23,8 @@ const data = {
   notes: ["Private to authors"],
   leftOpen: "Also private",
 }
-const text = (body) => noteText(data, body, figures)
+const drawings = { ledge: "A stone on a ledge." }
+const text = (body) => noteText(data, body, figures, drawings)
 const step = (body) => `<Step view="drop">\n\n${body}\n\n</Step>`
 
 test("a note reads as plain Markdown, with figures described and LaTeX kept", () => {
@@ -52,6 +53,11 @@ test.each([
   [step('<Cite source="film" />'), /no source "film"/],
   [step('<Guess question="Why?" options={["one"]}>x</Guess>'), /Write the answers/],
   [step("{1 + 1}"), /code in braces/],
+  ['<Label is="story" />', /Unknown mark "story"/],
+  ['<Key role="formula">x</Key>', /Unknown role "formula"/],
+  ['<Aside kind="law">x</Aside>', /needs both/],
+  ['<Aside kind="fact" name="Falling">x</Aside>', /Unknown kind "fact"/],
+  ['<Drawing name="cliff">x</Drawing>', /no drawing "cliff"\. There are: ledge/],
   ['import x from "y"', /can't import/],
 ])("%s is refused with a reason", (body, reason) => {
   assert.throws(() => text(body), reason)
@@ -65,4 +71,24 @@ test("plain text keeps the LaTeX of references, answers and titles", () => {
   assert.ok(result.includes("h = 5t^2 \\label{fall}"), result)
   assert.ok(result.includes("**When $v \\ll c$.**"), result)
   assert.ok(result.includes("- $\\frac12$\n- $x_1$"), result)
+})
+
+test("labels, the margin, drawings and key equations keep their meaning as text", () => {
+  const result = text(
+    `<Label is="maths" />\n\n<Aside kind="phenomenon" name="Falling" drawing="ledge">It speeds up.</Aside>\n\nIt drops.\n\n<Key role="law" says="Without air.">\n\n$$\nh = 5t^2\n$$\n\n</Key>\n\n<Drawing name="ledge">A caption.</Drawing>`,
+  )
+  for (const part of [
+    "The mathematics",
+    "Falling",
+    "phenomenon",
+    "A stone on a ledge.",
+    "It speeds up.",
+    "Law",
+    "Without air.",
+    "h = 5t^2",
+    "A caption.",
+  ]) {
+    assert.ok(result.includes(part), `${part} is missing from:\n${result}`)
+  }
+  assert.doesNotMatch(result, /<[A-Z]/)
 })

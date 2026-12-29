@@ -4,6 +4,7 @@ import { unified } from "@astrojs/markdown-remark"
 import mdx from "@astrojs/mdx"
 import { rehypePlugins, remarkNote, remarkPlugins } from "@physica/content/markdown"
 import { about } from "@physica/figures/about"
+import { described } from "@physica/figures/drawings"
 import { defineConfig } from "astro/config"
 import AutoImport from "astro-auto-import"
 import studio from "./src/integrations/studio.ts"
@@ -30,7 +31,10 @@ export default defineConfig({
   },
 
   markdown: {
-    processor: unified({ remarkPlugins: [...remarkPlugins, [remarkNote, { figures: about }]], rehypePlugins }),
+    processor: unified({
+      remarkPlugins: [...remarkPlugins, [remarkNote, { figures: about, drawings: described }]],
+      rehypePlugins,
+    }),
     syntaxHighlight: false,
   },
 

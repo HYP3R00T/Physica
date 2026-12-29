@@ -1,54 +1,24 @@
 ---
-// What stands beside a long read: the pages it belongs to, and the sections of this one, marked as the reader moves.
+// A thread down the side of a note whose figure stays on screen, with a knot for each of its parts.
 import { wordsToHtml } from "@physica/content/words"
 
-interface Heading {
-  depth: number
-  slug: string
-  /** Words, with $…$ for an equation. */
-  text: string
-}
-
 interface Props {
-  headings: Heading[]
   title: string
-  /** The other pages it belongs with. Leave them out for a page that stands alone. */
-  pages?: { title: string; href: string; current: boolean }[]
-  /** Beside the text on a wide screen, folded away above it on a narrow one, or a thread down the side of a lesson. */
-  form: "side" | "fold" | "thread"
+  /** Words, with $…$ for an equation. */
+  headings: { depth: number; slug: string; text: string }[]
 }
 
-const { title, pages, form } = Astro.props
-const sections = Astro.props.headings.filter(({ depth }) => depth === 2 || (depth === 3 && form !== "thread"))
-const Frame = form === "side" ? "aside" : "details"
-const Title = form === "side" ? "h2" : "summary"
+const { title } = Astro.props
+const sections = Astro.props.headings.filter(({ depth }) => depth === 2)
 ---
 
-{form === "thread" && sections.length > 0 && (
+{sections.length > 0 && (
   <nav class="thread" data-contents aria-label={title}>
     <ol class="parts">{sections.map(({ slug, text }) => <li><a href={`#${slug}`}><span set:html={wordsToHtml(text)} /></a></li>)}</ol>
   </nav>
 )}
-{form !== "thread" && (pages || sections.length > 0) && (
-  <Frame class="contents" data-contents aria-label={title}>
-    <Title>{title}</Title>
-    <ol class="pages">
-      {(pages ?? [{ title: "", href: "", current: true }]).map((page) => (
-        <li>
-          {page.title && <a href={page.href} aria-current={page.current ? "page" : undefined}>{page.title}</a>}
-          {page.current && sections.length > 0 && (
-            <ol class="parts">
-              {sections.map(({ depth, slug, text }) => <li><a class:list={[{ deeper: depth === 3 }]} href={`#${slug}`} set:html={wordsToHtml(text)} /></li>)}
-            </ol>
-          )}
-        </li>
-      ))}
-    </ol>
-  </Frame>
-)}
 
 <script>
-  const lists = document.querySelectorAll("[data-contents]")
   const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-contents] .parts a")]
   const targets = new Map(links.map((link) => [link.hash, document.getElementById(decodeURIComponent(link.hash.slice(1)))]))
   let frame = 0
@@ -61,8 +31,6 @@ const Title = form === "side" ? "h2" : "summary"
       if (link.hash === current) {
         if (link.hasAttribute("aria-current")) continue
         link.setAttribute("aria-current", "location")
-        const list = link.closest("aside")
-        if (list) list.scrollTop = link.offsetTop - list.clientHeight / 2
       } else link.removeAttribute("aria-current")
     }
   }
@@ -74,12 +42,5 @@ const Title = form === "side" ? "h2" : "summary"
     addEventListener("scroll", soon, { passive: true })
     addEventListener("resize", soon)
     mark()
-  }
-  // On a phone the list opens above the text, so it folds away once the reader has chosen.
-  for (const list of lists) {
-    if (list instanceof HTMLDetailsElement)
-      list.addEventListener("click", (event) => {
-        if ((event.target as Element).closest("a")) list.open = false
-      })
   }
 </script>

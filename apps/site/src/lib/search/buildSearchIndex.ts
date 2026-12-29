@@ -2,6 +2,7 @@ import { getCollection } from "astro:content"
 import { noteText } from "@physica/content/note-text"
 import { readTopics, unitAddress } from "@physica/content/roadmap"
 import { about } from "@physica/figures/about"
+import { described } from "@physica/figures/drawings"
 import { getNotes, noteAddress } from "@/lib/notes"
 import { getRoadmap } from "@/lib/roadmap"
 import type { SearchIndex, SearchItem } from "@/lib/search/types"
@@ -19,7 +20,7 @@ export async function buildSearchIndex(): Promise<SearchIndex> {
       place: unit.title,
       description: data.description,
       tags: data.tags,
-      body: noteText(data, body ?? "", about).replace(/\s+/g, " "),
+      body: noteText(data, body ?? "", about, described).replace(/\s+/g, " "),
     })
   }
 

@@ -3,7 +3,7 @@
 // fetched when they come near it.
 import { about } from "@physica/figures/about"
 import { scenes } from "@physica/figures/scenes"
-import { still } from "@physica/figures/still"
+import { ROOM, still, WIDE } from "@physica/figures/still"
 import { wordsFor } from "@/lib/figures"
 
 interface Props {
@@ -19,9 +19,9 @@ const scene = scenes[name]
 const flat = "flat" in scene
 ---
 
-<figure class:list={["figure", { flat, "by-hand": flat && scene.hand }]} data-figure={name} data-view={view} data-words={wordsFor(name, view)} data-stage={stage || undefined}>
+<figure class:list={["figure", { flat, "by-hand": flat && scene.hand, wide: !stage }]} data-figure={name} data-view={view} data-words={wordsFor(name, view)} data-stage={stage || undefined}>
   <div class="picture">
-    <Fragment set:html={still(scene, view, `${name}-${view}`)} />
+    <Fragment set:html={still(scene, view, `${name}-${view}`, stage ? ROOM : WIDE)} />
     <canvas role="img" tabindex={flat ? undefined : 0} aria-label={description} aria-describedby={flat ? undefined : "figure-help"}></canvas>
   </div>
   {!flat && <figcaption>
@@ -39,3 +39,10 @@ const flat = "flat" in scene
   </figcaption>}
   <slot />
 </figure>
+
+<script>
+  import { startLesson } from "@physica/figures/lesson"
+
+  const note = document.querySelector<HTMLElement>("#main")
+  if (note) startLesson(note)
+</script>

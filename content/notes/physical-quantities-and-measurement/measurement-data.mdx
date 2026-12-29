@@ -1,13 +1,16 @@
 ---
 title: Measurement data
-description: How a handful of readings turns into a rule, and how to tell when the rule is wrong.
+description: Six readings of a spring become one line, and the line answers questions that nobody has measured. This note is about finding such a line, and about catching a wrong one.
+needs:
+    - measurement-uncertainty
+buildsOn: There we learned how far to trust one measured value. Here we put several together and look for a rule.
 topics:
     - measurement-data
 parts:
     Repeated measurements and spread: once-is-not-enough
-    "Tables, graphs and units on axes": let-the-readings-speak
-    "Straight-line fits, slopes and intercepts": which-line-is-the-best-one
-    Residuals and comparison with a model: what-the-line-leaves-behind
+    "Tables, graphs and units on axes": from-a-table-to-a-graph
+    "Straight-line fits, slopes and intercepts": the-line-that-fits-best
+    Residuals and comparison with a model: what-the-line-leaves-over
 authors:
     - rajesh
 tags:
@@ -19,8 +22,6 @@ tags:
     - residuals
 created: 2026-12-29
 state: draft
-form: law
-figure: data
 sources:
     - id: vim-measurement
       by: Joint Committee for Guides in Metrology
@@ -33,55 +34,36 @@ check:
 leftOpen: Not chosen. A later note on statistics could take up how to choose between models.
 notes:
     - The wrong ideas this note works on are that a graph is a picture of a table, that the best line must go through the most points, and that a line that looks good is right.
-    - All readings are made up by the page, and the note says so under the figure.
+    - All readings are made up, and the note says so where the first ones appear and under the figure.
     - The best line is the one with the smallest sum of squares. The note gives a reason for squares, but it doesn't prove that they are the right choice.
     - Nobody has checked the physics yet. The sources were read by an agent, so a person should open them.
 ---
 
-<Step view="spring" mark="question">
+<Label is="question" />
 
-Here is a spring and a box of weights: 50 g, 100 g and so on up to 300 g.
+<Aside drawing="loaded-spring" />
 
-Hang them one after another and write down the length each time.
+You have a spring and a box of weights: 50 g, 100 g and so on, up to 300 g. You hang them on the spring one at a time and write down its length for each.
 
-<Control name="mass" />
-<Control name="write" />
+There is no 175 g weight in the box. Can you still say how long the spring would be with 175 g on it?
 
-<Say name="note" />
+If you can, you know the result of an experiment that nobody has done.
 
-There is no 175 g weight in the box. **Can you say how long the spring would be with 175 g on it, without ever hanging it there?**
-
-If you can, that's a strange thing. You'd know the result of an experiment that nobody has done.
-
-</Step>
-
-<Step view="repeat" mark="try">
+<Label is="happens" />
 
 ## Once is not enough
 
-Before we trust a reading, take it again. Same spring, same 150 g.
+<Aside drawing="eight-readings">Eight readings with the same weight. All readings in this note are made up.</Aside>
 
-<Control name="again" />
+Before we trust a reading, we repeat it. Eight readings of the spring with 150 g on it don't quite agree. Their **mean** is $\qty{17.9}{cm}$, and they reach about $\qty{0.2}{cm}$ to either side. This is their **spread**. It shows how far a single reading can be trusted.
 
-The last reading was <Value name="last" />. You now have <Value name="count" />, and their **mean** is
+Suppose you go on and take eighty. The mean settles down, because high and low readings balance better and better. The spread stays about as it was. More readings don't make your eye any sharper. They tell you more surely where the middle is.
 
-$$
-\bar{L}=\live{mean}\,\mathrm{cm}
-$$
+<Label is="happens" />
 
-They reach about <Value name="spread" /> cm to either side. This is the **spread**, and it's worth as much as the mean. It tells you how far to trust any *single* reading <Cite source="vim-measurement" />.
+## From a table to a graph
 
-Watch what each does as you go on. The mean jumps about at first and then calms down. The spread doesn't shrink. It even grows a little when a rarer reading turns up. More readings don't make your eye any sharper. They only tell you more surely where the middle is.
-
-One reading alone has no spread that you can see. That's not because it is exact. It's because you haven't asked.
-
-</Step>
-
-<Step view="graph" mark="happens">
-
-## Let the readings speak
-
-Here are all six lengths:
+Here are the lengths for all six weights:
 
 | Mass, g | Length, cm |
 | --- | --- |
@@ -92,108 +74,106 @@ Here are all six lengths:
 | 250 | 22.0 |
 | 300 | 24.0 |
 
-A table keeps readings safe, but it doesn't say much. Put each pair in a graph as one dot, and you see at once what the table was hiding: they lie along a line.
+A table keeps readings safe, but a pattern is hard to see in it. In a graph each pair becomes one dot.
 
-What you *chose* goes along the bottom. What you *found* goes up the side. Each axis says what it shows **and in which unit**, because a bare "20" on an axis means as little as it does anywhere else.
+<Drawing name="six-lengths">What we chose goes along the bottom, and what we found goes up the side. Each axis names its quantity and its unit.</Drawing>
 
-<Control name="axes" />
+The dots lie along a straight line. And the line isn't aimed at zero, which we can see because both axes start there. With no weight at all the spring would still have a length.
 
-Try both. Fitted closely, the dots fill the space and you can see small differences. Started at zero, the graph shows something new. Follow the dots down to the left. They don't aim at zero. With no weight at all, the spring still has a length.
+Look at the numbers on the axes before you believe a graph. Had the side started at 14 cm, the same dots would fill the page and the line would seem to start from nothing.
 
-Neither choice is wrong. But look at the numbers on the axes before you believe a graph. The same readings can look steep or gentle.
+<Label is="try" />
 
-</Step>
+## The line that fits best
 
-<Step view="fit" mark="try">
+No straight line goes through all six dots. We shouldn't expect one to, since every reading is a little off. We want the line that comes closest to all of them together.
 
-## Which line is the best one?
+Each blue stick shows how far a dot lies from the line. Move the line and make the sum of their squares as small as you can.
 
-The dots aren't exactly on a line. We shouldn't expect them to be, because every reading is a little off. So we look for the line that comes as close as possible to all of them together.
+<Figure name="data" view="fit">
 
 <Control name="slope" />
+
 <Control name="lift" />
-
-<Say name="squares" />
-
-<Task name="close">
-
-Bring the sum of the squares below 0.5 cm².
-
-</Task>
-
-<Part name="sticks">The sticks</Part> are how far each reading lies from <Part name="line">your line</Part>. Each length is multiplied by itself, and then they are added. Squaring does two useful things. A stick below the line counts just as much as one above it, so they can't cancel. And one long stick costs more than several short ones that add up to the same length, so the line can't ignore a dot.
-
-The line with the smallest sum is the **best fit**. A computer finds it in no time.
 
 <Control name="best" />
 
-Notice that it misses most of the dots. That's fine. It isn't trying to hit any of them. It's trying to say what they have in common.
+<Say name="squares" />
 
-</Step>
+</Figure>
 
-<Step view="read" mark="maths">
+<Label is="idea" />
+
+Why squares? If we simply added the distances, those above the line and those below would cancel, and a bad line could score zero. A square is never negative. It also makes one long stick cost more than several short ones, so the line can't ignore a dot.
+
+The line with the smallest sum is the **best fit**. It misses most of the dots. That is no failure, because it is after what they have in common.
+
+<Label is="maths" />
 
 ## What the line knows
 
-A straight line needs only two numbers, and here both of them mean something:
+A straight line needs two numbers, and here both of them mean something.
+
+<Key role="law" says="It states what this spring does. It doesn't say why.">
 
 $$
 L=L_0+s\,m
 $$
 
+</Key>
+
+- The **intercept** $L_0=\qty{12.0}{cm}$ is where the line meets the side, at no mass. If the line holds all the way down, it is the length of the bare spring. We never measured that.
+- The **slope** $s=\qty{0.040}{cm/g}$ is how much longer the spring gets for each gram. Its unit comes from the axes: centimetres up, divided by grams across.
+
+Now we can answer the question we began with:
+
 $$
-L_0=12.0\,\mathrm{cm},\qquad s=0.040\,\mathrm{cm/g}
+\begin{align*}
+L&=\qty{12.0}{cm}+\qty{0.040}{cm/g}\times\qty{175}{g}\\
+&=\qty{19.0}{cm}
+\end{align*}
 $$
 
-The **intercept** $L_0$ is where the line meets the side, at zero mass. If the line holds all the way down, that is the length of the spring with nothing on it. You never measured it.
+<Label is="means" />
 
-The **slope** $s$ is how much the length grows for each gram. Its unit comes from the axes: centimetres up, divided by grams across. The larger it is, the softer the spring.
+<Aside kind="law" name="Length and load">A law is a pattern in nature, stated so exactly that it can be checked and used.</Aside>
 
-Six readings became two numbers, and the two numbers can answer questions that the six could not. Ask one:
+Six readings have become two numbers, and the two can say what the six could not. That is what makes a law useful. It says what you *would* find.
 
-<Control name="ask" />
+<Label is="limit" />
 
-The line says <Value name="asked" />.
+## What the line leaves over
 
-<Say name="inside" />
+A computer will put a best line through any dots, even if they don't belong on a line. To catch that, look at what the line has missed. The distance of a dot from the line, up or down, is called its **residual**.
 
-So with 175 g the spring should be 19.0 cm long. That is what a law is for. It tells you what you *would* find.
+<Drawing name="what-is-left">Above, the spring and a rubber band, each with its best line. Below, the residuals in centimetres, drawn much larger.</Drawing>
 
-</Step>
+From a distance both lines look good. Below, they don't look alike at all. The spring's residuals are small and show no pattern, so these readings give us no reason to look for a better rule. The rubber band's form an arch. It gets stiffer as it stretches, and a straight line can't say that.
 
-<Step view="left" mark="limit">
+So the size of the residuals isn't everything. A pattern in them is something that the rule has missed.
 
-## What the line leaves behind
+A line can also be right and be used in the wrong place. Between 50 g and 300 g we have readings on both sides. At $\qty{5}{kg}$ our law gives $\qty{212}{cm}$, but the spring would long since have been pulled out of shape.
 
-A computer will put a best line through anything, even through dots that have no business with a line. How do you catch it?
+<Label is="check" />
 
-Take the line away and look at what is left. The distance of each dot from the line is called a **residual**. Drawn on their own, much larger, they tell you what the line has missed.
+## Two lines
 
-<Control name="thing" />
+One line leaves residuals of about 2 mm that jump up and down at random. Another leaves only 1 mm, but its residuals form a smooth arch. Which straight line would you trust as a rule?
 
-<Say name="pattern" />
+<Answer>
 
-From far away, both graphs look like decent lines. Below, there is no mistaking them.
+The first. Its readings are rougher, but what is left over shows no pattern, so they give us no reason to look for a better rule. A small bend could still be hidden in the scatter. The arch says that the truth is curved. A little beyond the readings, the second line will be further and further off.
 
-So don't ask only whether the residuals are small. Ask whether they have a **pattern**. Scatter without a pattern means that these readings give you no reason to want a better rule. A pattern means that nature is telling you something, and your line isn't listening.
-
-</Step>
-
-<Step view="left" mark="check">
-
-## Two people, two graphs
-
-<Check
-  question="One line leaves residuals of about 2 mm, jumping up and down at random. Another leaves only 1 mm, but they form a smooth arch. Which straight line would you trust as a rule?"
-  options={["The second, because its residuals are smaller", "The first, because its residuals have no pattern", "Neither, because no dot is exactly on the line"]}
-  right="2"
-  why={["Small is good, but an arch says that the truth is curved. Go a little beyond the readings and this line will be further and further off.", "Its readings are rougher, but nothing is left over that a better rule could explain. Better instruments would help. A different rule wouldn't.", "Readings always scatter a little. A dot off the line isn't a failure of the line."]}
-/>
-
-</Step>
+</Answer>
 
 <LeftOpen>
 
-With enough bends, a curve can go exactly through every dot and leave nothing behind at all. So why isn't that the best rule?
+With enough bends, a curve can go exactly through every dot and leave nothing over. Why isn't that the best rule?
 
 </LeftOpen>
+
+<Next>
+
+You can now measure, choose units, doubt and find a rule. The next question is what to use them on, and the oldest one in physics is how things move. That is where the next unit, [Kinematics](/roadmap/classical-mechanics/kinematics), begins.
+
+</Next>

@@ -1,14 +1,17 @@
 ---
 title: Dimensions
-description: How to catch a wrong formula, and guess a right one, before you calculate anything.
+description: Two wrong formulas can be thrown out without a book, an experiment or any knowledge of the subject. A right one can sometimes be found the same way.
+needs:
+    - units-of-measurement
+buildsOn: There we chose a unit, and the number changed with the choice. Here we ask what the choice can’t change.
 topics:
     - dimensions
 parts:
-    "Quantities, dimensions and units": what-stays-when-the-unit-changes
-    Base dimensions: what-stays-when-the-unit-changes
-    Derived dimensions in mechanics: what-is-a-force-made-of
+    "Quantities, dimensions and units": what-a-dimension-is
+    Base dimensions: what-a-dimension-is
+    Derived dimensions in mechanics: what-a-dimension-is
     Dimensional consistency of equations: both-sides-must-match
-    Dimensional analysis and its limitations: build-the-rule-yourself
+    Dimensional analysis and its limitations: finding-a-rule-you-never-learned
 authors:
     - rajesh
 tags:
@@ -18,8 +21,6 @@ tags:
     - checking equations
 created: 2026-12-29
 state: draft
-form: method
-figure: dimensions
 sources:
     - id: vim-dimension
       by: Joint Committee for Guides in Metrology
@@ -41,159 +42,147 @@ notes:
     - Nobody has checked the physics yet. The sources were read by an agent, so a person should open them.
 ---
 
-<Step view="fall" mark="question">
+<Label is="question" />
 
-A stone falls from a height $h$. You're in an exam and you need the time it takes. You learned the rule once. Now three of them come to mind, and they all look right:
+<Aside kind="phenomenon" name="Falling" drawing="ledge">How long does the stone take to reach the ground?</Aside>
 
-$$
-t=\sqrt{2h/g}\qquad t=\sqrt{2g/h}\qquad t=2h/g
-$$
-
-Here $g$ is how fast a falling thing gains speed, about $9.8\,\mathrm{m/s^2}$.
-
-<Control name="drop" />
-
-No book, no internet. **Can you find out which ones are wrong?**
-
-You can, and you don't need to know anything about falling. You only need to ask what each side is made of.
-
-</Step>
-
-<Step view="grow" mark="try">
-
-## What stays when the unit changes
-
-Measure a line, a square and a cube. Then swap your unit for a smaller one and measure again.
-
-<Control name="finer" />
-
-With this unit the line holds <Value name="line" />, the square <Value name="square" /> and the cube <Value name="cube" />.
-
-All three numbers change, but each in its own way. Make the unit twice as small and the line's number doubles. The square's grows four times and the cube's eight times. No change of unit will ever make the square behave like the line.
-
-That way of behaving is what we call the **dimension** of a quantity. We write $\mathsf{L}$ for a length, $\mathsf{L}^2$ for an area, $\mathsf{L}^3$ for a volume <Cite source="vim-dimension" />.
-
-So a unit and a dimension are different things. A height can be in metres, feet or thumbs. Its dimension is $\mathsf{L}$ in all of them. You choose the unit. You don't get to choose the dimension.
-
-</Step>
-
-<Step view="bars" mark="maths">
-
-## What is a force made of?
-
-For motion and forces, three letters are enough: $\mathsf{M}$ for mass, $\mathsf{L}$ for length and $\mathsf{T}$ for time. Everything else is built from them. A bar going up means that the letter multiplies. A bar going down means that it divides.
-
-<Control name="what" />
-
-<Say name="made" />
-
-You never have to memorise these. Start from any rule you trust. A force is a mass times an acceleration, so
+A stone falls from a height $h$. You need the time it takes, and three formulas come to mind:
 
 $$
-[F]=\mathsf{M}\times\frac{\mathsf{L}}{\mathsf{T}^2}=\mathsf{M\,L\,T^{-2}}
+t=\sqrt{\frac{2h}{g}},\qquad t=\sqrt{\frac{2g}{h}},\qquad t=\frac{2h}{g}.
+$$
+
+Here $g$ is the rate at which a falling body gains speed, about $\qty{9.8}{m/s^2}$. At most one of the three can be right. To find out which, we don't have to know anything about falling. We only have to look at what each side is made of.
+
+<Label is="happens" />
+
+## How a number answers to a change of unit
+
+Measure a line, a square and a cube. Then measure them again with a unit three times smaller.
+
+<Drawing name="line-square-cube">The same three shapes, measured twice. The unit became three times smaller, and the counts grew by 3, by 3² and by 3³.</Drawing>
+
+All three numbers changed, each in its own way. No choice of unit will ever make the square behave like the line.
+
+<Label is="idea" />
+
+## What a dimension is
+
+<Aside kind="concept" name="Dimension">A height can be given in metres, in feet or in thumbs. Its dimension is $\mathsf{L}$ in all of them. Changing the unit never changes the dimension.</Aside>
+
+The way a number answers to a change of unit is the **dimension** of the quantity. We write $\mathsf{L}$ for a length, $\mathsf{L}^2$ for an area and $\mathsf{L}^3$ for a volume <Cite source="vim-dimension" />.
+
+Motion and forces need only two more letters, $\mathsf{T}$ for time and $\mathsf{M}$ for mass. Everything else follows from relations we already trust:
+
+$$
+\begin{align*}
+[v]&=\mathsf{L\,T^{-1}} && \text{speed, a length over a time}\\
+[a]&=\mathsf{L\,T^{-2}} && \text{acceleration, a speed over a time}\\
+[F]&=\mathsf{M\,L\,T^{-2}} && \text{force, a mass times an acceleration}
+\end{align*}
 $$
 
 The square brackets mean "the dimension of".
 
-</Step>
-
-<Step view="balance" mark="happens">
+<Label is="maths" />
 
 ## Both sides must match
 
-Can 3 metres equal 3 seconds? The question makes no sense. And if somebody insisted that they were equal, they would stop being equal as soon as you measured in feet.
+<Aside kind="principle" name="Equal dimensions">It holds for every true equation in physics, whatever the equation is about.</Aside>
 
-So in every true equation, the two sides are made of the same thing. The same goes for anything you add or subtract. You can add a length to a length. You can't add a length to a time.
+Suppose someone claims that a certain length equals a certain time, 3 metres and 3 seconds. Measure the length in feet and the claim breaks, though nothing in the world has changed. A true equation can't depend on our choice of unit. So its two sides must have the same dimension, and so must any two terms that are added.
 
-Back to the stone. The left side is $t$, a time. On the right there is a height, $\mathsf{L}$, and there is $g$, an acceleration, $\mathsf{L\,T^{-2}}$.
-
-<Control name="rule" />
-
-<Say name="verdict" />
-
-Two of the three are gone, and nobody opened a book.
-
-Look at what you have *not* shown, though. The rule that is left could still be wrong. A match doesn't prove a rule. A mismatch kills it.
-
-</Step>
-
-<Step view="build" mark="move">
-
-## Build the rule yourself
-
-Now go further. Suppose that you never learned the rule at all. What could the time of a fall depend on? Perhaps the height, perhaps $g$, perhaps the mass of the stone. Multiply them together, each to some power, and look for the powers that leave a time.
-
-<Control name="h" />
-<Control name="g" />
-<Control name="m" />
-
-<Say name="build" />
-
-<Task name="time">
-
-Find powers that leave a pure time.
-
-</Task>
-
-There is only one way to do it. On paper it goes like this. Say $t$ is $h^a g^b m^c$ times some number $C$. Then
+Now test the three formulas. The left side is a time, $\mathsf{T}$. On the right,
 
 $$
-\mathsf{T}=\mathsf{L}^{a}\,(\mathsf{L\,T^{-2}})^{b}\,\mathsf{M}^{c}
+\begin{align*}
+\left[\sqrt{h/g}\right]&=\sqrt{\frac{\mathsf{L}}{\mathsf{L\,T^{-2}}}}=\mathsf{T} && \text{possible}\\
+\left[\sqrt{g/h}\right]&=\sqrt{\frac{\mathsf{L\,T^{-2}}}{\mathsf{L}}}=\mathsf{T^{-1}} && \text{impossible}\\
+\left[h/g\right]&=\frac{\mathsf{L}}{\mathsf{L\,T^{-2}}}=\mathsf{T^{2}} && \text{impossible}
+\end{align*}
 $$
 
-Each letter must have the same power on both sides. There is no $\mathsf{M}$ on the left, so $c=0$. **The mass of the stone can't matter**, because nothing here could cancel it. For the time, $-2b=1$, so $b=-\tfrac12$. For the length, $a+b=0$, so $a=\tfrac12$.
+Two of the three are gone. Notice what this does not show. A mismatch kills a formula, but a match doesn't prove one.
+
+<Label is="maths" />
+
+## Finding a rule you never learned
+
+We can go further. Suppose there were no formulas to choose from.
+
+### 1. List what could matter
+
+<Aside kind="model" name="A stone without air">We keep the height, the pull of the Earth and the mass, and leave out the air. That is a choice, and we come back to it.</Aside>
+
+The time might depend on the height, on $g$, and perhaps on the mass $m$ of the stone. A pure number can also stand in front, and dimensions can’t see it. Try a product of powers, where $C$ is that number and $a$, $b$ and $c$ are still unknown:
+
+$$
+t=C\,h^{a}g^{b}m^{c}.
+$$
+
+### 2. Match the dimensions
+
+The left side has one $\mathsf{T}$ and nothing else. The right side must have the same, letter by letter:
+
+$$
+\begin{align*}
+\mathsf{T}&=\mathsf{L}^{a}\left(\mathsf{L\,T^{-2}}\right)^{b}\mathsf{M}^{c}\\
+c&=0 && \text{no mass on the left}\\
+-2b&=1 && \text{one power of time}\\
+a+b&=0 && \text{no length on the left}
+\end{align*}
+$$
+
+### 3. Read off the powers
+
+So $b=-\tfrac12$ and $a=\tfrac12$, and there is no other solution:
+
+<Key role="result" says="It follows from the list and the dimensions.">
 
 $$
 t=C\sqrt{\frac{h}{g}}
 $$
 
-You now know that a ledge four times as high makes the fall only twice as long. You haven't dropped a single stone.
+</Key>
 
-</Step>
+<Label is="means" />
 
-<Step view="graph" mark="limit">
+## What the rule tells us
 
-## What the letters can't see
+The mass can't matter, because nothing else on the list contains a mass that could cancel it. And a ledge four times as high makes the fall only twice as long. We have learned both without dropping a stone.
 
-One thing is still missing: the number $C$. A pure number has no dimension, so this method can't see it. A 2, a $\pi$, a minus sign all slip through.
+<Label is="limit" />
 
-To find $C$ you need an experiment, or a better theory. The dots are what the full theory gives for falls from different heights. Turn the line until it fits.
+## What the method can’t see
 
-<Control name="slope" />
+The number $C$ has no dimension, so nothing above can tell us its value. That takes an experiment or a fuller theory.
 
-<Say name="fits" />
+<Drawing name="fall-times">Falls from 1 m to 20 m, worked out without air. Against √(h/g) they lie on one straight line. Its slope is C, about 1.41, which is √2.</Drawing>
 
-<Task name="slope">
+<Aside>Energy and the turning effect of a force are both $\mathsf{M\,L^2\,T^{-2}}$, and they are different things. Equal dimensions don't make two quantities the same.</Aside>
 
-Make the line go through every dot.
+The method also trusts our list. We left out the air. For a feather that would ruin the answer, and the algebra would have given no warning. Deciding what matters is physics, and it comes before the letters.
 
-</Task>
+<Label is="check" />
 
-The slope is about 1.41, which is $\sqrt2$. That is the 2 in the rule you half remembered.
+## A wave over shallow water
 
-There are two more limits to keep in mind.
+A wave runs over shallow water of depth $h$, and gravity pulls it back. How can its speed depend on $h$ and $g$?
 
-**You choose what goes in.** We left out the air. For a feather, that would ruin the answer, and the letters wouldn't have warned us. The method is only as good as your list.
+<Answer>
 
-**Different things can be made of the same letters.** Energy is a force times a distance moved. The turning effect of a spanner is a force times a distance too. Both are $\mathsf{M\,L^2\,T^{-2}}$, and they are not the same thing at all.
+Speed is $\mathsf{L\,T^{-1}}$. The time can only come from $g$, so $g$ enters to the power $\tfrac12$. That brings $\mathsf{L}^{1/2}$ with it, and $h^{1/2}$ supplies the rest. So $v=C\sqrt{gh}$.
 
-</Step>
-
-<Step view="bars" mark="check">
-
-## Which one is a speed?
-
-<Check
-  question="A wave runs over shallow water of depth h, pulled back by gravity g. Which of these could be a speed?"
-  options={["gh", "√(gh)", "g ÷ h"]}
-  right="2"
-  why={["This is L T⁻² times L, so L² T⁻². It is a speed multiplied by a speed. You are one step away.", "Inside the root is L² T⁻², and its root is L T⁻¹. It could be a speed. Whether it is the right one, and with what number in front, only water can tell you.", "The lengths cancel and T⁻² is left. No length remains, so it can't be a speed."]}
-/>
-
-</Step>
+</Answer>
 
 <LeftOpen>
 
-Take the constant $G$ from Newton's law of gravity (not $g$), the speed of light $c$ and the quantum constant $\hbar$. Apart from a pure number in front, there is just one way to build a length out of them. It comes to about $1.6\times10^{-35}\,\mathrm{m}$ <Cite source="pdg-planck" />. What, if anything, is that long?
+The constant of gravitation $G$, the speed of light $c$ and the quantum constant $\hbar$ combine into a length in just one way, up to a pure number. It is about $\qty{1.6e-35}{m}$ <Cite source="pdg-planck" />. What, if anything, is that long?
 
 </LeftOpen>
+
+<Next>
+
+So far we have treated every number as exact. A measured one never is. Drop the same stone five times, and a good watch gives five answers. Which one do we believe? [Measurement uncertainty](/notes/measurement-uncertainty) starts there.
+
+</Next>

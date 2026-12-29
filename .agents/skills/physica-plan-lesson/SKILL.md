@@ -1,6 +1,6 @@
 ---
 name: physica-plan-lesson
-description: Plan a Physica lesson before writing it, covering its question, guess, beats, pictures and links. Use when shaping a new lesson, restructuring one, or turning research into an outline.
+description: Plan a Physica lesson before writing it, covering its question, sections, pictures and links. Use when shaping a new lesson, restructuring one, or turning research into an outline.
 ---
 
 # Physica plan lesson
@@ -13,15 +13,15 @@ Read the [lesson guide](../physica-lesson/references/lesson-guide.md), [notation
 
 1. **One question.** Write it as the reader would ask it. If you need "and", you may have two lessons.
 2. **The reader.** List what they already have, as specific ideas. Don't write "basic mechanics". List school mathematics too, such as reading a point on a graph, even though no lesson teaches it.
-3. **The wrong idea.** Choose the belief the opening guess brings out. Someone confident should often get it wrong.
+3. **The wrong idea.** Choose the belief that the opening question brings out. Someone confident should often get it wrong.
 4. **The turn.** Name the moment the reader sees it differently, and build towards that.
-5. **The beats.** Give each a question, the visible change that answers it, what the reader now knows, and the question it raises. Bring in the equation when the reader already wants it.
+5. **The sections.** Give each its label, the small question it answers, what the reader knows after it, and the question it raises. Bring in the equation when the reader already wants it.
 6. **The bridge.** Say how the real thing becomes the graph and the equation, and what sends the reader back down.
 7. **The edge.** Say where the idea fails, with a case they can see.
 8. **The links.** Choose the few that pass the test in the guide.
 9. **Left open.** Write the question, or write "none".
 
-If a figure is hard to describe in one sentence, the beat isn't clear yet. Consider a still drawing before an interactive one.
+If a picture is hard to describe in one sentence, the section isn't clear yet. A still drawing is the usual choice, and one live figure is the most.
 
 ## Write it down
 
@@ -31,7 +31,6 @@ If a figure is hard to describe in one sentence, the beat isn't clear yet. Consi
 # <The question>
 
 - File: content/notes/<roadmap unit>/<name>.mdx
-- Shape: discovery, method or unsettled question
 - Needs (`needs`): <ideas and mathematics, each one the lesson really uses>
 - Follows (`follows`): <the lesson before it on the path, and whether it exists>
 - Wrong idea (`notes`): <belief, and how we know people hold it>
@@ -39,19 +38,20 @@ If a figure is hard to describe in one sentence, the beat isn't clear yet. Consi
 - Symbols: <symbol, meaning, unit>
 
 ## Opening
-Scene, question, the choices, and why someone would pick each.
+The situation, the question, and the tempting wrong answer.
 
-## Beats
-| Question | Guess, if any | What changes in the picture | What the reader learns | What pulls them on |
-Mark the turn. The last beat pulls nowhere: the close answers it.
-Then list the figures: which exist, which need a new view and which are new.
-Then the numbers every figure shares, so that all views agree.
+## Sections
+| Label | Question | What the reader learns | Picture, if any | What pulls them on |
+Mark the turn. The last one leads to the next lesson.
+Then the main ideas with their kinds, and the key equations with their roles.
+Then list the pictures: still or live, and which exist.
+Then the numbers that the text and every picture share.
 
 ## The bridge
 How the real thing becomes the graph and the equation, and what sends the reader back.
 
 ## Close
-Back to the guess, one thing to try, the limit.
+One thing to work out, the limit, and the question for the next lesson.
 
 ## Links
 Kind, target, and "Follow this if you want to ___, because ___." Mark those for `leadsTo`.
@@ -70,4 +70,4 @@ A fresh agent will read this without your conversation, so put reasons in the pl
 
 ## Before writing the lesson
 
-Run `physica-review-lesson` on the plan and settle the findings. Then show the author the question, the wrong idea, the beats in one line each, any figure that has to be built, and anything you are unsure about. Wait for their yes before `physica-write-lesson`.
+Run `physica-review-lesson` on the plan and settle the findings. Then show the author the question, the wrong idea, the sections in one line each, any figure that has to be built, and anything you are unsure about. Wait for their yes before `physica-write-lesson`.

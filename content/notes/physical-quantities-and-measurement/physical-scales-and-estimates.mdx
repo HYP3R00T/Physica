@@ -1,11 +1,14 @@
 ---
 title: Physical scales and estimates
-description: How to get a feeling for numbers far too big or too small to picture.
+description: From an atom to the Sun, sizes differ by factors that nobody can picture. A ruler with steps of ten, a rough guess and a ratio make them easy to handle.
+needs:
+    - measurement-uncertainty
+buildsOn: There we asked how many digits to trust. Here we keep almost none, and still learn a great deal.
 topics:
     - physical-scales-and-estimates
 parts:
-    "Characteristic length, time and mass scales": one-number-that-stands-for-a-thing
-    Order-of-magnitude estimates: how-to-guess-well
+    "Characteristic length, time and mass scales": one-number-for-a-kind-of-thing
+    Order-of-magnitude estimates: how-to-make-an-estimate
     Dimensionless ratios and scale comparisons: why-there-are-no-giants
 authors:
     - rajesh
@@ -17,8 +20,6 @@ tags:
     - ratio
 created: 2026-12-29
 state: draft
-form: method
-figure: scales
 sources:
     - id: pdg-constants
       by: Particle Data Group
@@ -56,132 +57,135 @@ notes:
     - Nobody has checked the physics yet. The sources were read by an agent, so a person should open them.
 ---
 
-<Step view="guess" mark="question">
+<Label is="question" />
 
-Think of an atom. Now think of the Sun.
+Begin with an atom. Make it ten times as large, and ten times again, and go on until it is as large as the Sun. Somewhere on the way you pass your own size.
 
-Starting from an atom, make something ten times as big, then ten times as big again, and keep going until you reach the Sun. Somewhere on the way you pass yourself.
+Are you closer to the atom, or to the Sun?
 
-**Are you closer to the atom or to the Sun?**
+Settle on an answer before you read on.
 
-<Control name="guess" />
+<Label is="try" />
 
-Trust your first feeling and read on.
+## A ruler with steps of ten
 
-</Step>
+On an ordinary ruler that reaches to the Sun, you can't find yourself. Now bend the ruler, until each step is ten times the last one.
 
-<Step view="ruler" mark="try">
-
-## The ruler we need
-
-Put them all on an ordinary ruler, with zero at one end and the Sun at the other.
-
-It's useless. The Earth is almost at zero, and you, a mountain, a sheet of paper and an atom are all on the same spot. The ruler isn't wrong. It just cares only about the biggest thing on it.
-
-Now bend the ruler, until each step is *ten times* the last one instead of one *more* than the last.
+<Figure name="scales" view="ruler">
 
 <Control name="bend" />
 
-Suddenly everything has a place. From you down to an atom takes 10 steps. From you up to the Sun takes 9 <Cite source="pdg-constants" /> <Cite source="nasa-sun" />.
+</Figure>
 
-<Say name="guessed" /> You are nearly in the middle, and just a little closer to the Sun.
+<Label is="happens" />
 
-This is a **logarithmic** scale. Equal distances on it mean equal *ratios*. It is how you have to think as soon as things are very different in size, because "how many times bigger" stays useful long after "how much bigger" has stopped saying anything.
+## Nearly in the middle
 
-</Step>
+On the ordinary ruler almost everything sits on zero. It does its work correctly, but it shows only the largest thing on it. On the bent ruler everything finds a place. From you down to an atom it is 10 steps, and from you up to the Sun it is 9 <Cite source="pdg-constants" /> <Cite source="nasa-sun" />. You are a little closer to the Sun.
 
-<Step view="kinds" mark="happens">
+<Aside kind="concept" name="Logarithmic scale">Each step multiplies by the same number. On an ordinary scale each step adds the same number.</Aside>
 
-## One number that stands for a thing
+On such a **logarithmic scale** equal distances mean equal *ratios*. So "closer" had two meanings. Counted in metres, you are far closer to the atom. Counted in factors of ten, you are closer to the Sun. For things of very different size the second is the useful one.
 
-How big is a person? Some are 1.5 m and some are 2 m, but nobody is 10 m or 10 cm. So "about a metre" already says a lot. One rough number that stands for a whole kind of thing is its **characteristic scale**.
+<Label is="idea" />
 
-Lengths are not the only kind.
+## One number for a kind of thing
 
-<Control name="kind" />
+How large is a person? Some are 1.5 m tall and some are 2 m, but nobody is 10 cm or 10 m. So "about a metre" already says a lot. One rough number that stands for a whole kind of thing is its **characteristic scale**. Times and masses have such numbers as well as lengths.
 
-<Say name="range" />
+<Drawing name="times-and-masses">Times and masses on rulers of the same sort, rounded to the nearest power of ten <Cite source="pdg-constants" /> <Cite source="pdg-astro" /> <Cite source="nasa-sun" />.</Drawing>
 
-Look at where the things sit, and at the gaps between them <Cite source="pdg-constants" /> <Cite source="pdg-astro" /> <Cite source="nasa-sun" />.
+The scale of a thing often tells you what matters to it. An ant hardly notices its own weight, but a drop of water can hold it fast. A star is held together by its own gravity. The laws are the same for both, and the size decides which of them we notice.
 
-Once you know the scale of a thing, you can often tell what matters to it. An ant hardly notices its weight, but a drop of water can trap it. A star is held together by its own gravity. The laws are the same for both. Which of them matters most depends on the size.
+<Label is="try" />
 
-</Step>
+## How to make an estimate
 
-<Step view="breaths" mark="move">
+How many times will you breathe in your life? Nobody can know that number. Write down a guess all the same.
 
-## How to guess well
+<Label is="maths" />
 
-How many times will you breathe in your life?
+### 1. Break the question into pieces you can guess
 
-Your first thought may be that nobody can know that. But you don't need to *know*. You need the right number of zeros. So break the question into pieces that you can guess:
+A person at rest breathes about 15 times a minute. A year has $60\times24\times365=525\,600$ minutes. A long life has about 75 years.
 
-<Control name="pace" />
-<Control name="years" />
-
-Follow <Part name="pace">breaths in a minute</Part>, <Part name="year">minutes in a year</Part> and <Part name="life">years in a life</Part>. On this ruler, multiplying is just putting arrows end to end.
+### 2. Multiply
 
 $$
-\live{breaths}\ \text{breaths}
+\begin{align*}
+N&=15\,\frac{1}{\text{min}}\times525\,600\,\frac{\text{min}}{\text{yr}}\times75\,\text{yr}\\
+&\approx\num{6e8}
+\end{align*}
 $$
 
-The nearest power of ten on the ruler is <Value name="power" />. That is the **order of magnitude** of the answer.
+<Drawing name="breaths-in-a-life">On a ruler with steps of ten, multiplying means laying arrows end to end.</Drawing>
 
-Now try to spoil it. Move both sliders to the silliest values they allow. Even then the answer is only four to six times bigger or smaller. When you multiply guesses, some come out too high and others too low, and they tend to undo each other.
+The nearest mark on the ruler is $10^9$. That is the **order of magnitude** of the answer: about a billion breaths.
 
-That gives you a way of working:
+### 3. Ask how wrong it could be
 
-1. Break the question into pieces you can guess.
-2. If you can't guess a piece, find a value that is surely too small and one that is surely too big, and take the one in the middle *on this ruler*. Between 1 and 100, that is 10, not 50.
-3. Multiply, and keep one digit at most.
+Suppose the true pace is 12 and the true life 90 years. The first guess was too high and the second too low, and the product hardly changes. In a chain of guesses, errors tend to undo each other in this way. They don't have to, but it would take bad luck to be wrong by a factor of ten.
 
-An estimate isn't a lazy calculation. Do it *before* the real one, and it will tell you when the calculator, or the person holding it, has slipped.
+If you can't guess a piece, find a value that is surely too small and one that is surely too large. Then take the middle on the *bent* ruler. Between 1 and 100 that is 10.
 
-</Step>
+<Label is="means" />
 
-<Step view="giant" mark="happens">
+An estimate is a calculation that knows how much it needs to know. Make one before the exact calculation, and it will warn you when the exact one has slipped by a factor of a thousand.
+
+<Label is="question" />
 
 ## Why there are no giants
 
-In stories, a giant is a person made larger. Make one.
+In stories a giant is a person made larger, with the same shape. Could there be one?
 
-<Control name="k" />
+<Label is="maths" />
 
-Your giant is $k$ times as tall, $k$ times as wide and $k$ times as deep. So there is $k\times k\times k$ as much of them to carry: <Value name="weight" /> times the weight.
+<Aside drawing="doubled-block">Twice as large in every direction: eight times the weight, on four times the base.</Aside>
 
-What carries it is bone, and what counts is the *area* you would see if you sawed straight across it. That grew only $k\times k$, or <Value name="bone" /> times.
+Let the giant be $k$ times as tall, as wide and as deep as you. The body fills $k\times k\times k$ times the space, so the weight grows as $k^3$. The bones carry it, and what counts is the area you would see on sawing straight through one. That has only two directions, so it grows as $k^2$.
+
+<Key role="result" says="For anything that is enlarged without changing its shape or its material.">
 
 $$
-\frac{\text{load}}{\text{bone area}}\ \text{grows as}\ \frac{k^3}{k^2}=k
+\frac{\text{weight}}{\text{area of bone}}\ \text{grows as}\ \frac{k^3}{k^2}=k
 $$
 
-So each bit of the giant's bone carries <Value name="load" /> times as much as yours. At some size it breaks. Galileo saw this almost four hundred years ago: a giant with our shape would need harder bones than ours, or be weaker than us <Cite source="galileo" />. That is why an elephant isn't shaped like a large mouse. Its legs are far thicker for its height.
+</Key>
 
-Notice what $k$ is. It's a length divided by a length, a plain number, with no unit left. Such **dimensionless ratios** are the best tool there is for comparing things of different size. "Is 3 metres big?" has no answer. "Is this 3 times as tall as that?" does.
+<Label is="means" />
 
-</Step>
+A giant ten times your height puts ten times the load on each bit of bone. At some size the bone breaks. Galileo saw this almost four hundred years ago: a giant with our proportions would need harder bones, or be weaker than we are <Cite source="galileo" />. It is also why an elephant isn't shaped like a large mouse. Its legs are far thicker for its height.
 
-<Step view="air" mark="check">
+The number $k$ is a length divided by a length, so it has no unit. Such **dimensionless ratios** are how we compare things of different size. "Is three metres large?" has no answer. "Is this three times as tall as that?" has one.
+
+<Label is="limit" />
+
+## What a rough number can't do
+
+An estimate can tell you that a bridge needs tonnes of steel and not grams. It can't tell you whether this bridge will stand. And the rule for giants holds only while the shape and the material stay the same. Nature gets round it by changing both.
+
+<Label is="check" />
 
 ## The oldest breath
 
-Think of the last breath of somebody who died long ago, Julius Caesar for instance. By now it has mixed with all the air on Earth. How much of it is in the breath you just took?
+Think of the last breath of Julius Caesar. By now it has mixed with all the air on Earth. One breath holds about $10^{22}$ molecules, and all the air holds about $10^{44}$ <Cite source="nasa-earth" />. How many molecules of that breath are in the one you just took?
 
-Here is what you need. One breath holds about $10^{22}$ molecules. All the air on Earth holds about $10^{44}$ <Cite source="nasa-earth" />.
+<Answer>
 
-<Check
-  question="How many molecules of that old breath are in the one you just took?"
-  options={["Certainly none", "About one", "About a million"]}
-  right="2"
-  why={["It feels that way, because the air is so large. But a breath holds as many molecules as there are breaths in all the air, so the two huge numbers cancel.", "The old breath is one part in 10²² of the air. Your breath holds 10²² molecules. One part in 10²² of that is about one. It could be none and it could be three, but it isn't a million.", "For that, a breath would have to be a larger share of the air. It is one part in 10²², and you took in 10²² molecules."]}
-/>
+About one. Caesar's breath is $10^{22}/10^{44}$ of the air, one part in $10^{22}$. Your breath holds $10^{22}$ molecules, so about one of them was his. It could be none, and it could be three.
 
-We assumed that the old molecules are well mixed and that none were used up. That is the kind of thing to say aloud whenever you estimate.
+We assumed that the air is well mixed and that none of those molecules were used up. Always say aloud what an estimate assumes.
 
-</Step>
+</Answer>
 
 <LeftOpen>
 
-You stand near the middle, between an atom and the Sun. Is that luck, or is there a reason why something that can ask this question has to be about this big?
+You stand near the middle, between an atom and the Sun. Is that luck, or does something that can ask this question have to be about this big?
 
 </LeftOpen>
+
+<Next>
+
+So far each measurement stood alone. What can several of them say together that none of them says by itself? The last note of this unit, [Measurement data](/notes/measurement-data), hangs weights on a spring to find out.
+
+</Next>

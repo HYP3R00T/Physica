@@ -1,0 +1,11 @@
+---
+// Says what the section under it is for.
+import type { Mark as MarkName } from "@/lib/marks"
+import Mark from "./Mark.astro"
+
+interface Props {
+  is: MarkName
+}
+---
+
+<Mark mark={Astro.props.is} />

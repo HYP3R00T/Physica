@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs"
 import { expect, test } from "vitest"
 import { about } from "../src/about.ts"
+import { drawings } from "../src/drawings/index.ts"
 import { opened, still } from "../src/kit/still.ts"
 import { scenes } from "../src/scenes.ts"
 
@@ -46,6 +47,16 @@ test("every number of a flat figure can be read in every view", () => {
         )
       }
       for (const task of Object.values(scene.tasks ?? {})) expect(task(state).done).toBe(false)
+    }
+  }
+})
+
+test("every still drawing is whole and has a description", () => {
+  for (const [name, { description, panels }] of Object.entries(drawings)) {
+    expect(description, name).toMatch(/\.$/)
+    for (const panel of panels) {
+      expect(panel, name).toMatch(/^<svg .*<\/svg>$/s)
+      expect(panel, name).not.toMatch(/NaN|undefined|Infinity|,\[/)
     }
   }
 })

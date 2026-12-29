@@ -1,7 +1,6 @@
 ---
-// The top of every note: where it belongs, its title and what it is about.
+// The top of every note: where it belongs, its title, what it is about and what it builds on.
 import Trail from "@/components/roadmap/Trail.astro"
-import { forms } from "@/lib/marks"
 import { getNotes, type Note, neighbour } from "@/lib/notes"
 import AuthorLinks from "./AuthorLinks.astro"
 
@@ -12,8 +11,9 @@ interface Props {
 const { note } = Astro.props
 const { data, unit } = note
 const notes = await getNotes()
-const form = data.form && forms[data.form]
 const needs = data.needs.map((name) => neighbour(notes, name))
+/** Between two names: a comma, or "and" before the last. */
+const joint = (at: number) => (at === 0 ? "" : at === needs.length - 1 ? " and " : ", ")
 ---
 
 <Trail subject={unit.subject} unit={unit} topic={data.topics[0]} />
@@ -22,11 +22,10 @@ const needs = data.needs.map((name) => neighbour(notes, name))
 <p class="lead">{data.description}</p>
 {data.authors.length > 0 && <p class="facts"><AuthorLinks authors={data.authors} /></p>}
 {
-  needs.length > 0 && (
-    <dl class="needs">
-      <dt>Needs</dt>
-      {needs.map(({ title, href }) => <dd>{href ? <a href={href}>{title}</a> : title}</dd>)}
-    </dl>
+  (needs.length > 0 || data.buildsOn) && (
+    <p class="builds-on">
+      {needs.length > 0 && <Fragment>Builds on {needs.map(({ title, href }, at) => <Fragment>{joint(at)}{href ? <a href={href}>{title}</a> : title}</Fragment>)}.</Fragment>}
+      {data.buildsOn}
+    </p>
   )
 }
-{form && <p class="form"><strong>{form.name}.</strong> {form.way}</p>}

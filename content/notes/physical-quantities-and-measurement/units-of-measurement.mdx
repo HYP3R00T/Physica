@@ -1,14 +1,17 @@
 ---
 title: Units of measurement
-description: Why a number on its own says nothing, and what has to stand beside it.
+description: A measured number means nothing until we know what was counted. This note is about choosing that unit, changing it, and losing it.
+needs:
+    - physical-quantities
+buildsOn: There we learned to measure a length by comparing it. Here we ask what we compare it with.
 topics:
     - units-of-measurement
 parts:
-    SI base quantities and base units: whose-thumb
+    SI base quantities and base units: a-unit-that-everyone-has
     SI derived quantities and derived units: units-multiply-too
     Dimensionless quantities and units: when-the-units-cancel
-    Unit prefixes and unit conversion: how-to-change-a-unit-safely
-    Scientific notation and orders of magnitude: moving-the-decimal-point
+    Unit prefixes and unit conversion: changing-a-unit
+    Scientific notation and orders of magnitude: very-large-and-very-small
 authors:
     - rajesh
 tags:
@@ -20,8 +23,6 @@ tags:
     - scientific notation
 created: 2026-12-29
 state: draft
-form: quantity
-figure: units
 sources:
     - id: bipm-base
       by: BIPM
@@ -58,65 +59,59 @@ notes:
     - Nobody has checked the physics yet. The sources were read by an agent, so a person should open them.
 ---
 
-<Step view="thumbs" mark="question">
+<Label is="question" />
 
-You measure a line with your thumb. It is 5 thumbs long.
+<Aside drawing="two-thumbs" />
 
-A friend measures the same line, just as carefully, and gets 6.
+You measure a line with your thumb and find that it is 5 thumbs long. A friend measures the same line just as carefully and gets 6.
 
-**Which of you is wrong?**
+Neither of you is wrong. You both counted well, and the line didn't change in between. Yet 5 is not 6. So what did each of you find out?
 
-Neither. You both counted well, and the line didn't change between you. Yet 5 is not 6. So what exactly did each of you find out?
+<Label is="idea" />
 
-</Step>
+## A number times a unit
 
-<Step view="unit" mark="try">
+<Aside kind="concept" name="Unit">An amount of a quantity that people agree to compare with. Any amount will do, as long as everyone uses the same one.</Aside>
 
-## Bigger unit, smaller number
-
-Measure the line with blocks of any size you like.
-
-<Control name="size" />
-
-Small blocks give a big number. Big blocks give a small one. But look at the two together:
+Your thumb is $\qty{2.4}{cm}$ wide and your friend's is $\qty{2.0}{cm}$. Put the number and the thumb together:
 
 $$
-\live{number}\times\live{unit}\,\mathrm{cm}=12\,\mathrm{cm}
+5\times\qty{2.4}{cm}=6\times\qty{2.0}{cm}=\qty{12}{cm}.
 $$
 
-The product never moves. That is the line. The number alone tells you about the line *and* the block, mixed together, and you can't separate them until somebody tells you the block.
+The products agree, and that common value is the length of the line. A larger unit gives a smaller number, and the two changes cancel. The number alone tells us about the line *and* the thumb, mixed together.
 
-So a unit isn't a label you add at the end to please a teacher. A quantity is a number **times** a unit, and if you drop the unit you have thrown away half of what you measured.
+So a unit isn't a label added at the end. A quantity is a number **times** a unit, and whoever drops the unit throws away half of what they measured.
 
-</Step>
-
-<Step view="mars" mark="happens">
+<Label is="happens" />
 
 ## What a missing unit can do
 
-In 1999 a spacecraft was about to go into orbit around Mars. It was meant to pass 226 km above the surface. It came in at about 57 km, far too deep in the air, and it was lost <Cite source="mars-report" />.
+<Aside drawing="mars-orbiter">The planned path is dashed. Heights are to scale, the curve of the planet isn't.</Aside>
 
-Nothing had broken. One program worked out how hard the small engines had pushed, and wrote down numbers. Another program read them. The first was using pounds of force. The second took them for newtons. Each number was too small by a factor of 4.45, and every number looked perfectly reasonable.
+In 1999 a spacecraft was due to go into orbit around Mars. It should have passed $\qty{226}{km}$ above the surface. It came in at about $\qty{57}{km}$, much too deep in the air, and was lost <Cite source="mars-report" />.
 
-A wrong number can look odd. A number read in the wrong unit looks perfectly normal.
+One program had worked out the push of the small engines in pounds of force. Another read the numbers as newtons. Each was too small by a factor of 4.45. Nothing gave a warning, because a number without its unit looks perfectly normal.
 
-</Step>
+<Label is="idea" />
 
-<Step view="light" mark="happens">
+## A unit that everyone has
 
-## Whose thumb?
+A thumb is a poor unit, since your friend doesn't have yours. For a long time the shared metre was a metal bar, with copies for everyone else <Cite source="nist-metre" />. But a bar can be scratched or lost. And if it shrank a little, it would still be one metre long by definition, and everything else in the world would seem to have grown.
 
-To compare measurements we have to share a unit. Your thumb won't do, because your friend doesn't have it, and it was smaller when you were six.
+So people looked for something that everybody has and nobody can damage. In empty space light always travels at the same speed. We agreed to call that speed exactly $299\,792\,458$ metres per second <Cite source="bipm-metre" />. The second was already fixed, by the steady ticking of a caesium atom.
 
-For a long time the shared metre was a metal bar, and everyone else had copies <Cite source="nist-metre" />. But a bar can be scratched or lost. And if it shrank a little, how would anyone know? By definition it would still be exactly one metre.
+<Key role="definition" says="People agreed on it. No measurement could show it to be wrong.">
 
-So people looked for something that everybody has and nobody can damage. Light in empty space always goes at the same speed. We agreed to call that speed exactly $299\,792\,458$ metres per second <Cite source="bipm-metre" />, and the second was already fixed, by the steady ticking of a caesium atom. Together they settle how long a metre is.
+$$
+c=299\,792\,458\ \unit{m/s}
+$$
 
-<Control name="time" />
+</Key>
 
-The light has gone <Value name="gone" />. **A metre is how far light gets in** $\tfrac{1}{299\,792\,458}$ **of a second.** Anyone with a good enough clock can make one, anywhere.
+Together the two settle the metre. It is the way that light travels in $1/299\,792\,458$ of a second, and anyone with a good enough clock can make one, anywhere.
 
-A few such agreements are enough for all of science. The system is called the **SI**, and it starts from seven base units <Cite source="bipm-base" />:
+The system built on such agreements is the **SI**. It has seven base units, one for each base quantity <Cite source="bipm-base" />:
 
 | Base quantity | Unit | Symbol |
 | --- | --- | --- |
@@ -128,45 +123,11 @@ A few such agreements are enough for all of science. The system is called the **
 | amount of substance | mole | mol |
 | luminous intensity | candela | cd |
 
-</Step>
-
-<Step view="square" mark="move">
-
-## How to change a unit safely
-
-A metre and a hundred centimetres are the same length, so one divided by the other is just 1:
-
-$$
-\frac{100\,\mathrm{cm}}{1\,\mathrm{m}}=1
-$$
-
-Multiplying by 1 changes nothing. So write your quantity, multiply by a 1 of this kind, and choose which way up it goes so that the old unit cancels:
-
-$$
-72\,\frac{\mathrm{km}}{\mathrm{h}}\times\frac{1000\,\mathrm{m}}{1\,\mathrm{km}}\times\frac{1\,\mathrm{h}}{3600\,\mathrm{s}}=20\,\frac{\mathrm{m}}{\mathrm{s}}
-$$
-
-If you get it upside down, you'll see km² and h² in the answer, and you'll know. The units check your work for you.
-
-Now a trap. There are 100 cm in a metre. How many square centimetres are in a square metre? Cut the sides and count.
-
-<Control name="cuts" />
-
-You have <Value name="tiles" /> tiles, each <Value name="tile" /> wide. Take it all the way to 100 pieces. The metre gets cut *twice*, once along each side, so you need the 1 twice as well:
-
-$$
-1\,\mathrm{m^2}\times\frac{100\,\mathrm{cm}}{1\,\mathrm{m}}\times\frac{100\,\mathrm{cm}}{1\,\mathrm{m}}=10\,000\,\mathrm{cm^2}
-$$
-
-</Step>
-
-<Step view="square" mark="maths">
+<Label is="maths" />
 
 ## Units multiply too
 
-The square shows something else. We never had to invent a unit for area. A metre times a metre gave us one.
-
-Every other unit in the SI is made this way, by multiplying and dividing the seven. These are the **derived units**. Some are used so often that they have a name of their own:
+For an area we don't need a new agreement. A metre times a metre gives a square metre. Every other unit of the SI is made in this way, by multiplying and dividing the seven. These are the **derived units**, and some have a name of their own:
 
 | Quantity | How it is made | Unit |
 | --- | --- | --- |
@@ -177,69 +138,94 @@ Every other unit in the SI is made this way, by multiplying and dividing the sev
 | power | energy ÷ time | J/s, called a watt, W |
 | pressure | force ÷ area | N/m², called a pascal, Pa |
 
-The names are only short forms. When you are stuck, take a newton apart into $\mathrm{kg\,m/s^2}$ and it will often tell you what to do next.
+The names are only short forms. A newton can always be taken apart into $\unit{kg.m/s^2}$.
 
-</Step>
+<Label is="maths" />
 
-<Step view="wheel" mark="happens">
+## Changing a unit
+
+A metre and a hundred centimetres are the same length, so one divided by the other is 1. Multiplying by 1 changes nothing. That gives a safe way to change a unit.
+
+### 1. Write a 1 for each unit you want to lose
+
+$$
+\frac{\qty{1000}{m}}{\qty{1}{km}}=1,\qquad \frac{\qty{1}{h}}{\qty{3600}{s}}=1
+$$
+
+### 2. Multiply, so that the old units cancel
+
+$$
+72\,\frac{\unit{km}}{\unit{h}}\times\frac{\qty{1000}{m}}{\qty{1}{km}}\times\frac{\qty{1}{h}}{\qty{3600}{s}}=20\,\frac{\unit{m}}{\unit{s}}
+$$
+
+Had we written one of them upside down, km² or h² would be left in the answer. The units check the work.
+
+### 3. Use the 1 as often as the unit appears
+
+<Aside drawing="square-metre">Cut into tens, the sides give a hundred squares. Cut into hundredths, they give ten thousand.</Aside>
+
+A square metre has two sides to cut. So the 1 is needed twice:
+
+$$
+\qty{1}{m^2}\times\frac{\qty{100}{cm}}{\qty{1}{m}}\times\frac{\qty{100}{cm}}{\qty{1}{m}}=10\,000\,\unit{cm^2}
+$$
+
+<Label is="idea" />
 
 ## When the units cancel
 
-How far have these wheels turned?
+<Aside drawing="two-wheels">The same turn, seen on a wheel and on one twice as wide.</Aside>
 
-<Control name="turn" />
-
-The rim of the small one moved $\live{small}\,\mathrm{cm}$. The rim of the big one moved $\live{big}\,\mathrm{cm}$. But they turned together, so the turn itself must be the same. Divide each arc by its own radius:
+Two wheels turn together about one centre. A point on the rim of the small one moves $\qty{12}{cm}$, and a point on the rim of the large one $\qty{24}{cm}$. The turn is the same for both, so neither length can be its size. Divide each arc by its own radius:
 
 $$
-\theta=\frac{\live{small}\,\mathrm{cm}}{10\,\mathrm{cm}}=\frac{\live{big}\,\mathrm{cm}}{20\,\mathrm{cm}}=\live{angle}
+\theta=\frac{\qty{12}{cm}}{\qty{10}{cm}}=\frac{\qty{24}{cm}}{\qty{20}{cm}}=1.2
 $$
 
-The centimetres cancel. What is left is a plain number that would be the same in inches or in thumbs. We call such a quantity **dimensionless**.
+The centimetres cancel. What remains is a plain number, the same in inches or in thumbs. Such a quantity is called **dimensionless**.
 
-A plain number can still do with a name, so that people know what was divided by what. For arc over radius the name is **radian**, rad. It is really just another way to write 1. A degree is a plain number too, but a less natural one. Somebody chose to cut a full turn into 360.
+A plain number may still have a name, to remind us what was divided by what. For arc over radius the name is **radian**, rad, and it is another way to write 1. A degree is a plain number too. Somebody chose to cut the full turn into 360.
 
-</Step>
+<Label is="maths" />
 
-<Step view="powers" mark="move">
+## Very large and very small
 
-## Moving the decimal point
+A unit made for people is awkward for an atom or a star. There are two ways out.
 
-A unit made for people gets awkward far away from people. Here is a length in metres. Slide it.
+One is to count the zeros. We write $\qty{450000}{m}$ as $\qty{4.5e5}{m}$: a number from 1 up to 10, and a power of ten that says how many places the point moved. This is **scientific notation**. When two lengths differ by one step in the power, with the same number in front, one is ten times the other. We say that they are one **order of magnitude** apart.
 
-<Control name="power" />
+The other is to change the unit until it fits.
 
-There are two good ways to escape the zeros.
+<Drawing name="prefixes">A prefix stands for a power of ten and sticks to its unit <Cite source="nist-prefixes" />. Between these six and the plain metre there are steps of a thousand.</Drawing>
 
-One is to count them. <Value name="full" /> is <Value name="science" />. This is **scientific notation**: a number from 1 up to 10, and a power of ten that says how many places the point moved. The power is the first thing to look at, because it carries the size. With the same number in front, one more in the power makes a length ten times as long. We say the two are one **order of magnitude** apart.
+So $\qty{450000}{m}$ is $\qty{450}{km}$. The prefix belongs to its unit even when that is squared. $\qty{1}{km^2}$ means $(\qty{1000}{m})^2$, a million square metres.
 
-The other way is to change the unit so that it fits. That makes it <Value name="prefix" />. The letter in front of the m is a **prefix** <Cite source="nist-prefixes" />: n (nano) for a billionth, µ (micro) for a millionth, m (milli) for a thousandth, k (kilo) for a thousand, M (mega) for a million and G (giga) for a billion. Near one metre you need none.
+<Label is="limit" />
 
-A prefix sticks tightly to its unit. So $1\,\mathrm{km^2}$ means one square kilometre, $(1000\,\mathrm{m})^2$, which is a *million* square metres.
+## What a unit can't tell
 
-<Task name="far">
+A unit says how much was counted. It doesn't say what the thing is. A joule and a newton metre are the same product of units, yet we use the first for energy and the second for the turning effect of a force. And no choice of unit can turn a length into a time. Something about a quantity stays the same whatever we measure it with.
 
-Move the slider until the length reads 450 km.
+<Label is="check" />
 
-</Task>
+## Filling a tank
 
-</Step>
+A tank holds $\qty{1}{m^3}$ of water. How many cubic centimetres is that?
 
-<Step view="powers" mark="check">
+<Answer>
 
-## Fill a tank
+A cube has three edges to cut, so the 1 is used three times: $100\times100\times100=\num{1000000}$. One cubic metre is a million cubic centimetres. The answer 100 counts along one edge only, and 10 000 counts a single layer.
 
-<Check
-  question="A tank holds 1 cubic metre of water. How many cubic centimetres is that?"
-  options={["100", "10 000", "1 000 000"]}
-  right="3"
-  why={["That is how many centimetres lie along one edge. A cube has three edges to cut.", "That is one face of the cube, or a single layer of the tank one centimetre deep. There are 100 such layers.", "Each of the three edges is cut into 100, and 100 × 100 × 100 is a million. The 1 is used three times."]}
-/>
-
-</Step>
+</Answer>
 
 <LeftOpen>
 
-Suppose everything doubled in size overnight, every ruler included. Could you find out in the morning?
+Suppose everything doubled in size overnight, every ruler and every atom included. Could you find out in the morning?
 
 </LeftOpen>
+
+<Next>
+
+A height can be given in metres, feet or thumbs, and it is a height in all of them. What is it that no change of unit can touch? The next note calls it a [dimension](/notes/dimensions), and uses it to catch wrong formulas.
+
+</Next>

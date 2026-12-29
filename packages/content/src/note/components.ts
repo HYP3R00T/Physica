@@ -7,29 +7,26 @@ import type { About } from "./figures.ts"
 import "mdast-util-mdx"
 
 export type Figures = Record<string, About>
+/** What each still drawing shows, in words. */
+export type Drawings = Record<string, string>
 export type Source = { id: string; title: string; by: string; url: string; supports: string }
 /** The parts of a note's frontmatter that its components depend on. */
 export type NoteFacts = { figure?: string; sources?: Source[] }
 
-export const KINDS = [
-  "phenomenon",
-  "quantity",
-  "experiment",
-  "concept",
-  "model",
-  "law",
-  "principle",
-  "theory",
-  "formula",
-] as const
+export const KINDS = ["phenomenon", "quantity", "experiment", "concept", "model", "law", "principle", "theory"] as const
 
-/** What a part of a note does for the reader. The top of the note lists the ones it has. */
-export const MARKS = ["question", "try", "happens", "maths", "move", "limit", "check"] as const
-/** How a note goes about its topic. */
-export const FORMS = ["quantity", "law", "derivation", "method"] as const
+/** What a part of a note does for the reader, in the order a note usually has them. */
+export const MARKS = ["question", "try", "happens", "idea", "maths", "means", "limit", "check"] as const
+/** What an equation is, which is not the same as what it says. */
+export const ROLES = ["definition", "law", "principle", "result", "approximation"] as const
 
 type Rule = { needs?: string[]; takes?: string[] }
 const rules: Record<string, Rule> = {
+  Label: { needs: ["is"] },
+  Aside: { takes: ["kind", "name", "drawing"] },
+  Drawing: { needs: ["name"] },
+  Key: { needs: ["role"], takes: ["says"] },
+  Next: {},
   Step: { needs: ["view"], takes: ["mark", "kind"] },
   Figure: { needs: ["name", "view"] },
   Part: { needs: ["name"] },
@@ -72,7 +69,7 @@ export const optionsOf = (value: string): string[] => {
 export const liveIn = (latex: string) => [...latex.matchAll(/\\live\{([\w-]+)\}/g)].map(([, name]) => name)
 
 /** Check every component in a note, and write onto each what it needs to know from around it. */
-export function prepareNote(tree: Root, facts: NoteFacts, figures: Figures, fail: Fail) {
+export function prepareNote(tree: Root, facts: NoteFacts, figures: Figures, drawings: Drawings, fail: Fail) {
   const sources = facts.sources ?? []
   const main = facts.figure
   if (main && !figures[main]) fail(`There is no figure "${main}"`, tree)
@@ -110,6 +107,20 @@ export function prepareNote(tree: Root, facts: NoteFacts, figures: Figures, fail
         node.attributes.push({ type: "mdxJsxAttribute", name: key, value })
     }
 
+    const oneOf = (what: string, value: string | undefined, all: readonly string[]) => {
+      if (value && !all.includes(value)) fail(`Unknown ${what} "${value}". Use one of: ${all.join(", ")}`, node)
+    }
+    oneOf("kind", given.kind, KINDS)
+    oneOf("mark", name === "Label" ? given.is : given.mark, MARKS)
+    oneOf("role", given.role, ROLES)
+    if (Boolean(given.kind) !== Boolean(given.name) && name === "Aside") {
+      fail('An <Aside> that names an idea needs both: kind="law" name="Hooke’s law"', node)
+    }
+    const drawing = name === "Drawing" ? given.name : given.drawing
+    if (drawing && !(drawing in drawings)) {
+      fail(`There is no drawing "${drawing}". There are: ${Object.keys(drawings).join(", ")}`, node)
+    }
+
     if (name === "Step" || name === "Figure") {
       const figure = name === "Figure" ? given.name : main
       if (!figure) fail('<Step> needs a main figure: write "figure: …" at the top of the note', node)
@@ -119,12 +130,6 @@ export function prepareNote(tree: Root, facts: NoteFacts, figures: Figures, fail
           `The figure "${figure}" has no view "${given.view}". It has: ${Object.keys(figures[figure].views).join(", ")}`,
           node,
         )
-      }
-      if (given.kind && !(KINDS as readonly string[]).includes(given.kind)) {
-        fail(`Unknown kind "${given.kind}". Use one of: ${KINDS.join(", ")}`, node)
-      }
-      if (given.mark && !(MARKS as readonly string[]).includes(given.mark)) {
-        fail(`Unknown mark "${given.mark}". Use one of: ${MARKS.join(", ")}`, node)
       }
       if (name === "Step" && figure) add({ figure })
       return { figure, view: given.view }
@@ -168,6 +173,7 @@ export function prepareNote(tree: Root, facts: NoteFacts, figures: Figures, fail
     // The page draws these later, where a mistake could no longer name its line.
     const words = [
       given.title,
+      given.says,
       given.question,
       ...(given.options ? optionsOf(given.options) : []),
       ...(given.why ? optionsOf(given.why) : []),

@@ -12,7 +12,7 @@ import type { NoteData as WholeNote } from "../schemas.ts"
 
 type NoteData = Omit<WholeNote, "authors">
 
-import { attributesOf, type Figures, optionsOf, prepareNote } from "./components.ts"
+import { attributesOf, type Drawings, type Figures, type MARKS, optionsOf, prepareNote } from "./components.ts"
 
 // biome-ignore lint/suspicious/noExplicitAny: a syntax tree of many node types
 type Node = any
@@ -46,7 +46,34 @@ const range = (figures: Figures, figure: string, name: string) => {
 }
 
 type Given = Record<string, string>
-const plain: Record<string, (given: Given, children: Node[], figures: Figures) => Node[]> = {
+const marks: Record<(typeof MARKS)[number], string> = {
+  question: "The question",
+  try: "Try it",
+  happens: "What happens",
+  idea: "The idea",
+  maths: "The mathematics",
+  means: "What it means",
+  limit: "Where it stops",
+  check: "Check yourself",
+}
+const capital = (word: string) => word[0].toUpperCase() + word.slice(1)
+const drawn = (drawings: Drawings, name?: string) =>
+  name ? [paragraph(strong("Drawing:"), text(` ${drawings[name]}`))] : []
+
+type Write = (given: Given, children: Node[], figures: Figures, drawings: Drawings) => Node[]
+const plain: Record<string, Write> = {
+  Label: ({ is }) => [paragraph({ type: "emphasis", children: [text(marks[is as keyof typeof marks])] })],
+  Aside: ({ kind, name, drawing }, children, _, drawings) => [
+    ...(kind ? [paragraph(strong(`${name} (${kind}).`))] : []),
+    ...drawn(drawings, drawing),
+    ...children,
+  ],
+  Drawing: ({ name }, children, _, drawings) => [...drawn(drawings, name), ...children],
+  Key: ({ role, says }, children) => [
+    paragraph(strong(`${capital(role)}.`), ...words(says ? ` ${says}` : "")),
+    ...children,
+  ],
+  Next: (_, children) => children,
   Step: ({ figure, view }, children, figures) => [describe(figures, figure, view), ...children],
   Figure: ({ name, view }, children, figures) => [describe(figures, name, view), ...children],
   Part: (_, children) => children,
@@ -88,12 +115,13 @@ const plain: Record<string, (given: Given, children: Node[], figures: Figures) =
   Cite: ({ number }, children) => [...children, text(` [${number}]`)],
 }
 
-const convert = (nodes: Node[], figures: Figures, fail: (message: string, node: Node) => void): Node[] =>
+type Tell = (message: string, node: Node) => void
+const convert = (nodes: Node[], figures: Figures, drawings: Drawings, fail: Tell): Node[] =>
   nodes.flatMap((node) => {
-    const children = node.children && convert(node.children, figures, fail)
+    const children = node.children && convert(node.children, figures, drawings, fail)
     if (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement") {
       const write = plain[node.name]
-      return write ? write(attributesOf(node), children, figures) : children
+      return write ? write(attributesOf(node), children, figures, drawings) : children
     }
     if (node.type === "mdxjsEsm") fail("A note can't import code. Make the component one that every note has", node)
     if (node.type === "mdxFlowExpression" || node.type === "mdxTextExpression") {
@@ -108,14 +136,14 @@ const convert = (nodes: Node[], figures: Figures, fail: (message: string, node: 
   })
 
 /** `body` is the note's MDX without its frontmatter. */
-export function noteText(data: NoteData, body: string, figures: Figures): string {
+export function noteText(data: NoteData, body: string, figures: Figures, drawings: Drawings): string {
   const fail = (message: string, node: Node) => {
     const line = node.position ? ` (line ${node.position.start.line} after the frontmatter)` : ""
     throw new Error(`${data.title}: ${message}${line}`)
   }
   const tree = reader.parse(body)
-  prepareNote(tree, data, figures, fail)
-  const note = writer.stringify({ type: "root", children: convert(tree.children, figures, fail) })
+  prepareNote(tree, data, figures, drawings, fail)
+  const note = writer.stringify({ type: "root", children: convert(tree.children, figures, drawings, fail) })
 
   const list = (title: string, items: string[]) =>
     items.length ? `${title}\n\n${items.map((item) => `- ${item}`).join("\n")}\n` : ""
@@ -124,6 +152,7 @@ export function noteText(data: NoteData, body: string, figures: Figures): string
     `${data.description}\n`,
     data.state === "draft" ? "This is a draft. Nobody has checked its physics yet.\n" : "",
     list("Before this note you should know:", data.needs),
+    data.buildsOn ? `${data.buildsOn}\n` : "",
     note,
     list("Where the path goes next:", data.leadsTo),
     data.sources.length ? "## Sources\n" : "",

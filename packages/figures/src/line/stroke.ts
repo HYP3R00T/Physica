@@ -121,15 +121,20 @@ export function widestCut({ places, length }: Stroke) {
   return best
 }
 
-/** Three lines for a reader who hasn't drawn one, inside a square of this half-width. */
-const shapes: ((u: number) => [number, number])[] = [
-  (u) => [-0.62 + 1.24 * u + 0.16 * Math.sin(6.3 * u), 0.42 * Math.sin(5.4 * u + 0.5) - 0.3 * u],
-  (u) => [-0.6 + 1.2 * u, 0.5 * (1 - 4 * Math.abs(((u * 2.5 + 0.25) % 1) - 0.5))],
-  (u) => [0.52 * Math.cos(0.6 + 6 * u) * (1 - 0.35 * u), 0.52 * Math.sin(0.6 + 6 * u)],
-]
-export const readyMade = (which: number, size: number): Dot[] =>
+/** The line of the note on physical quantities, inside a square of this half-width. It takes four seconds to draw. */
+export const readyMade = (size: number): Dot[] =>
   Array.from({ length: 241 }, (_, i) => {
     const u = i / 240
-    const [x, y] = shapes[which % shapes.length](u)
-    return { x: x * size, y: y * size, t: 2.6 * (u - 0.11 * Math.sin(2 * Math.PI * u)) }
+    return {
+      x: (-0.62 + 1.24 * u + 0.16 * Math.sin(6.3 * u)) * size,
+      y: (0.42 * Math.sin(5.4 * u + 0.5) - 0.3 * u) * size,
+      t: 4 * (u - 0.11 * Math.sin(2 * Math.PI * u)),
+    }
   })
+
+const drawn = strokeOf(readyMade(2000), 3)
+/** That line, exactly as long as this. */
+export const LENGTH = 10
+export const DRAWN = drawn
+/** How many units of the line go into a centimetre. */
+export const CM = drawn.length / LENGTH

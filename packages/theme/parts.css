@@ -313,72 +313,6 @@
   .prose {
     margin-top: 34px;
   }
-
-  /* One that belongs with others has them listed on the left, as the roadmap has its subjects. */
-  &.has-contents {
-    display: grid;
-    grid-template-columns: minmax(280px, 31fr) 69fr;
-
-    > article {
-      margin: 0;
-    }
-  }
-
-  aside.contents {
-    position: sticky;
-    top: var(--bar);
-    align-self: start;
-    max-height: calc(100vh - var(--bar));
-    padding: clamp(28px, 9vh, 90px) 20px 40px calc(var(--gutter) + 18px);
-    overflow-y: auto;
-    scrollbar-color: var(--edge) transparent;
-    scrollbar-width: thin;
-  }
-
-  details.contents {
-    display: none;
-  }
-}
-
-.contents {
-  line-height: 1.35;
-
-  h2 {
-    margin: 0 0 10px;
-    color: var(--quiet);
-    font: italic 400 var(--size-4) / 1.35 var(--text);
-  }
-
-  ol {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  a {
-    display: block;
-    padding: 6px 0;
-    text-decoration: none;
-
-    &:is(:hover, [aria-current]) {
-      color: var(--red);
-    }
-  }
-
-  .parts {
-    margin: 2px 0 12px;
-    padding-left: 18px;
-    color: var(--quiet);
-    font-size: var(--size-small);
-
-    a {
-      padding: 4px 0;
-    }
-
-    .deeper {
-      padding-left: 18px;
-    }
-  }
 }
 
 /* The search box, opened from the header. */
@@ -671,30 +605,6 @@
       max-width: none;
       margin-top: 2px;
       text-align: left;
-    }
-  }
-
-  .reading.has-contents {
-    display: block;
-
-    aside.contents {
-      display: none;
-    }
-
-    details.contents {
-      display: block;
-      margin-top: 24px;
-      border: solid var(--rule);
-      border-width: 1px 0;
-
-      > summary {
-        align-items: center;
-        min-height: 52px;
-      }
-    }
-
-    details.contents[open] {
-      padding-bottom: 16px;
     }
   }
 

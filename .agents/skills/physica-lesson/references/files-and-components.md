@@ -2,7 +2,7 @@
 
 This describes `dev` on 29 December 2026. "Notes" in the root README lists every component with an example, and `noteSchema` in `packages/content/src/schemas.ts` lists every field. When they and this page disagree, follow them and correct this page.
 
-Copy the shape of the six notes in `content/notes/physical-quantities-and-measurement`, not their physics: they are still drafts.
+Copy the way of writing of the six notes in `content/notes/physical-quantities-and-measurement`, not their physics: they are still drafts.
 
 ## Where a lesson lives
 
@@ -19,16 +19,16 @@ An unknown field stops the build, so don't invent any.
 
 | Field | What goes in it |
 | --- | --- |
-| `title`, `description`, `created` | Always needed. The title is the reader's question |
+| `title`, `description`, `created` | Always needed. The title is the name of the topic. The description says in a sentence or two what the reader will be able to do or see |
 | `topics` | Which topics of the unit it covers, by the names in their addresses. Usually one, and no other note may have it |
 | `parts` | Which points under those topics it has a heading about, each with that heading's name in the address. Leave out a point that it only mentions |
 | `tags` | More words that search should find it by |
 | `authors` | File names from `content/authors` |
 | `updated` | The date of a later change to the lesson |
 | `state` | `draft`, which the page shows. Only a person who has checked the physics changes it to `reviewed` |
-| `form` | `quantity`, `law`, `derivation` or `method`. The page says it at the top |
-| `figure` | The main figure, which stays beside the text |
+| `figure` | Leave it out. Only a rare note with one figure that stays in view has it |
 | `needs` | What the lesson truly uses. A lesson's name, or plain words while there is no such lesson |
+| `buildsOn` | One or two sentences after those names: "There we …. Here we ask …." |
 | `follows` | The one lesson before it on the path. It must exist, so leave the field out until it does |
 | `leadsTo` | Where the path goes next. Names or plain words, as for `needs` |
 | `sources` | `id`, `by`, `title`, `url`, and in `supports` the claim it backs |
@@ -42,17 +42,18 @@ Symbols have no field. Explain them in the text.
 
 ## The text
 
-Components need no import. `Definition`, `Callout` and `Video` are there too, for notes that are mostly text.
+Components need no import. `Definition`, `Callout` and `Video` are there too.
 
-- **A beat is one or more `<Step>`s.** Each names the view its figure turns to, and in `mark` what kind of section it is: `question`, `try`, `happens`, `maths`, `move`, `limit` or `check`. Use the ones the topic needs, in the order it needs them. Add `kind` when the kind of physics changes. `formula` is allowed there too, but the text must still say what sort of equation it is.
-- **A guess** shows the same contents whichever answer is picked. Use them to send the reader to the figure. Put what the guess reveals in the next `<Step>`, which may use the same view, and answer the reason behind each choice there.
-- **`<Answer>`** folds away the working of an exercise.
+- **`<Label is="…" />`** stands above a section: `question`, `try`, `happens`, `idea`, `maths`, `means`, `limit` or `check`. Use those the topic needs, in the order it needs them, and repeat one where the note comes back to it. A `##` heading usually follows. The page has no list of what the labels mean, because the words say it.
+- **`<Aside>`** stands in the margin beside the paragraph after it. The first time a main idea appears, name it and its kind: `<Aside kind="concept" name="Dimension">`. Two or three short lines. A note reads well without its margin.
+- **`<Key role="…" says="…">`** holds an equation to remember. Two or three in a note, or the word loses its meaning.
+- **A long derivation** is a row of `###` headings, "1. List what could matter", each saying what that step tries to do. Put the reason for a line beside it with `&& \text{…}`.
+- **`<Drawing name="…">`** is a still drawing, with its caption inside. **`<Figure name="…" view="…">`** is a live one. It needs a blank line around everything inside it.
+- **`<Control>`, `<Value>`, `<Say>`, `<Task>` and `<Part>`** belong to the figure they are in. Their names come from its `about.ts`. In an equation there, `\live{name}` prints a number that the figure keeps up to date.
+- **`<Answer>`** folds away the working of an exercise. `<Check>` and `<Guess>` offer choices; use them only when the wrong choices teach something.
 - **`<LeftOpen>`** appears once at most and has no answer after it.
+- **`<Next>`** comes last: what this note can't answer, and a link to the note that does.
 - **`<Cite source="id" />`** sits at the claim.
-- **`<Check>`** asks one question at the end. `right` counts from 1, and `why` answers every choice, the wrong ones too.
-- **`<Task>`** asks the reader to do something with the figure, and ticks itself when it is done.
-- **`<Say>`** prints a whole sentence that the figure keeps up to date. In an equation, `\live{name}` does that for a number. Make sure that the rounded numbers on the page still add up.
-- **`<Part>`, `<Control>`, `<Value>`, `<Say>` and `<Task>`** belong to the figure of the step they are in. Their names come from that figure's `about.ts`.
 - Links between lessons go in `needs`, `follows` and `leadsTo`. An echo, a crossing or a limit is an ordinary sentence with a link to `/notes/<name>`.
 - Equations are LaTeX, written as under Equations below.
 - Start at `##`. The page prints the title.
@@ -74,16 +75,22 @@ Write ordinary LaTeX, with `$...$` in a line and `$$` on lines of their own. A m
 
 ## Figures
 
-A figure is a folder in `packages/figures/src`. Look there first: a new view of a figure that exists is less work than a new figure.
+Start with a still drawing. They are in `packages/figures/src/drawings`, one file per note, and `ink.ts` there has the pieces: `path`, `dot`, `arrow`, `word`, `box` and `panel`.
+
+- Compute every point that stands for a number, from the same numbers the text uses.
+- A small drawing for the margin is 270 wide. One for the text is 660 wide. A `wide` one is a pair of panels, each 430 wide, which stand one above the other on a phone.
+- Words must not touch each other or a line. Phones show them larger, so leave room, and look at both.
+- Red and blue mark what the text talks about. Everything else is ink.
+
+A live figure is right only when changing something teaches what a drawing can't, and one in a note is the most. It is a folder in `packages/figures/src`. Look there first: a new view of a figure that exists is less work than a new figure.
 
 - `about.ts` holds its words: views, controls, readouts, parts and tasks.
-- Let one thing stay on screen for the whole note and change with each view, as the red line does in `units`. `kit/morph.ts` turns one line into another.
 - `scene.ts` draws it. Keep the physics in a file of its own, as `pendulum/physics.ts` does, so that it can be tested in `packages/figures/test`.
 - Register it in `about.ts`, `scenes.ts` and `lesson.ts` beside the folders.
 
-A view's description is what agents and people who can't see it get, and it comes before the text of its step. Say what is drawn and what can be changed. Never say what the lesson is about to ask.
+A description is what agents and people who can't see the picture get. Say what is drawn and what can be changed. Never say what the lesson is about to ask.
 
-A lesson can't name a figure or view that isn't built. While one is missing, describe it in `plan.md` and tell the author. Build it only if that is part of what they asked for.
+A lesson can't name a figure or drawing that isn't built. A drawing you can add yourself. While a live figure is missing, describe it in `plan.md` and tell the author. Build it only if that is part of what they asked for.
 
 ## Checks
 

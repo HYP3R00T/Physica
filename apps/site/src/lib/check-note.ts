@@ -8,6 +8,7 @@ import { rehypePlugins, remarkNote, remarkPlugins } from "@physica/content/markd
 import { noteText } from "@physica/content/note-text"
 import { noteSchema } from "@physica/content/schemas"
 import { about } from "@physica/figures/about"
+import { described } from "@physica/figures/drawings"
 import { z } from "zod"
 
 const content = fileURLToPath(new URL("../../../../content/", import.meta.url))
@@ -28,9 +29,12 @@ export async function checkNote(path: string): Promise<string> {
   const facts = schema.safeParse(frontmatter)
   if (!facts.success) throw new Error(`The top of the note:\n${z.prettifyError(facts.error)}`)
 
-  const processor = unified({ remarkPlugins: [...remarkPlugins, [remarkNote, { figures: about }]], rehypePlugins })
+  const processor = unified({
+    remarkPlugins: [...remarkPlugins, [remarkNote, { figures: about, drawings: described }]],
+    rehypePlugins,
+  })
   const options = { srcDir: new URL("../", import.meta.url), sourcemap: false, optimize: false }
   const renderer = await processor.createMdxRenderer?.({ syntaxHighlight: false }, options)
   await renderer?.process(body, path, frontmatter)
-  return noteText(facts.data, body, about)
+  return noteText(facts.data, body, about, described)
 }

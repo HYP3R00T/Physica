@@ -2,7 +2,7 @@
 // is all they need if none ever does.
 import { Pen, type Surface } from "./pen.ts"
 import { Sheet } from "./sheet.ts"
-import type { FlatScene, Scene, Values } from "./types.ts"
+import type { FlatScene, Room, Scene } from "./types.ts"
 
 const round = (value: number) => Math.round(value * 10) / 10
 const escaped = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")
@@ -108,6 +108,8 @@ class SvgSurface {
 const WIDTH = 750
 const HEIGHT = 600
 
+/** The room of a flat figure that stands in the text, wider than it is tall. */
+export const WIDE = { width: 990, height: 430, small: false }
 /** The room a flat figure is given while the site is built. In the browser it has whatever the page leaves it. */
 export const ROOM = { width: 800, height: 760, small: false }
 
@@ -118,19 +120,19 @@ const write = (surface: SvgSurface, width: number, height: number) => {
 }
 
 /** What a flat figure holds when a view opens. */
-export const opened = (scene: FlatScene, view: string) => ({
+export const opened = (scene: FlatScene, view: string, room: Room = ROOM) => ({
   values: { ...scene.values, ...scene.views[view].set },
-  memory: scene.memory?.(ROOM),
-  room: ROOM,
+  memory: scene.memory?.(room),
+  room,
   view,
 })
 
-function stillFlat(scene: FlatScene, view: string, id: string) {
+function stillFlat(scene: FlatScene, view: string, id: string, room: Room) {
   const surface = new SvgSurface(id)
   const sheet = new Sheet(surface as unknown as Surface)
-  sheet.begin(ROOM.width, ROOM.height)
+  sheet.begin(room.width, room.height)
   scene.draw(sheet, {
-    ...opened(scene, view),
+    ...opened(scene, view, room),
     now: 0,
     on: (...views) => (views.includes(view) ? 1 : 0),
     ease: (_, to) => to,
@@ -138,18 +140,18 @@ function stillFlat(scene: FlatScene, view: string, id: string) {
     busy: () => {},
     tell: () => {},
   })
-  return write(surface, ROOM.width, ROOM.height)
+  return write(surface, room.width, room.height)
 }
 
-export function still(scene: Scene | FlatScene, name: string, id: string, values: Values = {}): string {
-  if ("flat" in scene) return stillFlat(scene, name, id)
+export function still(scene: Scene | FlatScene, name: string, id: string, room: Room = ROOM): string {
+  if ("flat" in scene) return stillFlat(scene, name, id, room)
   const view = scene.views[name]
   const surface = new SvgSurface(id)
   const pen = new Pen(surface as unknown as Surface)
   pen.begin(WIDTH, HEIGHT, view.camera)
   scene.draw(pen, {
     time: view.start ?? 0,
-    values: { ...scene.values, ...view.set, ...values },
+    values: { ...scene.values, ...view.set },
     camera: view.camera,
     shown: (layer) => view.show[layer] ?? 0,
   })

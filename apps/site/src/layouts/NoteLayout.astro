@@ -1,0 +1,28 @@
+---
+// A note: one column to read down, with small drawings and remarks in the margin.
+import CopyEquations from "@/components/common/CopyEquations.astro"
+import NoteEnd from "@/components/content/NoteEnd.astro"
+import NoteOpening from "@/components/content/NoteOpening.astro"
+import Fold from "@/components/roadmap/Fold.astro"
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import { type Note, noteAddress } from "@/lib/notes"
+
+interface Props {
+  note: Note
+}
+
+const { note } = Astro.props
+const { title, description } = note.data
+---
+
+<BaseLayout class="note" title={`${title} | Physica`} description={description} contentType="article">
+  <Fold slot="head" />
+  <link slot="head" rel="alternate" type="text/markdown" href={`${noteAddress(note)}.md`} title="This note as plain text" />
+  <article>
+    <header class="opening"><NoteOpening note={note} /></header>
+    <div class="prose"><slot /></div>
+    <NoteEnd note={note} />
+  </article>
+  <CopyEquations />
+  <p id="figure-help" hidden>Drag the figure, or use the arrow keys, to look from another side.</p>
+</BaseLayout>

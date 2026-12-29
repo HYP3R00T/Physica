@@ -31,11 +31,18 @@
   --size-note-title: clamp(38px, 4.2vw, 66px);
   --size-cover: clamp(40px, 5.7vw, 88px);
 
+  /* Words in a still drawing, in its own units. A drawing shrinks on a phone, so its words grow, most of all in a large one. */
+  --size-drawing: 16px;
+  --size-drawing-number: 22px;
+  --size-drawing-narrow: 19px;
+  --size-drawing-small: 27px;
+
   /* How much of the top the header keeps while reading, the page's side margin, and how wide text and a page may grow. */
   --bar: 72px;
   --gutter: max(22px, 2.8vw);
   --measure: 36em;
   --column: 720px;
+  --line: 660px;
   --page: 1360px;
   /* The smallest height of anything to press. */
   --press: 44px;

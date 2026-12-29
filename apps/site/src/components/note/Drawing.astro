@@ -1,0 +1,15 @@
+---
+// A still drawing or graph, with its caption inside.
+import { drawings } from "@physica/figures/drawings"
+
+interface Props {
+  name: string
+}
+
+const { panels, wide } = drawings[Astro.props.name]
+---
+
+<figure class:list={["drawing", { wide }]}>
+  <div class:list={[{ pair: panels.length > 1 }]} set:html={panels.join("")} />
+  <figcaption><slot /></figcaption>
+</figure>

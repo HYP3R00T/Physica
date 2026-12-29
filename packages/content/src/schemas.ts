@@ -1,7 +1,6 @@
 // The fields each kind of content has. Nothing here knows about Astro: what only a website can check, such as an image
 // file or a link between collections, is passed in.
 import { z } from "zod"
-import { FORMS } from "./note/components.ts"
 
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
 
@@ -67,12 +66,12 @@ export const noteSchema = <Author extends z.ZodType>({ author }: { author: Autho
     state: z.enum(["draft", "reviewed"]).default("draft"),
     /** Keeps the note off the website. */
     hide: z.boolean().default(false),
-    /** How the note goes about its topic, which its opening tells the reader. */
-    form: z.enum(FORMS).optional(),
     /** The main figure, which stays on screen while the steps go by. */
     figure: slug.optional(),
     /** What a reader must already know. Each is the file name of a note, or plain words while there's no such note. */
     needs: z.array(z.string().min(1)).default([]),
+    /** What those gave the reader and what this one asks instead, in a sentence or two. The page says it after their names. */
+    buildsOn: plainWords.optional(),
     /** The note that comes before this one in the recommended order. */
     follows: z.string().min(1).optional(),
     /** Where the path goes from here. More than one means it splits. */

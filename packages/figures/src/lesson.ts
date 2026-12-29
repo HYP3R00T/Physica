@@ -21,10 +21,8 @@ const load: Record<string, () => Promise<Open>> = {
   pendulum: () => solid(import("./pendulum/scene.ts").then((file) => file.pendulum)),
   line: () => flat(import("./line/scene.ts").then((file) => file.line)),
   data: () => flat(import("./data/scene.ts").then((file) => file.data)),
-  dimensions: () => flat(import("./dimensions/scene.ts").then((file) => file.dimensions)),
   uncertainty: () => flat(import("./uncertainty/scene.ts").then((file) => file.uncertainty)),
   scales: () => flat(import("./scales/scene.ts").then((file) => file.scales)),
-  units: () => flat(import("./units/scene.ts").then((file) => file.units)),
 }
 
 const all = <T extends HTMLElement>(root: ParentNode, selector: string) => [...root.querySelectorAll<T>(selector)]

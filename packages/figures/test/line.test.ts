@@ -1,5 +1,5 @@
 import { expect, test } from "vitest"
-import { placeAt, readyMade, strokeOf, walk, widestCut } from "../src/line/stroke.ts"
+import { CM, DRAWN, placeAt, strokeOf, walk, widestCut } from "../src/line/stroke.ts"
 
 /** Half a circle with a radius of 200, drawn at a steady speed in 2 seconds. */
 const half = Array.from({ length: 401 }, (_, i) => {
@@ -31,10 +31,15 @@ test("a straight line gains nothing from being cut", () => {
   expect(Math.hypot(straight.dx, straight.dy)).toBeCloseTo(straight.length)
 })
 
-test("the ready-made lines are cut where the detour is widest", () => {
-  for (const which of [0, 1, 2]) {
-    const cut = widestCut(strokeOf(readyMade(which, 400), 3))
-    expect(cut).toBeGreaterThan(0.05)
-    expect(cut).toBeLessThan(0.95)
-  }
+test("the line of the note has the numbers that its text gives", () => {
+  const cm = (pixels: number) => pixels / CM
+  expect(cm(DRAWN.length)).toBeCloseTo(10, 2)
+  expect(DRAWN.time).toBeCloseTo(4)
+  expect(cm(Math.hypot(DRAWN.dx, DRAWN.dy))).toBeCloseTo(6.7, 1)
+  expect(cm(walk(DRAWN, 0.5 * CM).length)).toBeGreaterThan(9.9)
+  const cut = placeAt(DRAWN, "s", widestCut(DRAWN) * DRAWN.length)
+  const [start, end] = [DRAWN.places[0], DRAWN.places[DRAWN.places.length - 1]]
+  expect(cm(Math.hypot(cut.x - start.x, cut.y - start.y))).toBeCloseTo(5.7, 1)
+  expect(cm(Math.hypot(end.x - cut.x, end.y - cut.y))).toBeCloseTo(2.2, 1)
+  expect(cm(cut.s)).toBeCloseTo(7.7, 1)
 })
