@@ -217,36 +217,57 @@
   width: fit-content;
 }
 
-@keyframes rise {
+@keyframes appear {
   from {
     opacity: 0;
-    translate: 0 18px;
+  }
+}
+
+@keyframes disappear {
+  to {
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  ::view-transition-group(.grow) {
-    animation-duration: 0.5s;
-    animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
-  }
-
   /* First the rest leaves, then what was chosen moves, and what is new comes last, so that no words cross. */
   html:active-view-transition-type(fold) {
-    &::view-transition-old(root) {
-      animation-duration: 0.14s;
+    &::view-transition-group(.grow) {
+      animation-duration: 0.9s;
+      animation-timing-function: cubic-bezier(0.45, 0.05, 0.15, 1);
+    }
+
+    &::view-transition-old(.grow),
+    &::view-transition-new(.grow),
+    &::view-transition-old(subjects),
+    &::view-transition-new(subjects) {
+      animation-duration: 0.45s;
+    }
+
+    &::view-transition-old(root),
+    &::view-transition-old(.grow):only-child {
+      animation-duration: 0.28s;
+    }
+
+    &::view-transition-new(root),
+    &::view-transition-new(.grow):only-child {
+      animation-delay: 0.55s;
+      animation-duration: 0.4s;
+    }
+  }
+
+  /* One that was out of sight fades in where it starts, and fades out where it ends. */
+  html:active-view-transition-type(bring)::view-transition-image-pair(.grow) {
+    animation: appear 0.35s 0.1s both;
+  }
+
+  html:active-view-transition-type(take) {
+    &::view-transition-image-pair(.grow) {
+      animation: disappear 0.25s 0.32s both;
     }
 
     &::view-transition-new(root) {
-      animation-delay: 0.32s;
-    }
-
-    /* What only one of the two pages shows leaves with the rest, or rises into its place. */
-    &::view-transition-old(.grow):only-child {
-      animation-duration: 0.14s;
-    }
-
-    &::view-transition-new(.grow):only-child {
-      animation: 0.3s cubic-bezier(0.3, 0.7, 0.2, 1) 0.24s both rise;
+      animation-delay: 0.46s;
     }
   }
 }

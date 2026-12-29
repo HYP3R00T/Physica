@@ -24,72 +24,69 @@ const near = (ids: string[]) => ids.map((id) => numbers.get(id)).join(" ")
       // Going from the whole roadmap to a subject, or on to a unit, folds the rest away and lets what was chosen grow into its
       // place. Going back out unfolds it. Both pages name the same words, and the browser moves them.
       {
+        const KEY = "physica.roadmap.brought"
         const steps = (address) => new URL(address, location.href).pathname.replace(/\.html$/, "").split("/").filter(Boolean)
+        const isInSight = (part) => {
+          const { top, bottom } = part.getBoundingClientRect()
+          const bar = document.querySelector(".top")?.getBoundingClientRect().bottom ?? 0
+          return part.checkVisibility() && bottom > Math.max(0, bar) && top < innerHeight
+        }
+        let brought
         const clear = () => {
+          brought?.removeAttribute("style")
+          brought = undefined
           for (const words of document.querySelectorAll("[data-grow]")) words.removeAttribute("style")
         }
-        // Between the list and the page, a name goes straight across and then up or down, clear of the other names in the list.
-        const ease = (power, from, to) => (time) => {
-          const part = Math.min(1, Math.max(0, (time - from) / (to - from)))
-          return part < 0.5 ? (2 * part) ** power / 2 : 1 - (2 - 2 * part) ** power / 2
-        }
-        const bend = (subject) => {
-          const moves = document.getAnimations().filter(({ effect }) => effect?.pseudoElement?.startsWith("::view-transition"))
-          const group = `::view-transition-group(at-${subject})`
-          const frames = moves.find(({ effect }) => effect.pseudoElement === group)?.effect.getKeyframes() ?? []
-          const [start, end] = [frames[0], frames.at(-1)].map((frame) => {
-            const at = new DOMMatrix(frame?.transform)
-            return { x: at.e, y: at.f, width: parseFloat(frame?.width), height: parseFloat(frame?.height) }
-          })
-          const edge = document.querySelector(".subjects").getBoundingClientRect().right
-          const isLeaving = start.x < edge
-          if (!(start.width && end.width) || isLeaving === end.x < edge) return
-          const [across, along] = isLeaving ? [ease(3, 0, 0.75), ease(3, 0.35, 1)] : [ease(3, 0.25, 1), ease(3, 0, 0.65)]
-          const between = (key, part) => start[key] + (end[key] - start[key]) * part
-          const path = Array.from({ length: 31 }, (_, index) => {
-            const [x, y] = [across(index / 30), along(index / 30)]
-            return {
-              transform: `translate(${between("x", x)}px, ${between("y", y)}px)`,
-              width: `${between("width", y)}px`,
-              height: `${between("height", y)}px`,
-            }
-          })
-          document.documentElement.animate(path, { duration: 560, fill: "both", pseudoElement: group })
-          // The rest waits a little longer for it.
-          for (const { effect } of moves) {
-            const { delay } = effect.getTiming()
-            if (delay > 0) effect.updateTiming({ delay: delay + 120 })
-          }
+        // A subject further down the page stands in for the first one while it moves, so that each of them moves like the first.
+        const bring = (subject) => {
+          const section = document.querySelector(`.groups > [id="${subject}"]`)
+          if (!section?.checkVisibility() || isInSight(section)) return false
+          const first = section.parentElement.firstElementChild.getBoundingClientRect().top + scrollY
+          // Only the pictures the browser takes of its words are to be seen. Left as an anchor for scrolling, it would mislead the
+          // browser about where the reader was.
+          section.style.cssText = `overflow-anchor: none; opacity: 0; transform: translateY(${first - section.getBoundingClientRect().top}px)`
+          brought = section
+          return true
         }
         const name = (transition, other) => {
           clear()
           if (!transition || !other) return
-          const [short, long] = [steps(location.href), steps(other)].sort((a, b) => a.length - b.length)
+          const here = steps(location.href)
+          const [short, long] = [here, steps(other)].sort((a, b) => a.length - b.length)
           if (short.length === long.length || short.some((step, index) => step !== long[index])) return
           const subject = long[1]
-          // Only what can be seen moves. A subject whose place on the page is out of sight comes from its name on the left instead,
-          // and goes back there, so that nothing crosses the whole page.
-          const top = Math.max(0, document.querySelector(".top")?.getBoundingClientRect().bottom ?? 0)
-          const isSeen = (words) => {
-            const box = words.getBoundingClientRect()
-            return words.checkVisibility() && box.bottom > top && box.top < innerHeight
-          }
+          const isBrought = here === short && long.length === 2 && bring(subject)
           const found = new Map()
-          for (const words of document.querySelectorAll("[data-grow]")) {
+          // The list on the left has the same names, and they move only where the list is the whole page.
+          const isList = document.querySelector(".groups")?.checkVisibility() === false
+          for (const words of document.querySelectorAll(isList ? "[data-grow]" : "article [data-grow]")) {
             const { grow } = words.dataset
-            // The list on the left has the same names. Where both show, the page itself has the later one.
-            if ((grow === subject || grow.startsWith(`${subject}/`)) && isSeen(words)) found.set(grow, words)
+            if ((grow === subject || grow.startsWith(`${subject}/`)) && isInSight(words)) found.set(grow, words)
           }
           for (const [grow, words] of found)
             words.style.cssText = `view-transition-name: at-${grow.replace("/", "-")}; view-transition-class: grow`
           transition.types?.add("fold")
           transition.finished.then(clear, clear)
-          return subject
+          return isBrought
         }
-        addEventListener("pageswap", (event) => name(event.viewTransition, event.activation?.entry?.url))
+        addEventListener("pageswap", (event) => {
+          const isBrought = name(event.viewTransition, event.activation?.entry?.url)
+          try {
+            if (isBrought) sessionStorage.setItem(KEY, "yes")
+            else sessionStorage.removeItem(KEY)
+          } catch {
+            // It then shows from the start.
+          }
+        })
         addEventListener("pagereveal", (event) => {
-          const subject = name(event.viewTransition, window.navigation?.activation?.from?.url)
-          if (subject) event.viewTransition.ready.then(() => bend(subject), () => {})
+          const isTaken = name(event.viewTransition, window.navigation?.activation?.from?.url)
+          try {
+            if (isTaken) event.viewTransition.types?.add("take")
+            else if (sessionStorage.getItem(KEY)) event.viewTransition?.types?.add("bring")
+            sessionStorage.removeItem(KEY)
+          } catch {
+            // It then shows from the start.
+          }
         })
       }
     </script>
