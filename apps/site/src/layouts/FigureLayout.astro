@@ -1,5 +1,6 @@
 ---
 // A note with live figures. Its text is on the left, and on the right one figure stays in view and follows it.
+import CopyEquations from "@/components/common/CopyEquations.astro"
 import Contents from "@/components/content/Contents.astro"
 import NoteEnd from "@/components/content/NoteEnd.astro"
 import NoteOpening from "@/components/content/NoteOpening.astro"
@@ -32,6 +33,7 @@ const view = note.body?.match(/<Step\s[^>]*view="([^"]+)"/)?.[1]
     <slot />
     <NoteEnd note={note} />
   </article>
+  <CopyEquations />
   <p id="figure-help" hidden>Drag the figure, or use the arrow keys, to look from another side.</p>
   <script>
     import { startLesson } from "@physica/figures/lesson"

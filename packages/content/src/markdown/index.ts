@@ -6,9 +6,10 @@ import rehypeCodeBlocks from "./rehype-code-blocks.mjs"
 import rehypeEquationReferences from "./rehype-equation-references.mjs"
 import rehypeMath from "./rehype-math.mjs"
 import rehypeRoadmapTopics from "./rehype-roadmap-topics.mjs"
+import remarkEquations from "./remark-equations.mjs"
 
 export { remarkNote }
-export const remarkPlugins: RemarkPlugins = [remarkMath]
+export const remarkPlugins: RemarkPlugins = [remarkMath, remarkEquations]
 
 export const rehypePlugins: RehypePlugins = [
   rehypeEquationReferences,

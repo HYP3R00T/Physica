@@ -1,15 +1,9 @@
 import assert from "node:assert/strict"
 import { unified } from "@astrojs/markdown-remark"
-import remarkMath from "remark-math"
 import { test } from "vitest"
-import rehypeCodeBlocks from "../src/markdown/rehype-code-blocks.mjs"
-import rehypeEquationReferences from "../src/markdown/rehype-equation-references.mjs"
-import rehypeMath from "../src/markdown/rehype-math.mjs"
+import { rehypePlugins, remarkPlugins } from "../src/markdown/index.ts"
 
-const processor = unified({
-  remarkPlugins: [remarkMath],
-  rehypePlugins: [rehypeEquationReferences, rehypeMath, rehypeCodeBlocks],
-})
+const processor = unified({ remarkPlugins, rehypePlugins })
 const renderer = await processor.createRenderer({ syntaxHighlight: false })
 
 test("display equations scroll independently and only labelled equations are numbered", async () => {

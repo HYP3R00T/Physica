@@ -2,6 +2,7 @@
 // A long read: an article by itself, or a note with the pages it belongs with beside it.
 import CodeCopyButton from "@/components/common/CodeCopyButton.astro"
 import ContentChecklist from "@/components/common/ContentChecklist.astro"
+import CopyEquations from "@/components/common/CopyEquations.astro"
 import Contents from "@/components/content/Contents.astro"
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import type { HeadSEOProps } from "@/lib/types"
@@ -28,4 +29,5 @@ const { title, headings = [], contentsTitle = "", pages, ...seo } = Astro.props
   </article>
   <CodeCopyButton />
   <ContentChecklist />
+  <CopyEquations />
 </BaseLayout>

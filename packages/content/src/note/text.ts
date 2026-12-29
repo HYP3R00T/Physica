@@ -6,6 +6,8 @@ import remarkMdx from "remark-mdx"
 import remarkParse from "remark-parse"
 import remarkStringify from "remark-stringify"
 import { unified } from "unified"
+import remarkEquations from "../markdown/remark-equations.mjs"
+import { splitWords } from "../markdown/words.ts"
 import type { NoteData as WholeNote } from "../schemas.ts"
 
 type NoteData = Omit<WholeNote, "authors">
@@ -17,10 +19,19 @@ type Node = any
 
 const text = (value: string): Node => ({ type: "text", value })
 const paragraph = (...children: Node[]): Node => ({ type: "paragraph", children })
-const strong = (value: string): Node => ({ type: "strong", children: [text(value)] })
+/** Words that a component is given, in which $…$ is an equation. */
+const words = (value: string): Node[] =>
+  splitWords(value)
+    .map((part: string, at: number) => (at % 2 ? { type: "inlineMath", value: part } : text(part)))
+    .filter((node: Node) => node.value)
+const strong = (value: string): Node => ({ type: "strong", children: words(value) })
 
-const reader = unified().use(remarkParse).use(remarkGfm).use(remarkMath).use(remarkMdx)
-const writer = unified().use(remarkGfm).use(remarkMath).use(remarkStringify, { bullet: "-", rule: "-" })
+const reader = unified().use(remarkParse).use(remarkGfm).use(remarkMath).use(remarkEquations).use(remarkMdx)
+const writer = unified()
+  .use(remarkGfm)
+  .use(remarkMath)
+  .use(remarkEquations)
+  .use(remarkStringify, { bullet: "-", rule: "-" })
 
 const describe = (figures: Figures, figure: string, view: string) => {
   const { title, description } = figures[figure].views[view]
@@ -45,7 +56,7 @@ const plain: Record<string, (given: Given, children: Node[], figures: Figures) =
     {
       type: "list",
       spread: false,
-      children: optionsOf(options).map((option) => ({ type: "listItem", children: [paragraph(text(option))] })),
+      children: optionsOf(options).map((option) => ({ type: "listItem", children: [paragraph(...words(option))] })),
     },
     ...children,
   ],

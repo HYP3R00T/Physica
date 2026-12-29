@@ -56,3 +56,13 @@ test.each([
 ])("%s is refused with a reason", (body, reason) => {
   assert.throws(() => text(body), reason)
 })
+
+test("plain text keeps the LaTeX of references, answers and titles", () => {
+  const result = text(
+    `See \\eqref{fall}.\n\n$$\nh = 5t^2 \\label{fall}\n$$\n\n<Callout title="When $v \\ll c$">\n\nIt holds.\n\n</Callout>\n\n<Guess question="Which?" options={["$\\\\frac12$", "$x_1$"]}>\n\nx\n\n</Guess>`,
+  )
+  assert.ok(result.includes("See \\eqref{fall}."), result)
+  assert.ok(result.includes("h = 5t^2 \\label{fall}"), result)
+  assert.ok(result.includes("**When $v \\ll c$.**"), result)
+  assert.ok(result.includes("- $\\frac12$\n- $x_1$"), result)
+})

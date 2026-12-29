@@ -1,0 +1,34 @@
+---
+// Copied text holds each equation as the LaTeX its author wrote. Without this, a fraction is copied as loose letters.
+---
+
+<script>
+  const equationAt = (node: Node) => (node instanceof Element ? node : node.parentElement)?.closest("math")
+
+  document.addEventListener("copy", (event) => {
+    const selection = getSelection()
+    if (!selection?.rangeCount || selection.isCollapsed || !event.clipboardData) return
+    // Half an equation has no LaTeX of its own, so the whole of it is taken.
+    const range = selection.getRangeAt(0).cloneRange()
+    const first = equationAt(range.startContainer)
+    const last = equationAt(range.endContainer)
+    if (first) range.setStartBefore(first)
+    if (last) range.setEndAfter(last)
+
+    const copied = document.createElement("div")
+    copied.append(range.cloneContents())
+    const equations = copied.querySelectorAll<MathMLElement>("math[data-latex]")
+    if (equations.length === 0) return
+    event.clipboardData.setData("text/html", copied.innerHTML)
+
+    for (const math of equations) {
+      const { latex } = math.dataset
+      math.replaceWith(math.getAttribute("display") === "block" ? `\n\n$$\n${latex}\n$$\n\n` : `$${latex}$`)
+    }
+    for (const number of copied.querySelectorAll(".equation-number")) number.replaceWith("")
+    for (const cell of copied.querySelectorAll("td, th")) cell.append("\t")
+    for (const block of copied.querySelectorAll("p, li, h1, h2, h3, h4, tr, pre")) block.append("\n\n")
+    event.clipboardData.setData("text/plain", (copied.textContent ?? "").replace(/\n{3,}/g, "\n\n").trim())
+    event.preventDefault()
+  })
+</script>

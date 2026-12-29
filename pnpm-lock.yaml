@@ -255,6 +255,9 @@ importers:
       hast-util-from-html:
         specifier: ^2.0.3
         version: 2.1.0
+      hast-util-to-html:
+        specifier: ^9.0.7
+        version: 9.0.7
       mdast-util-mdx:
         specifier: ^3.0.0
         version: 3.0.0

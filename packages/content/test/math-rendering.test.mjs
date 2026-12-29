@@ -1,18 +1,103 @@
 import assert from "node:assert/strict"
 import { unified } from "@astrojs/markdown-remark"
-import { test } from "vitest"
+import { describe, expect, test } from "vitest"
 import { rehypePlugins, remarkPlugins } from "../src/markdown/index.ts"
+import { macroNames } from "../src/markdown/math-macros.mjs"
+import { wordsToHtml, wordsToText } from "../src/markdown/words.ts"
 
-const renderer = await unified({ remarkPlugins, rehypePlugins }).createRenderer({ syntaxHighlight: false })
+const processor = unified({ remarkPlugins, rehypePlugins })
+const renderer = await processor.createRenderer({ syntaxHighlight: false })
+const mdx = await processor.createMdxRenderer(
+  { syntaxHighlight: false },
+  { srcDir: new URL("../src/", import.meta.url), sourcemap: false },
+)
+const page = async (source) => (await renderer.render(source)).code
+/** The letters that a reader sees. */
+const seen = async (source) => (await page(source)).replace(/<[^>]*>/g, "").trim()
+const display = (latex) => `$$\n${latex}\n$$`
 
 test("equations become MathML that keeps bold vectors and the original LaTeX", async () => {
-  const { code } = await renderer.render(String.raw`$\mathbf{F} = m\mathbf{a}$`)
-  assert.match(code, /<math>/)
+  const code = await page(String.raw`$\mathbf{F} = m\mathbf{a}$`)
+  expect(code).toContain(String.raw`<math data-latex="\mathbf{F} = m\mathbf{a}">`)
   assert.match(code, /\u{1D405}/u)
-  assert.match(code, /<annotation encoding="application\/x-tex">\\mathbf\{F\} = m\\mathbf\{a\}<\/annotation>/)
 })
 
-test("a broken equation stops the build", async () => {
-  await assert.rejects(renderer.render(String.raw`$\frac{1$`), /Can't read this equation/)
-  await assert.rejects(renderer.render(String.raw`$\notacommand$`), /Can't read this equation/)
+describe("LaTeX that notes need", () => {
+  test.each([
+    String.raw`\left( \frac{\partial^2 u}{\partial x^2} \right)_{t}`,
+    String.raw`\begin{cases} x & x > 0 \\ -x & \text{otherwise} \end{cases}`,
+    String.raw`\begin{pmatrix} a & b \\ c & d \end{pmatrix}`,
+    String.raw`\sum_{n=0}^{\infty} \frac{x^n}{n!}`,
+    String.raw`\oint_{\partial S} \vb{B} \cdot \dd{\vb{l}} = \mu_0 I`,
+    String.raw`\xrightarrow[\text{below}]{\text{above}}`,
+    String.raw`\underbrace{a + b}_{c}`,
+    String.raw`\hat{H}\ket{\psi} = E\ket{\psi}`,
+    String.raw`\ce{H2O}`,
+    String.raw`\cancel{x}`,
+    String.raw`\boxed{E = mc^2}`,
+    String.raw`\begin{gather} a = b \\ c = d \end{gather}`,
+    String.raw`\begin{multline} a + b \\ + c \end{multline}`,
+  ])("%s", async (latex) => {
+    const code = await page(display(latex))
+    expect(code).toContain("<math")
+    expect(code).not.toContain("temml-error")
+  })
+
+  test("the commands that Physica adds", async () => {
+    expect(macroNames.length).toBeGreaterThan(20)
+    expect(await seen(String.raw`$\dv{x}{t}$`)).toBe("dxdt")
+    expect(await seen(String.raw`$\pdv{u}{x}$`)).toBe("∂u∂x")
+    expect(await seen(String.raw`$\braket{a}{b}$`)).toMatch(/^⟨a[|∣]b⟩$/)
+    expect(await seen(String.raw`$\grad \phi$`)).toBe("∇ϕ")
+    expect(await seen(String.raw`$\vb{F}$`)).toBe("𝐅")
+  })
+
+  test("numbers and units, as siunitx writes them", async () => {
+    expect(await seen(String.raw`$\qty{9.81}{\metre\per\second\squared}$`)).toMatch(/^9\.81\s*m\s*s−2$/)
+    expect(await seen(String.raw`$\num{6.02e23}$`)).toMatch(/^6\.02\s*×\s*1023$/)
+    await expect(page(String.raw`$\qty{5}{\smoots}$`)).rejects.toThrow(/smoots/)
+  })
+})
+
+describe("references", () => {
+  test("take the braces of LaTeX in Markdown and in MDX", async () => {
+    const source = `See \\eqref{one} and \\ref{one}.\n\n${display("x = 1 \\label{one}")}`
+    const code = await page(source)
+    assert.match(code, /href="#one"[^>]*>\(1\)<\/a>/)
+    assert.match(code, /href="#one"[^>]*>1<\/a>/)
+    assert.match((await mdx.process(source, "/sample.mdx", {})).code, /href: "#one"/)
+  })
+
+  test("\\tag shows its own words and takes no number", async () => {
+    const code = await page(`${display("x \\tag{energy}")}\n\n${display("y \\label{next}")}`)
+    assert.match(code, />\(energy\)</)
+    assert.match(code, /id="next"[^>]*data-equation-number="1"/)
+  })
+})
+
+describe("mistakes stop the build", () => {
+  test.each([
+    ["an unclosed brace", String.raw`$\frac{1$`, /Can't read this equation/],
+    ["an unknown command", String.raw`$\notacommand$`, /there is no command \\notacommand/],
+    ["an unknown environment", display("\\begin{nope}x\\end{nope}"), /there is no environment nope/],
+    ["a fence that never closes", "$$\nx = 1\n\nThe rest of the note.", /no \$\$ on a line of its own/],
+    ["a display equation in a sentence", "So $$x$$ is it.", /lines of its own/],
+    ["money", "It costs $5 and then $6.", /For money/],
+    ["a bar in a table", "| a |\n| - |\n| $|x|$ |", /A bar ends a cell/],
+  ])("%s", async (_, source, message) => {
+    await expect(page(source)).rejects.toThrow(message)
+  })
+
+  test("with the line of the mistake", async () => {
+    const source = `One.\n\n${display("a = b \\\\\n\\notacommand")}`
+    await expect(page(source)).rejects.toMatchObject({ line: 5 })
+    await expect(mdx.process(source, "/note.mdx", {})).rejects.toMatchObject({ line: 5 })
+  })
+})
+
+test("words given to a component hold equations, and stay safe", () => {
+  expect(wordsToHtml("Is $x^2$ < 4?")).toMatch(/^Is <math data-latex="x\^2">.*<\/math> &#x3C; 4\?$/)
+  expect(wordsToHtml("It costs $5 and then $6")).toBe("It costs $5 and then $6")
+  expect(wordsToText("The $x$ axis")).toBe("The x axis")
+  expect(() => wordsToHtml(String.raw`$\nope$`)).toThrow(/there is no command/)
 })

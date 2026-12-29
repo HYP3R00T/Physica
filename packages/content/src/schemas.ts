@@ -40,10 +40,19 @@ export const postSchema = <Author extends z.ZodType, Image extends z.ZodType>({
 
 const date = z.coerce.date()
 
+/** These also stand in browser tabs, search results and links, which show no equations. */
+const plainWords = z
+  .string()
+  .min(1)
+  .refine(
+    (value) => !/(?<!\\)\$[^$]+\$/.test(value),
+    "Can't hold an equation in $. Use plain words or characters, such as c²",
+  )
+
 export const noteSchema = <Author extends z.ZodType>({ author }: { author: Author }) =>
   z.strictObject({
-    title: z.string().min(1),
-    description: z.string().min(1),
+    title: plainWords,
+    description: plainWords,
     /** The topics of its unit that this note covers, by the names in their addresses. */
     topics: z.array(slug).default([]),
     authors: z.array(author).default([]),

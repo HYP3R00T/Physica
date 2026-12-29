@@ -154,31 +154,34 @@
   align-items: center;
   gap: 12px;
   max-width: var(--measure);
-  margin: 12px 0 24px;
+  margin: 4px 0 16px;
 }
 
+/* A long equation scrolls sideways by itself, never up and down. The space inside keeps tall signs from being cut. */
 .equation-scroll {
   flex: 1;
   min-width: 0;
-  overflow-x: auto;
-  padding: 6px 0;
+  overflow: auto hidden;
+  padding: 14px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
 
   math {
-    width: auto;
-    font-size: 1.3em;
+    font-size: 1.2em;
   }
 }
 
-/* Rows with their own numbers fill the line, so the numbers sit at its end. */
-.equation-aligned math > mtable {
-  width: 100%;
+.equation-number,
+.tml-tag {
+  color: var(--quiet);
+  font-size: var(--size-note);
+  font-variant-numeric: lining-nums;
 }
 
 .equation-number {
-  color: var(--quiet);
-  font-size: var(--size-small);
 
   a {
+    color: inherit;
     text-decoration: none;
   }
 }

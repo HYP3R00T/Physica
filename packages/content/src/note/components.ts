@@ -1,6 +1,8 @@
 // The components a note may use, and a check that it uses them correctly. The website and the plain text both start
 // from here, so a note that builds is also one that an agent can read.
 import type { Root } from "mdast"
+import { renderMath } from "../markdown/math-render.mjs"
+import { splitWords } from "../markdown/words.ts"
 import type { About } from "./figures.ts"
 import "mdast-util-mdx"
 
@@ -124,7 +126,21 @@ export function prepareNote(tree: Root, facts: NoteFacts, figures: Figures, fail
       try {
         optionsOf(given.options)
       } catch {
-        fail('Write the answers of a <Guess> as options={["one", "two"]}, in double quotes', node)
+        fail(
+          'Write the answers of a <Guess> as options={["one", "two"]}, in double quotes, with \\\\ for each \\ of an equation',
+          node,
+        )
+      }
+    }
+    // The page draws these later, where a mistake could no longer name its line.
+    const words = [given.title, given.question, ...(given.options ? optionsOf(given.options) : [])]
+    for (const value of words.filter(Boolean)) {
+      try {
+        // In a list of answers, \\t and \\f are a tab and a new page rather than the start of \\theta and \\frac.
+        if (/[\b\f\n\r\t\v]/.test(value)) throw new Error("Write \\\\ for each \\ of an equation in an answer")
+        for (const [at, part] of splitWords(value).entries()) if (at % 2) renderMath(part)
+      } catch (error) {
+        fail((error as Error).message, node)
       }
     }
     if (name === "Cite") {

@@ -1,199 +1,176 @@
+// Gives displayed equations their frame, their numbers and the links that lead to them.
 import { displayMathIn, hasClass, textOf } from "./hast.mjs"
 
-const LABEL_PATTERN = /\\label\{([^{}]+)\}/g
-const REFERENCE_PATTERN = /\\eqref\(([^()]+)\)/g
+const LABEL = /\\label\s*\{([^{}]*)\}/g
+const TAG = /\\tag(\*?)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/
+const REFERENCE = /\\(eqref|ref)\s*\{([^{}]*)\}/g
 const VALID_LABEL = /^[A-Za-z][A-Za-z0-9:._-]*$/
+/** Environments that number every row, or none with a star. */
+const ROWS = /^(\s*)\\begin\{(align|alignat|flalign|gather)(\*?)\}([\s\S]*)\\end\{\2\3\}(\s*)$/
+/** Environments that get one number. */
+const WHOLE = /^\s*\\begin\{(equation|multline)(\*?)\}/
 
-const fail = (file, message, node) => {
-  file.fail(message, node.position)
-}
+const element = (tagName, properties, children) => ({ type: "element", tagName, properties, children })
+const text = (value) => ({ type: "text", value })
 
-const equationMarkup = (scope, label, number) => ({
-  type: "element",
-  tagName: "figure",
-  properties: {
-    ...(number ? { ...(label ? { id: label } : {}), dataEquationNumber: String(number) } : {}),
-    className: ["equation"],
-  },
-  children: [
-    {
-      type: "element",
-      tagName: "div",
-      properties: {
-        className: ["equation-scroll"],
-        tabIndex: 0,
-        role: "region",
-        ariaLabel: number ? `Equation ${number}` : "Equation",
-      },
-      children: [scope],
-    },
-    ...(number
-      ? [
-          {
-            type: "element",
-            tagName: "figcaption",
-            properties: { className: ["equation-number"] },
-            children: [
-              {
-                type: "element",
-                tagName: "a",
-                properties: {
-                  ...(label ? { href: `#${label}` } : {}),
-                  title: `Equation ${number}`,
-                },
-                children: [{ type: "text", value: `(${number})` }],
-              },
-            ],
-          },
-        ]
-      : []),
-  ],
-})
-
-const referenceMarkup = (label, number) => ({
-  type: "element",
-  tagName: "a",
-  properties: {
-    href: `#${label}`,
-    className: ["equation-reference"],
-    title: `Go to equation ${number}`,
-  },
-  children: [{ type: "text", value: `(${number})` }],
-})
+const frame = (scope, { label, shown } = {}) =>
+  element(
+    "figure",
+    { ...(shown && label ? { id: label } : {}), ...(shown && { dataEquationNumber: shown }), className: ["equation"] },
+    [
+      element(
+        "div",
+        {
+          className: ["equation-scroll"],
+          tabIndex: 0,
+          role: "group",
+          ariaLabel: shown ? `Equation ${shown}` : "Equation",
+        },
+        [scope],
+      ),
+      ...(shown
+        ? [
+            element("figcaption", { className: ["equation-number"] }, [
+              element("a", { ...(label ? { href: `#${label}` } : {}), title: `Equation ${shown}` }, [
+                text(`(${shown})`),
+              ]),
+            ]),
+          ]
+        : []),
+    ],
+  )
 
 export default function rehypeEquationReferences() {
   return (tree, file) => {
     const equations = new Map()
-    let nextNumber = 1
+    let last = 0
 
-    const collectEquations = (node) => {
-      if (!Array.isArray(node.children)) return
+    /** Takes the label and the tag out of an equation or a row, and gives it a number if it needs one. */
+    const register = (source, numbered, at) => {
+      const fail = (message) => file.fail(message, at)
+      const labels = [...source.matchAll(LABEL)]
+      if (labels.length > 1) fail("An equation row can have only one \\label")
+      const label = labels[0]?.[1].trim()
+      if (labels.length && !label) fail("Equation labels cannot be empty")
+      if (label && !VALID_LABEL.test(label)) {
+        fail(`Invalid equation label "${label}"; use letters, numbers, colon, dot, underscore, or hyphen`)
+      }
+      if (label && equations.has(label)) fail(`Duplicate equation label "${label}"`)
+      const unnumbered = /\\(?:notag|nonumber)(?![a-zA-Z])/.test(source)
+      if (unnumbered && label) fail("A row with \\notag or \\nonumber cannot have a label")
+      const tag = source.match(TAG)?.[2].replaceAll("$", "").trim()
+      if (tag !== undefined && !/^[^\\{}]+$/.test(tag)) fail("\\tag takes plain text, such as \\tag{A} or \\tag{2a}")
 
-      for (let index = 0; index < node.children.length; index += 1) {
-        const child = node.children[index]
+      const shown = tag ?? (label || (numbered && !unnumbered) ? String(++last) : undefined)
+      if (label) equations.set(label, shown)
+      const rest = source
+        .replace(LABEL, "")
+        .replace(TAG, "")
+        .replace(/\\(?:notag|nonumber)(?![a-zA-Z])/g, "")
+      return { label, shown, source: rest }
+    }
+
+    const collect = (node) => {
+      for (const [index, child] of (node.children ?? []).entries()) {
+        const at = child.position
         if (hasClass(child, "math-inline")) {
-          const value = textOf(child)
-          if (LABEL_PATTERN.test(value)) fail(file, "Equation labels can only be used in display math", child)
-          if (REFERENCE_PATTERN.test(value)) {
-            fail(file, "Write \\eqref(...) directly in prose, without inline math delimiters", child)
-          }
-          LABEL_PATTERN.lastIndex = 0
-          REFERENCE_PATTERN.lastIndex = 0
-          continue
-        }
-
-        const displayMath = displayMathIn(child)
-        if (displayMath) {
-          // TeX comments must not introduce labels or row breaks.
-          const value = textOf(displayMath).replace(/(?<!\\)%[^\n]*/g, "")
-          const register = (source, numbered = false) => {
-            const labels = [...source.matchAll(LABEL_PATTERN)]
-            if (labels.length > 1) fail(file, "An equation row can have only one \\label", displayMath)
-            const label = labels[0]?.[1].trim()
-            if (label && !VALID_LABEL.test(label)) {
-              fail(
-                file,
-                `Invalid equation label "${label}"; use letters, numbers, colon, dot, underscore, or hyphen`,
-                displayMath,
-              )
-            }
-            if (labels.length && !label) fail(file, "Equation labels cannot be empty", displayMath)
-            if (label && equations.has(label)) fail(file, `Duplicate equation label "${label}"`, displayMath)
-            const number = label || numbered ? nextNumber++ : undefined
-            if (label) equations.set(label, number)
-            return { label, number, source: source.replace(LABEL_PATTERN, "").trim() }
-          }
-          const align = value.trim().match(/^\\begin\{(align\*?)\}([\s\S]*)\\end\{\1\}$/)
-          if (align) {
-            const rows = splitAlignRows(align[2])
-            const records = rows.map((row) => {
-              const suppressed = /\\(?:notag|nonumber)\b/.test(row.source)
-              if (suppressed && /\\label\{/.test(row.source)) {
-                fail(file, "A row with \\notag or \\nonumber cannot have a label", displayMath)
-              }
-              if (/\\tag\b/.test(row.source)) {
-                fail(file, "Use automatic numbering rather than \\tag in referenced align blocks", displayMath)
-              }
-              const record = register(row.source, align[1] === "align" && !suppressed)
-              return { ...record, separator: row.separator }
-            })
-            displayMath.children = [
-              {
-                type: "text",
-                value: `\\begin{align*}${records
-                  .map((row) => `${row.source}${row.number ? `\\tag{${row.number}}` : ""}${row.separator}`)
-                  .join("\n")}\\end{align*}`,
-              },
-            ]
-            const figure = equationMarkup(child)
-            figure.properties.className.push("equation-aligned")
-            figure.data = { equationRows: records.filter((row) => row.number) }
-            node.children[index] = figure
-          } else {
-            const numbered = /^\s*\\begin\{equation\}/.test(value)
-            const record = register(value, numbered)
-            // Our caption supplies the number; disable the renderer's own counter.
-            displayMath.children = [
-              { type: "text", value: record.source.replace(/\\(begin|end)\{equation\}/g, "\\$1{equation*}") },
-            ]
-            node.children[index] = equationMarkup(child, record.label, record.number)
+          const source = textOf(child)
+          if (source.search(LABEL) >= 0) file.fail("Equation labels can only be used in display math", at)
+          if (/\\(?:eq)?ref(?![a-zA-Z])/.test(source)) {
+            file.fail("Write \\eqref{name} directly in prose, without inline math delimiters", at)
           }
           continue
         }
+        const math = displayMathIn(child)
+        if (!math) {
+          collect(child)
+          continue
+        }
 
-        collectEquations(child)
+        const latex = textOf(math)
+        // Comments must not introduce labels or row breaks.
+        const source = latex.replace(/(?<!\\)%[^\n]*/g, "")
+        const [, before, name, star, body, after] = source.match(ROWS) ?? []
+        // Only row breaks are added to and labels taken away, so that a mistake is still on the line it was written on.
+        if (name) {
+          const rows = splitRows(body)
+          const [columns] = name === "alignat" ? (body.match(/^\s*\{[^{}]*\}/) ?? [""]) : [""]
+          const shown = []
+          const written = rows.map((row, i) => {
+            const { between, rest } = takeIntertext(i === 0 ? row.source.slice(columns.length) : row.source)
+            const record = rest.trim() ? register(rest, !star, at) : { source: rest }
+            if (record.shown) shown.push(record)
+            const end = record.source.trimEnd()
+            const tag = record.shown ? `\\tag{${record.shown}}` : ""
+            return `${between}${end}${tag}${record.source.slice(end.length)}${row.separator}`
+          })
+          const kind = name === "flalign" ? "align" : name
+          math.children = [text(`${before}\\begin{${kind}*}${columns}${written.join("")}\\end{${kind}*}${after}`)]
+          const figure = frame(child)
+          if (shown.length) figure.properties.className.push("equation-aligned")
+          math.data = { latex, rows: shown }
+          node.children[index] = { ...figure, position: at }
+        } else {
+          const [, whole, starred] = source.match(WHOLE) ?? []
+          const record = register(source, whole && !starred, at)
+          const unstarred = new RegExp(`\\\\(begin|end)\\{${whole}\\}`, "g")
+          // The number stands beside the equation, so the renderer's own counter is off.
+          math.children = [text(whole ? record.source.replace(unstarred, `\\$1{${whole}*}`) : record.source)]
+          math.data = { latex }
+          node.children[index] = { ...frame(child, record), position: at }
+        }
+        math.position = at
       }
     }
 
-    const replaceReferences = (node) => {
-      if (!Array.isArray(node.children)) return
+    const numberOf = (label, at) =>
+      equations.get(label.trim()) ?? file.fail(`Unknown equation label "${label.trim()}"`, at)
 
-      for (let index = 0; index < node.children.length; index += 1) {
-        const child = node.children[index]
-
-        if (child.type === "text") {
-          const matches = [...child.value.matchAll(REFERENCE_PATTERN)]
-          if (matches.length === 0) continue
-
-          const replacement = []
-          let cursor = 0
-
-          for (const match of matches) {
-            const label = match[1].trim()
-            const number = equations.get(label)
-            if (!number) fail(file, `Unknown equation label "${label}"`, child)
-
-            if (match.index > cursor) {
-              replacement.push({ type: "text", value: child.value.slice(cursor, match.index) })
-            }
-            replacement.push(referenceMarkup(label, number))
-            cursor = match.index + match[0].length
-          }
-
-          if (cursor < child.value.length) {
-            replacement.push({ type: "text", value: child.value.slice(cursor) })
-          }
-
-          node.children.splice(index, 1, ...replacement)
-          index += replacement.length - 1
-          continue
-        }
-
-        if (child.tagName === "a" || child.tagName === "code" || child.tagName === "pre") continue
-        if (hasClass(child, "math-inline") || hasClass(child, "math-display")) continue
-        replaceReferences(child)
+    const link = (node) => {
+      for (const [index, child] of (node.children ?? []).entries()) {
+        const math = displayMathIn(child)
+        if (math) {
+          const named = textOf(math).replace(REFERENCE, (_, command, label) => {
+            const number = numberOf(label, child.position)
+            return `\\text{${command === "eqref" ? `(${number})` : number}}`
+          })
+          math.children = [text(named)]
+        } else if (hasClass(child, "equation-reference")) {
+          const label = textOf(child)
+          const number = numberOf(label, child.position)
+          node.children[index] = element(
+            "a",
+            { href: `#${label}`, className: ["equation-reference"], title: `Go to equation ${number}` },
+            [text(child.properties.dataCommand === "ref" ? number : `(${number})`)],
+          )
+        } else link(child)
       }
     }
 
-    collectEquations(tree)
-    replaceReferences(tree)
+    collect(tree)
+    link(tree)
   }
 }
 
-// Split only outer align rows, preserving nested matrices, split blocks and spacing.
-const splitAlignRows = (source) => {
+/** \intertext{…} at the start of a row becomes a row of its own. */
+const takeIntertext = (source) => {
+  const [start] = source.match(/^\s*\\(?:short)?intertext\s*\{/) ?? []
+  if (!start) return { between: "", rest: source }
+  let depth = 1
+  let at = start.length
+  for (; at < source.length && depth > 0; at += 1) {
+    if (source[at] === "\\") at += 1
+    else if (source[at] === "{") depth += 1
+    else if (source[at] === "}") depth -= 1
+  }
+  const words = `\\class{intertext}{\\text{${source.slice(start.length, at - 1)}}}\\\\`
+  return { between: start.replace(/\\[\s\S]*/, "") + words, rest: source.slice(at) }
+}
+
+// Split only the outer rows, preserving nested matrices, split blocks and spacing.
+const splitRows = (source) => {
   const rows = []
-  const tokens = /\\(?:begin|end)\{[^{}]+\}|\\\\\*?(?:\s*\[[^\]]*\])?|\\[{}]|[{}]/g
+  const tokens = /\\(?:begin|end)\{[^{}]+\}|\\\\\*?(?:[^\S\n]*\[[^\]]*\])?|\\[{}]|[{}]/g
   let environments = 0
   let braces = 0
   let cursor = 0
@@ -207,6 +184,6 @@ const splitAlignRows = (source) => {
       cursor = token.index + token[0].length
     }
   }
-  if (source.slice(cursor).trim()) rows.push({ source: source.slice(cursor), separator: "" })
+  if (source.slice(cursor)) rows.push({ source: source.slice(cursor), separator: "" })
   return rows
 }

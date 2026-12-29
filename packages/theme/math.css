@@ -18,6 +18,55 @@ math .mathscr {
   font-feature-settings: "ss01";
 }
 
+/* The number of a row stands at the end of the line, and words between rows at its start. */
+.equation-aligned math {
+  &,
+  > mtable {
+    width: 100%;
+  }
+
+  mtr > :last-child:has(.tml-tag) {
+    text-align: right;
+    text-align: -webkit-right;
+  }
+}
+
+.tml-tag {
+  font-family: var(--text);
+}
+
+.equation-words mtd {
+  padding-block: 0.6em;
+  text-align: left;
+  text-align: -webkit-left;
+}
+
+/* The font draws these lines itself. */
+:is(.tml-overline, .tml-underline) {
+  padding: 0;
+  border: 0;
+}
+
+/* A vector's arrow, brought down to its letter. */
+mover > mo.tml-vec {
+  translate: 0 0.12em;
+}
+
+.slashed {
+  position: relative;
+
+  > :last-child {
+    position: absolute;
+    left: 50%;
+    translate: -50%;
+  }
+}
+
+/* The bars of a determinant would touch its letters. */
+mo[fence="true"] + mtable {
+  margin-inline: 0.12em;
+}
+
 math mo.tml-prime {
   font-family: inherit;
   font-feature-settings: "ss04";

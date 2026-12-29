@@ -1,4 +1,6 @@
 ---
+import { wordsToHtml, wordsToText } from "@physica/content/words"
+
 interface Props {
   title?: string
 }
@@ -6,7 +8,7 @@ interface Props {
 const { title } = Astro.props
 ---
 
-<section class="definition" aria-label={title ? `Definition: ${title}` : "Definition"}>
-  <p class="definition-title"><span>Definition</span>{title}</p>
+<section class="definition" aria-label={title ? `Definition: ${wordsToText(title)}` : "Definition"}>
+  <p class="definition-title"><span>Definition</span>{title && <Fragment set:html={wordsToHtml(title)} />}</p>
   <slot />
 </section>

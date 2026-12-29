@@ -11,6 +11,7 @@
     "./roadmap/browser": "./src/roadmap/browser.ts",
     "./roadmap/everyday": "./src/roadmap/everyday.ts",
     "./markdown": "./src/markdown/index.ts",
+    "./words": "./src/markdown/words.ts",
     "./note": "./src/note/components.ts",
     "./note-text": "./src/note/text.ts"
   },
@@ -20,6 +21,7 @@
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
     "hast-util-from-html": "^2.0.3",
+    "hast-util-to-html": "^9.0.7",
     "mdast-util-mdx": "^3.0.0",
     "rehype-pretty-code": "^0.14.6",
     "remark-gfm": "^4.0.1",
