@@ -49,9 +49,22 @@ Components need no import. `Definition`, `Callout` and `Video` are there too, fo
 - **`<Cite source="id" />`** sits at the claim.
 - **`<Part>`, `<Control>` and `<Value>`** belong to the figure of the step they are in. Their names come from that figure's `about.ts`.
 - Links between lessons go in `needs`, `follows` and `leadsTo`. An echo, a crossing or a limit is an ordinary sentence with a link to `/notes/<name>`.
-- Equations use `$...$` in a line and `$$` on lines of their own.
+- Equations are LaTeX, written as under Equations below.
 - Start at `##`. The page prints the title.
 - MDX reads `{` and `<` as code outside equations. Write "less than" or put it in an equation.
+
+## Equations
+
+Write ordinary LaTeX, with `$...$` in a line and `$$` on lines of their own. A mistake stops `pnpm note` and the build, and names the line and the reason. The AMS environments work: `align`, `gather`, `multline`, `split`, `cases` and the matrices.
+
+- **Numbers.** `\label{name}` gives an equation a number, and `\eqref{name}` or `\ref{name}` in the text links to it. Every row of `align` and `gather` has a number unless it ends in `\notag`. `\tag{A}` shows A instead. An equation nobody refers to needs no label.
+- **Units**, as in siunitx: `\qty{9.8}{\metre\per\second\squared}` or `\qty{9.8}{m/s^2}`, `\unit{\joule}`, `\num{6.02e23}`, `\ang{30}`, `\qtyrange{1}{5}{\metre}`.
+- **Vectors and operators:** `\vb{F}`, or `\vb*{F}` for slanted, `\vu{n}` for a unit vector, `\va{F}` for an arrow, `\grad`, `\div`, `\curl`, `\laplacian`. The sign ÷ is `\divisionsymbol`.
+- **Calculus:** `\dd{x}` after an integral, `\dv{x}{t}`, `\dv[2]{x}{t}`, `\pdv{u}{x}`, `\pdv[2,1]{f}{x,y}`, `\fdv{S}{q}`.
+- **Quantum mechanics and relativity:** `\ket{\psi}`, `\bra{\phi}`, `\braket{\phi}{\psi}`, `\ketbra{a}{b}`, `\ev{A}`, `\mel{a}{H}{b}`, `\comm{x}{p}`, `\acomm{a}{b}`, `\tensor{T}{^\mu_\nu}`, `\slashed{p}`.
+- **Others:** `\abs{x}`, `\norm{v}`, `\order{x^2}`, `\Tr`, `\sinc`, `\sgn`. Every one is in `packages/content/src/markdown/math-macros.mjs`. Add a command there when several notes need it, never in a note.
+- The `title` of a `<Callout>` or `<Definition>`, and the question and answers of a `<Guess>`, take `$...$` too. In `options`, double each backslash: `options={["$\\frac12$", "$2$"]}`. The title and description of a note take none, and the list of contents shows only the letters of an equation in a heading.
+- Write money as `\$5`. In a table, write `\lvert x \rvert` and not `|x|`.
 
 ## Figures
 

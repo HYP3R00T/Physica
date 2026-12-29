@@ -46,6 +46,8 @@ These components need no import, and a mistake in one stops the build with a rea
 | `<Callout title="Check the units">` | A remark beside the text. `color="red"` makes it a warning |
 | `<Video id="…" title="…" />` | A YouTube video |
 
+Equations are LaTeX, and become MathML when the site is built. `packages/content/src/markdown/math-macros.mjs` adds the usual physics commands, and `math-units.mjs` beside it those for numbers and units. An equation that can't be read stops the build and names its line. `.agents/skills/physica-lesson/references/files-and-components.md` lists what authors can write.
+
 A figure is a folder in `packages/figures/src`: `scene.ts` draws it and `about.ts` holds its words, including the description that agents and screen readers get. Add it to `about.ts`, `scenes.ts` and `lesson.ts` beside those folders. A figure's code is loaded only when a reader comes near it.
 
 The build also writes each note as plain Markdown at `/notes/<name>.md`, and packs it for the Physica studio in `/studio`: `notes.json` lists every note with a version, and `<name>.json` holds its page, its text and the files it needs. A page or a script that grows past 30 KB compressed stops the build.
