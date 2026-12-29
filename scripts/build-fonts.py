@@ -5,11 +5,12 @@
 # ///
 """Split the fonts into parts, so that a reader downloads only the part a page's characters need.
 
-Usage: uv run scripts/build-fonts.py
+Usage: uv run scripts/build-fonts.py [math]
 Writes the font files and their CSS to packages/theme/fonts. Run it again only to change the parts below.
 """
 
 import io
+import sys
 import tarfile
 import urllib.request
 from pathlib import Path
@@ -27,7 +28,7 @@ MATH_PARTS = {
     # Letters, digits, Greek and the everyday signs. Most pages need only this. (210E is the italic h.) A browser
     # stretches a bracket, an arrow or a large sign only from this part, so anything that grows belongs here.
     "core": (
-        "20-7E,A0,B0,B1,B7,D7,F7,2C6,2C7,2D8-2DA,2DC,302-308,30A,30C,338,20D7,391-3A9,3B1-3C9,3D1,3D5,3D6,3F1,3F5,"
+        "20-7E,A0,B0,B1,B5,B7,C5,D7,F7,2C6,2C7,2D8-2DA,2DC,302-308,30A,30C,338,20D7,391-3A9,3B1-3C9,3D1,3D5,3D6,3F1,3F5,"
         "2009-200B,2013,2014,2016,2020,2026,2032-2034,203E,2061-2064,210E,210F,2102,2113,2115,211A,211D,2124,"
         "2190-2194,21A6,21A9,21AA,21BC,21C0,21CC,21D0,21D2,21D4,2200,2202-2209,220F-2213,2215,2218,221A,221D,221E,"
         "2220,2223,2225,2227-2230,2234,2235,223C,2243,2245,2248,2250,2254,2260-2262,2264,2265,226A,226B,2272,2273,"
@@ -111,6 +112,20 @@ def with_pieces(font: TTFont, codes: set[int]) -> set[str]:
     return found
 
 
+def mend_arrows(source: bytes) -> bytes:
+    """Let → grow. STIX gives its head the join on the wrong side, so browsers can't put a longer line behind it."""
+    font = TTFont(io.BytesIO(source))
+    for construction in font["MATH"].table.MathVariants.HorizGlyphConstruction:
+        pieces = construction.GlyphAssembly.PartRecords if construction.GlyphAssembly else []
+        if len(pieces) > 1 and pieces[-1].StartConnectorLength == 0:
+            last = pieces[-1]
+            last.StartConnectorLength, last.EndConnectorLength = last.EndConnectorLength, 0
+    font.flavor = None
+    mended = io.BytesIO()
+    font.save(mended)
+    return mended.getvalue()
+
+
 def split(source: bytes, name: str, face: str, parts: dict[str, str], last: str, features: list[str]) -> list[str]:
     """Write one file for each part of a font and return the CSS that names them."""
     left = set(TTFont(io.BytesIO(source)).getBestCmap())
@@ -148,16 +163,19 @@ def write_text(name: str, text: str) -> None:
 
 
 def main() -> None:
+    only = sys.argv[1] if len(sys.argv) > 1 else None
     FOLDER.mkdir(exist_ok=True)
     note = "/* Written by scripts/build-fonts.py. Change the parts there, not here. */"
 
     # Script letters (ss01), primes (ss04) and dotless letters under accents (dtls). The font's separate shapes for
     # small text (ssty) would more than double the first part, so they are left out.
-    math = download(f"{STIX}/fonts/static_otf_woff2/STIXTwoMath-Regular.woff2")
+    math = mend_arrows(download(f"{STIX}/fonts/static_otf_woff2/STIXTwoMath-Regular.woff2"))
     face = 'font-family: "STIX Two Math";'
     css = split(math, "stix-two-math", face, MATH_PARTS, "symbols", ["dtls", "ss01", "ss04"])
     write_text("math.css", "\n\n".join([note, *css]))
     write_text("STIX-LICENSE.txt", download(f"{STIX}/OFL.txt").decode())
+    if only == "math":
+        return
 
     css = []
     with tarfile.open(fileobj=io.BytesIO(download(LITERATA))) as archive:
