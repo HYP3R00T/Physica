@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import type { PostEntry, PostPath, PostDetailPageProps } from "@/lib/types";
 import { Image } from "astro:assets";
 import AuthorLinks from "@/components/content/AuthorLinks.astro";
+import { components } from "@/components/note";
 import ReadingLayout from "@/layouts/ReadingLayout.astro";
 import { estimateReadTime, formatDate } from "@/lib/utils";
 
@@ -26,6 +27,6 @@ const { Content } = await render(entry);
     </p>
     <Image src={cover} alt={coverAlt || title} class="cover" />
   </Fragment>
-  <Content />
+  <Content components={components} />
   <p slot="after"><a class="action" href="/post">All articles</a></p>
 </ReadingLayout>

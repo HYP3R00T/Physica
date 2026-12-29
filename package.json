@@ -22,7 +22,6 @@
     "@astrojs/mdx": "^8.2.1",
     "@astrojs/ts-plugin": "^1.11.1",
     "astro": "^7.5.3",
-    "astro-auto-import": "^0.6.0",
     "fuse.js": "^7.5.0",
     "hast-util-from-html": "^2.0.3",
     "hast-util-to-html": "^9.0.7",

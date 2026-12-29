@@ -1,68 +1,25 @@
-// The components a note may use, and a check that it uses them correctly. The website and the plain text both start
-// from here, so a note that builds is also one that an agent can read.
+// Checks that a note uses its components correctly. The website and the plain text both start from here, so a note that builds is
+// also one that an agent can read.
 import type { Root } from "mdast"
-import type { About } from "../../figures/kit/types.ts"
 import { renderMath } from "../../markdown/math-render.mjs"
 import { splitWords } from "../../markdown/words.ts"
+import { type Drawings, type Figures, type Given, KINDS, list, optionsOf, ROLES } from "./list.ts"
+import { MARKS } from "./marks.ts"
 import "mdast-util-mdx"
 
-export type Figures = Record<string, About>
-/** What each still drawing shows, in words. */
-export type Drawings = Record<string, string>
 export type Source = { id: string; title: string; by: string; url: string; supports: string }
 /** The parts of a note's frontmatter that its components depend on. */
 export type NoteFacts = { figure?: string; sources?: Source[] }
 
-export const KINDS = ["phenomenon", "quantity", "experiment", "concept", "model", "law", "principle", "theory"] as const
-
-/** What a part of a note does for the reader, in the order a note usually has them. */
-export const MARKS = ["question", "try", "happens", "idea", "maths", "means", "limit", "check"] as const
-/** What an equation is, which is not the same as what it says. */
-export const ROLES = ["definition", "law", "principle", "result", "approximation"] as const
-
-type Rule = { needs?: string[]; takes?: string[] }
-const rules: Record<string, Rule> = {
-  Label: { needs: ["is"] },
-  Aside: { takes: ["kind", "name", "drawing"] },
-  Drawing: { needs: ["name"] },
-  Key: { needs: ["role"], takes: ["says"] },
-  Next: {},
-  Step: { needs: ["view"], takes: ["mark", "kind"] },
-  Figure: { needs: ["name", "view"] },
-  Part: { needs: ["name"] },
-  Control: { needs: ["name"] },
-  Value: { needs: ["name"] },
-  Guess: { needs: ["question", "options"] },
-  Check: { needs: ["question", "options", "right", "why"] },
-  Answer: {},
-  Task: { needs: ["name"] },
-  Say: { needs: ["name"] },
-  LeftOpen: {},
-  Cite: { needs: ["source"] },
-  Definition: { takes: ["title"] },
-  Callout: { needs: ["title"], takes: ["color"] },
-  Video: { needs: ["id"], takes: ["title"] },
-}
-
 export type Fail = (message: string, node: { position?: unknown }) => void
-type Attributes = Record<string, string>
 
 export const attributesOf = (node: { attributes: { type: string; name?: unknown; value?: unknown }[] }) => {
-  const found: Attributes = {}
+  const found: Given = {}
   for (const { name, value } of node.attributes) {
     if (typeof name !== "string") continue
     found[name] = typeof value === "string" ? value : ((value as { value?: string } | null)?.value ?? "")
   }
   return found
-}
-
-/** The answers of a `<Guess>`, written as options={["…", "…"]}. */
-export const optionsOf = (value: string): string[] => {
-  const options: unknown = JSON.parse(value.replace(/,\s*\]$/, "]"))
-  if (!Array.isArray(options) || options.length < 2 || options.some((option) => typeof option !== "string")) {
-    throw new Error("not a list of words")
-  }
-  return options as string[]
 }
 
 /** Numbers inside an equation that come from the figure, written as \\live{name}. */
@@ -91,9 +48,9 @@ export function prepareNote(tree: Root, facts: NoteFacts, figures: Figures, draw
   const check = (node: any, around: Around): Around => {
     const name: string = node.name ?? ""
     if (/^[a-z]/.test(name)) return around
-    const rule = rules[name]
+    const rule = list[name]
     if (!rule) {
-      fail(`Notes have no <${name}>. They have: ${Object.keys(rules).join(", ")}`, node)
+      fail(`Notes have no <${name}>. They have: ${Object.keys(list).join(", ")}`, node)
       return around
     }
     const given = attributesOf(node)
@@ -102,7 +59,7 @@ export function prepareNote(tree: Root, facts: NoteFacts, figures: Figures, draw
     for (const key of Object.keys(given)) {
       if (!allowed.includes(key)) fail(`<${name}> has no "${key}". It takes: ${allowed.join(", ") || "nothing"}`, node)
     }
-    const add = (extra: Attributes) => {
+    const add = (extra: Given) => {
       for (const [key, value] of Object.entries(extra))
         node.attributes.push({ type: "mdxJsxAttribute", name: key, value })
     }

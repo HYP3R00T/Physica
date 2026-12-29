@@ -1,6 +1,7 @@
 import type { Root } from "mdast"
 import type { VFile } from "vfile"
-import { type Drawings, type Figures, type NoteFacts, prepareNote } from "../components/note/check.ts"
+import { type NoteFacts, prepareNote } from "../components/note/check.ts"
+import type { Drawings, Figures } from "../components/note/list.ts"
 
 /** Checks a note as the website reads it. The first mistake stops the build and names its line. */
 export default function remarkNote({ figures, drawings }: { figures: Figures; drawings: Drawings }) {

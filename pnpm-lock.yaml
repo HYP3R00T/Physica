@@ -200,9 +200,6 @@ importers:
       astro:
         specifier: ^7.5.3
         version: 7.5.3(@astrojs/markdown-remark@7.4.0)(@types/node@24.19.5)(yaml@2.9.1)
-      astro-auto-import:
-        specifier: ^0.6.0
-        version: 0.6.0(astro@7.5.3(@astrojs/markdown-remark@7.4.0)(@types/node@24.19.5)(yaml@2.9.1))
       fuse.js:
         specifier: ^7.5.0
         version: 7.5.0
@@ -1201,11 +1198,6 @@ packages:
   astring@1.9.0:
     resolution: {integrity: sha512-LElXdjswlqjWrPpJFg1Fx4wpkOCxj1TDHlSV4PlaRxHGWko024xICaa97ZkMfs6DRKlCguiAI+rbXv5GWwXIkg==}
     hasBin: true
-
-  astro-auto-import@0.6.0:
-    resolution: {integrity: sha512-ru98hrmIZcLvNIcQWtGHKlYE2C+5+8dp86vGnDiGpdmqcFcG/Tn7uNVGhF1CUkvxNRtE+YZhmWTD94lnxY++rA==}
-    peerDependencies:
-      astro: ^7.2.4
 
   astro@7.5.3:
     resolution: {integrity: sha512-R1V4+xE3ktJz8q1Tq8237oboYMC28Fh38t0pUx/A7NycT7e+GiAqh77aKHD2NzmG89UqgXYXbAz/cN0JSsraaA==}
@@ -3403,11 +3395,6 @@ snapshots:
   assertion-error@2.0.1: {}
 
   astring@1.9.0: {}
-
-  astro-auto-import@0.6.0(astro@7.5.3(@astrojs/markdown-remark@7.4.0)(@types/node@24.19.5)(yaml@2.9.1)):
-    dependencies:
-      acorn: 8.19.2
-      astro: 7.5.3(@astrojs/markdown-remark@7.4.0)(@types/node@24.19.5)(yaml@2.9.1)
 
   astro@7.5.3(@astrojs/markdown-remark@7.4.0)(@types/node@24.19.5)(yaml@2.9.1):
     dependencies:

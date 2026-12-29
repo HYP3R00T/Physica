@@ -1,4 +1,5 @@
-import type { MARKS } from "@/components/note/check"
+/** What a part of a note does for the reader, in the order a note usually has them. */
+export const MARKS = ["question", "try", "happens", "idea", "maths", "means", "limit", "check"] as const
 
 export type Mark = (typeof MARKS)[number] | "open"
 

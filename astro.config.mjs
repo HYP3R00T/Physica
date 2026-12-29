@@ -3,7 +3,6 @@
 import { unified } from "@astrojs/markdown-remark"
 import mdx from "@astrojs/mdx"
 import { defineConfig } from "astro/config"
-import AutoImport from "astro-auto-import"
 import { about } from "./src/figures/about.ts"
 import { described } from "./src/figures/drawings/index.ts"
 import { rehypePlugins, remarkNote, remarkPlugins } from "./src/markdown/index.ts"
@@ -37,14 +36,5 @@ export default defineConfig({
     syntaxHighlight: false,
   },
 
-  integrations: [
-    AutoImport({
-      imports: [
-        "./src/components/note/Video.astro",
-        "./src/components/note/Callout.astro",
-        "./src/components/note/Definition.astro",
-      ],
-    }),
-    mdx(),
-  ],
+  integrations: [mdx()],
 })
