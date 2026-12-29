@@ -7,7 +7,7 @@ description: Plan a Physica lesson before writing it, covering its question, sec
 
 Settle what the lesson does while changing it is still cheap. Keep it to about two pages: short lines, not paragraphs.
 
-Read the [lesson guide](../physica-lesson/references/lesson-guide.md), [notation](../physica-lesson/references/notation.md) and the lesson's `evidence.md`. Read the lessons just before and after it on the path, if they exist. Look in `packages/figures/src` for figures you could use again.
+Read the [lesson guide](../physica-lesson/references/lesson-guide.md), [notation](../physica-lesson/references/notation.md) and the lesson's `evidence.md`. Read the lessons just before and after it on the path, if they exist. Look in `src/figures` for figures you could use again.
 
 ## Think it through
 
@@ -25,16 +25,15 @@ If a picture is hard to describe in one sentence, the section isn't clear yet. A
 
 ## Write it down
 
-`.agents/work/<name>/plan.md`. The names in brackets are the lesson's fields, described in [files and components](../physica-lesson/references/files-and-components.md):
+`.agents/work/<name>/plan.md`. How each becomes part of the lesson is in [files and components](../physica-lesson/references/files-and-components.md):
 
 ```markdown
 # <The question>
 
 - File: content/notes/<roadmap unit>/<name>.mdx
-- Needs (`needs`): <ideas and mathematics, each one the lesson really uses>
-- Follows (`follows`): <the lesson before it on the path, and whether it exists>
-- Wrong idea (`notes`): <belief, and how we know people hold it>
-- Check (`check`): <one question that shows whether the main idea landed, and its answer>
+- Builds on: <ideas and mathematics, each one the lesson really uses>
+- Wrong idea: <belief, and how we know people hold it>
+- Check: <one question that shows whether the main idea landed, and its answer>
 - Symbols: <symbol, meaning, unit>
 
 ## Opening
@@ -54,10 +53,10 @@ How the real thing becomes the graph and the equation, and what sends the reader
 One thing to work out, the limit, and the question for the next lesson.
 
 ## Links
-Kind, target, and "Follow this if you want to ___, because ___." Mark those for `leadsTo`.
+Kind, target, and "Follow this if you want to ___, because ___." Mark the one for `<Next>`.
 
 ## Left open
-The question, and privately where it is taken up (`leftOpen`).
+The question, and which later lesson takes it up.
 
 ## Not covered
 What we leave out on purpose, and where it belongs instead.

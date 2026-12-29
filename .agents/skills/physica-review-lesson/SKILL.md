@@ -29,8 +29,8 @@ For a small change, use only the reviewers it concerns. Say how many you are sta
 
 Prepare clean copies first, in `.agents/work/<name>/`:
 
-- For the newcomer, `reader-copy.md`: start from what `pnpm note <name>` prints. It has the needs, the text in order and each figure's description, and it leaves out the private fields. Delete the first line if it only repeats the command, and the line saying that nobody has checked the physics. Where the text sends the reader to a figure, add after the guess what the figure then shows, in one line. Don't fix anything else: a description that gives away a guess is a finding.
-- For everyone else, `review-copy.mdx`: the lesson file without `notes`, which tells a reviewer where to look and where not to. Only the neighbour gets `leftOpen`, as one line at the end of the paths you send. A plan is reviewed as it is.
+- For the newcomer, `reader-copy.md`: start from what `pnpm note <name>` prints. It has the text in order and each figure's description. Delete the first line if it only repeats the command, and the line saying that nobody has checked the physics. Where the text sends the reader to a figure, add after the guess what the figure then shows, in one line. Don't fix anything else: a description that gives away a guess is a finding.
+- Everyone else reads the lesson file itself. Don't send `content/still-to-check.md`, which tells a reviewer where to look and where not to. Only the neighbour gets where the open question is taken up, as one line at the end of the paths you send. A plan is reviewed as it is.
 
 Then send each reviewer this, with real absolute paths, and nothing else:
 
@@ -44,7 +44,7 @@ You are read-only. Don't change files in the repository.
 | Reviewer | May also read |
 | --- | --- |
 | Newcomer | Nothing else |
-| Physicist | `packages/figures/src/<figure>/` for each figure the lesson uses |
+| Physicist | `src/figures/<figure>/` for each figure the lesson uses |
 | Source checker | The source list, and `sources.md` |
 | Teacher | `lesson-guide.md` |
 | Neighbour | `lesson-guide.md`, `notation.md`, `content/notes` and `content/roadmap` |

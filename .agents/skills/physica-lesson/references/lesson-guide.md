@@ -4,7 +4,7 @@
 
 **A curated path, not a wiki.** Physica teaches systematically. A page exists because a lesson on the path needs it, never because a word deserves a page. Prefer fewer, better lessons.
 
-**One continuous order.** There are no levels, stages or labels for who a lesson suits. A lesson has a place in the recommended order and a short list of what it needs. Big topics return later with stronger mathematics. Working out where a reader should start is the studio's job, not the website's.
+**One continuous order.** There are no levels, stages or labels for who a lesson suits. A lesson has a place in the recommended order and a short list of what it needs. Big topics return later with stronger mathematics. The website doesn't work out where a reader should start.
 
 **The reader is capable and new to this.** Early lessons are for people in the higher school classes. Use simple words and clean reasoning. Don't spoon-feed, and don't write as if to a small child.
 
@@ -76,7 +76,7 @@ At most one in a lesson, and none if there isn't a good one.
 - One or two short sentences, in words the reader already knows.
 - It grows from something they have just accepted and makes it strange.
 - It comes after the explanation, and the lesson makes sense without the answer.
-- The author records privately which later lesson takes it up, or that physics has no answer. The later lesson opens by repeating it.
+- The author records in `content/still-to-check.md` which later lesson takes it up, or that physics has no answer. The later lesson opens by repeating it.
 
 ### Connections
 

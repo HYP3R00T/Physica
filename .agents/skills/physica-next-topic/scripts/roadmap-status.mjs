@@ -1,4 +1,4 @@
-// Lists the notes that exist, what they point to that isn't written, and the roadmap segments nearest to being teachable.
+// Lists the notes that exist and the roadmap segments nearest to being teachable.
 // Usage, from the repository root: node <this file> [segment-name]
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { basename, dirname, join, relative } from "node:path"
@@ -51,7 +51,11 @@ const notes = filesIn(notesFolder).map(read)
 
 function stateOf(note) {
   const words = note.body.split(/\s+/).filter(Boolean).length
-  return { state: words < 50 ? "empty" : (note.data.state ?? "draft"), hidden: note.data.hide === "true", words }
+  return {
+    state: words < 50 ? "empty" : note.data.reviewed === "true" ? "reviewed" : "draft",
+    hidden: note.data.hide === "true",
+    words,
+  }
 }
 
 const segments = new Map(
@@ -105,15 +109,6 @@ if (chosen) {
 } else {
   console.log("Notes\n")
   for (const note of notes) console.log(`- ${describeNote(note)}`)
-
-  const names = new Set(notes.map(({ path }) => slugOf(path)))
-  console.log("\nNamed by a note, with no note of its own\n")
-  for (const { path, data } of notes) {
-    for (const [field, words] of Object.entries({ needs: "needs", leadsTo: "leads to" }))
-      for (const target of asList(data[field]))
-        if (!names.has(target)) console.log(`- ${slugOf(path)} ${words}: ${target}`)
-    if (data.leftOpen) console.log(`- ${slugOf(path)} left a question open: ${data.leftOpen}`)
-  }
 
   const waiting = [...segments]
     .filter(([name]) => !isCovered(name))

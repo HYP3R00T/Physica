@@ -42,4 +42,4 @@ Start with what they need to decide, one question at a time if there are several
 
 If a finding would have been caught by a rule we don't have, suggest the rule. If a rule caused the problem, say that too.
 
-A lesson is ready when no blocker or major is open and the author says so. Only a person who has checked the physics can change `state` to `reviewed`. Never do it for them. Put whatever nobody could check in the lesson's `notes`, since `review.md` doesn't last.
+A lesson is ready when no blocker or major is open and the author says so. Only a person who has checked the physics can write `reviewed: true` at the top. Never do it for them. Put whatever nobody could check in `content/still-to-check.md`, since `review.md` doesn't last.

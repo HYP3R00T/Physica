@@ -43,7 +43,7 @@ Keep them in `.agents/work/<name>/`, which git ignores. Use the file name the le
 - `plan.md`: what the lesson will do
 - `review.md`: findings and what was decided about each
 
-They are scratch. Anything that must last goes into the fields at the top of the lesson: its sources, what it needs, where an open question is taken up, and notes for the next author.
+They are scratch. Anything that must last goes into the lesson itself, or into `content/still-to-check.md`: doubts, what a person must still check, the wrong idea behind the lesson, and where an open question is taken up.
 
 ## Shared rules
 

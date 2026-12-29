@@ -20,7 +20,7 @@ Read [files and components](../physica-lesson/references/files-and-components.md
 ## While writing
 
 - Use only claims in `evidence.md`. A new claim needs a new entry there first.
-- Cite at the claim, with the exact place. Where the evidence says "not opened" or "a person must check", record it in `notes` at the top of the lesson. Don't smooth it over.
+- Cite at the claim, with the exact place. Where the evidence says "not opened" or "a person must check", record it in `content/still-to-check.md`. Don't smooth it over.
 - Work every example and exercise yourself. Check numbers, units and rounding with a calculation.
 - Test each explanation on a nearby case. If the same reasoning would also "prove" something false, it is missing a condition, even when the result is right.
 - Name the kind of each main idea in the margin at its first use, and the role of each key equation.
@@ -32,4 +32,4 @@ Read [files and components](../physica-lesson/references/files-and-components.md
 
 Read the lesson from the top as someone who knows only what "Needs" lists, and fix what stops you. Then run the checks in [files and components](../physica-lesson/references/files-and-components.md) and look at the page in a browser, at phone width too.
 
-Leave `state: draft`. Continue with `physica-review-lesson`: you wrote it, so you can't be the one to check it.
+Leave out `reviewed`, so that the page says it is a draft. Continue with `physica-review-lesson`: you wrote it, so you can't be the one to check it.

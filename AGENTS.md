@@ -2,16 +2,17 @@
 
 ## Project context
 
-Physica is an educational project: its content, and a static website that shows it. The website uses Astro and MDX, with no interface framework. It is a pnpm workspace on Node.js.
+Physica is an educational project: its content, and a static website that shows it. The website uses Astro and MDX, with no interface framework. It is one ordinary Astro project on Node.js, with pnpm.
 
 - `content/notes`, `content/posts` and `content/roadmap` hold educational content.
-- `packages/content` defines what each kind of content is, checks and orders it, and renders its Markdown. It must not import Astro's `astro:content` or anything from an app, so that other apps can use it.
-- `packages/figures` holds the live figures in notes and the line on the home page. No framework and no 3D library. Build-time words stay in `about.ts`, out of the code readers download.
-- `packages/theme` holds the design of every page, as plain CSS. Colours, typefaces, text sizes and shared measures are named in `tokens.css` and nowhere else; a test checks it. Build a page from the pieces in `parts.css` before writing styles for it. The website has one light look, with no dark mode.
-- `apps/site` is the website. It reads `content` and must not hold content itself. `src/content.config.ts` connects the two.
+- `src/schemas.ts` says what the top of each kind of content holds. Keep it small: a note needs a title and a description, and the rest is worked out or is part of the text. Don't add a field without being asked.
+- `src/components/note` holds every component a note can use, and `list.ts` there says what each takes. `src/markdown` renders Markdown and equations, and `src/roadmap` orders the roadmap.
+- `src/figures` holds the live figures in notes and the line on the home page. No framework and no 3D library. Build-time words stay in `about.ts`, out of the code readers download.
+- `src/styles` holds the design of every page, as plain CSS. Colours, typefaces, text sizes and shared measures are named in `tokens.css` and nowhere else; a test checks it. Build a page from the pieces in `parts.css` before writing styles for it. The website has one light look, with no dark mode.
+- `pnpm note` runs without Astro, so what it reads (`src/components/note/*.ts`, `src/markdown`, `src/figures`, `src/roadmap`) imports by relative path with its ending. Everything else can use `@/`.
 - Readers should download as little as possible. Render at build time, and use a `client:` directive only where a page can't work without it.
 - Equations are LaTeX in the source and MathML in the page, made by Temml at build time.
-- A note is what there is to read about a topic of the roadmap. Notes are MDX and use only the components in `apps/site/src/components/note`, with `Definition`, `Callout` and `Video`. Check one with `pnpm note <name>`.
+- A note is what there is to read about a topic of the roadmap. Notes are MDX and use only the components in `src/components/note`. Check one with `pnpm note <name>`. Doubts nobody has settled go in `content/still-to-check.md`.
 
 ## Working boundaries
 
@@ -23,6 +24,6 @@ Physica is an educational project: its content, and a static website that shows 
 
 ## Verification and delivery
 
-- Use `pnpm typecheck`, `pnpm test`, `pnpm lint` and `pnpm build` from the root as relevant to the change. Tests use Vitest and sit in each package's `test` folder.
+- Use `pnpm typecheck`, `pnpm test`, `pnpm lint` and `pnpm build` from the root as relevant to the change. Tests use Vitest and sit in `test`.
 - Inspect visual changes in the browser. Report what was checked and any remaining limitations accurately.
 - Keep responses concise. Commit, push or deploy only when requested, grouping authorised changes logically.
