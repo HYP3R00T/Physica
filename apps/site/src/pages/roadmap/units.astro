@@ -1,0 +1,16 @@
+---
+import Strands from "@/components/roadmap/Strands.astro"
+import Views from "@/components/roadmap/Views.astro"
+import RoadmapLayout from "@/layouts/RoadmapLayout.astro"
+---
+
+<RoadmapLayout title="Roadmap: every unit" description="Every unit of physics and its mathematics in one order of study, with what each one needs.">
+  <Fragment slot="opening">
+    <Views now="units" />
+    <div class="title">
+      <h1>The roadmap</h1>
+      <p class="lead">Every unit, in one order of study. Each line is a subject.</p>
+    </div>
+  </Fragment>
+  <Strands />
+</RoadmapLayout>

@@ -1,5 +1,6 @@
 ---
-import Strands from "@/components/roadmap/Strands.astro"
+import SubjectMap from "@/components/roadmap/SubjectMap.astro"
+import Views from "@/components/roadmap/Views.astro"
 import RoadmapLayout from "@/layouts/RoadmapLayout.astro"
 import { getRoadmap } from "@/lib/roadmap"
 
@@ -7,13 +8,15 @@ const { segments } = await getRoadmap()
 const places = segments.map(({ id, strand }) => ({ id, strand }))
 ---
 
-<RoadmapLayout title="Roadmap" description="Every subject of physics and its mathematics in one order of study, with what each one grows from and leads to.">
+<RoadmapLayout title="Roadmap" description="Every subject of physics and its mathematics, with what each one grows from and leads to.">
   <Fragment slot="opening">
-    <h1>The roadmap</h1>
-    <p class="lead">Read from the top. Each subject is a strand. It begins where others make it possible, and it bends into every subject that needs it.</p>
-    <p class="key">Mathematics runs in ink on the left, physics in colour on the right.</p>
+    <Views now="subjects" />
+    <div class="title">
+      <h1>The roadmap</h1>
+      <p class="lead">Every subject, below the ones it grows from. Choose one to see its units.</p>
+    </div>
   </Fragment>
-  <Strands />
+  <SubjectMap />
 </RoadmapLayout>
 
 <script is:inline type="application/json" id="places" set:html={JSON.stringify(places)} />

@@ -1,109 +1,63 @@
 ---
-// Every subject on the left, and on the right the subject or unit the reader has chosen.
+// A page of the roadmap: one of its two views, or the subject or unit the reader has chosen.
 import "@physica/theme/roadmap.css"
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import type { HeadSEOProps } from "@/lib/types"
-import { getRoadmap } from "@/lib/roadmap"
 
 interface Props extends HeadSEOProps {
   title: string
-  /** The subject this page belongs to. Leave it out for the first page. */
-  subject?: string
 }
 
-const { title, subject, ...seo } = Astro.props
-const { subjects } = await getRoadmap()
+const { title, ...seo } = Astro.props
 ---
 
-<BaseLayout class={subject ? "roadmap" : "roadmap is-start"} title={`${title} | Physica`} {...seo}>
+<BaseLayout class="roadmap" title={`${title} | Physica`} {...seo}>
   <Fragment slot="head">
     <slot name="head" />
     <script is:inline>
-      // Going from the whole roadmap to a subject, or on to a unit, folds the rest away and lets what was chosen grow into its
-      // place. Going back out unfolds it. Both pages name the same words, and the browser moves them.
+      // Going from a view of the whole roadmap to a subject, or on to a unit, folds the rest away and lets what was chosen grow into
+      // its place. Going back out unfolds it. Both pages name the same words, and the browser moves them.
       {
-        const KEY = "physica.roadmap.brought"
-        const steps = (address) => new URL(address, location.href).pathname.replace(/\.html$/, "").split("/").filter(Boolean)
+        /** The subject and the unit in an address, or nothing for a view of the whole roadmap. */
+        const steps = (address) => {
+          const [first, ...rest] = new URL(address || "/", location.href).pathname.replace(/\.html$/, "").split("/").filter(Boolean)
+          return first !== "roadmap" ? undefined : rest[0] === "units" ? [] : rest
+        }
         const isInSight = (part) => {
           const { top, bottom } = part.getBoundingClientRect()
           const bar = document.querySelector(".top")?.getBoundingClientRect().bottom ?? 0
           return part.checkVisibility() && bottom > Math.max(0, bar) && top < innerHeight
         }
-        let brought
         const clear = () => {
-          brought?.removeAttribute("style")
-          brought = undefined
           for (const words of document.querySelectorAll("[data-grow]")) words.removeAttribute("style")
-        }
-        // A subject that is out of sight stands in for the first one while it moves, so that each of them moves like the first.
-        const bring = (subject) => {
-          const passages = [...document.querySelectorAll(`.strands > [data-of="${subject}"]`)]
-          const section = passages[0]
-          if (!section?.checkVisibility() || passages.some(isInSight)) return false
-          const first = section.parentElement.querySelector("section").getBoundingClientRect().top + scrollY
-          // Only the pictures the browser takes of its words are to be seen. Left as an anchor for scrolling, it would mislead the
-          // browser about where the reader was.
-          section.style.cssText = `overflow-anchor: none; opacity: 0; transform: translateY(${first - section.getBoundingClientRect().top}px)`
-          brought = section
-          return true
         }
         const name = (transition, other) => {
           clear()
-          if (!transition || !other) return
-          const here = steps(location.href)
-          const [short, long] = [here, steps(other)].sort((a, b) => a.length - b.length)
-          if (short.length === long.length || short.some((step, index) => step !== long[index])) return
-          const subject = long[1]
-          const isBrought = here === short && long.length === 2 && bring(subject)
+          const [here, there] = [location.href, other ?? ""].map(steps)
+          if (!transition || !here || !there) return
+          const [short, long] = [here, there].sort((a, b) => a.length - b.length)
+          if (long.length > 0 && (short.length === long.length || short.some((step, index) => step !== long[index]))) return
+          const [subject] = long
           const found = new Map()
           for (const words of document.querySelectorAll("[data-grow]")) {
             const { grow } = words.dataset
-            const isOurs = grow === subject || grow.startsWith(`${subject}/`)
+            const isOurs = subject ? grow === subject || grow.startsWith(`${subject}/`) : !grow.includes("/")
             if (isOurs && !found.has(grow) && isInSight(words)) found.set(grow, words)
           }
           for (const [grow, words] of found)
             words.style.cssText = `view-transition-name: at-${grow.replace("/", "-")}; view-transition-class: grow`
           transition.types?.add("fold")
           transition.finished.then(clear, clear)
-          return isBrought
         }
-        addEventListener("pageswap", (event) => {
-          const isBrought = name(event.viewTransition, event.activation?.entry?.url)
-          try {
-            if (isBrought) sessionStorage.setItem(KEY, "yes")
-            else sessionStorage.removeItem(KEY)
-          } catch {
-            // It then shows from the start.
-          }
-        })
-        addEventListener("pagereveal", (event) => {
-          const isTaken = name(event.viewTransition, window.navigation?.activation?.from?.url)
-          try {
-            if (isTaken) event.viewTransition.types?.add("take")
-            else if (sessionStorage.getItem(KEY)) event.viewTransition?.types?.add("bring")
-            sessionStorage.removeItem(KEY)
-          } catch {
-            // It then shows from the start.
-          }
-        })
+        addEventListener("pageswap", (event) => name(event.viewTransition, event.activation?.entry?.url))
+        addEventListener("pagereveal", (event) => name(event.viewTransition, window.navigation?.activation?.from?.url))
       }
     </script>
     <link rel="expect" href="#whole" blocking="render" />
   </Fragment>
-  <nav class="subjects" id="subjects" aria-label="Subjects" style={`--count: ${subjects.length}`}>
-    <ol>
-      {subjects.map(({ id, slug, title: name }) => (
-        <li><a href={`/roadmap/${slug}`} data-subject={id} aria-current={id === subject ? "true" : undefined}>{name}</a></li>
-      ))}
-    </ol>
-  </nav>
   <article>
     <header class="opening"><slot name="opening" /></header>
     <slot />
   </article>
   <i id="whole" hidden></i>
 </BaseLayout>
-
-<script>
-  document.querySelector("#subjects [aria-current]")?.scrollIntoView({ block: "nearest" })
-</script>

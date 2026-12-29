@@ -1,5 +1,7 @@
 // The roadmap as a drawing: each subject is a line that runs down beside the units, from its first unit to the last unit that
 // uses it. This works out where the lines stand and where one bends into another.
+import { studyOrder } from "./study.ts"
+
 type Unit = { id: string; domain: string; strand: string; dependencies: string[] }
 
 /** Units of one subject that are studied one after another. */
@@ -119,4 +121,29 @@ export function drawStrands<T extends Unit>(units: T[]) {
   }
   const { lanes } = place(order)
   return { passages, strands: all.map(({ isMaths: _, ...strand }): Strand => strand), joins, lanes }
+}
+
+type Subject = { id: string; slug: string; title: string; from: string[]; units: unknown[] }
+
+/** The subjects alone, each below the ones it grows from. Its strongest link is always there. Of the others, those that another
+    one already carries are left out: optics grows from waves, but by way of electromagnetism. */
+export function drawSubjects<T extends Subject>(subjects: T[]) {
+  const byId = new Map(subjects.map((subject) => [subject.id, subject]))
+  const reach = (id: string, found = new Set<string>()): Set<string> => {
+    for (const other of byId.get(id)?.from ?? []) {
+      if (found.has(other)) continue
+      found.add(other)
+      reach(other, found)
+    }
+    return found
+  }
+  const entries = subjects.map((subject) => {
+    const [domain] = subject.id.split("/")
+    const dependencies = subject.from.filter(
+      (id, index) => index === 0 || !subject.from.some((other) => other !== id && reach(other).has(id)),
+    )
+    return { id: subject.id, subject, data: { domain, strand: subject.id, dependencies } }
+  })
+  const rows = studyOrder(entries).map(({ id, subject, data }) => ({ ...data, id, subject }))
+  return { rows, ...drawStrands(rows) }
 }

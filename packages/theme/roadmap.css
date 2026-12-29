@@ -1,93 +1,218 @@
-/* The roadmap: every subject on the left, and on the right the one, or the unit of it, that the reader has chosen. */
+/* The roadmap: two views of all of it, and a page for each subject and unit. */
 .roadmap {
-  display: grid;
-  grid-template-columns: minmax(max-content, 25fr) minmax(0, 75fr);
-
   > article {
     width: 100%;
-    max-width: calc(1220px + 2 * var(--gutter));
-    padding: 0 var(--gutter) 80px clamp(24px, 3.5vw, 64px);
+    max-width: calc(1240px + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 0 var(--gutter) 80px;
   }
 
   .opening {
-    padding-top: clamp(12px, 3vh, 28px);
+    padding-top: 4px;
   }
 
   h1 {
-    margin-bottom: 14px;
+    margin-bottom: 8px;
+  }
+
+  /* The title and what the view shows, side by side, so that more of the view fits below. */
+  .title {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 36px;
+    align-items: baseline;
+
+    p {
+      margin: 0 0 8px;
+    }
   }
 }
 
-.subjects {
-  /* The page fills in how many subjects there are. */
+/* Subjects and Units, and on a unit's page also its subject. */
+.views {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  color: var(--quiet);
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: var(--press);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--ink);
+    }
+
+    &[aria-current] {
+      color: var(--red);
+    }
+  }
+
+  a[data-subject] {
+    color: var(--subject);
+    font-style: italic;
+  }
+}
+
+/* Every subject on one screen, with the lines down the middle. */
+.map {
+  /* The page fills these in, as it does for the units below. */
+  --lanes: 1;
   --count: 26;
-  --row: clamp(25px, calc((100vh - var(--bar) - 38px) / var(--count)), 34px);
-  position: sticky;
-  top: var(--bar);
-  align-self: start;
-  max-height: calc(100vh - var(--bar));
-  padding: 14px 12px 24px calc(var(--gutter) + 12px);
-  overflow: hidden auto;
-  scrollbar-width: none;
-  view-transition-name: subjects;
+  --lane: 0;
+  --wide: 0;
+  --from: 1;
+  --to: 1;
+  --row: clamp(25px, calc((100vh - var(--bar) - 176px) / var(--count)), 36px);
+  --gap: clamp(12px, calc((100vw - 2 * var(--gutter) - 640px) / (var(--lanes) - 1)), 34px);
+  --draw: calc((var(--lanes) - 1) * var(--gap));
+  /* From the outermost lines to the names. */
+  --clear: 34px;
+  position: relative;
+  display: grid;
+  grid-auto-rows: var(--row);
+  width: var(--draw);
+  margin: 14px auto 0;
 
   ol {
-    position: relative;
-    margin: 0;
-    padding: 0;
+    display: contents;
     list-style: none;
   }
 
-  a {
+  li {
     position: relative;
+    grid-column: 1;
+    transition: opacity 0.2s;
+  }
+
+  a {
+    position: absolute;
+    left: calc(100% + var(--clear));
     display: flex;
+    gap: 10px;
     align-items: center;
-    width: fit-content;
     height: var(--row);
-    font-size: calc(var(--row) * 0.55);
-    line-height: 1;
+    color: var(--subject);
+    font-size: calc(var(--row) * 0.61);
     white-space: nowrap;
     text-decoration: none;
-    transition: opacity 0.2s;
 
-    &:is(:hover, [aria-current]) {
-      color: var(--subject);
-    }
-
-    &[aria-current] {
-      font-weight: 600;
+    &:hover > span {
+      text-decoration: underline 1px;
+      text-underline-offset: 4px;
     }
   }
 
-  [data-subject^="mathematics/"] {
+  .is-maths a {
+    right: calc(100% + var(--clear));
+    left: auto;
+    flex-direction: row-reverse;
     font-style: italic;
+  }
 
-    /* The italic has one weight. */
-    &[aria-current] {
-      font-weight: 400;
+  small {
+    color: var(--quiet);
+    font-size: var(--size-small);
+    font-style: normal;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  li:hover small {
+    opacity: 1;
+  }
+
+  /* The dot of a subject on its line, and a faint line that leads the eye to its name. */
+  li::before {
+    position: absolute;
+    top: calc(var(--row) / 2 - 5px);
+    left: calc(var(--lane) * var(--gap) - 5px);
+    z-index: 1;
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid var(--subject);
+    border-radius: 50%;
+    background: var(--paper);
+    content: "";
+  }
+
+  li:hover::before {
+    background: var(--subject);
+  }
+
+  li::after {
+    position: absolute;
+    top: calc(var(--row) / 2);
+    right: calc(0px - var(--clear) + 10px);
+    left: calc(var(--lane) * var(--gap));
+    height: 1px;
+    background: var(--subject);
+    content: "";
+    opacity: 0.22;
+  }
+
+  .is-maths::after {
+    right: calc(100% - var(--lane) * var(--gap));
+    left: calc(0px - var(--clear) + 10px);
+  }
+
+  > :is(i, svg) {
+    position: absolute;
+    left: calc(var(--lane) * var(--gap));
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  .wait {
+    top: calc(var(--row) / 2);
+    /* It ends where it bends for the last time. */
+    bottom: calc(var(--row) / 2);
+    grid-row: var(--from) / var(--to);
+    width: 2px;
+    margin-left: -1px;
+    background: var(--subject);
+    opacity: 0.8;
+  }
+
+  .bend {
+    top: calc(var(--row) / -2);
+    grid-row: var(--from);
+    width: calc(var(--wide) * var(--gap));
+    height: var(--row);
+    overflow: visible;
+    fill: none;
+    stroke: var(--subject);
+    stroke-width: 2px;
+    opacity: 0.8;
+  }
+
+  &.is-asked {
+    :is(li, .wait, .bend) {
+      opacity: 0.14;
+    }
+
+    .is-kept:is(li, .bend) {
+      opacity: 1;
+    }
+
+    .is-kept.wait {
+      opacity: 0.5;
     }
   }
-
-  &.is-asked a:not(.is-kept) {
-    opacity: 0.4;
-  }
 }
 
-.key {
-  color: var(--quiet);
-}
-
-/* The whole roadmap. Each unit is a row, and the lines are laid over the same rows, so they fit whatever height the words take. */
+/* Every unit. Each is a row, and the lines are laid over the same rows, so they fit whatever height the words take. */
 .strands {
   /* The page fills these in: how many places the lines take side by side, which place a line has, how many places it crosses
-     where it bends, and the rows it runs through, also as passages, which are the rows on a phone. */
+     where it bends, the rows it runs through, and whether the last of these begins with a subject's name. */
   --lanes: 1;
   --lane: 0;
   --wide: 0;
   --from: 1;
   --to: 1;
-  --part: 1;
-  --part-to: 1;
+  --head: 0;
   --gap: 11px;
   --name: 214px;
   /* From the top of a row to the middle of its first line of words. */
@@ -130,10 +255,6 @@
       margin-left: 8px;
       color: var(--quiet);
       font: italic 400 var(--size-small) / 1.3 var(--text);
-    }
-
-    .count {
-      display: none;
     }
   }
 
@@ -279,7 +400,7 @@
   }
 }
 
-:is(.strands, .near) path {
+:is(.map, .strands, .near) path {
   vector-effect: non-scaling-stroke;
 }
 
@@ -517,9 +638,7 @@
     }
 
     &::view-transition-old(.grow),
-    &::view-transition-new(.grow),
-    &::view-transition-old(subjects),
-    &::view-transition-new(subjects) {
+    &::view-transition-new(.grow) {
       animation-duration: 0.32s;
     }
 
@@ -532,21 +651,6 @@
     &::view-transition-new(.grow):only-child {
       animation-delay: 0.4s;
       animation-duration: 0.28s;
-    }
-  }
-
-  /* One that was out of sight fades in where it starts, and fades out where it ends. */
-  html:active-view-transition-type(bring)::view-transition-image-pair(.grow) {
-    animation: appear 0.25s 0.07s both;
-  }
-
-  html:active-view-transition-type(take) {
-    &::view-transition-image-pair(.grow) {
-      animation: disappear 0.18s 0.23s both;
-    }
-
-    &::view-transition-new(root) {
-      animation-delay: 0.33s;
     }
   }
 }
@@ -776,17 +880,7 @@
 }
 
 /* Where there is less room, the lines stand closer and the notes beside the units give way. */
-@media (max-width: 1150px) {
-  .roadmap {
-    display: block;
-  }
-
-  .subjects {
-    display: none;
-  }
-}
-
-@media (min-width: 861px) and (max-width: 1280px) {
+@media (min-width: 861px) and (max-width: 1000px) {
   .strands {
     --gap: 8px;
     --name: 168px;
@@ -797,7 +891,11 @@
   }
 }
 
-@media (min-width: 861px) and (max-width: 1400px) {
+@media (min-width: 861px) and (max-width: 1100px) {
+  .map {
+    margin-left: 235px;
+  }
+
   .near {
     --in: 60px;
     --out: 36px;
@@ -809,69 +907,111 @@
     > article {
       padding: 0 var(--gutter) 40px;
     }
+  }
 
-    .opening {
-      padding-top: 20px;
+  /* The lines stand on the left, and every name on the right of them. */
+  .map {
+    --row: 44px;
+    --gap: 5px;
+    --clear: 14px;
+    margin: 14px 0 0 5px;
+
+    a,
+    .is-maths a {
+      right: auto;
+      left: calc(100% + var(--clear));
+      flex-direction: row;
+      justify-content: space-between;
+      width: calc(100vw - 2 * var(--gutter) - var(--draw) - var(--clear) - 5px);
+      font-size: var(--size-note);
+      line-height: 1.15;
+      white-space: normal;
     }
 
-    &:not(.is-start) .opening {
-      padding-top: 6px;
+    small {
+      opacity: 1;
+    }
+
+    .word {
+      display: none;
+    }
+
+    li::before {
+      top: calc(var(--row) / 2 - 4px);
+      left: calc(var(--lane) * var(--gap) - 4px);
+      width: 8px;
+      height: 8px;
+    }
+
+    li::after {
+      display: none;
+    }
+
+    .wait {
+      width: 1px;
+      margin-left: -0.5px;
+    }
+
+    .bend {
+      stroke-width: 1.3px;
     }
   }
 
-  /* Each passage is one row here, and its units are one tap away. */
+  /* A subject's name stands above its units. */
   .strands {
     --gap: 4.6px;
-    --middle: 22px;
+    --name: 0px;
+    --title: 34px;
+    --middle: 16px;
     --draw: calc((var(--lanes) - 1) * var(--gap) + 12px + 14px);
-    margin-top: 20px;
+    margin-top: 14px;
 
     section {
-      display: block;
-      grid-row: var(--part);
-      margin: 0;
+      grid-template-columns: minmax(0, 1fr);
     }
 
     h2 {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      min-height: 44px;
+      grid-row: 1;
+      grid-column: 1;
+      align-self: start;
+      padding-top: 8px;
+    }
 
-      &::before {
-        top: calc(var(--middle) - 3px);
-        left: calc(var(--lane) * var(--gap) + 3px - var(--draw));
-        display: block;
-        width: 6px;
-        height: 6px;
+    ol {
+      grid-column: 1;
+    }
+
+    li {
+      padding: 5px 0;
+
+      &:first-child {
+        margin-top: var(--title);
       }
 
-      a {
-        flex: 1;
-        padding: 10px 0;
+      &::before {
+        left: calc(var(--lane) * var(--gap) + 3px - var(--draw));
+        width: 6px;
+        height: 6px;
+        top: calc(var(--middle) - 3px);
       }
 
       small {
         display: none;
       }
-
-      .count {
-        display: block;
-        flex: none;
-      }
     }
 
-    ol,
+    .wait,
     .run {
-      display: none;
+      top: calc(var(--middle) + var(--title));
+      bottom: calc(0px - var(--middle) - var(--head) * var(--title));
     }
 
-    .wait {
-      grid-row: var(--part) / var(--part-to);
+    .wait.is-lent {
+      bottom: calc(26px - var(--middle) - var(--head) * var(--title));
     }
 
     .bend {
-      grid-row: var(--part);
+      top: calc(var(--middle) + var(--head) * var(--title) - 26px);
     }
   }
 

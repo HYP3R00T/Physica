@@ -4,7 +4,7 @@ import { mapRoadmapModules } from "../src/lessons.ts"
 import rehypeRoadmapTopics from "../src/markdown/rehype-roadmap-topics.mjs"
 import { forwardRoadmap, readRoadmapProgress } from "../src/roadmap/browser.ts"
 import { roadmapFileIdentity } from "../src/roadmap/domain.ts"
-import { drawStrands } from "../src/roadmap/strands.ts"
+import { drawStrands, drawSubjects } from "../src/roadmap/strands.ts"
 import { getSubjects, studyOrder, unitAddress, wayTo } from "../src/roadmap/study.ts"
 import { readTopics } from "../src/roadmap/topics.ts"
 import { getVisibleRoadmap, validateRoadmap } from "../src/roadmap/validation.ts"
@@ -300,6 +300,29 @@ test("a strand runs from its first unit to the last that uses it, and bends into
   assert.equal(strands[0].lane, 0)
 })
 
+test("the drawing of subjects leaves out a link that another one carries, but never the strongest", () => {
+  const units = [
+    unit("numbers", "mathematics/algebra"),
+    unit("motion", "physics/mechanics", ["numbers"]),
+    unit("ripples", "physics/waves", ["motion"]),
+    unit("fields", "physics/electromagnetism", ["ripples", "motion"]),
+    unit("lenses", "physics/optics", ["ripples"]),
+    unit("lasers", "physics/optics", ["ripples", "fields", "motion"]),
+  ]
+  const { rows, strands } = drawSubjects(getSubjects(units))
+  assert.deepEqual(
+    rows.map(({ id, dependencies }) => [id, dependencies]),
+    [
+      ["mathematics/algebra", []],
+      ["physics/mechanics", ["mathematics/algebra"]],
+      ["physics/waves", ["physics/mechanics"]],
+      ["physics/electromagnetism", ["physics/waves"]],
+      ["physics/optics", ["physics/waves", "physics/electromagnetism"]],
+    ],
+  )
+  assert.equal(strands[0].lane, 0)
+})
+
 test("a subject knows what it grows from and leads to, strongest first, and never both for one subject", () => {
   const units = [
     unit("motion", "physics/mechanics"),
@@ -328,6 +351,7 @@ test("a subject knows what it grows from and leads to, strongest first, and neve
     () => getSubjects([unit("a", "physics/optics"), unit("b", "mathematics/optics")]),
     /Two roadmap subjects/,
   )
+  assert.throws(() => getSubjects([unit("a", "physics/units")]), /address of the page/)
 })
 
 test("addresses from when the roadmap was one page lead to the right page", () => {

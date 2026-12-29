@@ -119,6 +119,8 @@ export function getSubjects<T extends Unit>(units: T[], titles = new Map<string,
   const slugs = new Set<string>()
   return ids.map((id, index) => {
     const slug = id.split("/").at(-1) ?? id
+    if (slug === "units")
+      throw new Error('"units" is the address of the page with every unit, so no subject can have it')
     if (slugs.has(slug)) throw new Error(`Two roadmap subjects are called "${slug}"`)
     slugs.add(slug)
     const { from, to } = links.get(id) ?? { from: new Map(), to: new Map() }

@@ -55,7 +55,7 @@ The look is one light page in ink: one typeface (Literata), no boxes, and colour
 
 ## Roadmap
 
-A unit is one MDX file at `content/roadmap/<domain>/<subject>/<unit>.mdx`, and its page is `/roadmap/<subject>/<unit>`. A subject's `index.mdx` introduces it at `/roadmap/<subject>`; `hide: true` there keeps the subject and its units off the website. The order of study is worked out from `dependencies` and `follows` in `packages/content/src/roadmap/study.ts`: it stays with a subject for as long as it can, and mathematics comes in portions before the physics that needs it. `strands.ts` beside it works out the lines that `/roadmap` draws. `everyday.ts` beside it lists everyday words that search should understand.
+A unit is one MDX file at `content/roadmap/<domain>/<subject>/<unit>.mdx`, and its page is `/roadmap/<subject>/<unit>`. A subject's `index.mdx` introduces it at `/roadmap/<subject>`; `hide: true` there keeps the subject and its units off the website. The order of study is worked out from `dependencies` and `follows` in `packages/content/src/roadmap/study.ts`: it stays with a subject for as long as it can, and mathematics comes in portions before the physics that needs it. `strands.ts` beside it works out the lines that `/roadmap` draws for the subjects and `/roadmap/units` for the units. `everyday.ts` beside it lists everyday words that search should understand.
 
 ## Other content
 

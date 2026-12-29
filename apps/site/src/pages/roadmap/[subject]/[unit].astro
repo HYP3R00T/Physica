@@ -4,6 +4,7 @@ import { getModuleSlug } from "@physica/content/lessons"
 import { type RoadmapSegment, unitAddress, wayTo } from "@physica/content/roadmap"
 import RoadmapLink from "@/components/roadmap/RoadmapLink.astro"
 import UnitLinks from "@/components/roadmap/UnitLinks.astro"
+import Views from "@/components/roadmap/Views.astro"
 import RoadmapLayout from "@/layouts/RoadmapLayout.astro"
 import { getLessons } from "@/lib/lessons"
 import { getRoadmap, type RoadmapEntry } from "@/lib/roadmap"
@@ -32,9 +33,9 @@ const before = segments[index - 1]
 const next = segments[index + 1]
 ---
 
-<RoadmapLayout title={unit.title} subject={unit.strand} description={`What to study in ${unit.title}, what to read first and where it leads.`}>
+<RoadmapLayout title={unit.title} description={`What to study in ${unit.title}, what to read first and where it leads.`}>
   <Fragment slot="opening">
-    <p class="place" data-subject={unit.strand}><a href={`/roadmap#${subject?.slug}`}>All subjects</a><a class="within" href={`/roadmap/${subject?.slug}`} data-grow={subject?.slug}>{subject?.title}</a></p>
+    <Views subject={subject?.slug}><a href={`/roadmap/${subject?.slug}`} data-subject={unit.strand} data-grow={subject?.slug}>{subject?.title}</a></Views>
   </Fragment>
   <div class="near is-unit" data-subject={unit.strand}>
     <h1 data-grow={unitAddress(unit).slice("/roadmap/".length)}>{unit.title}</h1>
