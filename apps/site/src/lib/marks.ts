@@ -28,9 +28,3 @@ export const forms: Record<Form, { name: string; way: string }> = {
     way: "You start with a problem you can't solve yet, and take it apart one move at a time.",
   },
 }
-
-/** The marks a note uses, in the order a reader meets them. */
-export const marksIn = (body = ""): Mark[] => {
-  const found = [...body.matchAll(/<Step\s[^>]*mark="(\w+)"|<(LeftOpen)\b/g)]
-  return [...new Set(found.map(([, mark, open]) => (open ? "open" : mark) as Mark))]
-}

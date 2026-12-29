@@ -27,7 +27,7 @@ A note is what there is to read about one topic of the roadmap. It is one MDX fi
 
 On the page of a unit, every topic opens to show its points, and one with a note has "Read" beside it. A topic has one note at most. `parts` says which of the points under its topics a note has a heading about, and those points lead there.
 
-A note can be plain text, or have a live figure that stays beside the text and changes with it. The six under `physical-quantities-and-measurement` show how. `form` says what kind of note it is, `quantity`, `law`, `derivation` or `method`, and the page shows that at the top with a list of the sections to expect. When a page moves, add its old address to `redirects` in `apps/site/astro.config.mjs`.
+A note can be plain text, or have a live figure that stays beside the text and changes with it. The six under `physical-quantities-and-measurement` show how. `form` says what kind of note it is, `quantity`, `law`, `derivation` or `method`, and the page says so at the top. When a page moves, add its old address to `redirects` in `apps/site/astro.config.mjs`.
 
 These components need no import, and a mistake in one stops the build with a reason:
 

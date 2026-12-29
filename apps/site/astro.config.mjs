@@ -26,7 +26,7 @@ export default defineConfig({
     "/dimensions-and-dimensional-analysis": "/notes/dimensions",
     "/notes/dimensions-and-dimensional-analysis": "/notes/dimensions",
     "/physical-quantities-and-measurement": "/roadmap/classical-mechanics/physical-quantities-and-measurement",
-    "/lessons/pendulum-period": "/notes/pendulum-period",
+    "/lessons/pendulum-period": "/roadmap/classical-mechanics/oscillations",
   },
 
   markdown: {

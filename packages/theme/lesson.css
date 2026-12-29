@@ -118,7 +118,7 @@
   line-height: 1.04;
 }
 
-/* How this note goes about its topic, and what it has. */
+/* How this note goes about its topic. */
 .form {
   margin-bottom: 14px;
   color: var(--quiet);
@@ -126,27 +126,6 @@
   strong {
     color: var(--ink);
     font-weight: 500;
-  }
-}
-
-.expect {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 22px;
-  max-width: var(--measure);
-  margin: 0;
-  padding: 14px 0;
-  border: solid var(--rule);
-  border-width: 1px 0;
-  color: var(--quiet);
-  font-size: var(--size-small);
-  list-style: none;
-
-  li {
-    display: flex;
-    gap: 7px;
-    align-items: center;
-    margin: 0;
   }
 }
 
@@ -159,7 +138,7 @@
   font: italic 400 var(--size-4) / 1.3 var(--text);
 }
 
-:is(.mark, .expect) svg {
+.mark svg {
   flex: none;
   fill: none;
   stroke: var(--red);
@@ -214,10 +193,6 @@
 .step h2 {
   margin: 0 0 18px;
   font-size: var(--size-step);
-}
-
-.lesson .equation-scroll math {
-  font-size: 1.6em;
 }
 
 .lesson .kind {

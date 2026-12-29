@@ -1,7 +1,7 @@
 ---
 // The top of every note: where it belongs, its title and what it is about.
 import Trail from "@/components/roadmap/Trail.astro"
-import { forms, marks, marksIn } from "@/lib/marks"
+import { forms } from "@/lib/marks"
 import { getNotes, type Note, neighbour } from "@/lib/notes"
 import AuthorLinks from "./AuthorLinks.astro"
 
@@ -30,12 +30,3 @@ const needs = data.needs.map((name) => neighbour(notes, name))
   )
 }
 {form && <p class="form"><strong>{form.name}.</strong> {form.way}</p>}
-{
-  form && (
-    <ul class="expect" aria-label="What this note has">
-      {marksIn(note.body).map((mark) => (
-        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" set:html={marks[mark].sign} />{marks[mark].name.replace("A move", "Moves")}</li>
-      ))}
-    </ul>
-  )
-}

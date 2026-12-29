@@ -26,7 +26,7 @@ An unknown field stops the build, so don't invent any.
 | `authors` | File names from `content/authors` |
 | `updated` | The date of a later change to the lesson |
 | `state` | `draft`, which the page shows. Only a person who has checked the physics changes it to `reviewed` |
-| `form` | `quantity`, `law`, `derivation` or `method`. The page shows it at the top, with the sections to expect |
+| `form` | `quantity`, `law`, `derivation` or `method`. The page says it at the top |
 | `figure` | The main figure, which stays beside the text |
 | `needs` | What the lesson truly uses. A lesson's name, or plain words while there is no such lesson |
 | `follows` | The one lesson before it on the path. It must exist, so leave the field out until it does |
