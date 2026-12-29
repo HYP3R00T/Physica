@@ -30,7 +30,7 @@ If a figure is hard to describe in one sentence, the beat isn't clear yet. Consi
 ```markdown
 # <The question>
 
-- File: content/lessons/<roadmap unit>/<name>.mdx
+- File: content/notes/<roadmap unit>/<name>.mdx
 - Shape: discovery, method or unsettled question
 - Needs (`needs`): <ideas and mathematics, each one the lesson really uses>
 - Follows (`follows`): <the lesson before it on the path, and whether it exists>

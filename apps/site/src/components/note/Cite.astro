@@ -1,0 +1,13 @@
+---
+// Points at one of the sources in the note's frontmatter.
+interface Props {
+  source: string
+  /** Filled in from the note's frontmatter. */
+  number: string
+  title: string
+}
+
+const { source, number, title } = Astro.props
+---
+
+<a class="cite" href={`#source-${source}`} aria-label={`Source ${number}: ${title}`}>[{number}]</a>

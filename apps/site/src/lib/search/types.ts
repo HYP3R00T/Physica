@@ -1,11 +1,12 @@
-export type SearchItemType = "article" | "module" | "note" | "roadmap"
+export type SearchItemType = "article" | "note" | "roadmap"
 
 export interface SearchItem {
   id: string
   type: SearchItemType
   url: string
   title: string
-  moduleTitle: string
+  /** Where on the website it belongs. */
+  place: string
   description?: string
   tags: string[]
   body: string

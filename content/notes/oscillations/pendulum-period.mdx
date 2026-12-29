@@ -1,0 +1,248 @@
+---
+title: "How long does a swing take?"
+description: "What sets the time of a swing, what doesn't, and a rule that predicts it before you build anything."
+topics:
+    - simple-pendulum
+authors:
+    - rajesh
+created: 2026-12-26
+state: draft
+figure: pendulum
+needs:
+    - Forces and acceleration
+    - Square roots
+    - Reading a graph
+leadsTo:
+    - What happens when a swing slowly loses its energy
+    - What happens when many swings are joined in a row, which is where waves begin
+sources:
+    - id: openstax-pendulums
+      by: OpenStax
+      title: "University Physics Volume 1, section 15.4, Pendulums"
+      url: https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums
+      supports: The rule for the period, and how small a swing has to be for it.
+    - id: nasa-moon
+      by: NASA
+      title: Moon Fact Sheet
+      url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
+      supports: The strength of gravity on the Moon.
+check:
+    question: You make a pendulum four times as long. What happens to its period?
+    answer: It doubles, because the length sits under a square root.
+leftOpen: Suggested for the notes on atoms, through atomic clocks. Special relativity can come back to it.
+notes:
+    - The wrong guess this note is built around is that heavier people swing faster.
+    - Nobody has checked the physics yet.
+    - A person needs to open both sources and confirm that they say what is claimed. OpenStax does not allow its pages to be used with generative AI, so an agent should not do it.
+    - The section on large angles needs a source of its own. Its numbers are our own calculation from the full equation.
+---
+
+<Step view="swings" kind="phenomenon">
+
+An adult and a child sit on two identical swings. Both are pulled back to the same small angle and let go at the same moment. Nobody pushes.
+
+<Guess question="Who gets back first?" options={["The adult", "The child", "Neither, they get back together"]}>
+
+Hold on to that guess. Now press **Release** and watch.
+
+</Guess>
+
+One trip out and back takes a time called the **period**, written $T$. This note is about what sets it.
+
+</Step>
+
+<Step view="model" kind="model">
+
+## Does mass matter?
+
+They come back together, every time.
+
+Gravity does pull harder on the adult. But the adult also has more mass, and more mass is harder to get moving. Double the mass and you double the pull, but you also double how hard it is to speed up. The two effects cancel, so both riders speed up, slow down and turn round together.
+
+That lets us throw most of the picture away. Replace the rider with <Part name="bob">a single point</Part>, and the ropes with a line of <Part name="length">length $\ell$</Part> from the <Part name="pivot">pivot</Part> to that point. Ignore the air, and the mass of the ropes. What is left is the **simple pendulum**. It is a model: a simplification made on purpose, which keeps only what we think matters.
+
+If mass makes no difference, what does?
+
+</Step>
+
+<Step view="angles" kind="experiment">
+
+## Does a bigger swing take longer?
+
+These two pendulums have the same length. The <Part name="other">right-hand one</Part> is pulled back twice as far, so it has twice as far to travel.
+
+<Guess question="Which one finishes ten swings first?" options={["The one pulled back 8°", "The one pulled back 16°", "Neither, by any amount you could see"]}>
+
+Release them and count ten.
+
+</Guess>
+
+</Step>
+
+<Step view="angles">
+
+The wider swing does have a longer way to go. It also starts higher up its arc, where the slope is steeper, and at twice the angle the pull along the arc is about twice as strong. Twice the distance, twice the pull, and almost the same time.
+
+That word "almost" will come back.
+
+</Step>
+
+<Step view="lengths" kind="experiment">
+
+## What does length do?
+
+Now both are pulled back to the same angle, and the right-hand one is four times as long.
+
+<Guess question="Is it four times as slow?" options={["Yes, four times", "Slower, but less than that", "No slower at all"]}>
+
+Release them and count.
+
+</Guess>
+
+</Step>
+
+<Step view="lengths">
+
+It is slower, but only by a factor of two.
+
+| Length $\ell$ | Period $T$ |
+| ------------- | ---------- |
+| 0.25 m        | 1.0 s      |
+| 1 m           | 2.0 s      |
+| 4 m           | 4.0 s      |
+| 9 m           | 6.0 s      |
+
+Compare the two at the same angle. The slope is the same there, so gravity speeds both of them up along their arcs at the same rate. That is true at every angle they pass through. The only difference is that the longer one has four times as much arc to cover.
+
+Four times the distance at the same acceleration takes twice the time. A dropped stone does the same: in two seconds it falls four times as far as in one.
+
+<Control name="longer" />
+
+One thing to watch on a real swing. The length runs to the middle of the rider's mass, not to the seat. An adult sits taller, so $\ell$ is slightly shorter for them.
+
+The table has a pattern. To see where it comes from, look at the motion itself.
+
+</Step>
+
+<Step view="paper" kind="experiment">
+
+## What shape does the motion draw?
+
+Put a pen under the <Part name="bob">bob</Part> and slide a <Part name="paper">strip of paper</Part> beneath it at a steady speed. The bob only goes from side to side. The paper only slides away. Together they leave <Part name="curve">one red line</Part>.
+
+Drag the figure to walk around it.
+
+</Step>
+
+<Step view="graph" kind="quantity">
+
+## Now look straight down
+
+Nothing was added. You moved, and the apparatus became a graph. Along the paper is time. Across it is how far the bob is from the middle.
+
+- **At the top and bottom of the curve** the line is level. The bob has stopped for an instant before it turns back.
+- **Where the curve crosses the middle** it is steepest. The bob is at the lowest point of its swing, moving fastest.
+- **The width of one full repeat** is the <Part name="period">period $T$</Part>.
+
+<Control name="length" />
+
+Make the pendulum a quarter as long, and each repeat becomes half as wide.
+
+The curve is not the path of the bob. The bob moves along a small arc and goes nowhere else. The curve is a record of where it was, stretched out in time.
+
+So the width of the curve is the number we want. Can we work it out without building the pendulum?
+
+</Step>
+
+<Step view="formula" kind="formula">
+
+## Can we predict the time?
+
+$$
+T = 2\pi\sqrt{\frac{\ell}{g}}
+$$
+
+Divide the length by the strength of gravity, take the square root, then multiply by $2\pi$ <Cite source="openstax-pendulums" />.
+
+| Symbol | What it is in the picture                                              |
+| ------ | ---------------------------------------------------------------------- |
+| $T$    | The width of one repeat of the curve, in seconds                       |
+| $\ell$ | The distance from the pivot to the bob, in metres                      |
+| $g$    | How strongly gravity speeds things up, about 9.8 m/s² on Earth         |
+
+Compare it with what you have already seen. There is no mass in it. The length sits under a square root, so four times the length gives twice the time. And $g$ is underneath, so stronger gravity gives a quicker swing.
+
+**Worked example.** For a pendulum 1 m long, $\ell/g$ is 1 ÷ 9.8 = 0.102. Its square root is 0.319. Multiplied by $2\pi$, that gives 2.0 s.
+
+**Test it for real.** Don't take this page's word for it, because its moving pictures were made with the same physics. Hang something small and heavy on a string, 1 m from the pivot to its middle. Pull it a little to one side and time ten full swings. The rule says 20 seconds.
+
+**Try it.** A playground swing is 2.5 m from the pivot to the middle of the rider's mass. How long is one full swing?
+
+<Answer>
+
+2.5 ÷ 9.8 = 0.255. The square root is 0.505. Multiplied by $2\pi$, that is 3.2 s.
+
+</Answer>
+
+We have not shown where the $2\pi$ comes from. That needs calculus, and the path returns to it later.
+
+Look at what else is missing from the rule. It says nothing about how far you pull the pendulum back. Can that be right?
+
+</Step>
+
+<Step view="limits" kind="model">
+
+## When does the rule fail?
+
+It is right only for small swings. Move the starting angle and watch <Part name="curve">the real pendulum</Part> fall behind <Part name="rule">the rule</Part>.
+
+<Control name="angle" />
+
+The rule says <Value name="rule" />. The real swing takes <Value name="period" />, which is <Value name="late" /> longer.
+
+| Starting angle | Real period, compared with the rule |
+| -------------- | ----------------------------------- |
+| 10°            | 0.2% longer                         |
+| 30°            | 1.7% longer                         |
+| 60°            | 7.3% longer                         |
+| 90°            | 18% longer                          |
+
+These numbers are our own calculation, from the full equation with no shortcut for small angles.
+
+The rule assumes that the pull back towards the middle grows in step with the angle. Double the angle, double the pull. For small angles that is almost exactly true. At larger angles the real pull grows more slowly than that, so the pendulum is brought back less briskly and takes longer.
+
+How small is small? Below about 15° the assumption is off by only about 1% <Cite source="openstax-pendulums" />, and the period by less than half of that. On a swing in a park nobody would notice. In a clock it matters: a pendulum swinging out to 10° would fall behind the rule by nearly three minutes a day.
+
+</Step>
+
+<Step view="moon">
+
+## Back to the two swings
+
+At the start you chose the adult, the child or neither. What would you now say to someone who chose the adult?
+
+**Take it somewhere new.** The same 2.5 m swings are set up on the Moon, where $g$ is 1.62 m/s² <Cite source="nasa-moon" />. Are they faster or slower than on Earth, and by how much?
+
+<Control name="gravity" />
+
+<Answer>
+
+Slower. $T = 2\pi\sqrt{2.5 \div 1.62}$ = 7.8 s, about two and a half times as long as on Earth. The riders' masses still make no difference.
+
+</Answer>
+
+**Work backwards.** Someone shows you a curve that repeats once every second. Describe the pendulum that drew it.
+
+<Answer>
+
+It is about 25 cm long, if it was swinging through small angles on Earth. The curve says nothing about its mass, so you cannot know that.
+
+</Answer>
+
+</Step>
+
+<LeftOpen>
+
+We timed the pendulum with a clock. What was timing the clock?
+
+</LeftOpen>

@@ -18,6 +18,7 @@ const { title, headings = [], contentsTitle = "", pages, ...seo } = Astro.props
 ---
 
 <BaseLayout class={pages ? "reading has-contents" : "reading"} title={`${title} | Physica`} contentType="article" {...seo}>
+  <slot name="head" slot="head" />
   {pages && <Contents headings={headings} title={contentsTitle} pages={pages} form="side" />}
   <article>
     <header class="opening"><slot name="opening" /></header>

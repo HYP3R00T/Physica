@@ -118,6 +118,44 @@
   padding: clamp(28px, 9vh, 90px) 0 0;
 }
 
+/* The two views of the roadmap, or the way back up to them from a page below. */
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  align-items: center;
+  color: var(--quiet);
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: var(--press);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--ink);
+    }
+
+    &[aria-current] {
+      color: var(--red);
+    }
+  }
+
+  &.trail {
+    column-gap: 10px;
+
+    a + a::before {
+      margin-right: 10px;
+      color: var(--edge);
+      content: "/";
+    }
+
+    a[data-subject] {
+      color: var(--subject);
+    }
+  }
+}
+
 /* Where this page sits, above its title. */
 .place {
   display: flex;

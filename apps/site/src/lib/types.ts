@@ -33,7 +33,6 @@ export interface NavItem {
 }
 
 // Posts / content types
-export type LearningEntry = CollectionEntry<"learning">
 export type PostEntry = CollectionEntry<"posts">
 export type Posts = PostEntry[]
 

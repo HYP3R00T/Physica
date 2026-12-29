@@ -1,13 +1,12 @@
-// Lists the lessons and older notes that exist, what they point to that isn't written, and the roadmap segments nearest to being teachable.
+// Lists the notes that exist, what they point to that isn't written, and the roadmap segments nearest to being teachable.
 // Usage, from the repository root: node <this file> [segment-name]
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { basename, dirname, join, relative } from "node:path"
 
-const lessonsFolder = "content/lessons"
 const notesFolder = "content/notes"
 const roadmapFolder = "content/roadmap"
 
-if (![lessonsFolder, notesFolder, roadmapFolder].every((folder) => existsSync(folder))) {
+if (![notesFolder, roadmapFolder].every((folder) => existsSync(folder))) {
   console.error("Run this from the root of the Physica repository.")
   process.exit(1)
 }
@@ -48,20 +47,11 @@ const slugOf = (path) => basename(path).replace(/\.mdx?$/, "")
 const asList = (value) => (Array.isArray(value) ? value : value ? [value] : [])
 
 const read = (path) => ({ path, folder: dirname(path), ...readFrontmatter(path) })
-const lessons = filesIn(lessonsFolder).map(read)
 const notes = filesIn(notesFolder).map(read)
-const modules = notes.filter(({ path }) => slugOf(path) === "index")
-const oldNotes = notes.filter(({ path }) => slugOf(path) !== "index")
-const moduleFor = new Map(modules.map((module) => [module.data.roadmap, module]))
 
 function stateOf(note) {
   const words = note.body.split(/\s+/).filter(Boolean).length
-  // A lesson always has a page, and says itself whether a person has checked it.
-  if (lessons.includes(note)) return { state: note.data.state ?? "draft", hidden: false, words }
-  const module = modules.find(({ folder }) => folder === note.folder)
-  const hidden = note.data.hide === "true" || module?.data.hide === "true"
-  const state = words < 50 ? "empty" : note.data.draft === "true" ? "draft" : "published"
-  return { state, hidden, words }
+  return { state: words < 50 ? "empty" : (note.data.state ?? "draft"), hidden: note.data.hide === "true", words }
 }
 
 const segments = new Map(
@@ -88,12 +78,9 @@ function reach(name, next, seen = new Set()) {
 const allNeeds = (name) => reach(name, (id) => segments.get(id)?.needs)
 const allOpens = (name) => reach(name, (id) => opens.get(id))
 
-const lessonsFor = (name) => [
-  ...lessons.filter(({ folder }) => basename(folder) === name),
-  ...oldNotes.filter(({ folder }) => folder === moduleFor.get(name)?.folder),
-]
-const isCovered = (name) => lessonsFor(name).some((note) => ["reviewed", "published"].includes(stateOf(note).state))
-const describeLesson = (note) => {
+const notesFor = (name) => notes.filter(({ folder }) => basename(folder) === name)
+const isCovered = (name) => notesFor(name).some((note) => stateOf(note).state === "reviewed")
+const describeNote = (note) => {
   const { state, hidden, words } = stateOf(note)
   return `${note.data.title} (${state}${hidden ? ", hidden" : ""}, ${words} words) ${note.path}`
 }
@@ -111,25 +98,22 @@ if (chosen) {
   console.log(`Recorded needs: ${list(segment.needs)}`)
   console.log(`Everything before it: ${list(allNeeds(chosen))}`)
   console.log(`Opens directly: ${list(opens.get(chosen))}`)
-  console.log("Lessons and older notes:")
-  for (const note of lessonsFor(chosen)) console.log(`- ${describeLesson(note)}`)
-  if (!lessonsFor(chosen).length) console.log("- none")
+  console.log("Notes:")
+  for (const note of notesFor(chosen)) console.log(`- ${describeNote(note)}`)
+  if (!notesFor(chosen).length) console.log("- none")
   console.log(`\n${segment.body}`)
 } else {
-  console.log("Lessons\n")
-  for (const lesson of lessons) console.log(`- ${describeLesson(lesson)}`)
+  console.log("Notes\n")
+  for (const note of notes) console.log(`- ${describeNote(note)}`)
 
-  const names = new Set(lessons.map(({ path }) => slugOf(path)))
-  console.log("\nNamed by a lesson, with no lesson of its own\n")
-  for (const { path, data } of lessons) {
+  const names = new Set(notes.map(({ path }) => slugOf(path)))
+  console.log("\nNamed by a note, with no note of its own\n")
+  for (const { path, data } of notes) {
     for (const [field, words] of Object.entries({ needs: "needs", leadsTo: "leads to" }))
       for (const target of asList(data[field]))
         if (!names.has(target)) console.log(`- ${slugOf(path)} ${words}: ${target}`)
     if (data.leftOpen) console.log(`- ${slugOf(path)} left a question open: ${data.leftOpen}`)
   }
-
-  console.log("\nOlder notes\n")
-  for (const note of oldNotes) console.log(`- ${describeLesson(note)}`)
 
   const waiting = [...segments]
     .filter(([name]) => !isCovered(name))
@@ -141,7 +125,7 @@ if (chosen) {
     }))
     .sort((a, b) => a.missing - b.missing || b.opens - a.opens || a.name.localeCompare(b.name))
 
-  console.log(`\nSegments: ${segments.size}. Without a reviewed lesson or a published note: ${waiting.length}.`)
+  console.log(`\nSegments: ${segments.size}. Without a reviewed note: ${waiting.length}.`)
   for (const domain of new Set(waiting.map((entry) => entry.domain))) {
     console.log(`\nNearest in ${domain} (segments missing before it, segments it leads to)\n`)
     for (const entry of waiting.filter((other) => other.domain === domain).slice(0, 12))

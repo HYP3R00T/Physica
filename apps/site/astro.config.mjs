@@ -2,7 +2,7 @@
 
 import { unified } from "@astrojs/markdown-remark"
 import mdx from "@astrojs/mdx"
-import { rehypePlugins, remarkLesson, remarkPlugins } from "@physica/content/markdown"
+import { rehypePlugins, remarkNote, remarkPlugins } from "@physica/content/markdown"
 import { about } from "@physica/figures/about"
 import { defineConfig } from "astro/config"
 import AutoImport from "astro-auto-import"
@@ -18,8 +18,17 @@ export default defineConfig({
     format: "file",
   },
 
+  // Where pages were before every note had its own place under /notes.
+  redirects: {
+    "/modules": "/notes",
+    "/quantities-and-units": "/notes/quantities-and-units",
+    "/dimensions-and-dimensional-analysis": "/notes/dimensions-and-dimensional-analysis",
+    "/physical-quantities-and-measurement": "/roadmap/classical-mechanics/physical-quantities-and-measurement",
+    "/lessons/pendulum-period": "/notes/pendulum-period",
+  },
+
   markdown: {
-    processor: unified({ remarkPlugins: [...remarkPlugins, [remarkLesson, { figures: about }]], rehypePlugins }),
+    processor: unified({ remarkPlugins: [...remarkPlugins, [remarkNote, { figures: about }]], rehypePlugins }),
     syntaxHighlight: false,
   },
 

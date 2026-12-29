@@ -14,7 +14,7 @@
     "typecheck": "pnpm --recursive run typecheck",
     "test": "vitest run",
     "lint": "biome check .",
-    "lesson": "pnpm --filter @physica/site --silent lesson"
+    "note": "pnpm --filter @physica/site --silent note"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",

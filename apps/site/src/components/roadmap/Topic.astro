@@ -1,0 +1,27 @@
+---
+// One topic in the list of a unit. With a note it is the way to that note, and until then it opens to show what it will cover.
+import { getNotes, noteAddress } from "@/lib/notes"
+
+interface Props {
+  id: string
+}
+
+const { id } = Astro.props
+const note = (await getNotes()).find(({ unit, data }) => unit.id === Astro.params.unit && data.topics.includes(id))
+const html = await Astro.slots.render("default")
+const end = html.indexOf("</summary>")
+const name = html.slice(html.indexOf(">") + 1, end)
+const points = html.slice(end + "</summary>".length)
+---
+
+{note ? (
+  <div class="topic is-written" id={id}>
+    <a class="name" href={noteAddress(note)} set:html={name} />
+    {/* What a reader has crossed off is kept by all the words of a topic. */}
+    <div hidden set:html={points} />
+  </div>
+) : points.trim() ? (
+  <details class="topic" id={id}><Fragment set:html={html} /></details>
+) : (
+  <div class="topic" id={id}><div class="name" set:html={name} /></div>
+)}

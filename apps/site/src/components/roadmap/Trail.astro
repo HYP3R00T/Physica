@@ -1,20 +1,23 @@
 ---
-// The way back up from a subject or a unit, each step to the place the reader left. The first leads to the view of the roadmap
-// that was open last.
+// The way back up from a subject, a unit or a note, each step to the place the reader left. The first leads to the view of the
+// roadmap that was open last.
 import type { Subject } from "@/lib/roadmap"
 
 interface Props {
   subject: Subject
-  /** The unit this page is, if it is one. */
-  unit?: string
+  /** The unit this page is, or is in. */
+  unit?: { id: string; title: string; href?: string }
+  /** The topic to come back to in that unit, on the page of a note. */
+  topic?: string
 }
 
-const { subject, unit } = Astro.props
+const { subject, unit, topic } = Astro.props
 ---
 
 <nav class="views trail" aria-label="Where this page is">
   <a href={`/roadmap#${subject.slug}`}>Roadmap</a>
-  {unit && <a href={`/roadmap/${subject.slug}#${unit}`} data-subject={subject.id}><span data-grow={subject.slug}>{subject.title}</span></a>}
+  {unit && <a href={`/roadmap/${subject.slug}#${unit.id}`} data-subject={subject.id}><span data-grow={subject.slug}>{subject.title}</span></a>}
+  {topic && <a href={`${unit?.href}#${topic}`} data-subject={subject.id}>{unit?.title}</a>}
 </nav>
 <script is:inline>
   try {

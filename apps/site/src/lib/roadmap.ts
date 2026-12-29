@@ -12,10 +12,7 @@ export type RoadmapEntry = CollectionEntry<"roadmap"> & { data: SegmentData }
 export type RoadmapOverviewEntry = CollectionEntry<"roadmap"> & { data: OverviewData }
 export type Subject = RoadmapSubject<RoadmapSegment>
 
-const build = async () => {
-  const [all, learning] = await Promise.all([getCollection("roadmap"), getCollection("learning")])
-  return buildRoadmap(all, learning)
-}
+const build = async () => buildRoadmap(await getCollection("roadmap"))
 let built: ReturnType<typeof build> | undefined
 
 /** The whole roadmap. Hundreds of pages ask for it, so a build works it out once. */

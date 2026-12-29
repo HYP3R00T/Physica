@@ -29,43 +29,6 @@
   }
 }
 
-/* Subjects and Units, or the way back up to them from a page below. */
-.views {
-  display: flex;
-  gap: 22px;
-  align-items: center;
-  color: var(--quiet);
-
-  a {
-    display: flex;
-    align-items: center;
-    min-height: var(--press);
-    text-decoration: none;
-
-    &:hover {
-      color: var(--ink);
-    }
-
-    &[aria-current] {
-      color: var(--red);
-    }
-  }
-
-  &.trail {
-    gap: 10px;
-
-    a + a::before {
-      margin-right: 10px;
-      color: var(--edge);
-      content: "/";
-    }
-
-    a[data-subject] {
-      color: var(--subject);
-    }
-  }
-}
-
 /* The lines of both views. They are boxes and not curves, so that a browser puts each on whole pixels and all are equally thin.
    Where a reader points, the way there and on is drawn again, twice as heavy. */
 :is(.map, .strands) {
@@ -725,32 +688,8 @@
     font-style: italic;
   }
 
-  .taught {
-    margin-bottom: 18px;
-  }
-
   .draft {
     margin-top: 28px;
-  }
-}
-
-/* A lesson or notes that teach this unit. */
-.taught {
-  display: block;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--edge);
-  font-size: var(--size-body);
-  line-height: 1.35;
-  text-decoration: none;
-
-  small {
-    display: block;
-    color: var(--red);
-    font-size: var(--size-note);
-  }
-
-  &:hover {
-    color: var(--red);
   }
 }
 
@@ -869,9 +808,22 @@
     }
   }
 
-  summary:hover,
+  :is(summary, a.name):hover,
   &[open] > summary {
     color: var(--subject);
+  }
+
+  /* A topic with a note says so, where the others have a sign to open them. */
+  &.is-written > .name {
+    padding-right: 80px;
+    text-decoration: none;
+
+    &::after {
+      color: var(--subject);
+      font-size: var(--size-note);
+      font-style: italic;
+      content: "Read";
+    }
   }
 
   /* What crosses it off is its dot, with room around it for a finger. */
@@ -888,7 +840,7 @@
     cursor: pointer;
   }
 
-  .name:has(> button:hover)::before {
+  &:has(button:hover) > .name::before {
     background: var(--line-quiet);
   }
 

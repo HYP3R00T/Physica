@@ -1,0 +1,19 @@
+---
+import EntryRow from "@/components/content/EntryRow.astro"
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import { getNotes, noteAddress } from "@/lib/notes"
+
+const notes = await getNotes()
+---
+
+<BaseLayout title="Notes | Physica" description="Every note on Physica so far, in the order of the roadmap.">
+  <header class="opening">
+    <h1>Notes</h1>
+    <p class="lead">Every note written so far. Each one is about a topic of the <a href="/roadmap">roadmap</a>, and they are listed in its order.</p>
+  </header>
+  <ul class="rows">
+    {notes.map((note) => (
+      <EntryRow label={note.unit.title} title={note.data.title} href={noteAddress(note)} description={note.data.description} note={note.data.state === "draft" ? "First draft" : undefined} />
+    ))}
+  </ul>
+</BaseLayout>

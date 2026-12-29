@@ -1,67 +1,25 @@
 import { getCollection } from "astro:content"
-import { lessonText } from "@physica/content/lesson-text"
-import {
-  getModuleFolder,
-  getModuleSlug,
-  getNoteSlug,
-  getVisibleLearning,
-  isModule,
-  validateContent,
-} from "@physica/content/lessons"
+import { noteText } from "@physica/content/note-text"
 import { readTopics, unitAddress } from "@physica/content/roadmap"
 import { about } from "@physica/figures/about"
-import { getLessons } from "@/lib/lessons"
+import { getNotes, noteAddress } from "@/lib/notes"
 import { getRoadmap } from "@/lib/roadmap"
-import type { SearchIndex, SearchItem, SearchItemType } from "@/lib/search/types"
-import type { LearningEntry } from "@/lib/types"
-
-const searchableBody = (entry: LearningEntry) => {
-  if (!("body" in entry) || typeof entry.body !== "string") return ""
-  return entry.body.replace(/\s+/g, " ").trim()
-}
-
-const entryUrl = (entry: LearningEntry) => (isModule(entry) ? `/${getModuleSlug(entry)}` : `/${getNoteSlug(entry)}`)
-
-const entryType = (entry: LearningEntry): SearchItemType => (isModule(entry) ? "module" : "note")
+import type { SearchIndex, SearchItem } from "@/lib/search/types"
 
 export async function buildSearchIndex(): Promise<SearchIndex> {
-  const entries = getVisibleLearning(await getCollection("learning"))
-  const modules = entries.filter(isModule)
-  const modulesByFolder = new Map(modules.map((module) => [getModuleFolder(module), module]))
-
-  validateContent(entries)
-
   const items: SearchItem[] = []
 
-  for (const entry of entries) {
-    const module = isModule(entry) ? entry : modulesByFolder.get(getModuleFolder(entry))
-    if (!module) continue
-
-    const type = entryType(entry)
-    const url = entryUrl(entry)
-
+  for (const note of await getNotes()) {
+    const { slug, unit, data, body } = note
     items.push({
-      id: `${type}:${entry.id}`,
-      type,
-      url,
-      title: entry.data.title,
-      moduleTitle: module.data.title,
-      description: entry.data.description,
-      tags: entry.data.tags,
-      body: searchableBody(entry),
-    })
-  }
-
-  for (const { slug, unit, data, body } of await getLessons()) {
-    items.push({
-      id: `lesson:${slug}`,
+      id: `note:${slug}`,
       type: "note",
-      url: `/lessons/${slug}`,
+      url: noteAddress(note),
       title: data.title,
-      moduleTitle: unit.title,
+      place: unit.title,
       description: data.description,
-      tags: [unit.id],
-      body: lessonText(data, body ?? "", about).replace(/\s+/g, " "),
+      tags: data.tags,
+      body: noteText(data, body ?? "", about).replace(/\s+/g, " "),
     })
   }
 
@@ -73,7 +31,7 @@ export async function buildSearchIndex(): Promise<SearchIndex> {
       type: "article",
       url,
       title: post.data.title,
-      moduleTitle: "Articles",
+      place: "Articles",
       description: post.data.description,
       tags: post.data.tags,
       body: post.body?.replace(/\s+/g, " ").trim() ?? "",
@@ -87,7 +45,7 @@ export async function buildSearchIndex(): Promise<SearchIndex> {
       type: "roadmap",
       url: `/roadmap/${slug}`,
       title,
-      moduleTitle: about,
+      place: about,
       tags: [],
       body: "",
     })
@@ -101,7 +59,7 @@ export async function buildSearchIndex(): Promise<SearchIndex> {
       type: "roadmap",
       url,
       title: segment.title,
-      moduleTitle: subject,
+      place: subject,
       tags: [],
       body: "",
     })
@@ -113,7 +71,7 @@ export async function buildSearchIndex(): Promise<SearchIndex> {
         type: "roadmap",
         url: `${url}#${slug}`,
         title,
-        moduleTitle: place,
+        place,
         tags: [],
         body: points.join(". "),
       })

@@ -1,0 +1,38 @@
+---
+// A note: what there is to read about one topic of the roadmap, or a few that belong together.
+import "@physica/theme/lesson.css"
+import { render } from "astro:content"
+import NoteEnd from "@/components/content/NoteEnd.astro"
+import NoteOpening from "@/components/content/NoteOpening.astro"
+import { components } from "@/components/note"
+import FigureLayout from "@/layouts/FigureLayout.astro"
+import ReadingLayout from "@/layouts/ReadingLayout.astro"
+import { getNotes, type Note, noteAddress } from "@/lib/notes"
+
+export async function getStaticPaths() {
+  return (await getNotes()).map((note) => ({ params: { slug: note.slug }, props: { note } }))
+}
+
+const { note } = Astro.props as { note: Note }
+const { data, unit, slug } = note
+const { Content, headings } = await render(note)
+const hasFigures = Boolean(data.figure) || /<(?:Step|Figure|Guess)\b/.test(note.body ?? "")
+const pages = (await getNotes())
+  .filter((other) => other.unit.id === unit.id)
+  .map((other) => ({ title: other.data.title, href: noteAddress(other), current: other.slug === slug }))
+---
+
+{
+  hasFigures ? (
+    <FigureLayout note={note} headings={headings}>
+      <Content components={components} />
+    </FigureLayout>
+  ) : (
+    <ReadingLayout title={data.title} description={data.description} headings={headings} contentsTitle={unit.title} pages={pages}>
+      <link slot="head" rel="alternate" type="text/markdown" href={`${noteAddress(note)}.md`} title="This note as plain text" />
+      <NoteOpening slot="opening" note={note} />
+      <Content components={components} />
+      <NoteEnd slot="after" note={note} />
+    </ReadingLayout>
+  )
+}

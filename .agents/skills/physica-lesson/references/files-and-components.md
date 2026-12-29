@@ -1,17 +1,17 @@
 # Files and components
 
-This describes `dev` on 26 December 2026. "Lessons" in the root README lists every component with an example, and `lessonSchema` in `packages/content/src/schemas.ts` lists every field. When they and this page disagree, follow them and correct this page.
+This describes `dev` on 29 December 2026. "Notes" in the root README lists every component with an example, and `noteSchema` in `packages/content/src/schemas.ts` lists every field. When they and this page disagree, follow them and correct this page.
 
-Copy the shape of `content/lessons/oscillations/pendulum-period.mdx`, not its physics: it is still a draft.
+Copy the shape of `content/notes/oscillations/pendulum-period.mdx`, not its physics: it is still a draft.
 
 ## Where a lesson lives
 
-`content/lessons/<roadmap unit>/<name>.mdx`
+`content/notes/<roadmap unit>/<name>.mdx`
 
 - The folder is the file name of a unit in `content/roadmap`.
-- The name is the permanent address, `/lessons/<name>`. It must be unique across all lessons. Choose it once, in plain words, and use it for `.agents/work/<name>/` too.
+- The name is the permanent address, `/notes/<name>`. It must be unique across all lessons. Choose it once, in plain words, and use it for `.agents/work/<name>/` too.
 
-`content/notes` holds older pages with other components and fields. Don't put new lessons there.
+The website calls every such page a note. These skills say "lesson" for a note that teaches its topic from the start.
 
 ## The top of the file
 
@@ -20,6 +20,8 @@ An unknown field stops the build, so don't invent any.
 | Field | What goes in it |
 | --- | --- |
 | `title`, `description`, `created` | Always needed. The title is the reader's question |
+| `topics` | Which topics of the unit it covers, by the names in their addresses. Usually one, and no other note may have it |
+| `tags` | More words that search should find it by |
 | `authors` | File names from `content/authors` |
 | `updated` | The date of a later change to the lesson |
 | `state` | `draft`, which the page shows. Only a person who has checked the physics changes it to `reviewed` |
@@ -32,13 +34,13 @@ An unknown field stops the build, so don't invent any.
 | `leftOpen` | Private. Which later lesson takes up the open question |
 | `notes` | Private list: the wrong idea behind the lesson, doubts, and what a person must still check |
 
-A draft has a public page once it is built. Nothing hides a lesson, so don't commit one that would mislead a reader.
+A draft has a public page once it is built. `hide: true` keeps one off the website, so use it for a draft that would mislead a reader.
 
 Symbols have no field. Explain them in the text.
 
 ## The text
 
-Components need no import. `Callout`, `Definition` and `Video` belong to the older notes and stop the build here.
+Components need no import. `Definition`, `Callout` and `Video` are there too, for notes that are mostly text.
 
 - **A beat is one or more `<Step>`s.** Each names the view its figure turns to. Add `kind` when the kind of physics changes. `formula` is allowed there too, but the text must still say what sort of equation it is.
 - **A guess** shows the same contents whichever answer is picked. Use them to send the reader to the figure. Put what the guess reveals in the next `<Step>`, which may use the same view, and answer the reason behind each choice there.
@@ -46,7 +48,7 @@ Components need no import. `Callout`, `Definition` and `Video` belong to the old
 - **`<LeftOpen>`** appears once at most and has no answer after it.
 - **`<Cite source="id" />`** sits at the claim.
 - **`<Part>`, `<Control>` and `<Value>`** belong to the figure of the step they are in. Their names come from that figure's `about.ts`.
-- Links between lessons go in `needs`, `follows` and `leadsTo`. An echo, a crossing or a limit is an ordinary sentence with a link to `/lessons/<name>`.
+- Links between lessons go in `needs`, `follows` and `leadsTo`. An echo, a crossing or a limit is an ordinary sentence with a link to `/notes/<name>`.
 - Equations use `$...$` in a line and `$$` on lines of their own.
 - Start at `##`. The page prints the title.
 - MDX reads `{` and `<` as code outside equations. Write "less than" or put it in an equation.
@@ -67,9 +69,9 @@ A lesson can't name a figure or view that isn't built. While one is missing, des
 
 From the repository root:
 
-1. `pnpm lesson <name>` takes about a second. It names the first mistake, or prints the lesson as agents get it, without the private fields. Read that text: it should make sense without the pictures.
-2. `pnpm build` also checks `follows`, names used twice, and that no page or script is over 30 KB compressed.
+1. `pnpm note <name>` takes about a second. It names the first mistake, or prints the lesson as agents get it, without the private fields. Read that text: it should make sense without the pictures.
+2. `pnpm build` also checks `topics`, `follows`, names used twice, and that no page or script is over 30 KB compressed.
 3. After changing a figure, `pnpm test` and `pnpm typecheck`.
-4. `mise run dev`, then look at `http://localhost:4321/lessons/<name>`, at phone width too. Press every control.
+4. `mise run dev`, then look at `http://localhost:4321/notes/<name>`, at phone width too. Press every control.
 
 None of these can catch wrong physics.

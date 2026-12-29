@@ -1,6 +1,6 @@
 import { defineCollection, reference } from "astro:content"
 import { roadmapFileIdentity } from "@physica/content/roadmap"
-import { authorSchema, learningSchema, lessonSchema, postSchema, roadmapSchema } from "@physica/content/schemas"
+import { authorSchema, noteSchema, postSchema, roadmapSchema } from "@physica/content/schemas"
 import { glob } from "astro/loaders"
 
 // Content lives at the top of the repository. The website only reads it.
@@ -17,14 +17,9 @@ const posts = defineCollection({
   schema: ({ image }) => postSchema({ author, image: image() }),
 })
 
-const learning = defineCollection({
-  loader: glob({ pattern: "**/*.{md,mdx}", base: content("notes") }),
-  schema: learningSchema({ author }),
-})
-
-const lessons = defineCollection({
-  loader: glob({ pattern: "**/*.mdx", base: content("lessons") }),
-  schema: lessonSchema({ author }),
+const notes = defineCollection({
+  loader: glob({ pattern: "**/*.mdx", base: content("notes") }),
+  schema: noteSchema({ author }),
 })
 
 const roadmap = defineCollection({
@@ -42,4 +37,4 @@ const roadmap = defineCollection({
   schema: roadmapSchema,
 })
 
-export const collections = { authors, posts, learning, lessons, roadmap }
+export const collections = { authors, posts, notes, roadmap }

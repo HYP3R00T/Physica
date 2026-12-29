@@ -1,4 +1,4 @@
-// Packs every finished lesson for the studio, which shows them with no network. For each lesson it writes one file with
+// Packs every finished note for the studio, which shows them with no network. For each note it writes one file with
 // the page, the plain text and the names of the files it needs, and a version that changes only when one of those does.
 import { createHash } from "node:crypto"
 import { readFile, writeFile } from "node:fs/promises"
@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url"
 import { gzipSync } from "node:zlib"
 import type { AstroIntegration } from "astro"
 
-// Compressed bytes. A lesson that goes over stops the build, so pages stay quick to open.
+// Compressed bytes. A note that goes over stops the build, so pages stay quick to open.
 const LIMITS = { page: 30_000, script: 30_000 }
 
 type Listed = { slug: string; version?: string }
@@ -40,28 +40,28 @@ export default function studio(): AstroIntegration {
               await follow(contents.get(path) ?? "", path)
             }
           }
-          await follow(page, "lessons/page.html")
+          await follow(page, "notes/page.html")
           return [...found].sort()
         }
 
-        const list: { lessons: Listed[] } = JSON.parse(await read("studio/lessons.json"))
-        for (const lesson of list.lessons) {
-          const page = await read(`lessons/${lesson.slug}.html`)
+        const list: { notes: Listed[] } = JSON.parse(await read("studio/notes.json"))
+        for (const note of list.notes) {
+          const page = await read(`notes/${note.slug}.html`)
           const html = page.slice(page.indexOf("<main"), page.lastIndexOf("</main>") + "</main>".length)
           // The website's own header and footer stay behind, and so do the files only they use.
           const head = page.slice(0, page.indexOf("</head>"))
-          const packed = { html, text: await read(`lessons/${lesson.slug}.md`), files: await needed(head + html) }
-          lesson.version = createHash("sha256")
-            .update(JSON.stringify([lesson, packed]))
+          const packed = { html, text: await read(`notes/${note.slug}.md`), files: await needed(head + html) }
+          note.version = createHash("sha256")
+            .update(JSON.stringify([note, packed]))
             .digest("hex")
             .slice(0, 12)
           await writeFile(
-            fileURLToPath(new URL(`studio/${lesson.slug}.json`, dir)),
-            JSON.stringify({ ...lesson, ...packed }),
+            fileURLToPath(new URL(`studio/${note.slug}.json`, dir)),
+            JSON.stringify({ ...note, ...packed }),
           )
         }
         for (const [path, text] of contents) if (path.endsWith(".js")) limit(path, text, LIMITS.script)
-        await writeFile(fileURLToPath(new URL("studio/lessons.json", dir)), JSON.stringify(list))
+        await writeFile(fileURLToPath(new URL("studio/notes.json", dir)), JSON.stringify(list))
       },
     },
   }

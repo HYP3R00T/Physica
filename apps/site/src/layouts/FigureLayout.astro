@@ -1,0 +1,42 @@
+---
+// A note with live figures. Its text is on the left, and on the right one figure stays in view and follows it.
+import Contents from "@/components/content/Contents.astro"
+import NoteEnd from "@/components/content/NoteEnd.astro"
+import NoteOpening from "@/components/content/NoteOpening.astro"
+import Figure from "@/components/note/Figure.astro"
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import { type Note, noteAddress } from "@/lib/notes"
+
+interface Props {
+  note: Note
+  headings: { depth: number; slug: string; text: string }[]
+}
+
+const { note, headings } = Astro.props
+const { figure, title, description } = note.data
+/** The view that the note opens with. */
+const view = note.body?.match(/<Step\s[^>]*view="([^"]+)"/)?.[1]
+---
+
+<BaseLayout
+  class={figure ? "lesson has-stage" : "lesson"}
+  title={`${title} | Physica`}
+  description={description}
+  contentType="article"
+>
+  <link slot="head" rel="alternate" type="text/markdown" href={`${noteAddress(note)}.md`} title="This note as plain text" />
+  {figure && view && <div class="stage"><Figure name={figure} view={view} stage /></div>}
+  {figure && <Contents headings={[{ depth: 2, slug: "question", text: "The question" }, ...headings]} title="Parts of this note" form="thread" />}
+  <article class="prose">
+    <header class="opening"><NoteOpening note={note} /></header>
+    <slot />
+    <NoteEnd note={note} />
+  </article>
+  <p id="figure-help" hidden>Drag the figure, or use the arrow keys, to look from another side.</p>
+  <script>
+    import { startLesson } from "@physica/figures/lesson"
+
+    const note = document.querySelector<HTMLElement>("#main")
+    if (note) startLesson(note)
+  </script>
+</BaseLayout>

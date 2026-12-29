@@ -6,13 +6,13 @@
   "description": "What a piece of Physica content is, how it is checked and ordered, and how its Markdown is rendered",
   "exports": {
     "./schemas": "./src/schemas.ts",
-    "./lessons": "./src/lessons.ts",
+    "./notes": "./src/notes.ts",
     "./roadmap": "./src/roadmap/index.ts",
     "./roadmap/browser": "./src/roadmap/browser.ts",
     "./roadmap/everyday": "./src/roadmap/everyday.ts",
     "./markdown": "./src/markdown/index.ts",
-    "./lesson": "./src/lesson/components.ts",
-    "./lesson-text": "./src/lesson/text.ts"
+    "./note": "./src/note/components.ts",
+    "./note-text": "./src/note/text.ts"
   },
   "scripts": {
     "typecheck": "tsc"

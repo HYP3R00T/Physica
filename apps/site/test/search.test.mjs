@@ -2,18 +2,18 @@ import Fuse from "fuse.js"
 import { expect, test } from "vitest"
 import { find, group, options } from "../src/lib/search/find.ts"
 
-const item = (type, title, body = "") => ({ id: title, type, url: `/${title}`, title, moduleTitle: "", tags: [], body })
+const item = (type, title, body = "") => ({ id: title, type, url: `/${title}`, title, place: "", tags: [], body })
 const items = [
   item("roadmap", "Oscillations"),
   item("note", "How long does a swing take?", "A pendulum swings"),
   item("article", "How people learn"),
-  item("module", "Physical quantities"),
+  item("note", "Physical quantities"),
 ]
 
-test("results are grouped, with lessons and notes first", () => {
+test("results are grouped, with notes first", () => {
   const { groups, total } = group(items, "all")
   expect(groups.map(({ label, items }) => [label, items.length])).toEqual([
-    ["Lessons and notes", 2],
+    ["Notes", 2],
     ["Roadmap", 1],
     ["Articles", 1],
   ])

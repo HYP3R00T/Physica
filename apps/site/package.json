@@ -9,7 +9,7 @@
     "preview": "astro preview",
     "typecheck": "astro check",
     "astro": "astro",
-    "lesson": "node scripts/lesson.ts"
+    "note": "node scripts/note.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",

@@ -22,7 +22,7 @@ export async function start(dialog: HTMLDialogElement) {
     const about = document.createElement("span")
     link.href = item.url
     title.textContent = item.title
-    about.textContent = item.type === "article" ? "" : item.moduleTitle
+    about.textContent = item.type === "article" ? "" : item.place
     link.append(title, about)
     const row = document.createElement("li")
     row.append(link)

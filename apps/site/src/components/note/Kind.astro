@@ -1,0 +1,27 @@
+---
+// What kind of physics a step holds. The drawings carry the meaning along with the word, never the colour alone.
+import type { KINDS } from "@physica/content/note"
+
+interface Props {
+  kind: (typeof KINDS)[number]
+}
+
+const { kind } = Astro.props
+const signs: Record<(typeof KINDS)[number], string> = {
+  phenomenon: '<circle cx="10" cy="10" r="2.6" fill="currentColor"/><path d="M2 10c3-5.4 13-5.4 16 0-3 5.4-13 5.4-16 0z"/>',
+  quantity: '<path d="M3 5v10M17 5v10M3 10h14M6 7.4 3.4 10 6 12.6M14 7.4l2.6 2.6-2.6 2.6"/>',
+  experiment: '<path d="M8 3h4M8.8 3v5L4 16.4h12L11.2 8V3M6 13h8"/>',
+  concept: '<circle cx="7.4" cy="10" r="4.6"/><circle cx="12.6" cy="10" r="4.6"/>',
+  model: '<path d="M3 6.4 10 2.6l7 3.8v7.2l-7 3.8-7-3.8z" stroke-dasharray="2.6 2"/>',
+  law: '<path d="M4 7.4h12M4 12.6h12"/>',
+  principle: '<path d="M10 3v14M4 17h12M3.6 8h12.8M3.6 8l-1.4 4h2.8zM16.4 8 15 12h2.8z"/>',
+  theory:
+    '<path d="M10 3v4M10 7 4.6 12M10 7l5.4 5M10 7v5"/><circle cx="4.6" cy="14" r="2"/><circle cx="10" cy="14" r="2"/><circle cx="15.4" cy="14" r="2"/>',
+  formula: '<path d="M3 11h2.4l2.4 5L11 4h6"/>',
+}
+---
+
+<p class="kind">
+  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" set:html={signs[kind]} />
+  {kind[0].toUpperCase() + kind.slice(1)}
+</p>

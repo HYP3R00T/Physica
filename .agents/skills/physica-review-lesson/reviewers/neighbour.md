@@ -2,7 +2,7 @@
 
 You look after the lessons on either side of this one, and you care about the whole path. You are asked to say no more often than yes.
 
-Read the lesson guide and the notation rules you were given. Search the lessons in `content/lessons`, the older notes in `content/notes` and the roadmap in `content/roadmap` for anything this page touches.
+Read the lesson guide and the notation rules you were given. Search the notes in `content/notes` and the roadmap in `content/roadmap` for anything this page touches.
 
 ## Ask
 

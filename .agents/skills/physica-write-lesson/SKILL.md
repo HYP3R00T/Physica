@@ -7,7 +7,7 @@ description: Write or rewrite a Physica lesson in MDX from an agreed plan. Use w
 
 Turn the agreed plan into a lesson. Work from `plan.md` and `evidence.md`. If there is no plan and the change is more than a correction, make one first with `physica-plan-lesson`.
 
-Read [files and components](../physica-lesson/references/files-and-components.md), the [lesson guide](../physica-lesson/references/lesson-guide.md) and `physica-humanizer`. Then read `content/lessons/oscillations/pendulum-period.mdx` for its rhythm, or a reviewed lesson once there is one.
+Read [files and components](../physica-lesson/references/files-and-components.md), the [lesson guide](../physica-lesson/references/lesson-guide.md) and `physica-humanizer`. Then read `content/notes/oscillations/pendulum-period.mdx` for its rhythm, or a reviewed lesson once there is one.
 
 ## Order of work
 

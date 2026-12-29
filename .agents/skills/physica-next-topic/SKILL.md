@@ -15,7 +15,7 @@ From the repository root:
 node .agents/skills/physica-next-topic/scripts/roadmap-status.mjs
 ```
 
-It lists every lesson and older note with its state, what lessons lead to or need that nobody has written, and the roadmap segments nearest to being teachable. Give it a segment name to see that segment's topics, needs and what it opens. Also look in `.agents/work/` for lessons already started.
+It lists every note with its state, what lessons lead to or need that nobody has written, and the roadmap segments nearest to being teachable. Give it a segment name to see that segment's topics, needs and what it opens. Also look in `.agents/work/` for lessons already started.
 
 The script repeats what the files say, and the files aren't always right. Most physics segments record the reading order as if it were a requirement, and one segment often mixes early and late material. Electrostatics lists Green's functions, though Coulomb's law needs only algebra and vectors. The ranking is a list to pick from, not advice. So judge a **lesson**, not its segment: which ideas would be missing without each requirement?
 

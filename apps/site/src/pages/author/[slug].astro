@@ -4,7 +4,8 @@ import type { CollectionEntry } from "astro:content"
 import EntryRow from "@/components/content/EntryRow.astro"
 import PostRow from "@/components/content/PostRow.astro"
 import BaseLayout from "@/layouts/BaseLayout.astro"
-import { getModuleSlug, getNoteSlug, getVisibleLearning, isModule } from "@physica/content/lessons"
+import { getNotes, noteAddress } from "@/lib/notes"
+
 export async function getStaticPaths() {
   return (await getCollection("authors")).map((author) => ({ params: { slug: author.id }, props: { author } }))
 }
@@ -13,7 +14,7 @@ const { author } = Astro.props as { author: CollectionEntry<"authors"> }
 const { Content } = await render(author)
 const posts = (await getCollection("posts", ({ data }) => !data.draft && data.authors.some((item) => item.id === author.id)))
   .sort((a, b) => b.data.pubDatetime.valueOf() - a.data.pubDatetime.valueOf())
-const learning = getVisibleLearning(await getCollection("learning")).filter(({ data }) => data.authors.some((item) => item.id === author.id))
+const notes = (await getNotes()).filter(({ data }) => data.authors.some((item) => item.id === author.id))
 const { name, role, links } = author.data
 ---
 
@@ -35,16 +36,16 @@ const { name, role, links } = author.data
     )
   }
   {
-    learning.length > 0 && (
+    notes.length > 0 && (
       <section class="section" aria-labelledby="notes">
         <h2 id="notes">Notes</h2>
         <ul class="rows">
-          {learning.map((entry) => (
-            <EntryRow label={isModule(entry) ? "All notes on" : "Note"} title={entry.data.title} href={`/${isModule(entry) ? getModuleSlug(entry) : getNoteSlug(entry)}`} description={entry.data.description} />
+          {notes.map((note) => (
+            <EntryRow label={note.unit.title} title={note.data.title} href={noteAddress(note)} description={note.data.description} />
           ))}
         </ul>
       </section>
     )
   }
-  {posts.length === 0 && learning.length === 0 && <p>Nothing published yet.</p>}
+  {posts.length === 0 && notes.length === 0 && <p>Nothing published yet.</p>}
 </BaseLayout>

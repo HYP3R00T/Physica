@@ -1,11 +1,10 @@
 ---
 import { render } from "astro:content"
-import { getModuleSlug } from "@physica/content/lessons"
 import { type RoadmapSegment, readTopics, unitAddress } from "@physica/content/roadmap"
 import RoadmapLink from "@/components/roadmap/RoadmapLink.astro"
+import Topic from "@/components/roadmap/Topic.astro"
 import Trail from "@/components/roadmap/Trail.astro"
 import RoadmapLayout from "@/layouts/RoadmapLayout.astro"
-import { getLessons } from "@/lib/lessons"
 import { getRoadmap, type RoadmapEntry, type Subject } from "@/lib/roadmap"
 
 export async function getStaticPaths() {
@@ -17,10 +16,7 @@ export async function getStaticPaths() {
 }
 
 const { unit, entry, subject } = Astro.props as { unit: RoadmapSegment; entry: RoadmapEntry; subject: Subject }
-const { modulesBySegment } = await getRoadmap()
 const { Content } = await render(entry)
-const lessons = (await getLessons()).filter((lesson) => lesson.unit.id === unit.id)
-const module = modulesBySegment.get(unit.id)
 const { length } = readTopics(entry.body ?? "")
 const place = subject.units.findIndex(({ id }) => id === unit.id)
 const before = subject.units[place - 1]
@@ -29,14 +25,12 @@ const next = subject.units[place + 1]
 
 <RoadmapLayout title={unit.title} description={`What to study in ${unit.title}, a unit of ${subject.title}: ${length} topics, in order.`}>
   <Fragment slot="opening">
-    <Trail subject={subject} unit={unit.id} />
+    <Trail subject={subject} unit={unit} />
     <h1 data-grow={unitAddress(unit).slice("/roadmap/".length)}>{unit.title}</h1>
   </Fragment>
   <div class="unit" data-subject={unit.strand} data-unit={unit.id}>
     <p class="heads">{length} {length === 1 ? "topic" : "topics, in order"}</p>
-    {lessons.map(({ slug, data }) => <a class="taught" href={`/lessons/${slug}`}><small>Read the lesson</small>{data.title}</a>)}
-    {module && <a class="taught" href={`/${getModuleSlug(module)}`}><small>Read the notes</small>{module.data.title}</a>}
-    <Content components={{ a: RoadmapLink }} />
+    <Content components={{ a: RoadmapLink, details: Topic }} />
     {unit.draft && <p class="draft">This list is a first draft. It may change as we review it.</p>}
     <nav class="ways" aria-label={`Other units of ${subject.title}`}>
       {before && <a href={unitAddress(before)}><small>Unit before</small>{before.title}</a>}
@@ -84,7 +78,9 @@ const next = subject.units[place + 1]
     show()
     dot.addEventListener("click", cross)
     name.addEventListener("contextmenu", cross)
-    name.prepend(dot)
+    // A button can't sit inside a link.
+    const holder = topic instanceof HTMLDetailsElement ? name : topic
+    holder.prepend(dot)
   }
 
   // Search leads to a topic by its name, so open the one that was asked for.
