@@ -4,6 +4,7 @@ import "@physica/theme/lesson.css"
 import { render } from "astro:content"
 import NoteEnd from "@/components/content/NoteEnd.astro"
 import NoteOpening from "@/components/content/NoteOpening.astro"
+import Fold from "@/components/roadmap/Fold.astro"
 import { components } from "@/components/note"
 import FigureLayout from "@/layouts/FigureLayout.astro"
 import ReadingLayout from "@/layouts/ReadingLayout.astro"
@@ -32,6 +33,7 @@ const pages = (await getNotes())
     </FigureLayout>
   ) : (
     <ReadingLayout title={data.title} description={data.description} headings={headings} contentsTitle={unit.title} pages={pages}>
+      <Fold slot="head" />
       <link slot="head" rel="alternate" type="text/markdown" href={`${noteAddress(note)}.md`} title="This note as plain text" />
       <NoteOpening slot="opening" note={note} />
       <Content components={components} />

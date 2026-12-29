@@ -21,6 +21,7 @@ An unknown field stops the build, so don't invent any.
 | --- | --- |
 | `title`, `description`, `created` | Always needed. The title is the reader's question |
 | `topics` | Which topics of the unit it covers, by the names in their addresses. Usually one, and no other note may have it |
+| `parts` | Which points under those topics it has a heading about, each with that heading's name in the address. Leave out a point that it only mentions |
 | `tags` | More words that search should find it by |
 | `authors` | File names from `content/authors` |
 | `updated` | The date of a later change to the lesson |

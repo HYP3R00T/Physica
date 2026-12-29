@@ -17,7 +17,7 @@ const { subject, unit, topic } = Astro.props
 <nav class="views trail" aria-label="Where this page is">
   <a href={`/roadmap#${subject.slug}`}>Roadmap</a>
   {unit && <a href={`/roadmap/${subject.slug}#${unit.id}`} data-subject={subject.id}><span data-grow={subject.slug}>{subject.title}</span></a>}
-  {topic && <a href={`${unit?.href}#${topic}`} data-subject={subject.id}>{unit?.title}</a>}
+  {topic && <a href={`${unit?.href}#${topic}`} data-subject={subject.id}><span data-grow={unit?.href?.slice("/roadmap/".length)}>{unit?.title}</span></a>}
 </nav>
 <script is:inline>
   try {

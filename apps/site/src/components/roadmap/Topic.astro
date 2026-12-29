@@ -1,5 +1,7 @@
 ---
-// One topic in the list of a unit. With a note it is the way to that note, and until then it opens to show what it will cover.
+// One topic in the list of a unit. It opens to show the points under it. With a note, it also has a way to read that note, and a
+// point that the note has a part about leads to that part.
+import { render } from "astro:content"
 import { getNotes, noteAddress } from "@/lib/notes"
 
 interface Props {
@@ -7,21 +9,33 @@ interface Props {
 }
 
 const { id } = Astro.props
-const note = (await getNotes()).find(({ unit, data }) => unit.id === Astro.params.unit && data.topics.includes(id))
+const { subject, unit } = Astro.params
+const note = (await getNotes()).find((note) => note.unit.id === unit && note.data.topics.includes(id))
 const html = await Astro.slots.render("default")
 const end = html.indexOf("</summary>")
 const name = html.slice(html.indexOf(">") + 1, end)
-const points = html.slice(end + "</summary>".length)
+let points = html.slice(end + "</summary>".length)
+
+if (note) {
+  const { headings } = await render(note)
+  const names = note.unit.topics.find(({ slug }) => slug === id)?.points ?? []
+  let at = 0
+  points = points.replace(/<li>([\s\S]*?)(?=<\/li>|<ul>)/g, (item, words) => {
+    const part = note.data.parts?.[names[at]]
+    at += 1
+    if (!part) return item
+    if (!headings.some(({ slug }) => slug === part)) throw new Error(`Note "${note.id}" has no part "${part}"`)
+    return `<li><a href="${noteAddress(note)}#${part}">${words}</a>`
+  })
+}
+const Whole = points.trim() ? "details" : "div"
+const Name = points.trim() ? "summary" : "div"
 ---
 
-{note ? (
-  <div class="topic is-written" id={id}>
-    <a class="name" href={noteAddress(note)} set:html={name} />
-    {/* What a reader has crossed off is kept by all the words of a topic. */}
-    <div hidden set:html={points} />
-  </div>
-) : points.trim() ? (
-  <details class="topic" id={id}><Fragment set:html={html} /></details>
-) : (
-  <div class="topic" id={id}><div class="name" set:html={name} /></div>
-)}
+<Whole class:list={["topic", note && "is-written"]} id={id}>
+  <Name class="name">
+    <span data-grow={`${subject}/${unit}/${id}`} set:html={name} />
+    {note && <a class="read" href={noteAddress(note)} aria-label={`Read ${note.data.title}`}>Read</a>}
+  </Name>
+  <Fragment set:html={points} />
+</Whole>

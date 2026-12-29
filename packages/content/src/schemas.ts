@@ -55,6 +55,8 @@ export const noteSchema = <Author extends z.ZodType>({ author }: { author: Autho
     description: plainWords,
     /** The topics of its unit that this note covers, by the names in their addresses. */
     topics: z.array(slug).default([]),
+    /** Which of the points under those topics it has a part about, each with the name of its heading in the address. */
+    parts: z.record(z.string(), slug).optional(),
     authors: z.array(author).default([]),
     /** More words that search should find it by. */
     tags: z.array(z.string()).default([]),

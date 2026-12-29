@@ -14,7 +14,7 @@ const topic = (item) => {
   const name = children.filter((node) => !lists.includes(node) && !isTag(node, "input"))
   const title = name.map(textOf).join("").trim()
   return element("details", { className: ["topic"], id: topicSlug(title) }, [
-    element("summary", { className: ["name"] }, [element("span", {}, name)]),
+    element("summary", { className: ["name"] }, name),
     ...lists,
   ])
 }

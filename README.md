@@ -25,7 +25,7 @@ Without mise, use `pnpm dev`, `pnpm build`, `pnpm preview`, `pnpm note <name>`, 
 
 A note is what there is to read about one topic of the roadmap. It is one MDX file at `content/notes/<roadmap unit>/<name>.mdx`, and its file name is its permanent address, `/notes/<name>`. The top of the file holds the title, the `topics` of that unit it covers (by the names in their addresses, usually one), what it needs, where it leads, its sources and a check question; `noteSchema` in `packages/content/src/schemas.ts` lists every field. `state: draft` shows that nobody has checked it, and `hide: true` keeps it off the website.
 
-On the page of a unit, a topic with a note leads to it, and one without still opens to show what it will cover. A topic has one note at most.
+On the page of a unit, every topic opens to show its points, and one with a note has "Read" beside it. A topic has one note at most. `parts` says which of the points under its topics a note has a heading about, and those points lead there.
 
 A note can be plain text, as `physical-quantities-and-measurement/quantities-and-units.mdx` is, or have a live figure that follows the text, as `oscillations/pendulum-period.mdx` has. When a page moves, add its old address to `redirects` in `apps/site/astro.config.mjs`.
 

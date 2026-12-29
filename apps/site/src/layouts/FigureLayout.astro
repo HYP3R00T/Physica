@@ -5,6 +5,7 @@ import Contents from "@/components/content/Contents.astro"
 import NoteEnd from "@/components/content/NoteEnd.astro"
 import NoteOpening from "@/components/content/NoteOpening.astro"
 import Figure from "@/components/note/Figure.astro"
+import Fold from "@/components/roadmap/Fold.astro"
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import { type Note, noteAddress } from "@/lib/notes"
 
@@ -25,6 +26,7 @@ const view = note.body?.match(/<Step\s[^>]*view="([^"]+)"/)?.[1]
   description={description}
   contentType="article"
 >
+  <Fold slot="head" />
   <link slot="head" rel="alternate" type="text/markdown" href={`${noteAddress(note)}.md`} title="This note as plain text" />
   {figure && view && <div class="stage"><Figure name={figure} view={view} stage /></div>}
   {figure && <Contents headings={[{ depth: 2, slug: "question", text: "The question" }, ...headings]} title="Parts of this note" form="thread" />}

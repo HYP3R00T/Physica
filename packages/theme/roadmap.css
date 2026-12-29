@@ -611,48 +611,7 @@
   }
 }
 
-/* What was chosen keeps its shape while it moves from one page to the next. */
-[data-grow] {
-  width: fit-content;
-}
-
-@keyframes appear {
-  from {
-    opacity: 0;
-  }
-}
-
-@keyframes disappear {
-  to {
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  /* First the rest leaves, then what was chosen moves, and what is new comes last, so that no words cross. */
-  html:active-view-transition-type(fold) {
-    &::view-transition-group(.grow) {
-      animation-duration: 0.65s;
-      animation-timing-function: cubic-bezier(0.45, 0.05, 0.15, 1);
-    }
-
-    &::view-transition-old(.grow),
-    &::view-transition-new(.grow) {
-      animation-duration: 0.32s;
-    }
-
-    &::view-transition-old(root),
-    &::view-transition-old(.grow):only-child {
-      animation-duration: 0.2s;
-    }
-
-    &::view-transition-new(root),
-    &::view-transition-new(.grow):only-child {
-      animation-delay: 0.4s;
-      animation-duration: 0.28s;
-    }
-  }
-
   /* Heavy only where a reader points: at a unit, or at one of its links. */
   :is(li:has(> .me:hover), :is(.in, .out) li:hover) svg {
     stroke: var(--subject);
@@ -770,6 +729,7 @@
 
 .topic {
   position: relative;
+  scroll-margin-top: 30vh;
 
   .name {
     position: relative;
@@ -808,22 +768,35 @@
     }
   }
 
-  :is(summary, a.name):hover,
+  summary:hover,
   &[open] > summary {
     color: var(--subject);
   }
 
-  /* A topic with a note says so, where the others have a sign to open them. */
+  /* Reading its note is a step of its own, beside the sign that opens the topic. */
   &.is-written > .name {
-    padding-right: 80px;
-    text-decoration: none;
+    padding-right: 90px;
+  }
 
-    &::after {
-      color: var(--subject);
-      font-size: var(--size-note);
-      font-style: italic;
-      content: "Read";
-    }
+  .read {
+    position: absolute;
+    top: 0;
+    right: 22px;
+    padding: 0 12px;
+    color: var(--subject);
+    font-size: var(--size-note);
+    font-style: italic;
+    line-height: calc(2 * var(--middle));
+    text-decoration: none;
+  }
+
+  li a {
+    color: var(--ink);
+  }
+
+  :is(.read, li a):hover {
+    color: var(--subject);
+    text-decoration: underline;
   }
 
   /* What crosses it off is its dot, with room around it for a finger. */

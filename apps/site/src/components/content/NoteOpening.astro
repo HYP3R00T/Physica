@@ -15,7 +15,7 @@ const needs = data.needs.map((name) => neighbour(notes, name))
 ---
 
 <Trail subject={unit.subject} unit={unit} topic={data.topics[0]} />
-<h1 id="question">{data.title}</h1>
+<h1 id="question" data-grow={`${unit.href.slice("/roadmap/".length)}/${data.topics[0]}`}>{data.title}</h1>
 {data.state === "draft" && <p class="draft">First draft. Nobody has checked the physics yet.</p>}
 <p class="lead">{data.description}</p>
 {data.authors.length > 0 && <p class="facts"><AuthorLinks authors={data.authors} /></p>}

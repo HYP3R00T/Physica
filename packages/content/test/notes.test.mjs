@@ -3,8 +3,14 @@ import { test } from "vitest"
 import { placeNotes } from "../src/notes.ts"
 
 const units = [
-  { id: "motion", topics: ["speed", "velocity"] },
-  { id: "waves", topics: ["sound"] },
+  {
+    id: "motion",
+    topics: [
+      { slug: "speed", points: ["Average speed"] },
+      { slug: "velocity", points: ["Direction"] },
+    ],
+  },
+  { id: "waves", topics: [{ slug: "sound", points: [] }] },
 ]
 const note = (id, topics, data = {}) => ({ id, data: { topics, hide: false, ...data } })
 
@@ -36,6 +42,7 @@ test.each([
   [[note("motion/how-fast", [])], /must name the topics/],
   [[note("motion/one", ["speed"]), note("motion/two", ["speed"])], /has two notes/],
   [[note("motion/one", ["speed"]), note("waves/one", ["sound"])], /share the name "one"/],
+  [[note("motion/one", ["speed"], { parts: { Direction: "x" } })], /no point "Direction"\. They have: Average speed/],
   [[note("motion/one", ["speed"], { follows: "zero" })], /follows "zero"/],
 ])("a note in the wrong place stops the build with a reason", (entries, reason) => {
   assert.throws(() => placeNotes(entries, units), reason)

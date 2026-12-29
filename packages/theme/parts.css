@@ -144,8 +144,13 @@
   &.trail {
     column-gap: 10px;
 
-    a + a::before {
-      margin-right: 10px;
+    /* Also inside written text, where links have a colour of their own. */
+    a:not([data-subject], :hover) {
+      color: inherit;
+    }
+
+    a:not(:last-child)::after {
+      margin-left: 10px;
       color: var(--edge);
       content: "/";
     }
@@ -688,6 +693,49 @@
     figcaption {
       justify-content: center;
       min-height: 52px;
+    }
+  }
+}
+
+/* What was chosen keeps its shape while it moves from one page to the next. */
+[data-grow] {
+  width: fit-content;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes disappear {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* First the rest leaves, then what was chosen moves, and what is new comes last, so that no words cross. */
+  html:active-view-transition-type(fold) {
+    &::view-transition-group(.grow) {
+      animation-duration: 0.65s;
+      animation-timing-function: cubic-bezier(0.45, 0.05, 0.15, 1);
+    }
+
+    &::view-transition-old(.grow),
+    &::view-transition-new(.grow) {
+      animation-duration: 0.32s;
+    }
+
+    &::view-transition-old(root),
+    &::view-transition-old(.grow):only-child {
+      animation-duration: 0.2s;
+    }
+
+    &::view-transition-new(root),
+    &::view-transition-new(.grow):only-child {
+      animation-delay: 0.4s;
+      animation-duration: 0.28s;
     }
   }
 }

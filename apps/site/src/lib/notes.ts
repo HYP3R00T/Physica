@@ -1,9 +1,9 @@
 import { type CollectionEntry, getCollection } from "astro:content"
 import { type Placed, placeNotes } from "@physica/content/notes"
-import { readTopics, unitAddress } from "@physica/content/roadmap"
+import { readTopics, type Topic, unitAddress } from "@physica/content/roadmap"
 import { getRoadmap, type Subject } from "./roadmap"
 
-type Unit = { id: string; title: string; href: string; topics: string[]; subject: Subject }
+type Unit = { id: string; title: string; href: string; topics: Topic[]; subject: Subject }
 export type Note = Placed<CollectionEntry<"notes">, Unit>
 
 const place = async (): Promise<Note[]> => {
@@ -11,7 +11,7 @@ const place = async (): Promise<Note[]> => {
   const byId = new Map(subjects.map((subject) => [subject.id, subject]))
   const units = segments.flatMap((unit, index) => {
     const subject = byId.get(unit.strand)
-    const topics = readTopics(entries[index].body ?? "").map(({ slug }) => slug)
+    const topics = readTopics(entries[index].body ?? "")
     return subject ? [{ id: unit.id, title: unit.title, href: unitAddress(unit), topics, subject }] : []
   })
   return placeNotes(notes, units)
