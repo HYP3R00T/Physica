@@ -857,6 +857,15 @@
     margin-bottom: 12px;
   }
 
+  /* Said only where a reader has looked, because most topics wait for their note. */
+  &:not(.is-written) > :is(ul, ol):last-child::after {
+    display: block;
+    margin: -6px 0 14px 20px;
+    font-size: var(--size-small);
+    font-style: italic;
+    content: "Our note on this is still to come";
+  }
+
   /* It opens and closes at the pace of a page that folds, in less time because it is less far. */
   &::details-content {
     display: grid;
