@@ -18,9 +18,7 @@ const bends = joins.map(({ from, to, row }) => {
     <i class="wait" data-subject={id} style={`--lane: ${across}; --from: ${first + 1}; --to: ${last + 1}`}></i>
   ))}
   {bends.map(({ from, row, start, end }) => (
-    <svg class="bend" data-subject={from} data-from={place.get(from)} data-to={row} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style={`--lane: ${Math.min(start, end)}; --wide: ${Math.abs(end - start)}; --from: ${row + 1}`}>
-      <path d={start < end ? "M0 0C0 70 40 100 100 100" : "M100 0C100 70 60 100 0 100"} />
-    </svg>
+    <i class:list={["bend", { "is-back": end < start }]} data-subject={from} data-from={place.get(from)} data-to={row} style={`--lane: ${Math.min(start, end)}; --wide: ${Math.abs(end - start)}; --from: ${row + 1}`}></i>
   ))}
   <ol>
     {rows.map(({ id, domain, dependencies, subject }, row) => (

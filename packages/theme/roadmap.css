@@ -56,6 +56,76 @@
   }
 }
 
+/* The lines of both views. They are boxes and not curves, so that a browser puts each on whole pixels and all are equally thin.
+   Where a reader points, the way there and on is drawn again, twice as heavy. */
+:is(.map, .strands) {
+  --weight: 1px;
+
+  > i {
+    position: absolute;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  :is(.wait, .run) {
+    width: var(--weight);
+    background: var(--line-quiet);
+  }
+
+  .run {
+    background: var(--subject);
+    opacity: 0;
+  }
+
+  .bend::before,
+  .bend::after {
+    position: absolute;
+    border: 0 solid var(--line-quiet);
+    content: "";
+  }
+
+  .bend {
+    /* Down and across, then across and down. */
+    &::before {
+      inset: 0 50% calc(50% - var(--weight) / 2) 0;
+      border-width: 0 0 var(--weight) var(--weight);
+      border-bottom-left-radius: min(100%, 13px) 100%;
+    }
+
+    &::after {
+      inset: calc(50% - var(--weight) / 2) calc(-1 * var(--weight)) 0 50%;
+      border-width: var(--weight) var(--weight) 0 0;
+      border-top-right-radius: min(100%, 13px) 100%;
+    }
+
+    &.is-back::before {
+      inset: 0 calc(-1 * var(--weight)) calc(50% - var(--weight) / 2) 50%;
+      border-width: 0 var(--weight) var(--weight) 0;
+      border-radius: 0 0 min(100%, 13px) 0 / 0 0 100% 0;
+    }
+
+    &.is-back::after {
+      inset: calc(50% - var(--weight) / 2) 50% 0 0;
+      border-width: var(--weight) 0 0 var(--weight);
+      border-radius: min(100%, 13px) 0 0 0 / 100% 0 0 0;
+    }
+  }
+
+  .is-kept:is(.run, .bend) {
+    --weight: 2px;
+    opacity: 1;
+  }
+
+  .is-kept.bend::before,
+  .is-kept.bend::after {
+    border-color: var(--subject);
+  }
+
+  &.is-asked :is(.wait, .bend:not(.is-kept)) {
+    opacity: 0.3;
+  }
+}
+
 /* Every subject on one screen, with the lines down the middle. */
 .map {
   /* The page fills these in, as it does for the units below. */
@@ -130,8 +200,8 @@
     top: calc(var(--row) / 2 - 5px);
     left: calc(var(--lane) * var(--gap) - 5px);
     z-index: 1;
-    width: 10px;
-    height: 10px;
+    width: 11px;
+    height: 11px;
     border: 1.5px solid var(--subject);
     border-radius: 50%;
     background: var(--paper);
@@ -158,48 +228,27 @@
     left: calc(0px - var(--clear) + 10px);
   }
 
-  > :is(i, svg) {
-    position: absolute;
+  > i {
     left: calc(var(--lane) * var(--gap));
-    pointer-events: none;
-    transition: opacity 0.2s;
   }
 
-  .wait {
+  :is(.wait, .run) {
     top: calc(var(--row) / 2);
     /* It ends where it bends for the last time. */
     bottom: calc(var(--row) / 2);
     grid-row: var(--from) / var(--to);
-    width: 2px;
-    margin-left: -1px;
-    background: var(--subject);
-    opacity: 0.8;
   }
 
+  /* From the middle of the row above to the dot. */
   .bend {
     top: calc(var(--row) / -2);
     grid-row: var(--from);
     width: calc(var(--wide) * var(--gap));
     height: var(--row);
-    overflow: visible;
-    fill: none;
-    stroke: var(--subject);
-    stroke-width: 2px;
-    opacity: 0.8;
   }
 
-  &.is-asked {
-    :is(li, .wait, .bend) {
-      opacity: 0.14;
-    }
-
-    .is-kept:is(li, .bend) {
-      opacity: 1;
-    }
-
-    .is-kept.wait {
-      opacity: 0.5;
-    }
+  &.is-asked li:not(.is-kept) {
+    opacity: 0.14;
   }
 }
 
@@ -307,8 +356,8 @@
     position: absolute;
     top: calc(var(--middle) - 4px);
     left: calc(var(--lane) * var(--gap) + 2px - var(--draw) - var(--name) - 24px);
-    width: 8px;
-    height: 8px;
+    width: 9px;
+    height: 9px;
     border: 1.5px solid var(--subject);
     border-radius: 50%;
     background: var(--paper);
@@ -323,28 +372,14 @@
     background: var(--subject);
   }
 
-  > :is(i, svg) {
-    position: absolute;
+  > i {
     left: calc(var(--lane) * var(--gap) + 6px);
-    pointer-events: none;
-    transition: opacity 0.2s;
   }
 
-  /* A strand is thin while it waits, and firm while it is studied. */
-  .wait,
-  .run {
+  :is(.wait, .run) {
     top: var(--middle);
     bottom: calc(0px - var(--middle));
     grid-row: var(--from) / var(--to);
-    width: 2px;
-    margin-left: -1px;
-    background: var(--subject);
-  }
-
-  .wait {
-    width: 1px;
-    margin-left: -0.5px;
-    opacity: 0.38;
 
     /* It ends where it bends for the last time. */
     &.is-lent {
@@ -357,14 +392,9 @@
     grid-row: var(--from);
     width: calc(var(--wide) * var(--gap));
     height: 26px;
-    overflow: visible;
-    fill: none;
-    stroke: var(--subject);
-    stroke-width: 1.5px;
-    opacity: 0.85;
 
     /* One line from each subject is enough for a passage, until a reader asks about one unit. */
-    &.is-more {
+    &.is-more:not(.is-kept) {
       opacity: 0;
     }
   }
@@ -377,30 +407,10 @@
     :is(.is-kept > h2, li.is-kept) {
       opacity: 1;
     }
-
-    .bend {
-      opacity: 0;
-    }
-
-    .is-kept.bend {
-      opacity: 1;
-    }
-
-    :is(.wait, .run) {
-      opacity: 0.08;
-    }
-
-    .is-kept.wait {
-      opacity: 0.3;
-    }
-
-    .is-kept.run {
-      opacity: 0.8;
-    }
   }
 }
 
-:is(.map, .strands, .near) path {
+.near path {
   vector-effect: non-scaling-stroke;
 }
 
@@ -461,8 +471,8 @@
     grid-row: 1;
     grid-column: 3;
     align-items: center;
-    /* The line to what it opens stays above the page and below the name. */
-    isolation: isolate;
+    /* Above the lines, and the one to what it opens is within it, below the name. */
+    z-index: 1;
     font-size: var(--size-body);
     line-height: 1.28;
     text-decoration: none;
@@ -479,8 +489,8 @@
     top: calc(50% - 5px);
     left: calc(-1 * var(--line) - 5px);
     z-index: 1;
-    width: 10px;
-    height: 10px;
+    width: 11px;
+    height: 11px;
     border: 1.5px solid var(--subject);
     border-radius: 50%;
     background: var(--paper);
@@ -497,9 +507,8 @@
     left: 0;
     z-index: -1;
     height: 1px;
-    background: var(--subject);
+    background: var(--line-quiet);
     content: "";
-    opacity: 0.55;
   }
 
   .words {
@@ -515,9 +524,9 @@
     grid-row: 1;
     grid-column: 3;
     align-self: stretch;
-    width: 2px;
-    margin: -8px 0 -8px calc(-1 * var(--line) - 1px);
-    background: var(--subject);
+    width: 1px;
+    margin: -8px 0 -8px calc(-1 * var(--line));
+    background: var(--line-quiet);
     content: "";
   }
 
@@ -586,8 +595,10 @@
       height: calc(var(--away) * 100% + 0.1px);
       overflow: visible;
       fill: none;
-      stroke: var(--subject);
-      stroke-width: 1.5px;
+      stroke: var(--line-quiet);
+      stroke-width: 1px;
+      /* Its middle, and not its edge, is where the line of a box is. */
+      translate: 0 0.5px;
       pointer-events: none;
     }
 
@@ -617,8 +628,6 @@
     svg {
       right: calc(100% + 10px);
       width: calc(var(--out) - 10px);
-      opacity: 0.55;
-      stroke-width: 1px;
       scale: 1 -1;
     }
 
@@ -669,6 +678,18 @@
       animation-duration: 0.28s;
     }
   }
+
+  /* Heavy only where a reader points: at a unit, or at one of its links. */
+  :is(li:has(> .me:hover), :is(.in, .out) li:hover) svg {
+    stroke: var(--subject);
+    stroke-width: 2px;
+    translate: 0 1px;
+  }
+
+  li:has(> .me:hover, > .out li:hover) .me::after {
+    height: 2px;
+    background: var(--subject);
+  }
 }
 
 /* One unit, with its topics under its name. */
@@ -685,7 +706,7 @@
     position: relative;
     grid-row: 1;
     grid-column: 3;
-    isolation: isolate;
+    z-index: 1;
     margin: 0 0 16px;
     padding-top: calc(var(--level) - 0.575em);
     font-size: var(--size-part);
@@ -694,14 +715,19 @@
     &::before {
       top: calc(var(--level) - 6px);
       left: calc(-1 * var(--line) - 6px);
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       background: var(--subject);
     }
   }
 
   &:has(> .out li) h1::after {
     top: var(--level);
+  }
+
+  &:has(> .out li:hover) h1::after {
+    height: 2px;
+    background: var(--subject);
   }
 
   h1 > span {
@@ -953,21 +979,12 @@
     li::before {
       top: calc(var(--row) / 2 - 4px);
       left: calc(var(--lane) * var(--gap) - 4px);
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
     }
 
     li::after {
       display: none;
-    }
-
-    .wait {
-      width: 1px;
-      margin-left: -0.5px;
-    }
-
-    .bend {
-      stroke-width: 1.3px;
     }
   }
 
@@ -1004,8 +1021,8 @@
 
       &::before {
         left: calc(var(--lane) * var(--gap) + 3px - var(--draw));
-        width: 6px;
-        height: 6px;
+        width: 7px;
+        height: 7px;
         top: calc(var(--middle) - 3px);
       }
 
@@ -1020,7 +1037,7 @@
       bottom: calc(0px - var(--middle) - var(--head) * var(--title));
     }
 
-    .wait.is-lent {
+    .is-lent:is(.wait, .run) {
       bottom: calc(26px - var(--middle) - var(--head) * var(--title));
     }
 
@@ -1046,7 +1063,7 @@
         position: absolute;
         top: 0;
         bottom: 0;
-        left: calc(-1 * var(--line) - 1px);
+        left: calc(-1 * var(--line));
         margin: 0;
       }
 

@@ -6,21 +6,40 @@ if (drawing) {
   const needs = rows.map(({ dataset }) => (dataset.needs ?? "").split(" ").filter(Boolean).map(Number))
   const opens = rows.map((_, row) => needs.flatMap((all, other) => (all.includes(row) ? [other] : [])))
   const subjects = rows.map((part) => part.closest<HTMLElement>("[data-subject]")?.dataset.subject)
-  const bends = [...drawing.querySelectorAll(".bend")] as SVGElement[]
-  const runs = [...drawing.querySelectorAll<HTMLElement>(".run")]
-  const waits = [...drawing.querySelectorAll<HTMLElement>(".wait")]
+  const bends = [...drawing.querySelectorAll(".bend")] as HTMLElement[]
+  // Over the line of each subject lies a heavy one, for the part of it that the reader asks about.
+  const runs = [...drawing.querySelectorAll<HTMLElement>(".wait")].map((wait) => {
+    const run = wait.cloneNode() as HTMLElement
+    run.className = "run"
+    wait.after(run)
+    return run
+  })
   const sections = [...drawing.querySelectorAll<HTMLElement>("section")]
 
   const light = (kept?: Set<number>) => {
-    const touched = new Set([...(kept ?? [])].map((row) => subjects[row]))
     const set = (part: Element, isKept: boolean) => {
       part.classList.toggle("is-kept", isKept)
     }
     for (const [row, part] of rows.entries()) set(part, !!kept?.has(row))
     for (const part of sections) set(part, !!part.querySelector(".is-kept"))
-    for (const part of waits) set(part, touched.has(part.dataset.subject))
     for (const part of bends) set(part, !!kept?.has(Number(part.dataset.from)) && !!kept.has(Number(part.dataset.to)))
-    for (const part of runs) set(part, !!rows[Number(part.dataset.first)].closest("section.is-kept"))
+    for (const run of runs) {
+      const { subject } = run.dataset
+      const own = [...(kept ?? [])].filter((row) => subjects[row] === subject)
+      const lent = bends.filter((part) => part.dataset.subject === subject && part.classList.contains("is-kept"))
+      const [first, last, bend] = [
+        Math.min(...own),
+        Math.max(...own),
+        Math.max(...lent.map(({ dataset }) => Number(dataset.to))),
+      ]
+      const end = Math.max(last, bend)
+      set(run, own.length > 0 && end > first)
+      if (!run.classList.contains("is-kept")) continue
+      run.classList.toggle("is-lent", bend > last)
+      run.style.setProperty("--from", `${first + 1}`)
+      run.style.setProperty("--to", `${end + 1}`)
+      run.style.setProperty("--head", rows[end].matches("section li:first-child") ? "1" : "0")
+    }
     drawing.classList.toggle("is-asked", !!kept)
   }
   const around = (row: number) => {

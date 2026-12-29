@@ -41,13 +41,8 @@ const bends = joins.map(({ from, to, row, isFirst }) => {
   {strands.map(({ id, lane: place, first, last, isLent }) => (
     <i class:list={["wait", { "is-lent": isLent }]} data-subject={id} style={`--lane: ${place}; ${span(first, last)}`}></i>
   ))}
-  {passages.filter(({ units }) => units.length > 1).map(({ strand, units, first }) => (
-    <i class="run" data-subject={strand} data-first={first} style={`--lane: ${lane.get(strand)}; ${span(first, first + units.length - 1)}`}></i>
-  ))}
   {bends.map(({ from, to, source, row, isFirst, start, end }) => (
-    <svg class:list={["bend", { "is-more": !isFirst }]} data-subject={source} data-from={from} data-to={to} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style={`--lane: ${Math.min(start, end)}; --wide: ${Math.abs(end - start)}; ${span(row, row)}`}>
-      <path d={start < end ? "M0 0C0 60 100 40 100 100" : "M100 0C100 60 0 40 0 100"} />
-    </svg>
+    <i class:list={["bend", { "is-more": !isFirst, "is-back": end < start }]} data-subject={source} data-from={from} data-to={to} style={`--lane: ${Math.min(start, end)}; --wide: ${Math.abs(end - start)}; ${span(row, row)}`}></i>
   ))}
   {parts.map(({ strand, subject, isContinued, first, units }) => (
     <section id={isContinued ? undefined : subject?.slug} data-of={subject?.slug} data-subject={strand} style={`--lane: ${lane.get(strand)}; --count: ${units.length}; ${span(first, first)}`}>

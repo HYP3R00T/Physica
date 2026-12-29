@@ -47,6 +47,8 @@
 [data-subject] {
   --hue: 27;
   --subject: oklch(0.49 0.105 var(--hue));
+  /* Every line of the roadmap at rest. It is solid, so lines don't darken where they meet. */
+  --line-quiet: color-mix(in oklab, var(--subject) 50%, var(--paper));
 }
 
 [data-subject^="mathematics/"] {
