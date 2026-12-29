@@ -9,9 +9,10 @@ import { type Note, noteAddress } from "@/lib/notes"
 
 interface Props {
   note: Note
+  sources: { id: string; html: string }[]
 }
 
-const { note } = Astro.props
+const { note, sources } = Astro.props
 const { title, description } = note.data
 ---
 
@@ -21,7 +22,7 @@ const { title, description } = note.data
   <article>
     <header class="opening"><NoteOpening note={note} /></header>
     <div class="prose"><slot /></div>
-    <NoteEnd note={note} />
+    <NoteEnd note={note} sources={sources} />
   </article>
   <CopyEquations />
   <p id="figure-help" hidden>Drag the figure, or use the arrow keys, to look from another side.</p>

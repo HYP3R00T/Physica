@@ -1,52 +1,9 @@
 ---
 title: Physical quantities
 description: A quantity is a property that anyone can check with a ruler, a clock or a scale. Some need one number, and some need an arrow.
-topics:
-    - physical-quantities
-parts:
-    Base and derived quantities: two-measurements-make-a-third
-    Scalars and vectors: some-quantities-have-a-direction
-    Operational definitions and observable quantities: what-long-means
-needs:
-    - anatomy-of-physics
-buildsOn: There every idea in physics began with something we can measure. Here we ask what measuring means.
-authors:
-    - rajesh
-tags:
-    - measurement
-    - base quantities
-    - derived quantities
-    - scalar
-    - vector
-    - displacement
-    - operational definition
-created: 2026-12-29
-state: draft
-sources:
-    - id: vim-quantity
-      by: Joint Committee for Guides in Metrology
-      title: "International vocabulary of metrology, entries 1.1, 1.4 and 1.5"
-      url: https://www.iso.org/sites/JCGM/VIM/JCGM_200e_FILES/MAIN_JCGM_200e/01_e.html
-      supports: What a quantity is, and that base quantities are chosen by agreement.
-    - id: bipm-base
-      by: BIPM
-      title: SI base units
-      url: https://www.bipm.org/en/measurement-units/si-base-units
-      supports: The seven base quantities.
-    - id: mandelbrot
-      by: Benoit Mandelbrot
-      title: "How long is the coast of Britain? Science, 1967"
-      url: https://ui.adsabs.harvard.edu/abs/1967Sci...156..636M/abstract
-      supports: The measured length of a coast grows as the step used to measure it shrinks.
-check:
-    question: You walk once around a field and stop where you began. What are your distance and your displacement?
-    answer: The distance is the whole way around the field. The displacement is zero, because you ended where you began.
-leftOpen: Not chosen. Fractals and self-similarity could take it up.
-notes:
-    - The wrong ideas this note works on are that a quantity exists before anyone says how to measure it, and that distance and displacement are the same thing.
-    - The line in the drawings is exactly 10.0 cm long and takes 4.0 s to draw, by our choice. Every other number follows from its shape, and packages/figures/src/line/stroke.ts works them out.
-    - Nobody has checked the physics yet. The sources were read by an agent, so a person should open them.
 ---
+
+<BuildsOn>Builds on [Anatomy of physics](/notes/anatomy-of-physics). There every idea in physics began with something we can measure. Here we ask what measuring means.</BuildsOn>
 
 <Label is="question" />
 
@@ -64,7 +21,7 @@ Which of these could your friend check, if they came over with a ruler and a clo
 
 "Long" can be checked, because there is something to do: lay a ruler along the line and read it. Anyone who does it gets nearly the same answer. "Graceful" may be just as true, but there is nothing to do that would settle it.
 
-A **physical quantity** is a property that can be measured. We compare it with something we have agreed on, and the comparison gives a number <Cite source="vim-quantity" />. When we say that the line is $\qty{10}{cm}$ long, we have compared it with a centimetre.
+A **physical quantity** is a property that can be measured. We compare it with something we have agreed on, and the comparison gives a number[^vim-quantity]. When we say that the line is $\qty{10}{cm}$ long, we have compared it with a centimetre.
 
 <Label is="try" />
 
@@ -110,9 +67,9 @@ $$
 
 Here it is $\qty{10.0}{cm}/\qty{4.0}{s}=\qty{2.5}{cm/s}$. The bar says that this is an average over the whole line. It doesn't tell us how fast the pen was at any one moment.
 
-Speed is a **derived quantity**, because it is made from others. Area, density and force are derived too. If we keep asking what each is made from, we reach a few that we have to start with. Those are the **base quantities**. The system that science uses has seven: time, length, mass, electric current, temperature, amount of substance and luminous intensity <Cite source="bipm-base" />.
+Speed is a **derived quantity**, because it is made from others. Area, density and force are derived too. If we keep asking what each is made from, we reach a few that we have to start with. Those are the **base quantities**. The system that science uses has seven: time, length, mass, electric current, temperature, amount of substance and luminous intensity[^bipm-base].
 
-Nature didn't choose these seven. People did, by agreement <Cite source="vim-quantity" />. We could start from speed and time instead, and then length would be derived.
+Nature didn't choose these seven. People did, by agreement[^vim-quantity]. We could start from speed and time instead, and then length would be derived.
 
 <Label is="idea" />
 
@@ -156,7 +113,7 @@ The two pieces of the line are scalars, and they simply add: $\qty{7.7}{cm}+\qty
 
 ## When the answer never settles
 
-Our meaning of length rests on the answer settling as the step shrinks. For a smooth line it does. Along a coastline it doesn't. Smaller steps follow smaller bays, then rocks, then pebbles, and the measured length keeps growing <Cite source="mandelbrot" />. A definition by procedure is only as good as the procedure.
+Our meaning of length rests on the answer settling as the step shrinks. For a smooth line it does. Along a coastline it doesn't. Smaller steps follow smaller bays, then rocks, then pebbles, and the measured length keeps growing[^mandelbrot]. A definition by procedure is only as good as the procedure.
 
 <Label is="check" />
 
@@ -183,3 +140,9 @@ If the length of a coast depends on the step we choose, does the coast have a le
 All our lengths came in centimetres. A friend with an inch ruler would get other numbers from the same line, and be just as right. What, then, does the number say? [Units of measurement](/notes/units-of-measurement) begins there.
 
 </Next>
+
+[^vim-quantity]: Joint Committee for Guides in Metrology, [International vocabulary of metrology, entries 1.1, 1.4 and 1.5](https://www.iso.org/sites/JCGM/VIM/JCGM_200e_FILES/MAIN_JCGM_200e/01_e.html). What a quantity is, and that base quantities are chosen by agreement.
+
+[^bipm-base]: BIPM, [SI base units](https://www.bipm.org/en/measurement-units/si-base-units). The seven base quantities.
+
+[^mandelbrot]: Benoit Mandelbrot, [How long is the coast of Britain? Science, 1967](https://ui.adsabs.harvard.edu/abs/1967Sci...156..636M/abstract). The measured length of a coast grows as the step used to measure it shrinks.

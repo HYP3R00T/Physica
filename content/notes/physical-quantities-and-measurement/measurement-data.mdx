@@ -1,43 +1,9 @@
 ---
 title: Measurement data
 description: Six readings of a spring become one line, and the line answers questions that nobody has measured. This note is about finding such a line, and about catching a wrong one.
-needs:
-    - measurement-uncertainty
-buildsOn: There we learned how far to trust one measured value. Here we put several together and look for a rule.
-topics:
-    - measurement-data
-parts:
-    Repeated measurements and spread: once-is-not-enough
-    "Tables, graphs and units on axes": from-a-table-to-a-graph
-    "Straight-line fits, slopes and intercepts": the-line-that-fits-best
-    Residuals and comparison with a model: what-the-line-leaves-over
-authors:
-    - rajesh
-tags:
-    - data
-    - graphs
-    - mean
-    - straight-line fit
-    - slope
-    - residuals
-created: 2026-12-29
-state: draft
-sources:
-    - id: vim-measurement
-      by: Joint Committee for Guides in Metrology
-      title: "International vocabulary of metrology, chapter 2"
-      url: https://www.iso.org/sites/JCGM/VIM/JCGM_200e_FILES/MAIN_JCGM_200e/02_e.html
-      supports: Precision is about how closely repeated readings agree.
-check:
-    question: A graph of length in cm against mass in g is a straight line. What is the unit of its slope, and what does the slope mean?
-    answer: The unit is cm/g. The slope says how many centimetres longer the spring gets for each gram you add.
-leftOpen: Not chosen. A later note on statistics could take up how to choose between models.
-notes:
-    - The wrong ideas this note works on are that a graph is a picture of a table, that the best line must go through the most points, and that a line that looks good is right.
-    - All readings are made up, and the note says so where the first ones appear and under the figure.
-    - The best line is the one with the smallest sum of squares. The note gives a reason for squares, but it doesn't prove that they are the right choice.
-    - Nobody has checked the physics yet. The sources were read by an agent, so a person should open them.
 ---
+
+<BuildsOn>Builds on [Measurement uncertainty](/notes/measurement-uncertainty). There we learned how far to trust one measured value. Here we put several together and look for a rule.</BuildsOn>
 
 <Label is="question" />
 
@@ -177,3 +143,5 @@ With enough bends, a curve can go exactly through every dot and leave nothing ov
 You can now measure, choose units, doubt and find a rule. The next question is what to use them on, and the oldest one in physics is how things move. That is where the next unit, [Kinematics](/roadmap/classical-mechanics/kinematics), begins.
 
 </Next>
+
+[^vim-measurement]: Joint Committee for Guides in Metrology, [International vocabulary of metrology, chapter 2](https://www.iso.org/sites/JCGM/VIM/JCGM_200e_FILES/MAIN_JCGM_200e/02_e.html). Precision is about how closely repeated readings agree.

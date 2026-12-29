@@ -13,7 +13,7 @@ const notes = await getNotes()
   </header>
   <ul class="rows">
     {notes.map((note) => (
-      <EntryRow label={note.unit.title} title={note.data.title} href={noteAddress(note)} description={note.data.description} note={note.data.state === "draft" ? "First draft" : undefined} />
+      <EntryRow label={note.unit.title} title={note.data.title} href={noteAddress(note)} description={note.data.description} note={note.data.reviewed ? undefined : "First draft"} />
     ))}
   </ul>
 </BaseLayout>

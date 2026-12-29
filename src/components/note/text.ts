@@ -1,5 +1,6 @@
 // Writes a note as plain Markdown for agents, screen readers and anyone who wants the words alone. Equations stay
 // as LaTeX, and each figure becomes a description of what it shows.
+import type { Root } from "mdast"
 import remarkGfm from "remark-gfm"
 import remarkMath from "remark-math"
 import remarkMdx from "remark-mdx"
@@ -10,8 +11,9 @@ import remarkEquations from "../../markdown/remark-equations.mjs"
 import type { NoteData as WholeNote } from "../../schemas.ts"
 import { attributesOf, prepareNote } from "./check.ts"
 import { type Drawings, type Figures, list, type Node } from "./list.ts"
+import { replaceReferences } from "./sources.ts"
 
-type NoteData = Omit<WholeNote, "authors">
+type NoteData = Pick<WholeNote, "title" | "description" | "figure" | "reviewed">
 
 const reader = unified().use(remarkParse).use(remarkGfm).use(remarkMath).use(remarkEquations).use(remarkMdx)
 const writer = unified()
@@ -47,23 +49,16 @@ export function noteText(data: NoteData, body: string, figures: Figures, drawing
     throw new Error(`${data.title}: ${message}${line}`)
   }
   const tree = reader.parse(body)
-  prepareNote(tree, data, figures, drawings, fail)
-  const note = writer.stringify({ type: "root", children: convert(tree.children, figures, drawings, fail) })
-
-  const listed = (title: string, items: string[]) =>
-    items.length ? `${title}\n\n${items.map((item) => `- ${item}`).join("\n")}\n` : ""
+  const sources = prepareNote(tree, data, figures, drawings, fail)
+  replaceReferences(tree, ({ number }) => ({ type: "text", value: `[${number}]` }))
+  const write = (children: Node[]) => writer.stringify({ type: "root", children } as Root)
+  const items = sources.map(({ inside }) => ({ type: "listItem", spread: false, children: inside }))
   const parts = [
     `# ${data.title}\n`,
     `${data.description}\n`,
-    data.state === "draft" ? "This is a draft. Nobody has checked its physics yet.\n" : "",
-    listed("Before this note you should know:", data.needs),
-    data.buildsOn ? `${data.buildsOn}\n` : "",
-    note,
-    listed("Where the path goes next:", data.leadsTo),
-    data.sources.length ? "## Sources\n" : "",
-    data.sources
-      .map(({ by, title, url, supports }, i) => `${i + 1}. ${by}, [${title}](${url}). ${supports}`)
-      .join("\n"),
+    data.reviewed ? "" : "This is a draft. Nobody has checked its physics yet.\n",
+    write(convert(tree.children, figures, drawings, fail)),
+    items.length ? `## Sources\n\n${write([{ type: "list", ordered: true, spread: false, children: items }])}` : "",
   ]
   return `${parts.filter(Boolean).join("\n").trim()}\n`
 }

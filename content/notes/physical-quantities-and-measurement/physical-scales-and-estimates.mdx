@@ -1,61 +1,9 @@
 ---
 title: Physical scales and estimates
 description: From an atom to the Sun, sizes differ by factors that nobody can picture. A ruler with steps of ten, a rough guess and a ratio make them easy to handle.
-needs:
-    - measurement-uncertainty
-buildsOn: There we asked how many digits to trust. Here we keep almost none, and still learn a great deal.
-topics:
-    - physical-scales-and-estimates
-parts:
-    "Characteristic length, time and mass scales": one-number-for-a-kind-of-thing
-    Order-of-magnitude estimates: how-to-make-an-estimate
-    Dimensionless ratios and scale comparisons: why-there-are-no-giants
-authors:
-    - rajesh
-tags:
-    - scale
-    - order of magnitude
-    - estimate
-    - logarithmic scale
-    - ratio
-created: 2026-12-29
-state: draft
-sources:
-    - id: pdg-constants
-      by: Particle Data Group
-      title: Physical constants, 2025
-      url: https://pdg.lbl.gov/2025/reviews/rpp2025-rev-phys-constants.pdf
-      supports: The size of a hydrogen atom (Bohr radius) and the masses of the electron and the proton.
-    - id: pdg-astro
-      by: Particle Data Group
-      title: Astrophysical constants and parameters, 2025
-      url: https://pdg.lbl.gov/2025/reviews/rpp2025-rev-astrophysical-constants.pdf
-      supports: The age of the universe.
-    - id: nasa-sun
-      by: NASA
-      title: Sun fact sheet
-      url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html?level=1
-      supports: The sizes and masses of the Sun and the Earth.
-    - id: galileo
-      by: Galileo Galilei, translated by Crew and de Salvio
-      title: "Two New Sciences, first day"
-      url: https://galileoandeinstein.phys.virginia.edu/tns1.htm
-      supports: A giant with our proportions would need harder bones or would be weaker than us.
-    - id: nasa-earth
-      by: NASA
-      title: Earth fact sheet
-      url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
-      supports: The mass of the atmosphere and its mean molecular weight.
-check:
-    question: You make a cube of jelly ten times as wide, long and high. How do its weight and the load on each bit of its base change?
-    answer: Its weight grows a thousand times and its base a hundred times, so each bit of the base carries ten times as much.
-leftOpen: Not chosen. A later note on the strength of matter or on fundamental constants could take it up.
-notes:
-    - The wrong ideas this note works on are that an estimate is a lazy calculation, and that a larger copy of a thing works the way the small one does.
-    - Everyday sizes and masses (paper, a mountain, a grain of sand, a room, a person) are common knowledge rounded to a power of ten, without a source.
-    - The number of molecules in a breath takes half a litre of air and about 24 litres to a mole. No source is cited for these two.
-    - Nobody has checked the physics yet. The sources were read by an agent, so a person should open them.
 ---
+
+<BuildsOn>Builds on [Measurement uncertainty](/notes/measurement-uncertainty). There we asked how many digits to trust. Here we keep almost none, and still learn a great deal.</BuildsOn>
 
 <Label is="question" />
 
@@ -81,7 +29,7 @@ On an ordinary ruler that reaches to the Sun, you can't find yourself. Now bend 
 
 ## Nearly in the middle
 
-On the ordinary ruler almost everything sits on zero. It does its work correctly, but it shows only the largest thing on it. On the bent ruler everything finds a place. From you down to an atom it is 10 steps, and from you up to the Sun it is 9 <Cite source="pdg-constants" /> <Cite source="nasa-sun" />. You are a little closer to the Sun.
+On the ordinary ruler almost everything sits on zero. It does its work correctly, but it shows only the largest thing on it. On the bent ruler everything finds a place. From you down to an atom it is 10 steps, and from you up to the Sun it is 9[^pdg-constants][^nasa-sun]. You are a little closer to the Sun.
 
 <Aside kind="concept" name="Logarithmic scale">Each step multiplies by the same number. On an ordinary scale each step adds the same number.</Aside>
 
@@ -93,7 +41,7 @@ On such a **logarithmic scale** equal distances mean equal *ratios*. So "closer"
 
 How large is a person? Some are 1.5 m tall and some are 2 m, but nobody is 10 cm or 10 m. So "about a metre" already says a lot. One rough number that stands for a whole kind of thing is its **characteristic scale**. Times and masses have such numbers as well as lengths.
 
-<Drawing name="times-and-masses">Times and masses on rulers of the same sort, rounded to the nearest power of ten <Cite source="pdg-constants" /> <Cite source="pdg-astro" /> <Cite source="nasa-sun" />.</Drawing>
+<Drawing name="times-and-masses">Times and masses on rulers of the same sort, rounded to the nearest power of ten[^pdg-constants][^pdg-astro][^nasa-sun].</Drawing>
 
 The scale of a thing often tells you what matters to it. An ant hardly notices its own weight, but a drop of water can hold it fast. A star is held together by its own gravity. The laws are the same for both, and the size decides which of them we notice.
 
@@ -154,7 +102,7 @@ $$
 
 <Label is="means" />
 
-A giant ten times your height puts ten times the load on each bit of bone. At some size the bone breaks. Galileo saw this almost four hundred years ago: a giant with our proportions would need harder bones, or be weaker than we are <Cite source="galileo" />. It is also why an elephant isn't shaped like a large mouse. Its legs are far thicker for its height.
+A giant ten times your height puts ten times the load on each bit of bone. At some size the bone breaks. Galileo saw this almost four hundred years ago: a giant with our proportions would need harder bones, or be weaker than we are[^galileo]. It is also why an elephant isn't shaped like a large mouse. Its legs are far thicker for its height.
 
 The number $k$ is a length divided by a length, so it has no unit. Such **dimensionless ratios** are how we compare things of different size. "Is three metres large?" has no answer. "Is this three times as tall as that?" has one.
 
@@ -168,7 +116,7 @@ An estimate can tell you that a bridge needs tonnes of steel and not grams. It c
 
 ## The oldest breath
 
-Think of the last breath of Julius Caesar. By now it has mixed with all the air on Earth. One breath holds about $10^{22}$ molecules, and all the air holds about $10^{44}$ <Cite source="nasa-earth" />. How many molecules of that breath are in the one you just took?
+Think of the last breath of Julius Caesar. By now it has mixed with all the air on Earth. One breath holds about $10^{22}$ molecules, and all the air holds about $10^{44}$[^nasa-earth]. How many molecules of that breath are in the one you just took?
 
 <Answer>
 
@@ -189,3 +137,13 @@ You stand near the middle, between an atom and the Sun. Is that luck, or does so
 So far each measurement stood alone. What can several of them say together that none of them says by itself? The last note of this unit, [Measurement data](/notes/measurement-data), hangs weights on a spring to find out.
 
 </Next>
+
+[^pdg-constants]: Particle Data Group, [Physical constants, 2025](https://pdg.lbl.gov/2025/reviews/rpp2025-rev-phys-constants.pdf). The size of a hydrogen atom (Bohr radius) and the masses of the electron and the proton.
+
+[^pdg-astro]: Particle Data Group, [Astrophysical constants and parameters, 2025](https://pdg.lbl.gov/2025/reviews/rpp2025-rev-astrophysical-constants.pdf). The age of the universe.
+
+[^nasa-sun]: NASA, [Sun fact sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html?level=1). The sizes and masses of the Sun and the Earth.
+
+[^galileo]: Galileo Galilei, translated by Crew and de Salvio, [Two New Sciences, first day](https://galileoandeinstein.phys.virginia.edu/tns1.htm). A giant with our proportions would need harder bones or would be weaker than us.
+
+[^nasa-earth]: NASA, [Earth fact sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html). The mass of the atmosphere and its mean molecular weight.

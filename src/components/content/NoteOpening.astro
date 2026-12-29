@@ -1,31 +1,18 @@
 ---
-// The top of every note: where it belongs, its title, what it is about and what it builds on.
+// The top of every note: where it belongs, its title and what it is about.
 import Trail from "@/components/roadmap/Trail.astro"
-import { getNotes, type Note, neighbour } from "@/lib/notes"
+import type { Note } from "@/lib/notes"
 import AuthorLinks from "./AuthorLinks.astro"
 
 interface Props {
   note: Note
 }
 
-const { note } = Astro.props
-const { data, unit } = note
-const notes = await getNotes()
-const needs = data.needs.map((name) => neighbour(notes, name))
-/** Between two names: a comma, or "and" before the last. */
-const joint = (at: number) => (at === 0 ? "" : at === needs.length - 1 ? " and " : ", ")
+const { data, unit, topics } = Astro.props.note
 ---
 
-<Trail subject={unit.subject} unit={unit} topic={data.topics[0]} />
-<h1 id="question" data-grow={`${unit.href.slice("/roadmap/".length)}/${data.topics[0]}`}>{data.title}</h1>
-{data.state === "draft" && <p class="draft">First draft. Nobody has checked the physics yet.</p>}
+<Trail subject={unit.subject} unit={unit} topic={topics[0]} />
+<h1 id="question" data-grow={`${unit.href.slice("/roadmap/".length)}/${topics[0]}`}>{data.title}</h1>
+{!data.reviewed && <p class="draft">First draft. Nobody has checked the physics yet.</p>}
 <p class="lead">{data.description}</p>
-{data.authors.length > 0 && <p class="facts"><AuthorLinks authors={data.authors} /></p>}
-{
-  (needs.length > 0 || data.buildsOn) && (
-    <p class="builds-on">
-      {needs.length > 0 && <Fragment>Builds on {needs.map(({ title, href }, at) => <Fragment>{joint(at)}{href ? <a href={href}>{title}</a> : title}</Fragment>)}.</Fragment>}
-      {data.buildsOn}
-    </p>
-  )
-}
+<p class="facts"><AuthorLinks authors={data.authors} /></p>

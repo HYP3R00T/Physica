@@ -5,12 +5,9 @@ import { placeNotes } from "../src/lib/place-notes.ts"
 const units = [
   {
     id: "motion",
-    topics: [
-      { slug: "speed", points: ["Average speed"] },
-      { slug: "velocity", points: ["Direction"] },
-    ],
+    topics: [{ slug: "speed" }, { slug: "velocity" }],
   },
-  { id: "waves", topics: [{ slug: "sound", points: [] }] },
+  { id: "waves", topics: [{ slug: "sound" }] },
 ]
 const note = (id, topics, data = {}) => ({ id, data: { topics, hide: false, ...data } })
 
@@ -20,7 +17,7 @@ test("notes come in the order of the roadmap, and hidden ones stay out", () => {
       note("waves/hearing", ["sound"]),
       note("motion/arrows", ["velocity"]),
       note("motion/how-fast", ["speed"]),
-      note("motion/idea", [], { hide: true }),
+      note("motion/idea", undefined, { hide: true }),
     ],
     units,
   )
@@ -34,16 +31,25 @@ test("notes come in the order of the roadmap, and hidden ones stay out", () => {
   )
 })
 
+test("a note has the name of its topic, or says which topics it covers", () => {
+  const placed = placeNotes([note("motion/speed"), note("motion/arrows", ["velocity"])], units)
+  assert.deepEqual(
+    placed.map(({ slug, topics }) => [slug, topics]),
+    [
+      ["speed", ["speed"]],
+      ["arrows", ["velocity"]],
+    ],
+  )
+})
+
 test.each([
   [[note("how-fast", ["speed"])], /must sit in one folder/],
   [[note("motion/deep/how-fast", ["speed"])], /must sit in one folder/],
   [[note("heat/how-hot", ["speed"])], /no unit "heat"/],
   [[note("motion/how-fast", ["sound"])], /no topic "sound"\. It has: speed, velocity/],
-  [[note("motion/how-fast", [])], /must name the topics/],
+  [[note("motion/how-fast")], /no topic "how-fast"\. Name the file after a topic/],
   [[note("motion/one", ["speed"]), note("motion/two", ["speed"])], /has two notes/],
   [[note("motion/one", ["speed"]), note("waves/one", ["sound"])], /share the name "one"/],
-  [[note("motion/one", ["speed"], { parts: { Direction: "x" } })], /no point "Direction"\. They have: Average speed/],
-  [[note("motion/one", ["speed"], { follows: "zero" })], /follows "zero"/],
 ])("a note in the wrong place stops the build with a reason", (entries, reason) => {
   assert.throws(() => placeNotes(entries, units), reason)
 })

@@ -1,46 +1,9 @@
 ---
 title: Dimensions
 description: Two wrong formulas can be thrown out without a book, an experiment or any knowledge of the subject. A right one can sometimes be found the same way.
-needs:
-    - units-of-measurement
-buildsOn: There we chose a unit, and the number changed with the choice. Here we ask what the choice can’t change.
-topics:
-    - dimensions
-parts:
-    "Quantities, dimensions and units": what-a-dimension-is
-    Base dimensions: what-a-dimension-is
-    Derived dimensions in mechanics: what-a-dimension-is
-    Dimensional consistency of equations: both-sides-must-match
-    Dimensional analysis and its limitations: finding-a-rule-you-never-learned
-authors:
-    - rajesh
-tags:
-    - dimensions
-    - dimensional analysis
-    - free fall
-    - checking equations
-created: 2026-12-29
-state: draft
-sources:
-    - id: vim-dimension
-      by: Joint Committee for Guides in Metrology
-      title: "International vocabulary of metrology, entries 1.7 and 1.8"
-      url: https://www.iso.org/sites/JCGM/VIM/JCGM_200e_FILES/MAIN_JCGM_200e/01_e.html
-      supports: What the dimension of a quantity is, and what a quantity of dimension one is.
-    - id: pdg-planck
-      by: Particle Data Group
-      title: Astrophysical constants and parameters, 2025
-      url: https://pdg.lbl.gov/2025/reviews/rpp2025-rev-astrophysical-constants.pdf
-      supports: The Planck length, 1.616 × 10⁻³⁵ m.
-check:
-    question: Someone says that the kinetic energy of a ball is mv. Without knowing the right rule, how can you tell that it's wrong?
-    answer: Energy is M L² T⁻². The product mv is M L T⁻¹. They don't match, so mv can't be an energy, whatever number stands in front.
-leftOpen: Not chosen. A later note on gravity or on quantum mechanics could take up the Planck length.
-notes:
-    - The wrong ideas this note works on are that a formula can only be checked in a book, and that a dimension is another word for a unit.
-    - The dots on the last graph are calculated for a fall without air. The note says so.
-    - Nobody has checked the physics yet. The sources were read by an agent, so a person should open them.
 ---
+
+<BuildsOn>Builds on [Units of measurement](/notes/units-of-measurement). There we chose a unit, and the number changed with the choice. Here we ask what the choice can’t change.</BuildsOn>
 
 <Label is="question" />
 
@@ -70,7 +33,7 @@ All three numbers changed, each in its own way. No choice of unit will ever make
 
 <Aside kind="concept" name="Dimension">A height can be given in metres, in feet or in thumbs. Its dimension is $\mathsf{L}$ in all of them. Changing the unit never changes the dimension.</Aside>
 
-The way a number answers to a change of unit is the **dimension** of the quantity. We write $\mathsf{L}$ for a length, $\mathsf{L}^2$ for an area and $\mathsf{L}^3$ for a volume <Cite source="vim-dimension" />.
+The way a number answers to a change of unit is the **dimension** of the quantity. We write $\mathsf{L}$ for a length, $\mathsf{L}^2$ for an area and $\mathsf{L}^3$ for a volume[^vim-dimension].
 
 Motion and forces need only two more letters, $\mathsf{T}$ for time and $\mathsf{M}$ for mass. Everything else follows from relations we already trust:
 
@@ -177,7 +140,7 @@ Speed is $\mathsf{L\,T^{-1}}$. The time can only come from $g$, so $g$ enters to
 
 <LeftOpen>
 
-The constant of gravitation $G$, the speed of light $c$ and the quantum constant $\hbar$ combine into a length in just one way, up to a pure number. It is about $\qty{1.6e-35}{m}$ <Cite source="pdg-planck" />. What, if anything, is that long?
+The constant of gravitation $G$, the speed of light $c$ and the quantum constant $\hbar$ combine into a length in just one way, up to a pure number. It is about $\qty{1.6e-35}{m}$[^pdg-planck]. What, if anything, is that long?
 
 </LeftOpen>
 
@@ -186,3 +149,7 @@ The constant of gravitation $G$, the speed of light $c$ and the quantum constant
 So far we have treated every number as exact. A measured one never is. Drop the same stone five times, and a good watch gives five answers. Which one do we believe? [Measurement uncertainty](/notes/measurement-uncertainty) starts there.
 
 </Next>
+
+[^vim-dimension]: Joint Committee for Guides in Metrology, [International vocabulary of metrology, entries 1.7 and 1.8](https://www.iso.org/sites/JCGM/VIM/JCGM_200e_FILES/MAIN_JCGM_200e/01_e.html). What the dimension of a quantity is, and what a quantity of dimension one is.
+
+[^pdg-planck]: Particle Data Group, [Astrophysical constants and parameters, 2025](https://pdg.lbl.gov/2025/reviews/rpp2025-rev-astrophysical-constants.pdf). The Planck length, 1.616 × 10⁻³⁵ m.

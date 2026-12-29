@@ -1,45 +1,9 @@
 ---
 title: Measurement uncertainty
 description: Careful measuring gives a different answer every time. This note is about saying how far an answer can be trusted, and carrying that through a calculation.
-needs:
-    - dimensions
-buildsOn: There a formula could be tested without a measurement. Here we measure, and ask how much of the number to believe.
-topics:
-    - measurement-uncertainty
-parts:
-    Instrument resolution: would-a-better-clock-help
-    Accuracy and precision: two-ways-to-be-wrong
-    Random and systematic errors: two-ways-to-be-wrong
-    Absolute and relative uncertainty: how-large-is-one-millimetre
-    Significant figures and rounding: digits-that-mean-something
-    Elementary uncertainty propagation: doubt-in-a-calculation
-authors:
-    - rajesh
-tags:
-    - uncertainty
-    - accuracy
-    - precision
-    - random error
-    - systematic error
-    - significant figures
-created: 2026-12-29
-state: draft
-sources:
-    - id: vim-measurement
-      by: Joint Committee for Guides in Metrology
-      title: "International vocabulary of metrology, chapter 2"
-      url: https://www.iso.org/sites/JCGM/VIM/JCGM_200e_FILES/MAIN_JCGM_200e/02_e.html
-      supports: The meanings of accuracy, precision, random error, systematic error and measurement uncertainty.
-check:
-    question: Ten people measure a table and all get 1.532 m. Does that show the table is 1.532 m long?
-    answer: No. It shows that they are precise. If they shared one badly made tape, they would all be wrong in the same way.
-leftOpen: Not chosen. A later note on statistics or on quantum measurement could take it up.
-notes:
-    - The wrong ideas this note works on are that an error is a mistake, that careful measuring gives one exact answer, and that more digits mean more truth.
-    - Relative uncertainties are added, which gives the most that two of them can do together. The note says that independent ones are usually combined in a gentler way, without giving the rule.
-    - The six times are made up, and so are the forty in the figure. The note says so for both. The six have a mean of 1.24 s and a standard deviation of 0.055 s, which the note rounds to 0.05 s without naming it.
-    - Nobody has checked the physics yet. The sources were read by an agent, so a person should open them.
 ---
+
+<BuildsOn>Builds on [Dimensions](/notes/dimensions). There a formula could be tested without a measurement. Here we measure, and ask how much of the number to believe.</BuildsOn>
 
 <Label is="question" />
 
@@ -93,7 +57,7 @@ In the figure forty people time one ball. The true time is hidden, as it always 
 
 ## Precise is not the same as accurate
 
-Readings that agree with each other are **precise**. A result that is close to the true value is **accurate** <Cite source="vim-measurement" />. The dots can show you the first. They can never show you the second.
+Readings that agree with each other are **precise**. A result that is close to the true value is **accurate**[^vim-measurement]. The dots can show you the first. They can never show you the second.
 
 This is why repeating a measurement isn't enough. Repeating reveals random error. To find a systematic one you have to measure in a different way, with another clock, another person or another method, and see whether the answer moves.
 
@@ -232,3 +196,5 @@ Nobody ever gets to see the true value. How do we know that there is one?
 Sometimes we need no careful measurement at all, because the right number of zeros is enough. How far can you get with that? [Physical scales and estimates](/notes/physical-scales-and-estimates) finds out.
 
 </Next>
+
+[^vim-measurement]: Joint Committee for Guides in Metrology, [International vocabulary of metrology, chapter 2](https://www.iso.org/sites/JCGM/VIM/JCGM_200e_FILES/MAIN_JCGM_200e/02_e.html). The meanings of accuracy, precision, random error, systematic error and measurement uncertainty.

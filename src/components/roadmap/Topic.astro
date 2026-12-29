@@ -1,7 +1,5 @@
 ---
-// One topic in the list of a unit. It opens to show the points under it. With a note, it also has a way to read that note, and a
-// point that the note has a part about leads to that part.
-import { render } from "astro:content"
+// One topic in the list of a unit. It opens to show the points under it. With a note, it also has a way to read that note.
 import { getNotes, noteAddress } from "@/lib/notes"
 
 interface Props {
@@ -10,24 +8,11 @@ interface Props {
 
 const { id } = Astro.props
 const { subject, unit } = Astro.params
-const note = (await getNotes()).find((note) => note.unit.id === unit && note.data.topics.includes(id))
+const note = (await getNotes()).find((note) => note.unit.id === unit && note.topics.includes(id))
 const html = await Astro.slots.render("default")
 const end = html.indexOf("</summary>")
 const name = html.slice(html.indexOf(">") + 1, end)
-let points = html.slice(end + "</summary>".length)
-
-if (note) {
-  const { headings } = await render(note)
-  const names = note.unit.topics.find(({ slug }) => slug === id)?.points ?? []
-  let at = 0
-  points = points.replace(/<li>([\s\S]*?)(?=<\/li>|<ul>)/g, (item, words) => {
-    const part = note.data.parts?.[names[at]]
-    at += 1
-    if (!part) return item
-    if (!headings.some(({ slug }) => slug === part)) throw new Error(`Note "${note.id}" has no part "${part}"`)
-    return `<li><a href="${noteAddress(note)}#${part}">${words}</a>`
-  })
-}
+const points = html.slice(end + "</summary>".length)
 const Whole = points.trim() ? "details" : "div"
 const Name = points.trim() ? "summary" : "div"
 ---

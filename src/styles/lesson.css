@@ -137,7 +137,8 @@
   min-height: 80vh;
   padding: 9vh 0;
 
-  .opening + & {
+  .opening + &,
+  .opening + .builds-on + & {
     justify-content: start;
     min-height: 66vh;
     padding-top: 40px;
@@ -471,7 +472,8 @@ legend {
   }
 
   .step,
-  .opening + .step {
+  .opening + .step,
+  .opening + .builds-on + .step {
     min-height: 0;
     padding: 30px 0 22vh;
   }

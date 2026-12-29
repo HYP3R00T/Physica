@@ -26,10 +26,3 @@ export const getNotes = () => {
 }
 
 export const noteAddress = ({ slug }: { slug: string }) => `/notes/${slug}`
-
-/** A page before or after a note: a link once that note exists, and plain words until then. */
-export type Neighbour = { title: string; href?: string }
-export const neighbour = (notes: Note[], name: string): Neighbour => {
-  const note = notes.find(({ slug }) => slug === name)
-  return note ? { title: note.data.title, href: noteAddress(note) } : { title: name }
-}

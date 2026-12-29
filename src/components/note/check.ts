@@ -5,11 +5,8 @@ import { renderMath } from "../../markdown/math-render.mjs"
 import { splitWords } from "../../markdown/words.ts"
 import { type Drawings, type Figures, type Given, KINDS, list, optionsOf, ROLES } from "./list.ts"
 import { MARKS } from "./marks.ts"
+import { type Source, takeSources } from "./sources.ts"
 import "mdast-util-mdx"
-
-export type Source = { id: string; title: string; by: string; url: string; supports: string }
-/** The parts of a note's frontmatter that its components depend on. */
-export type NoteFacts = { figure?: string; sources?: Source[] }
 
 export type Fail = (message: string, node: { position?: unknown }) => void
 
@@ -25,10 +22,15 @@ export const attributesOf = (node: { attributes: { type: string; name?: unknown;
 /** Numbers inside an equation that come from the figure, written as \\live{name}. */
 export const liveIn = (latex: string) => [...latex.matchAll(/\\live\{([\w-]+)\}/g)].map(([, name]) => name)
 
-/** Check every component in a note, and write onto each what it needs to know from around it. */
-export function prepareNote(tree: Root, facts: NoteFacts, figures: Figures, drawings: Drawings, fail: Fail) {
-  const sources = facts.sources ?? []
-  const main = facts.figure
+/** Check everything in a note, write onto each component what it needs to know from around it, and give the note's sources. */
+export function prepareNote(
+  tree: Root,
+  { figure: main }: { figure?: string },
+  figures: Figures,
+  drawings: Drawings,
+  fail: Fail,
+): Source[] {
+  const sources = takeSources(tree, fail)
   if (main && !figures[main]) fail(`There is no figure "${main}"`, tree)
 
   type Around = { figure?: string; view?: string }
@@ -144,12 +146,8 @@ export function prepareNote(tree: Root, facts: NoteFacts, figures: Figures, draw
         fail((error as Error).message, node)
       }
     }
-    if (name === "Cite") {
-      const at = sources.findIndex(({ id }) => id === given.source)
-      if (at < 0) fail(`There is no source "${given.source}" at the top of the note`, node)
-      else add({ number: String(at + 1), url: sources[at].url, title: `${sources[at].by}, ${sources[at].title}` })
-    }
     return around
   }
   walk(tree, {})
+  return sources
 }

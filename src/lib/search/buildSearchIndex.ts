@@ -19,7 +19,7 @@ export async function buildSearchIndex(): Promise<SearchIndex> {
       title: data.title,
       place: unit.title,
       description: data.description,
-      tags: data.tags,
+      tags: [],
       body: noteText(data, body ?? "", about, described).replace(/\s+/g, " "),
     })
   }

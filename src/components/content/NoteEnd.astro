@@ -1,41 +1,32 @@
 ---
-// The bottom of every note: its sources, and the notes before and after it.
-import { getNotes, type Note, neighbour } from "@/lib/notes"
+// The bottom of every note: its sources, and the notes before and after it on the roadmap.
+import { getNotes, type Note, noteAddress } from "@/lib/notes"
 
 interface Props {
   note: Note
+  /** From the footnotes of the note. */
+  sources: { id: string; html: string }[]
 }
 
-const { note } = Astro.props
-const { data, unit, slug } = note
-const notes = await getNotes()
-const beside = notes.filter((other) => other.unit.id === unit.id).map((other) => other.slug)
-const at = beside.indexOf(slug)
-// A note may say what comes before and after it. Otherwise it is the note of the topic before, and of the topic after.
-const [before] = [data.follows ?? beside[at - 1]].flatMap((name) => (name ? neighbour(notes, name) : []))
-const after = data.leadsTo.length > 0 ? data.leadsTo : beside.slice(at + 1, at + 2)
-const next = after.map((name) => neighbour(notes, name))
+const { note, sources } = Astro.props
+const beside = (await getNotes()).filter((other) => other.unit.id === note.unit.id)
+const at = beside.findIndex(({ slug }) => slug === note.slug)
+const [before, next] = [beside[at - 1], beside[at + 1]]
 ---
 
 {
-  data.sources.length > 0 && (
+  sources.length > 0 && (
     <footer class="sources">
       <h2>Sources</h2>
-      <ol>
-        {data.sources.map(({ id, by, title, url, supports }) => (
-          <li id={`source-${id}`}>{by}, <a href={url}>{title}</a>. {supports}</li>
-        ))}
-      </ol>
+      <ol>{sources.map(({ id, html }) => <li id={`source-${id}`} set:html={html} />)}</ol>
     </footer>
   )
 }
 {
-  (before || next.length > 0) && (
+  (before || next) && (
     <nav class="ways" aria-label="Before and after">
-      {before && <a href={before.href}><small>Before this</small>{before.title}</a>}
-      {next.map(({ title, href }) =>
-        href ? <a class="next" href={href}><small>Next</small>{title}</a> : <p><small>Next, not written yet</small>{title}</p>,
-      )}
+      {before && <a href={noteAddress(before)}><small>Before this</small>{before.data.title}</a>}
+      {next && <a class="next" href={noteAddress(next)}><small>Next</small>{next.data.title}</a>}
     </nav>
   )
 }

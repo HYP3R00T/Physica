@@ -11,10 +11,11 @@ import { type Note, noteAddress } from "@/lib/notes"
 
 interface Props {
   note: Note
+  sources: { id: string; html: string }[]
   headings: { depth: number; slug: string; text: string }[]
 }
 
-const { note, headings } = Astro.props
+const { note, sources, headings } = Astro.props
 const { figure, title, description } = note.data
 /** The view that the note opens with. */
 const view = note.body?.match(/<Step\s[^>]*view="([^"]+)"/)?.[1]
@@ -33,7 +34,7 @@ const view = note.body?.match(/<Step\s[^>]*view="([^"]+)"/)?.[1]
   <article class="prose">
     <header class="opening"><NoteOpening note={note} /></header>
     <slot />
-    <NoteEnd note={note} />
+    <NoteEnd note={note} sources={sources} />
   </article>
   <CopyEquations />
   <p id="figure-help" hidden>Drag the figure, or use the arrow keys, to look from another side.</p>

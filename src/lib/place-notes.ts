@@ -1,11 +1,11 @@
 /** What these functions need of a note and of a unit. Entries of Astro's collections fit as they are. */
-type Entry = { id: string; data: { topics: string[]; parts?: Record<string, string>; hide: boolean; follows?: string } }
-type Unit = { id: string; topics: { slug: string; points: string[] }[] }
+type Entry = { id: string; data: { topics?: string[]; hide: boolean } }
+type Unit = { id: string; topics: { slug: string }[] }
 
-export type Placed<E, U> = E & { slug: string; unit: U }
+export type Placed<E, U> = E & { slug: string; unit: U; topics: string[] }
 
 /** Check where every note belongs, and give the ones to show in the order to read them. A note sits in the folder of its unit and
-    names the topics it covers. Its file name is its permanent name and address. */
+    has the name of its topic there, unless it says which topics it covers. Its file name is its permanent address. */
 export function placeNotes<E extends Entry, U extends Unit>(entries: E[], units: U[]): Placed<E, U>[] {
   const byId = new Map(units.map((unit) => [unit.id, unit]))
   const names = new Map<string, string>()
@@ -19,30 +19,27 @@ export function placeNotes<E extends Entry, U extends Unit>(entries: E[], units:
     const same = names.get(slug)
     if (same) throw new Error(`Two notes share the name "${slug}": ${same} and ${id}`)
     names.set(slug, id)
-    if (data.topics.length === 0 && !data.hide) throw new Error(`Note "${id}" must name the topics it covers`)
-    for (const topic of data.topics) {
-      if (!unit.topics.some(({ slug }) => slug === topic)) {
-        const all = unit.topics.map(({ slug }) => slug).join(", ")
-        throw new Error(`Note "${id}": the unit has no topic "${topic}". It has: ${all}`)
+    const all = unit.topics.map((topic) => topic.slug)
+    const topics = data.topics ?? all.filter((topic) => topic === slug)
+    if (topics.length === 0 && !data.hide) {
+      throw new Error(
+        `Note "${id}": the unit has no topic "${slug}". Name the file after a topic, or write "topics: [...]" at the top. The unit has: ${all.join(", ")}`,
+      )
+    }
+    for (const topic of topics) {
+      if (!all.includes(topic)) {
+        throw new Error(`Note "${id}": the unit has no topic "${topic}". It has: ${all.join(", ")}`)
       }
       const other = covered.get(`${folder}#${topic}`)
       if (other) throw new Error(`The topic "${topic}" has two notes: ${other} and ${id}`)
       covered.set(`${folder}#${topic}`, id)
     }
-    const points = unit.topics.filter(({ slug }) => data.topics.includes(slug)).flatMap((topic) => topic.points)
-    const stray = Object.keys(data.parts ?? {}).find((point) => !points.includes(point))
-    if (stray) throw new Error(`Note "${id}": its topics have no point "${stray}". They have: ${points.join(", ")}`)
-    return { ...entry, slug, unit }
+    return { ...entry, slug, unit, topics }
   })
-  for (const { id, data } of notes) {
-    if (data.follows && !names.has(data.follows)) {
-      throw new Error(`Note "${id}" follows "${data.follows}", which doesn't exist`)
-    }
-  }
   const place = new Map(
     units.flatMap(({ id, topics }) => topics.map(({ slug }) => `${id}#${slug}`)).map((key, at) => [key, at]),
   )
-  const at = ({ unit, data }: Placed<E, U>) =>
-    Math.min(...data.topics.map((topic) => place.get(`${unit.id}#${topic}`) ?? 0))
+  const at = ({ unit, topics }: Placed<E, U>) =>
+    Math.min(...topics.map((topic) => place.get(`${unit.id}#${topic}`) ?? 0))
   return notes.filter(({ data }) => !data.hide).sort((a, b) => at(a) - at(b))
 }

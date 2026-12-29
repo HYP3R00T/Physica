@@ -26,6 +26,7 @@
     "hast-util-from-html": "^2.0.3",
     "hast-util-to-html": "^9.0.7",
     "mdast-util-mdx": "^3.0.0",
+    "mdast-util-to-hast": "^13.2.2",
     "rehype-pretty-code": "^0.14.6",
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0",

@@ -24,7 +24,7 @@
     line-height: 1.42;
   }
 
-  .opening > :is(.facts, .draft, .builds-on) {
+  .opening > :is(.facts, .draft) {
     margin-bottom: 8px;
     color: var(--quiet);
   }
@@ -32,6 +32,17 @@
   .prose {
     display: flow-root;
     margin-top: 44px;
+  }
+
+  /* It stands with the title above, close to the author. */
+  .builds-on {
+    margin: -36px 0 44px;
+    font-size: var(--size-note);
+    line-height: 1.45;
+
+    a {
+      color: inherit;
+    }
   }
 
   .prose > * {
@@ -46,7 +57,7 @@
     margin: 58px 0 6px;
   }
 
-  .prose > .mark:first-child {
+  .prose > :is(.mark:first-child, .builds-on + .mark) {
     margin-top: 0;
   }
 
@@ -277,6 +288,10 @@
 
 .note .prose > h3 + .key {
   margin-top: 14px;
+}
+
+.builds-on {
+  color: var(--quiet);
 }
 
 .onward {

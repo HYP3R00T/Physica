@@ -1,46 +1,12 @@
 ---
 title: "How long does a swing take?"
 description: "What sets the time of a swing, what doesn't, and a rule that predicts it before you build anything."
-topics:
-    - simple-pendulum
-parts:
-    "Point mass and inextensible, massless suspension": does-mass-matter
-    Small-angle approximation and period: can-we-predict-the-time
-    "Amplitude dependence beyond the small-angle approximation: overview": when-does-the-rule-fail
-authors:
-    - rajesh
-created: 2026-12-26
-state: draft
-hide: true
+topics: [simple-pendulum]
 figure: pendulum
-needs:
-    - Forces and acceleration
-    - Square roots
-    - Reading a graph
-leadsTo:
-    - What happens when a swing slowly loses its energy
-    - What happens when many swings are joined in a row, which is where waves begin
-sources:
-    - id: openstax-pendulums
-      by: OpenStax
-      title: "University Physics Volume 1, section 15.4, Pendulums"
-      url: https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums
-      supports: The rule for the period, and how small a swing has to be for it.
-    - id: nasa-moon
-      by: NASA
-      title: Moon Fact Sheet
-      url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
-      supports: The strength of gravity on the Moon.
-check:
-    question: You make a pendulum four times as long. What happens to its period?
-    answer: It doubles, because the length sits under a square root.
-leftOpen: Suggested for the notes on atoms, through atomic clocks. Special relativity can come back to it.
-notes:
-    - The wrong guess this note is built around is that heavier people swing faster.
-    - Nobody has checked the physics yet.
-    - A person needs to open both sources and confirm that they say what is claimed. OpenStax does not allow its pages to be used with generative AI, so an agent should not do it.
-    - The section on large angles needs a source of its own. Its numbers are our own calculation from the full equation.
+hide: true
 ---
+
+<BuildsOn>Builds on Forces and acceleration, Square roots and Reading a graph.</BuildsOn>
 
 <Step view="swings" kind="phenomenon">
 
@@ -167,7 +133,7 @@ $$
 T = 2\pi\sqrt{\frac{\ell}{g}}
 $$
 
-Divide the length by the strength of gravity, take the square root, then multiply by $2\pi$ <Cite source="openstax-pendulums" />.
+Divide the length by the strength of gravity, take the square root, then multiply by $2\pi$[^openstax-pendulums].
 
 | Symbol | What it is in the picture                                              |
 | ------ | ---------------------------------------------------------------------- |
@@ -216,7 +182,7 @@ These numbers are our own calculation, from the full equation with no shortcut f
 
 The rule assumes that the pull back towards the middle grows in step with the angle. Double the angle, double the pull. For small angles that is almost exactly true. At larger angles the real pull grows more slowly than that, so the pendulum is brought back less briskly and takes longer.
 
-How small is small? Below about 15° the assumption is off by only about 1% <Cite source="openstax-pendulums" />, and the period by less than half of that. On a swing in a park nobody would notice. In a clock it matters: a pendulum swinging out to 10° would fall behind the rule by nearly three minutes a day.
+How small is small? Below about 15° the assumption is off by only about 1%[^openstax-pendulums], and the period by less than half of that. On a swing in a park nobody would notice. In a clock it matters: a pendulum swinging out to 10° would fall behind the rule by nearly three minutes a day.
 
 </Step>
 
@@ -226,7 +192,7 @@ How small is small? Below about 15° the assumption is off by only about 1% <Cit
 
 At the start you chose the adult, the child or neither. What would you now say to someone who chose the adult?
 
-**Take it somewhere new.** The same 2.5 m swings are set up on the Moon, where $g$ is 1.62 m/s² <Cite source="nasa-moon" />. Are they faster or slower than on Earth, and by how much?
+**Take it somewhere new.** The same 2.5 m swings are set up on the Moon, where $g$ is 1.62 m/s²[^nasa-moon]. Are they faster or slower than on Earth, and by how much?
 
 <Control name="gravity" />
 
@@ -251,3 +217,14 @@ It is about 25 cm long, if it was swinging through small angles on Earth. The cu
 We timed the pendulum with a clock. What was timing the clock?
 
 </LeftOpen>
+
+<Next>
+
+- What happens when a swing slowly loses its energy
+- What happens when many swings are joined in a row, which is where waves begin
+
+</Next>
+
+[^openstax-pendulums]: OpenStax, [University Physics Volume 1, section 15.4, Pendulums](https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums). The rule for the period, and how small a swing has to be for it.
+
+[^nasa-moon]: NASA, [Moon Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html). The strength of gravity on the Moon.

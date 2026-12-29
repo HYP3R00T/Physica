@@ -59,6 +59,8 @@ const drawn = (drawings: Drawings, name?: string) =>
   name ? [paragraph(strong("Drawing:"), text(` ${drawings[name]}`))] : []
 
 export const list: Record<string, Component> = {
+  BuildsOn: { text: (_, inside) => inside },
+  Next: { text: (_, inside) => inside },
   Label: {
     needs: ["is"],
     text: ({ is }) => [paragraph({ type: "emphasis", children: [text(marks[is as keyof typeof marks].name)] })],
@@ -80,7 +82,6 @@ export const list: Record<string, Component> = {
       ...inside,
     ],
   },
-  Next: { text: (_, inside) => inside },
   Definition: {
     takes: ["title"],
     text: ({ title }, inside) => [paragraph(strong(title ? `Definition: ${title}.` : "Definition:")), ...inside],
@@ -97,7 +98,6 @@ export const list: Record<string, Component> = {
       paragraph(text(`Video: ${title || "on YouTube"}, https://www.youtube.com/watch?v=${id}`)),
     ],
   },
-  Cite: { needs: ["source"], text: ({ number }, inside) => [...inside, text(` [${number}]`)] },
   LeftOpen: { text: (_, inside) => [paragraph(strong("Left open, on purpose:")), ...inside] },
 
   // Questions for the reader.

@@ -38,8 +38,6 @@ export const postSchema = <Author extends z.ZodType, Image extends z.ZodType>({
     coverAlt: z.string().optional(),
   })
 
-const date = z.coerce.date()
-
 /** These also stand in browser tabs, search results and links, which show no equations. */
 const plainWords = z
   .string()
@@ -49,51 +47,22 @@ const plainWords = z
     "Can't hold an equation in $. Use plain words or characters, such as c²",
   )
 
+/** A note needs a title and a description. Its folder is its unit on the roadmap, its file name is its topic there, and the roadmap
+    decides what comes before and after it. */
 export const noteSchema = <Author extends z.ZodType>({ author }: { author: Author }) =>
   z.strictObject({
     title: plainWords,
     description: plainWords,
-    /** The topics of its unit that this note covers, by the names in their addresses. */
-    topics: z.array(slug).default([]),
-    /** Which of the points under those topics it has a part about, each with the name of its heading in the address. */
-    parts: z.record(z.string(), slug).optional(),
-    authors: z.array(author).default([]),
-    /** More words that search should find it by. */
-    tags: z.array(z.string()).default([]),
-    created: date,
-    updated: date.optional(),
-    /** `draft` until a person has checked the physics. The page says so. */
-    state: z.enum(["draft", "reviewed"]).default("draft"),
+    /** Only when the file isn't named after its topic, or covers more than one: their names in the address of the unit. */
+    topics: z.array(slug).optional(),
+    /** Only when someone other than Rajesh wrote it: file names from content/authors. */
+    authors: z.array(author).prefault(["rajesh"] as z.input<Author>[]),
+    /** Set by a person who has checked the physics. Until then the page says that it is a draft. */
+    reviewed: z.boolean().default(false),
     /** Keeps the note off the website. */
     hide: z.boolean().default(false),
-    /** The main figure, which stays on screen while the steps go by. */
+    /** Only in a rare note with one figure that stays on screen while the steps go by. */
     figure: slug.optional(),
-    /** What a reader must already know. Each is the file name of a note, or plain words while there's no such note. */
-    needs: z.array(z.string().min(1)).default([]),
-    /** What those gave the reader and what this one asks instead, in a sentence or two. The page says it after their names. */
-    buildsOn: plainWords.optional(),
-    /** The note that comes before this one in the recommended order. */
-    follows: z.string().min(1).optional(),
-    /** Where the path goes from here. More than one means it splits. */
-    leadsTo: z.array(z.string().min(1)).default([]),
-    /** What `<Cite source="…">` points to, in the order of the numbers readers see. */
-    sources: z
-      .array(
-        z.strictObject({
-          id: slug,
-          title: z.string().min(1),
-          by: z.string().min(1),
-          url: z.url(),
-          supports: z.string().min(1),
-        }),
-      )
-      .default([]),
-    /** One question that shows whether the note worked. The studio asks it; the page doesn't show it. */
-    check: z.strictObject({ question: z.string().min(1), answer: z.string().min(1) }).optional(),
-    /** Which later note takes up the question this one leaves open. Readers never see this. */
-    leftOpen: z.string().min(1).optional(),
-    /** For authors. Readers never see these. */
-    notes: z.array(z.string().min(1)).default([]),
   })
 
 export type NoteData = z.output<ReturnType<typeof noteSchema<z.ZodString>>>

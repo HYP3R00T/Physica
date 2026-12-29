@@ -1,63 +1,9 @@
 ---
 title: Units of measurement
 description: A measured number means nothing until we know what was counted. This note is about choosing that unit, changing it, and losing it.
-needs:
-    - physical-quantities
-buildsOn: There we learned to measure a length by comparing it. Here we ask what we compare it with.
-topics:
-    - units-of-measurement
-parts:
-    SI base quantities and base units: a-unit-that-everyone-has
-    SI derived quantities and derived units: units-multiply-too
-    Dimensionless quantities and units: when-the-units-cancel
-    Unit prefixes and unit conversion: changing-a-unit
-    Scientific notation and orders of magnitude: very-large-and-very-small
-authors:
-    - rajesh
-tags:
-    - units
-    - SI
-    - conversion
-    - radian
-    - prefixes
-    - scientific notation
-created: 2026-12-29
-state: draft
-sources:
-    - id: bipm-base
-      by: BIPM
-      title: SI base units
-      url: https://www.bipm.org/en/measurement-units/si-base-units
-      supports: The seven base units and their symbols.
-    - id: bipm-metre
-      by: BIPM
-      title: "SI base unit: metre"
-      url: https://bipm.org/en/si-base-units/metre
-      supports: The metre is defined by fixing the speed of light at 299 792 458 m/s.
-    - id: nist-metre
-      by: NIST
-      title: Meter
-      url: https://www.nist.gov/si-redefinition/meter
-      supports: The metre was once a metal bar, and is now defined through light.
-    - id: mars-report
-      by: Mars Climate Orbiter Mishap Investigation Board
-      title: Phase I report, 1999
-      url: https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf
-      supports: Thruster data was in pound-force seconds instead of newton seconds, a factor of 4.45. The planned height was 226 km and the later estimate 57 km.
-    - id: nist-prefixes
-      by: NIST
-      title: Metric (SI) prefixes
-      url: https://nist.gov/pml/weights-and-measures/metric-si-prefixes
-      supports: The names and sizes of the prefixes.
-check:
-    question: A tile is 20 cm on each side. How many square metres does it cover?
-    answer: Each side is 0.20 m, so the area is 0.20 m × 0.20 m = 0.040 m². Dividing 400 by 100 gives 4, which is wrong, because a square metre holds 10 000 square centimetres.
-leftOpen: Not chosen. The note on Dimensions touches it, and a later note on fundamental constants could take it up.
-notes:
-    - The wrong ideas this note works on are that a unit is a label added at the end, and that a square metre holds a hundred square centimetres.
-    - That the second is fixed by a caesium atom has no source beside it yet.
-    - Nobody has checked the physics yet. The sources were read by an agent, so a person should open them.
 ---
+
+<BuildsOn>Builds on [Physical quantities](/notes/physical-quantities). There we learned to measure a length by comparing it. Here we ask what we compare it with.</BuildsOn>
 
 <Label is="question" />
 
@@ -89,7 +35,7 @@ So a unit isn't a label added at the end. A quantity is a number **times** a uni
 
 <Aside drawing="mars-orbiter">The planned path is dashed. Heights are to scale, the curve of the planet isn't.</Aside>
 
-In 1999 a spacecraft was due to go into orbit around Mars. It should have passed $\qty{226}{km}$ above the surface. It came in at about $\qty{57}{km}$, much too deep in the air, and was lost <Cite source="mars-report" />.
+In 1999 a spacecraft was due to go into orbit around Mars. It should have passed $\qty{226}{km}$ above the surface. It came in at about $\qty{57}{km}$, much too deep in the air, and was lost[^mars-report].
 
 One program had worked out the push of the small engines in pounds of force. Another read the numbers as newtons. Each was too small by a factor of 4.45. Nothing gave a warning, because a number without its unit looks perfectly normal.
 
@@ -97,9 +43,9 @@ One program had worked out the push of the small engines in pounds of force. Ano
 
 ## A unit that everyone has
 
-A thumb is a poor unit, since your friend doesn't have yours. For a long time the shared metre was a metal bar, with copies for everyone else <Cite source="nist-metre" />. But a bar can be scratched or lost. And if it shrank a little, it would still be one metre long by definition, and everything else in the world would seem to have grown.
+A thumb is a poor unit, since your friend doesn't have yours. For a long time the shared metre was a metal bar, with copies for everyone else[^nist-metre]. But a bar can be scratched or lost. And if it shrank a little, it would still be one metre long by definition, and everything else in the world would seem to have grown.
 
-So people looked for something that everybody has and nobody can damage. In empty space light always travels at the same speed. We agreed to call that speed exactly $299\,792\,458$ metres per second <Cite source="bipm-metre" />. The second was already fixed, by the steady ticking of a caesium atom.
+So people looked for something that everybody has and nobody can damage. In empty space light always travels at the same speed. We agreed to call that speed exactly $299\,792\,458$ metres per second[^bipm-metre]. The second was already fixed, by the steady ticking of a caesium atom.
 
 <Key role="definition" says="People agreed on it. No measurement could show it to be wrong.">
 
@@ -111,7 +57,7 @@ $$
 
 Together the two settle the metre. It is the way that light travels in $1/299\,792\,458$ of a second, and anyone with a good enough clock can make one, anywhere.
 
-The system built on such agreements is the **SI**. It has seven base units, one for each base quantity <Cite source="bipm-base" />:
+The system built on such agreements is the **SI**. It has seven base units, one for each base quantity[^bipm-base]:
 
 | Base quantity | Unit | Symbol |
 | --- | --- | --- |
@@ -196,7 +142,7 @@ One is to count the zeros. We write $\qty{450000}{m}$ as $\qty{4.5e5}{m}$: a num
 
 The other is to change the unit until it fits.
 
-<Drawing name="prefixes">A prefix stands for a power of ten and sticks to its unit <Cite source="nist-prefixes" />. Between these six and the plain metre there are steps of a thousand.</Drawing>
+<Drawing name="prefixes">A prefix stands for a power of ten and sticks to its unit[^nist-prefixes]. Between these six and the plain metre there are steps of a thousand.</Drawing>
 
 So $\qty{450000}{m}$ is $\qty{450}{km}$. The prefix belongs to its unit even when that is squared. $\qty{1}{km^2}$ means $(\qty{1000}{m})^2$, a million square metres.
 
@@ -229,3 +175,13 @@ Suppose everything doubled in size overnight, every ruler and every atom include
 A height can be given in metres, feet or thumbs, and it is a height in all of them. What is it that no change of unit can touch? The next note calls it a [dimension](/notes/dimensions), and uses it to catch wrong formulas.
 
 </Next>
+
+[^bipm-base]: BIPM, [SI base units](https://www.bipm.org/en/measurement-units/si-base-units). The seven base units and their symbols.
+
+[^bipm-metre]: BIPM, [SI base unit: metre](https://bipm.org/en/si-base-units/metre). The metre is defined by fixing the speed of light at 299 792 458 m/s.
+
+[^nist-metre]: NIST, [Meter](https://www.nist.gov/si-redefinition/meter). The metre was once a metal bar, and is now defined through light.
+
+[^mars-report]: Mars Climate Orbiter Mishap Investigation Board, [Phase I report, 1999](https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf). Thruster data was in pound-force seconds instead of newton seconds, a factor of 4.45. The planned height was 226 km and the later estimate 57 km.
+
+[^nist-prefixes]: NIST, [Metric (SI) prefixes](https://nist.gov/pml/weights-and-measures/metric-si-prefixes). The names and sizes of the prefixes.

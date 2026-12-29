@@ -212,6 +212,9 @@ importers:
       mdast-util-mdx:
         specifier: ^3.0.0
         version: 3.0.0
+      mdast-util-to-hast:
+        specifier: ^13.2.2
+        version: 13.2.2
       rehype-pretty-code:
         specifier: ^0.14.6
         version: 0.14.6(shiki@4.8.2)

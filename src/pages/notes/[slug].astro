@@ -14,6 +14,7 @@ export async function getStaticPaths() {
 
 const { note } = Astro.props as { note: Note }
 const { Content, headings: plain, remarkPluginFrontmatter } = await render(note)
+const { sources } = remarkPluginFrontmatter
 /** Only a note with an equation in a heading has these. */
 const words: string[] | undefined = remarkPluginFrontmatter.headingWords
 const headings = plain.map((heading, at) => ({ ...heading, text: words?.[at] ?? heading.text.replaceAll("$", "\\$") }))
@@ -21,11 +22,11 @@ const headings = plain.map((heading, at) => ({ ...heading, text: words?.[at] ?? 
 
 {
   note.data.figure ? (
-    <FigureLayout note={note} headings={headings}>
+    <FigureLayout note={note} sources={sources} headings={headings}>
       <Content components={components} />
     </FigureLayout>
   ) : (
-    <NoteLayout note={note}>
+    <NoteLayout note={note} sources={sources}>
       <Content components={components} />
     </NoteLayout>
   )
