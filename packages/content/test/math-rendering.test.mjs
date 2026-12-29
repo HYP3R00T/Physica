@@ -75,6 +75,31 @@ describe("references", () => {
   })
 })
 
+describe("numbers of other kinds", () => {
+  test("subequations share a number and take letters", async () => {
+    const rows =
+      "\\begin{subequations}\\label{all}\n\\begin{align}\na &= b \\label{one} \\\\\nc &= d\n\\end{align}\n\\end{subequations}"
+    const code = await page(`${display(rows)}\n\n${display("x \\label{after}")}\n\n\\eqref{all} \\eqref{one}`)
+    assert.match(code, /id="one"[^>]*data-equation-number="1a"/)
+    assert.match(code, /\(1b\)/)
+    assert.match(code, /id="after"[^>]*data-equation-number="2"/)
+    assert.match(code, /href="#all"[^>]*>\(1\)<\/a>/)
+    assert.match(code, /id="all"/)
+  })
+
+  test("a tag may hold an equation", async () => {
+    const code = await page(`${display("x \\tag{$\\ast$}\\label{star}")}\n\nSee \\eqref{star}.`)
+    assert.match(code, /href="#star"[^>]*>\(<math data-latex="\\ast">/)
+    await expect(page(display("x \\tag{\\ast}"))).rejects.toThrow(/\\tag takes plain text/)
+  })
+})
+
+test("headings keep their equations for the list of contents", async () => {
+  const { metadata } = await renderer.render("## Plain\n\n## The size of $c^2$ in \\$")
+  expect(metadata.frontmatter.headingWords).toEqual(["Plain", "The size of $c^2$ in \\$"])
+  expect((await renderer.render("## Plain")).metadata.frontmatter.headingWords).toBeUndefined()
+})
+
 describe("mistakes stop the build", () => {
   test.each([
     ["an unclosed brace", String.raw`$\frac{1$`, /Can't read this equation/],
@@ -82,6 +107,8 @@ describe("mistakes stop the build", () => {
     ["an unknown environment", display("\\begin{nope}x\\end{nope}"), /there is no environment nope/],
     ["a fence that never closes", "$$\nx = 1\n\nThe rest of the note.", /no \$\$ on a line of its own/],
     ["a display equation in a sentence", "So $$x$$ is it.", /lines of its own/],
+    ["$ inside \\text", "$x\\text{ with $y$ in}$", /write \\\(…\\\)/],
+    ["two parts in subequations", display("\\begin{subequations}a\\end{subequations}"), /takes one align or gather/],
     ["money", "It costs $5 and then $6.", /For money/],
     ["a bar in a table", "| a |\n| - |\n| $|x|$ |", /A bar ends a cell/],
   ])("%s", async (_, source, message) => {

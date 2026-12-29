@@ -52,14 +52,10 @@ mover > mo.tml-vec {
   translate: 0 0.12em;
 }
 
+/* Feynman's slash. Its box is a little taller than the letter, so that both ends show. */
 .slashed {
-  position: relative;
-
-  > :last-child {
-    position: absolute;
-    left: 50%;
-    translate: -50%;
-  }
+  padding-block: 0.12em;
+  background: linear-gradient(to bottom right, transparent 44%, currentColor 46% 54%, transparent 56%) center / 0.34em 100% no-repeat;
 }
 
 /* The bars of a determinant would touch its letters. */

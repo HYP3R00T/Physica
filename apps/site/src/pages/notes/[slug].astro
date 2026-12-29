@@ -15,7 +15,10 @@ export async function getStaticPaths() {
 
 const { note } = Astro.props as { note: Note }
 const { data, unit, slug } = note
-const { Content, headings } = await render(note)
+const { Content, headings: plain, remarkPluginFrontmatter } = await render(note)
+/** Only a note with an equation in a heading has these. */
+const words: string[] | undefined = remarkPluginFrontmatter.headingWords
+const headings = plain.map((heading, at) => ({ ...heading, text: words?.[at] ?? heading.text.replaceAll("$", "\\$") }))
 const hasFigures = Boolean(data.figure) || /<(?:Step|Figure|Guess)\b/.test(note.body ?? "")
 const pages = (await getNotes())
   .filter((other) => other.unit.id === unit.id)

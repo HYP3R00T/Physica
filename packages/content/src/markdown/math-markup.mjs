@@ -11,6 +11,8 @@ const within = (node) => (isTag(node, "mpadded") && node.properties.height === E
 /** One letter, number or closing bracket, with or without an accent. */
 const isSimple = (node) =>
   isTag(node, "mi", "mn") ||
+  // Temml puts a word such as cm in one of these.
+  (isTag(node, "mpadded") && node.properties.lspace === "0" && isSimple(node.children[0])) ||
   (isTag(node, "mover") && isSimple(node.children[0]) && Array.from(textOf(node.children[0])).length === 1) ||
   (isTag(node, "mo") && node.properties.stretchy === "false" && /^[)\]}⟩|∇]$/.test(textOf(node))) ||
   (isTag(node, "mrow") && node.children.length === 2 && isTag(node.children[1], "mspace") && isSimple(node.children[0]))
@@ -69,11 +71,17 @@ export function repairMath(math) {
       if (node.children[0].properties.width === THIN) node.children.shift()
     }
 
-    // Feynman's slash lies over the middle of its letter, however wide that is.
-    if (hasClass(node, "slashed")) {
+    // The stylesheet draws Feynman's slash over the letter, and needs a box around it to draw in.
+    if (hasClass(node, "slashed") && node.tagName !== "mrow") {
       const letter = { ...node, properties: { ...node.properties, className: undefined } }
-      const slash = element("mo", [{ type: "text", value: "/" }], { stretchy: "false", lspace: "0", rspace: "0" })
-      Object.assign(node, element("mrow", [letter, slash], { className: ["slashed"] }))
+      Object.assign(node, element("mrow", [letter], { className: ["slashed"] }))
+    }
+
+    // Firefox draws a prime at full size when nothing is around it.
+    for (const [index, child] of node.children.entries()) {
+      if (index > 0 && isTag(node, "msup", "msubsup") && hasClass(child, "tml-prime")) {
+        node.children[index] = element("mrow", [child, element("mspace", [])])
+      }
     }
 
     // Words between two rows start at the left edge and take the whole line.

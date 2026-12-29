@@ -1,5 +1,6 @@
 // Gives displayed equations their frame, their numbers and the links that lead to them.
 import { displayMathIn, hasClass, textOf } from "./hast.mjs"
+import { splitWords, wordsToText } from "./words.ts"
 
 const LABEL = /\\label\s*\{([^{}]*)\}/g
 const TAG = /\\tag(\*?)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/
@@ -10,13 +11,26 @@ const ROWS = /^(\s*)\\begin\{(align|alignat|flalign|gather)(\*?)\}([\s\S]*)\\end
 /** Environments that get one number. */
 const WHOLE = /^\s*\\begin\{(equation|multline)(\*?)\}/
 
+/** One number for the whole, and a letter for each row: (2a), (2b). */
+const LETTERED = /^(\s*)\\begin\{subequations\}([\s\S]*)\\end\{subequations\}(\s*)$/
+
 const element = (tagName, properties, children) => ({ type: "element", tagName, properties, children })
 const text = (value) => ({ type: "text", value })
+
+/** A number is text, though a \tag may hold $\ast$. The equations are drawn with all the others. */
+const inWords = (shown) =>
+  splitWords(shown).map((part, at) =>
+    at % 2 ? element("span", { className: ["math-inline"] }, [text(part)]) : text(part),
+  )
 
 const frame = (scope, { label, shown } = {}) =>
   element(
     "figure",
-    { ...(shown && label ? { id: label } : {}), ...(shown && { dataEquationNumber: shown }), className: ["equation"] },
+    {
+      ...(shown && label ? { id: label } : {}),
+      ...(shown && { dataEquationNumber: wordsToText(shown) }),
+      className: ["equation"],
+    },
     [
       element(
         "div",
@@ -24,15 +38,17 @@ const frame = (scope, { label, shown } = {}) =>
           className: ["equation-scroll"],
           tabIndex: 0,
           role: "group",
-          ariaLabel: shown ? `Equation ${shown}` : "Equation",
+          ariaLabel: shown ? `Equation ${wordsToText(shown)}` : "Equation",
         },
         [scope],
       ),
       ...(shown
         ? [
             element("figcaption", { className: ["equation-number"] }, [
-              element("a", { ...(label ? { href: `#${label}` } : {}), title: `Equation ${shown}` }, [
-                text(`(${shown})`),
+              element("a", { ...(label ? { href: `#${label}` } : {}), title: `Equation ${wordsToText(shown)}` }, [
+                text("("),
+                ...inWords(shown),
+                text(")"),
               ]),
             ]),
           ]
@@ -44,6 +60,7 @@ export default function rehypeEquationReferences() {
   return (tree, file) => {
     const equations = new Map()
     let last = 0
+    let next = () => String(++last)
 
     /** Takes the label and the tag out of an equation or a row, and gives it a number if it needs one. */
     const register = (source, numbered, at) => {
@@ -58,10 +75,19 @@ export default function rehypeEquationReferences() {
       if (label && equations.has(label)) fail(`Duplicate equation label "${label}"`)
       const unnumbered = /\\(?:notag|nonumber)(?![a-zA-Z])/.test(source)
       if (unnumbered && label) fail("A row with \\notag or \\nonumber cannot have a label")
-      const tag = source.match(TAG)?.[2].replaceAll("$", "").trim()
-      if (tag !== undefined && !/^[^\\{}]+$/.test(tag)) fail("\\tag takes plain text, such as \\tag{A} or \\tag{2a}")
+      const tag = source.match(TAG)?.[2].trim()
+      if (
+        tag !== undefined &&
+        !/^[^\\{}$]+$/.test(
+          splitWords(tag)
+            .filter((_, i) => i % 2 === 0)
+            .join("") || "-",
+        )
+      ) {
+        fail("\\tag takes plain text, with $ around any equation in it, such as \\tag{2a} or \\tag{$\\ast$}")
+      }
 
-      const shown = tag ?? (label || (numbered && !unnumbered) ? String(++last) : undefined)
+      const shown = tag ?? (label || (numbered && !unnumbered) ? next() : undefined)
       if (label) equations.set(label, shown)
       const rest = source
         .replace(LABEL, "")
@@ -89,7 +115,22 @@ export default function rehypeEquationReferences() {
 
         const latex = textOf(math)
         // Comments must not introduce labels or row breaks.
-        const source = latex.replace(/(?<!\\)%[^\n]*/g, "")
+        let source = latex.replace(/(?<!\\)%[^\n]*/g, "")
+        const [, lead, inside, tail] = source.match(LETTERED) ?? []
+        let whole
+        if (inside !== undefined) {
+          const start = inside.indexOf("\\begin")
+          if (
+            start < 0 ||
+            inside.match(/\\begin\{(?:equation|multline|align|alignat|flalign|gather)\*?\}/g)?.length !== 1
+          ) {
+            file.fail("\\begin{subequations} takes one align or gather, with a letter for each row", at)
+          }
+          whole = register(inside.slice(0, start), true, at)
+          let letters = 0
+          next = () => `${whole.shown}${String.fromCharCode(97 + letters++)}`
+          source = `${lead}${whole.source}${inside.slice(start)}${tail}`
+        }
         const [, before, name, star, body, after] = source.match(ROWS) ?? []
         // Only row breaks are added to and labels taken away, so that a mistake is still on the line it was written on.
         if (name) {
@@ -107,19 +148,21 @@ export default function rehypeEquationReferences() {
           const kind = name === "flalign" ? "align" : name
           math.children = [text(`${before}\\begin{${kind}*}${columns}${written.join("")}\\end{${kind}*}${after}`)]
           const figure = frame(child)
+          if (whole?.label) figure.properties.id = whole.label
           if (shown.length) figure.properties.className.push("equation-aligned")
           math.data = { latex, rows: shown }
           node.children[index] = { ...figure, position: at }
         } else {
-          const [, whole, starred] = source.match(WHOLE) ?? []
-          const record = register(source, whole && !starred, at)
-          const unstarred = new RegExp(`\\\\(begin|end)\\{${whole}\\}`, "g")
+          const [, one, starred] = source.match(WHOLE) ?? []
+          const record = register(source, one && !starred, at)
+          const unstarred = new RegExp(`\\\\(begin|end)\\{${one}\\}`, "g")
           // The number stands beside the equation, so the renderer's own counter is off.
-          math.children = [text(whole ? record.source.replace(unstarred, `\\$1{${whole}*}`) : record.source)]
+          math.children = [text(one ? record.source.replace(unstarred, `\\$1{${one}*}`) : record.source)]
           math.data = { latex }
           node.children[index] = { ...frame(child, record), position: at }
         }
         math.position = at
+        next = () => String(++last)
       }
     }
 
@@ -140,8 +183,8 @@ export default function rehypeEquationReferences() {
           const number = numberOf(label, child.position)
           node.children[index] = element(
             "a",
-            { href: `#${label}`, className: ["equation-reference"], title: `Go to equation ${number}` },
-            [text(child.properties.dataCommand === "ref" ? number : `(${number})`)],
+            { href: `#${label}`, className: ["equation-reference"], title: `Go to equation ${wordsToText(number)}` },
+            child.properties.dataCommand === "ref" ? inWords(number) : [text("("), ...inWords(number), text(")")],
           )
         } else link(child)
       }

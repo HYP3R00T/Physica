@@ -1,6 +1,7 @@
 // Turns LaTeX into MathML, which browsers draw without any script. Runs after rehype-equation-references.
 import { classesOf, displayMathIn, hasClass, textOf } from "./hast.mjs"
 import { renderMath } from "./math-render.mjs"
+import { wordsToText } from "./words.ts"
 
 export default function rehypeMath() {
   return (tree, file) => {
@@ -21,7 +22,7 @@ export default function rehypeMath() {
         if (row) {
           remaining.shift()
           if (row.label) node.properties.id = row.label
-          node.properties.dataEquationNumber = row.shown
+          node.properties.dataEquationNumber = wordsToText(row.shown)
           node.properties.className = [...classesOf(node), "equation-row-target"]
         }
         for (const child of node.children ?? []) visit(child)

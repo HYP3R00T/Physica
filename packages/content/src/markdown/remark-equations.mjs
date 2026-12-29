@@ -114,6 +114,10 @@ export default function remarkEquations() {
         parent.data = { ...parent.data, hName: "div" }
         return
       }
+      // The first $ inside \text ends the equation, and leaves its brace open.
+      if (/\\(?:text|mbox|textrm|intertext)\s*\{[^{}]*\$$/.test(text)) {
+        file.fail(`"${text}" ends inside \\text. For an equation in there, write \\(…\\) and not $…$`, node.position)
+      }
       const after = source[node.position.end.offset] ?? ""
       const lopsided = /\s\$$/.test(text) && !/^\$\s/.test(text)
       if (lopsided || /\d/.test(after)) {

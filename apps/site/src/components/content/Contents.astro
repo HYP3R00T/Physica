@@ -1,8 +1,11 @@
 ---
 // What stands beside a long read: the pages it belongs to, and the sections of this one, marked as the reader moves.
+import { wordsToHtml } from "@physica/content/words"
+
 interface Heading {
   depth: number
   slug: string
+  /** Words, with $…$ for an equation. */
   text: string
 }
 
@@ -23,7 +26,7 @@ const Title = form === "side" ? "h2" : "summary"
 
 {form === "thread" && sections.length > 0 && (
   <nav class="thread" data-contents aria-label={title}>
-    <ol class="parts">{sections.map(({ slug, text }) => <li><a href={`#${slug}`}><span>{text}</span></a></li>)}</ol>
+    <ol class="parts">{sections.map(({ slug, text }) => <li><a href={`#${slug}`}><span set:html={wordsToHtml(text)} /></a></li>)}</ol>
   </nav>
 )}
 {form !== "thread" && (pages || sections.length > 0) && (
@@ -35,7 +38,7 @@ const Title = form === "side" ? "h2" : "summary"
           {page.title && <a href={page.href} aria-current={page.current ? "page" : undefined}>{page.title}</a>}
           {page.current && sections.length > 0 && (
             <ol class="parts">
-              {sections.map(({ depth, slug, text }) => <li><a class:list={[{ deeper: depth === 3 }]} href={`#${slug}`}>{text}</a></li>)}
+              {sections.map(({ depth, slug, text }) => <li><a class:list={[{ deeper: depth === 3 }]} href={`#${slug}`} set:html={wordsToHtml(text)} /></li>)}
             </ol>
           )}
         </li>
