@@ -181,27 +181,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-catalogs:
-  default:
-    temml:
-      specifier: ^0.14.1
-      version: 0.14.1
-    typescript:
-      specifier: ^6.0.3
-      version: 6.0.3
-
 importers:
 
   .:
-    devDependencies:
-      '@biomejs/biome':
-        specifier: 2.6.12
-        version: 2.6.12
-      vitest:
-        specifier: ^5.1.2
-        version: 5.1.2(@types/node@24.19.5)(vite@8.4.6(@types/node@24.19.5)(yaml@2.9.1))
-
-  apps/site:
     dependencies:
       '@astrojs/check':
         specifier: ^0.9.12
@@ -215,15 +197,6 @@ importers:
       '@astrojs/ts-plugin':
         specifier: ^1.11.1
         version: 1.11.1(typescript@6.0.3)
-      '@physica/content':
-        specifier: workspace:*
-        version: link:../../packages/content
-      '@physica/figures':
-        specifier: workspace:*
-        version: link:../../packages/figures
-      '@physica/theme':
-        specifier: workspace:*
-        version: link:../../packages/theme
       astro:
         specifier: ^7.5.3
         version: 7.5.3(@astrojs/markdown-remark@7.4.0)(@types/node@24.19.5)(yaml@2.9.1)
@@ -233,25 +206,6 @@ importers:
       fuse.js:
         specifier: ^7.5.0
         version: 7.5.0
-      sharp:
-        specifier: ^0.35.6
-        version: 0.35.6(@types/node@24.19.5)
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
-      zod:
-        specifier: ^4.6.7
-        version: 4.6.7
-    devDependencies:
-      '@types/node':
-        specifier: ^24.19.5
-        version: 24.19.5
-
-  packages/content:
-    dependencies:
-      '@astrojs/markdown-remark':
-        specifier: ^7.4.0
-        version: 7.4.0
       hast-util-from-html:
         specifier: ^2.0.3
         version: 2.1.0
@@ -279,12 +233,18 @@ importers:
       remark-stringify:
         specifier: ^11.0.0
         version: 11.0.0
+      sharp:
+        specifier: ^0.35.6
+        version: 0.35.6(@types/node@24.19.5)
       shiki:
         specifier: ^4.8.2
         version: 4.8.2
       temml:
-        specifier: 'catalog:'
+        specifier: ^0.14.1
         version: 0.14.1
+      typescript:
+        specifier: ^6.0.3
+        version: 6.0.3
       unified:
         specifier: ^11.0.5
         version: 11.0.5
@@ -295,24 +255,18 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
+      '@biomejs/biome':
+        specifier: 2.6.12
+        version: 2.6.12
       '@types/mdast':
         specifier: ^4.0.4
         version: 4.0.4
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
-
-  packages/figures:
-    devDependencies:
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
-
-  packages/theme:
-    dependencies:
-      temml:
-        specifier: 'catalog:'
-        version: 0.14.1
+      '@types/node':
+        specifier: ^24.19.5
+        version: 24.19.5
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@24.19.5)(vite@8.4.6(@types/node@24.19.5)(yaml@2.9.1))
 
 packages:
 

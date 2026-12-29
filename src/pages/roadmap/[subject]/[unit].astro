@@ -1,0 +1,87 @@
+---
+import { render } from "astro:content"
+import { type RoadmapSegment, readTopics, unitAddress } from "@/roadmap"
+import RoadmapLink from "@/components/roadmap/RoadmapLink.astro"
+import Topic from "@/components/roadmap/Topic.astro"
+import Trail from "@/components/roadmap/Trail.astro"
+import RoadmapLayout from "@/layouts/RoadmapLayout.astro"
+import { getRoadmap, type RoadmapEntry, type Subject } from "@/roadmap/load"
+
+export async function getStaticPaths() {
+  const { entries, segments, subjects } = await getRoadmap()
+  return segments.map((unit, index) => {
+    const subject = subjects.find(({ id }) => id === unit.strand)
+    return { params: { subject: subject?.slug, unit: unit.id }, props: { unit, entry: entries[index], subject } }
+  })
+}
+
+const { unit, entry, subject } = Astro.props as { unit: RoadmapSegment; entry: RoadmapEntry; subject: Subject }
+const { Content } = await render(entry)
+const { length } = readTopics(entry.body ?? "")
+const place = subject.units.findIndex(({ id }) => id === unit.id)
+const before = subject.units[place - 1]
+const next = subject.units[place + 1]
+---
+
+<RoadmapLayout title={unit.title} description={`What to study in ${unit.title}, a unit of ${subject.title}: ${length} topics, in order.`}>
+  <Fragment slot="opening">
+    <Trail subject={subject} unit={unit} />
+    <h1 data-grow={unitAddress(unit).slice("/roadmap/".length)}>{unit.title}</h1>
+  </Fragment>
+  <div class="unit" data-subject={unit.strand} data-unit={unit.id}>
+    <p class="heads">{length} {length === 1 ? "topic" : "topics, in order"}</p>
+    <Content components={{ a: RoadmapLink, details: Topic }} />
+    {unit.draft && <p class="draft">This list is a first draft. It may change as we review it.</p>}
+    <nav class="ways" aria-label={`Other units of ${subject.title}`}>
+      {before && <a href={unitAddress(before)}><small>Unit before</small>{before.title}</a>}
+      {next && <a class="next" href={unitAddress(next)}><small>Next unit</small>{next.title}</a>}
+    </nav>
+  </div>
+</RoadmapLayout>
+
+<script>
+  import { readRoadmapProgress } from "@/roadmap/browser"
+
+  // The topics a reader has crossed off stay in this browser.
+  const KEY = "physica.roadmap.checklist.v1"
+  const unit = document.querySelector<HTMLElement>("[data-unit]")
+  let crossed = new Set<string>()
+  try {
+    crossed = readRoadmapProgress(JSON.parse(localStorage.getItem(KEY) ?? "[]"))
+  } catch {
+    // Crossing off still works where a browser keeps nothing.
+  }
+  for (const topic of unit?.querySelectorAll<HTMLElement>(".topic") ?? []) {
+    const name = topic.querySelector<HTMLElement>(".name")
+    if (!name) continue
+    const words = name.querySelector("span")
+    // What a reader has crossed off is kept by all the words of a topic, without the ones that lead to its note.
+    const text = [words, ...topic.querySelectorAll(":scope > :not(.name)")].map((part) => part?.textContent).join("\n")
+    const key = JSON.stringify([unit?.dataset.unit, text.replace(/\s+/g, " ").trim()])
+    // The dot does it by touch and by keyboard, and a right click anywhere on the name.
+    const dot = document.createElement("button")
+    dot.type = "button"
+    dot.title = "Cross off (or right-click the name)"
+    dot.setAttribute("aria-label", `Cross off ${words?.textContent?.trim()}`)
+    const show = () => {
+      topic.classList.toggle("is-crossed", crossed.has(key))
+      dot.setAttribute("aria-pressed", String(crossed.has(key)))
+    }
+    const cross = (event: Event) => {
+      // A link keeps its own menu.
+      if (event.type === "contextmenu" && event.target instanceof Element && event.target.closest("a")) return
+      event.preventDefault()
+      if (!crossed.delete(key)) crossed.add(key)
+      show()
+      try {
+        localStorage.setItem(KEY, JSON.stringify([...crossed]))
+      } catch {
+        // Keeping it is a help, not a need.
+      }
+    }
+    show()
+    dot.addEventListener("click", cross)
+    name.addEventListener("contextmenu", cross)
+    name.prepend(dot)
+  }
+</script>

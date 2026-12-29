@@ -1,0 +1,40 @@
+import { defineCollection, reference } from "astro:content"
+import { glob } from "astro/loaders"
+import { roadmapFileIdentity } from "@/roadmap"
+import { authorSchema, noteSchema, postSchema, roadmapSchema } from "@/schemas"
+
+// Content lives at the top of the repository. The website only reads it.
+const content = (folder: string) => `./content/${folder}`
+const author = reference("authors")
+
+const authors = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: content("authors") }),
+  schema: authorSchema,
+})
+
+const posts = defineCollection({
+  loader: glob({ pattern: "**/*.{md,mdx}", base: content("posts") }),
+  schema: ({ image }) => postSchema({ author, image: image() }),
+})
+
+const notes = defineCollection({
+  loader: glob({ pattern: "**/*.mdx", base: content("notes") }),
+  schema: noteSchema({ author }),
+})
+
+const roadmap = defineCollection({
+  loader: glob({
+    pattern: "**/*.{md,mdx}",
+    base: content("roadmap"),
+    generateId: ({ entry, data }) => {
+      const { id, domain } = roadmapFileIdentity(entry)
+      data.domain = domain
+      data.overview = id === "index"
+      // Keep overview IDs distinct so duplicate strand overviews can be validated.
+      return data.overview ? `overview/${entry.replaceAll("\\", "/").replace(/\.mdx?$/, "")}` : id
+    },
+  }),
+  schema: roadmapSchema,
+})
+
+export const collections = { authors, posts, notes, roadmap }

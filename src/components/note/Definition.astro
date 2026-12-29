@@ -1,0 +1,14 @@
+---
+import { wordsToHtml, wordsToText } from "@/markdown/words"
+
+interface Props {
+  title?: string
+}
+
+const { title } = Astro.props
+---
+
+<section class="definition" aria-label={title ? `Definition: ${wordsToText(title)}` : "Definition"}>
+  <p class="definition-title"><span>Definition</span>{title && <Fragment set:html={wordsToHtml(title)} />}</p>
+  <slot />
+</section>

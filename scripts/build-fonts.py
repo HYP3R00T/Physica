@@ -6,7 +6,7 @@
 """Split the fonts into parts, so that a reader downloads only the part a page's characters need.
 
 Usage: uv run scripts/build-fonts.py [math]
-Writes the font files and their CSS to packages/theme/fonts. Run it again only to change the parts below.
+Writes the font files and their CSS to src/styles/fonts. Run it again only to change the parts below.
 """
 
 import io
@@ -22,7 +22,7 @@ from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
-FOLDER = Path(__file__).resolve().parent.parent / "packages/theme/fonts"
+FOLDER = Path(__file__).resolve().parent.parent / "src/styles/fonts"
 STIX = "https://raw.githubusercontent.com/stipub/stixfonts/v2.13b171"
 LITERATA = "https://registry.npmjs.org/@fontsource-variable/literata/-/literata-6.0.2.tgz"
 

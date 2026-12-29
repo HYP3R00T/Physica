@@ -8,16 +8,43 @@
   },
   "packageManager": "pnpm@12.30.1",
   "scripts": {
-    "dev": "pnpm --filter @physica/site dev",
-    "build": "pnpm --filter @physica/site build",
-    "preview": "pnpm --filter @physica/site preview",
-    "typecheck": "pnpm --recursive run typecheck",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "note": "node scripts/note.ts",
+    "typecheck": "astro check",
     "test": "vitest run",
-    "lint": "biome check .",
-    "note": "pnpm --filter @physica/site --silent note"
+    "lint": "biome check ."
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/ts-plugin": "^1.11.1",
+    "astro": "^7.5.3",
+    "astro-auto-import": "^0.6.0",
+    "fuse.js": "^7.5.0",
+    "hast-util-from-html": "^2.0.3",
+    "hast-util-to-html": "^9.0.7",
+    "mdast-util-mdx": "^3.0.0",
+    "rehype-pretty-code": "^0.14.6",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "remark-mdx": "^3.1.0",
+    "remark-parse": "^11.0.0",
+    "remark-stringify": "^11.0.0",
+    "sharp": "^0.35.6",
+    "shiki": "^4.8.2",
+    "temml": "^0.14.1",
+    "typescript": "^6.0.3",
+    "unified": "^11.0.5",
+    "vfile": "^6.0.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
+    "@types/mdast": "^4.0.4",
+    "@types/node": "^24.19.5",
     "vitest": "^5.1.2"
   }
 }

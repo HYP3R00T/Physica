@@ -1,0 +1,32 @@
+---
+// A note: what there is to read about one topic of the roadmap, or a few that belong together.
+import "@/styles/lesson.css"
+import "@/styles/note.css"
+import { render } from "astro:content"
+import { components } from "@/components/note"
+import FigureLayout from "@/layouts/FigureLayout.astro"
+import NoteLayout from "@/layouts/NoteLayout.astro"
+import { getNotes, type Note } from "@/lib/notes"
+
+export async function getStaticPaths() {
+  return (await getNotes()).map((note) => ({ params: { slug: note.slug }, props: { note } }))
+}
+
+const { note } = Astro.props as { note: Note }
+const { Content, headings: plain, remarkPluginFrontmatter } = await render(note)
+/** Only a note with an equation in a heading has these. */
+const words: string[] | undefined = remarkPluginFrontmatter.headingWords
+const headings = plain.map((heading, at) => ({ ...heading, text: words?.[at] ?? heading.text.replaceAll("$", "\\$") }))
+---
+
+{
+  note.data.figure ? (
+    <FigureLayout note={note} headings={headings}>
+      <Content components={components} />
+    </FigureLayout>
+  ) : (
+    <NoteLayout note={note}>
+      <Content components={components} />
+    </NoteLayout>
+  )
+}

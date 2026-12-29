@@ -1,14 +1,5 @@
-packages:
-  - "apps/*"
-  - "packages/*"
-
 allowBuilds:
   core-js: true
   esbuild: true
   msw: true
   sharp: true
-
-catalog:
-  # The renderer and its CSS must be the same version.
-  temml: ^0.14.1
-  typescript: ^6.0.3

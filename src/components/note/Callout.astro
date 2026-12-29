@@ -1,0 +1,16 @@
+---
+import { wordsToHtml, wordsToText } from "@/markdown/words"
+
+interface Props {
+  title: string
+  /** Red, orange and yellow mark a warning. Every other colour looks the same, so that pages stay alike. */
+  color?: "neutral" | "red" | "orange" | "yellow" | "green" | "teal" | "cyan" | "blue" | "purple" | "pink"
+}
+
+const { title, color = "neutral" } = Astro.props
+---
+
+<aside class:list={["callout", { "is-warning": ["red", "orange", "yellow"].includes(color) }]} aria-label={wordsToText(title)}>
+  <p class="callout-title" set:html={wordsToHtml(title)} />
+  <slot />
+</aside>

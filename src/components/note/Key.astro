@@ -1,0 +1,17 @@
+---
+// An equation to remember, and what gives it its right to stand there.
+import type { ROLES } from "@/components/note/check"
+import { wordsToHtml } from "@/markdown/words"
+
+interface Props {
+  role: (typeof ROLES)[number]
+  says?: string
+}
+
+const { role, says = "" } = Astro.props
+---
+
+<div class="key">
+  <p class="role"><b>{role[0].toUpperCase() + role.slice(1)}.</b> <Fragment set:html={wordsToHtml(says)} /></p>
+  <slot />
+</div>

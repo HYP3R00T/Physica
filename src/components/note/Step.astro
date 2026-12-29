@@ -1,0 +1,31 @@
+---
+// One screen of a note. The main figure turns to `view` when the reader gets here.
+import type { KINDS } from "@/components/note/check"
+import { fillValues, wordsFor } from "@/figures/page"
+import type { Mark as MarkName } from "./marks"
+import Kind from "./Kind.astro"
+import Mark from "./Mark.astro"
+
+interface Props {
+  view: string
+  /** What this part does for the reader. */
+  mark?: MarkName
+  kind?: (typeof KINDS)[number]
+  /** Filled in from the note's frontmatter. */
+  figure: string
+}
+
+const { view, mark, kind, figure } = Astro.props
+const text = fillValues(await Astro.slots.render("default"), figure, view)
+---
+
+<section
+  class="step"
+  data-step
+  data-view={view}
+  data-words={wordsFor(figure, view)}
+>
+  {mark && <Mark mark={mark} />}
+  {kind && <Kind kind={kind} />}
+  <Fragment set:html={text} />
+</section>

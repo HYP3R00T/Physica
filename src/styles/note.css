@@ -1,0 +1,337 @@
+/* A note: one column to read down, and a margin beside it for small drawings and remarks. */
+.note {
+  --side: 270px;
+  --gap: 60px;
+
+  > article {
+    max-width: calc(var(--line) + var(--gap) + var(--side) + 2 * var(--gutter));
+    margin: 0 auto;
+    padding: 0 var(--gutter) 40px;
+  }
+
+  .opening > :not(.trail) {
+    max-width: var(--line);
+  }
+
+  .opening h1 {
+    margin: 10px 0 16px;
+    line-height: 1.08;
+  }
+
+  .opening .lead {
+    margin-bottom: 14px;
+    font-size: var(--size-3);
+    line-height: 1.42;
+  }
+
+  .opening > :is(.facts, .draft, .builds-on) {
+    margin-bottom: 8px;
+    color: var(--quiet);
+  }
+
+  .prose {
+    display: flow-root;
+    margin-top: 44px;
+  }
+
+  .prose > * {
+    max-width: var(--line);
+  }
+
+  .prose > .wide {
+    max-width: none;
+  }
+
+  .prose > .mark {
+    margin: 58px 0 6px;
+  }
+
+  .prose > .mark:first-child {
+    margin-top: 0;
+  }
+
+  .prose > .mark + h2 {
+    margin-top: 0;
+  }
+
+  .prose > h3 {
+    margin: 30px 0 8px;
+  }
+
+  .sources,
+  .ways {
+    max-width: var(--line);
+  }
+}
+
+/* What stands in the margin is beside the sentence that comes after it. */
+.margin {
+  float: right;
+  clear: right;
+  width: var(--side);
+  margin: 4px 0 26px var(--gap);
+  color: var(--quiet);
+  font-size: var(--size-small);
+  line-height: 1.5;
+
+  p {
+    margin: 0;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 8px;
+  }
+
+  .names {
+    color: var(--ink);
+  }
+
+  .names i {
+    margin-left: 8px;
+    color: var(--red);
+  }
+
+  .names + svg {
+    margin-top: 8px;
+  }
+}
+
+.drawing,
+.note .figure {
+  margin: 34px 0 38px;
+}
+
+.drawing {
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 90px;
+  }
+
+  figcaption {
+    max-width: var(--line);
+    margin-top: 12px;
+    color: var(--quiet);
+    font-size: var(--size-small);
+    line-height: 1.5;
+  }
+
+  figcaption p {
+    margin: 0;
+  }
+}
+
+/* The ink of a drawing. The classes are written in src/figures/drawings. */
+:is(.margin, .drawing) svg {
+  :is(path, rect, circle) {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .strong {
+    stroke-width: 2.4;
+  }
+
+  .red {
+    stroke: var(--red);
+    stroke-width: 2.2;
+  }
+
+  .blue {
+    stroke: var(--blue);
+    stroke-width: 1.8;
+  }
+
+  .thin {
+    stroke: var(--edge);
+    stroke-width: 1;
+  }
+
+  .faint {
+    stroke: var(--quiet);
+    stroke-width: 1;
+  }
+
+  .dash {
+    stroke-dasharray: 5 5;
+  }
+
+  .fill {
+    fill: var(--ink);
+    stroke: none;
+  }
+
+  .fill-red {
+    fill: var(--red);
+    stroke: none;
+  }
+
+  .wash {
+    fill: var(--tint);
+    stroke: var(--edge);
+    stroke-width: 1;
+  }
+
+  .veil {
+    fill: var(--ink);
+    fill-opacity: 0.16;
+    stroke: none;
+  }
+
+  text {
+    fill: var(--ink);
+    font: 400 var(--size-drawing) var(--text);
+    font-variant-numeric: lining-nums;
+  }
+
+  .up {
+    font-size: 0.72em;
+  }
+
+  .i {
+    font-style: italic;
+  }
+
+  .bold {
+    font-weight: 600;
+  }
+
+  .n {
+    font-size: var(--size-drawing-number);
+  }
+
+  .q {
+    fill: var(--quiet);
+  }
+
+  .r {
+    fill: var(--red);
+  }
+
+  .b {
+    fill: var(--blue);
+  }
+
+  .mid {
+    text-anchor: middle;
+  }
+
+  .end {
+    text-anchor: end;
+  }
+}
+
+/* The live figure of a note, and under it what the reader can change. */
+.note .figure {
+  display: block;
+  height: auto;
+
+  .picture {
+    aspect-ratio: 99 / 43;
+  }
+
+  > :not(.picture) {
+    max-width: var(--line);
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+/* An equation to remember, between two rules. */
+.key {
+  margin: 4px 0 24px;
+  padding: 4px 0;
+  border: solid var(--edge);
+  border-width: 1px 0;
+
+  .role {
+    margin: 10px 0 0;
+    color: var(--quiet);
+    font-size: var(--size-small);
+  }
+
+  .role b {
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  .equation {
+    margin: 0;
+  }
+}
+
+.note .prose > h3 + .key {
+  margin-top: 14px;
+}
+
+.onward {
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 1080px) {
+  .note {
+    > article {
+      max-width: calc(var(--line) + 2 * var(--gutter));
+    }
+  }
+
+  /* No room for a margin, so what stood there comes before the sentence it belongs to. */
+  .margin {
+    float: none;
+    width: auto;
+    margin: 0 0 24px;
+    padding-left: 16px;
+    border-left: 1px solid var(--edge);
+
+    svg {
+      max-width: 270px;
+    }
+  }
+
+  .mark + .margin {
+    margin-top: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .note .opening .lead {
+    font-size: var(--size-lead);
+  }
+
+  .note .figure .picture {
+    aspect-ratio: 1;
+  }
+
+  .drawing .pair {
+    grid-template-columns: 1fr;
+  }
+
+  :is(.margin, .drawing) svg text {
+    font-size: var(--size-drawing-narrow);
+  }
+
+  .drawing svg.big text {
+    font-size: var(--size-drawing-small);
+  }
+
+  :is(.margin, .drawing) svg .up {
+    font-size: 0.72em;
+  }
+}

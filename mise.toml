@@ -22,19 +22,19 @@ _.path = ["{{config_root}}/node_modules/.bin"]
 
 [tasks.dev]
 description = "Run the website locally; pages update as files change"
-run = "pnpm --filter @physica/site dev --host 0.0.0.0"
+run = "pnpm dev --host 0.0.0.0"
 
 [tasks.build]
-description = "Build the website into apps/site/dist"
+description = "Build the website into dist"
 run = "pnpm build"
 
 [tasks.preview]
 description = "Build the website and open the finished result locally"
 depends = ["build"]
-run = "pnpm --filter @physica/site preview --host 0.0.0.0"
+run = "pnpm preview --host 0.0.0.0"
 
 [tasks.test]
-description = "Run the tests of every package"
+description = "Run the tests"
 run = "pnpm test"
 
 [tasks.note]
@@ -42,7 +42,7 @@ description = "Check one note and print it as plain text, for example: mise run 
 run = "pnpm note"
 
 [tasks.typecheck]
-description = "Check the types of every package"
+description = "Check the types"
 run = "pnpm typecheck"
 
 [tasks.check]
@@ -54,7 +54,7 @@ description = "Check style without changing files"
 run = "pnpm lint"
 
 [tasks.dicon]
-description = "Downloads an SVG from svgrepo and saves it to apps/site/src/assets/icons/"
+description = "Downloads an SVG from svgrepo and saves it to src/assets/icons/"
 run = "bash ./scripts/download-icon.sh"
 
 [tasks.biome]

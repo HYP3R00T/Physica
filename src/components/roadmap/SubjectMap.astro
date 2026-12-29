@@ -1,0 +1,34 @@
+---
+// Every subject on one screen. The lines run down the middle, with mathematics named on the left and physics on the right.
+import { drawSubjects } from "@/roadmap"
+import { getRoadmap } from "@/roadmap/load"
+
+const { subjects } = await getRoadmap()
+const { rows, strands, joins, lanes } = drawSubjects(subjects)
+const place = new Map(rows.map(({ id }, row) => [id, row]))
+const lane = new Map(strands.map((strand) => [strand.id, strand.lane]))
+const bends = joins.map(({ from, to, row }) => {
+  const [start, end] = [lane.get(from) ?? 0, lane.get(to) ?? 0]
+  return { from, row, start, end }
+})
+---
+
+<div class="map" style={`--lanes: ${lanes}; --count: ${rows.length}`} data-strands>
+  {strands.map(({ id, lane: across, first, last }) => last > first && (
+    <i class="wait" data-subject={id} style={`--lane: ${across}; --from: ${first + 1}; --to: ${last + 1}`}></i>
+  ))}
+  {bends.map(({ from, row, start, end }) => (
+    <i class:list={["bend", { "is-back": end < start }]} data-subject={from} data-from={place.get(from)} data-to={row} style={`--lane: ${Math.min(start, end)}; --wide: ${Math.abs(end - start)}; --from: ${row + 1}`}></i>
+  ))}
+  <ol>
+    {rows.map(({ id, domain, dependencies, subject }, row) => (
+      <li id={subject.slug} class={domain === "mathematics" ? "is-maths" : undefined} data-subject={id} data-row={row} data-needs={dependencies.map((other) => place.get(other)).join(" ")} style={`--lane: ${lane.get(id)}`}>
+        <a href={`/roadmap/${subject.slug}`}><span data-grow={subject.slug}>{subject.title}</span><small>{subject.units.length}<span class="word"> {subject.units.length === 1 ? "unit" : "units"}</span></small></a>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  import "@/roadmap/hover"
+</script>

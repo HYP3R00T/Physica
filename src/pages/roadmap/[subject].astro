@@ -1,0 +1,53 @@
+---
+import { render } from "astro:content"
+import { unitAddress } from "@/roadmap"
+import RoadmapLink from "@/components/roadmap/RoadmapLink.astro"
+import UnitLinks from "@/components/roadmap/UnitLinks.astro"
+import Trail from "@/components/roadmap/Trail.astro"
+import RoadmapLayout from "@/layouts/RoadmapLayout.astro"
+import { getRoadmap, type Subject } from "@/roadmap/load"
+
+export async function getStaticPaths() {
+  const { subjects } = await getRoadmap()
+  return subjects.map((subject) => ({ params: { subject: subject.slug }, props: { subject } }))
+}
+
+const { subject } = Astro.props as { subject: Subject }
+const { segments, subjects, overviews } = await getRoadmap()
+const byId = new Map(segments.map((unit) => [unit.id, unit]))
+const rows = subject.units.map((unit) => {
+  const opened = new Set(segments.filter(({ dependencies }) => dependencies.includes(unit.id)).map(({ strand }) => strand))
+  return {
+    unit,
+    needs: unit.dependencies.flatMap((id) => byId.get(id) ?? []).filter(({ strand }) => strand !== unit.strand),
+    opens: subjects.filter(({ id }) => id !== unit.strand && opened.has(id)),
+  }
+})
+const { length } = subject.units
+const overview = overviews.find(({ data }) => `${data.domain}/${data.strand}` === subject.id)
+const about = overview && (await render(overview))
+---
+
+<RoadmapLayout title={subject.title} description={`${subject.title} in ${subject.units.length} units, in the order to study them, with what it grows from and leads to.`}>
+  <Fragment slot="opening">
+    <Trail subject={subject} />
+    <h1 data-grow={subject.slug}>{subject.title}</h1>
+  </Fragment>
+  <div class="near" data-subject={subject.id}>
+    <p class="heads" aria-hidden="true">
+      <span>{rows.some(({ needs }) => needs.length > 0) && "What comes in"}</span>
+      <span>{length} {length === 1 ? "unit" : "units, in order"}</span>
+      <span>{rows.some(({ opens }) => opens.length > 0) && "What it opens"}</span>
+    </p>
+    <ol>
+      {rows.map(({ unit, needs, opens }) => (
+        <li id={unit.id}>
+          <a class="me" href={unitAddress(unit)}><span data-grow={unitAddress(unit).slice("/roadmap/".length)}><span class="words">{unit.title}</span></span></a>
+          <UnitLinks side="in" label="Needs" links={needs.map((other) => ({ href: unitAddress(other), title: other.title, strand: other.strand }))} />
+          <UnitLinks side="out" label="Leads to" links={opens.map(({ slug, title, id }) => ({ href: `/roadmap/${slug}`, title, strand: id }))} />
+        </li>
+      ))}
+    </ol>
+  </div>
+  {about && <div class="prose section"><about.Content components={{ a: RoadmapLink }} /></div>}
+</RoadmapLayout>

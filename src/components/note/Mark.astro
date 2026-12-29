@@ -1,0 +1,12 @@
+---
+// Says what a part of the note is for.
+import { type Mark, marks } from "./marks"
+
+interface Props {
+  mark: Mark
+}
+
+const { name, sign } = marks[Astro.props.mark]
+---
+
+<p class="mark"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" set:html={sign} />{name}</p>

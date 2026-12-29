@@ -1,0 +1,11 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "src", "scripts", "*.ts", "*.mjs"],
+  "compilerOptions": {
+    "paths": { "@/*": ["./src/*"] },
+    "allowJs": true
+  },
+  "mdx": {
+    "plugins": ["remark-math"]
+  }
+}
