@@ -1,19 +1,23 @@
 ---
-// Units in study order, each with a line that opens it.
-import { type RoadmapSegment, unitAddress } from "@physica/content/roadmap"
+// Units in study order, each with a line that opens it and the topics it holds, which show when the reader asks for them.
+import { type RoadmapSegment, readTopics, unitAddress, wayTo } from "@physica/content/roadmap"
 import { getRoadmap } from "@/lib/roadmap"
 import { listed } from "@/lib/utils"
 
 interface Props {
   units: RoadmapSegment[]
-  /** Say at the end of each line which other subjects the unit comes after. Without it the lines are close together. */
+  /** Say at the end of each line which other subjects the unit comes after. Without it the lines are close together, in two columns. */
   after?: boolean
 }
 
 const { units, after: roomy = false } = Astro.props
-const { segments, subjects } = await getRoadmap()
+const { entries, segments, subjects } = await getRoadmap()
 const byId = new Map(segments.map((unit) => [unit.id, unit]))
 const names = new Map(subjects.map(({ id, title }) => [id, title]))
+const bodies = new Map(entries.map(({ id, body = "" }) => [id, body]))
+const here = new Set(units.map(({ id }) => id))
+const half = Math.ceil(units.length / 2)
+const columns = roomy || units.length < 2 ? [units] : [units.slice(0, half), units.slice(half)]
 const numbers = new Map(subjects.map(({ id }, index) => [id, index]))
 
 const others = (unit: RoadmapSegment, ids: string[]) =>
@@ -22,6 +26,9 @@ const after = (unit: RoadmapSegment) => {
   const before = others(unit, unit.dependencies).map((strand) => names.get(strand) ?? "")
   return before.length > 0 ? `after ${listed(before, 2)}` : ""
 }
+// On a subject's own page, a unit may need another one there by way of a unit that isn't.
+const needs = (unit: RoadmapSegment) =>
+  roomy ? wayTo(segments, unit.id).flatMap(({ id }) => (here.has(id) ? id : [])).join(" ") : unit.dependencies.join(" ")
 const touches = (unit: RoadmapSegment) => {
   const opened = segments.filter(({ dependencies }) => dependencies.includes(unit.id)).map(({ id }) => id)
   const place = (ids: string[]) => others(unit, ids).map((strand) => numbers.get(strand))
@@ -29,12 +36,19 @@ const touches = (unit: RoadmapSegment) => {
 }
 ---
 
-<ol class={roomy ? "units" : "units is-close"}>
-  {units.map((unit) => (
-    <li data-subject={unit.strand}>
-      <a href={unitAddress(unit)} data-touches={touches(unit)}>
-        <span data-grow={unitAddress(unit).slice("/roadmap/".length)}>{unit.title}</span>{roomy && <small>{after(unit)}</small>}
-      </a>
-    </li>
+<div class={roomy ? "units" : "units is-close"}>
+  {columns.map((column, index) => (
+    <ol start={index * half + 1}>
+      {column.map((unit) => (
+        <li data-subject={unit.strand} data-id={unit.id} data-needs={needs(unit)}>
+          <a class="unit" href={unitAddress(unit)} data-touches={touches(unit)}>
+            <span data-grow={unitAddress(unit).slice("/roadmap/".length)}>{unit.title}</span>{roomy && <small>{after(unit)}</small>}
+          </a>
+          <ul class="topics-of">
+            {readTopics(bodies.get(unit.id) ?? "").map(({ title, slug }) => <li><a href={`${unitAddress(unit)}#${slug}`}>{title}</a></li>)}
+          </ul>
+        </li>
+      ))}
+    </ol>
   ))}
-</ol>
+</div>

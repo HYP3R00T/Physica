@@ -21,6 +21,13 @@ const near = (ids: string[]) => ids.map((id) => numbers.get(id)).join(" ")
   <Fragment slot="head">
     <slot name="head" />
     <script is:inline>
+      // The reader's choice between units and topics holds from page to page. See lib/depth.ts.
+      try {
+        if (sessionStorage.getItem("physica.roadmap.show") === "topics") document.documentElement.dataset.show = "topics"
+      } catch {
+        // It starts with units.
+      }
+
       // Going from the whole roadmap to a subject, or on to a unit, folds the rest away and lets what was chosen grow into its
       // place. Going back out unfolds it. Both pages name the same words, and the browser moves them.
       {
@@ -117,6 +124,16 @@ const near = (ids: string[]) => ids.map((id) => numbers.get(id)).join(" ")
     })
     list.addEventListener("focusout", rest)
 
+    // The units it rests on stay dark too, all the way back, and so do those it opens. The rest wait.
+    const units = [...document.querySelectorAll<HTMLElement>("[data-id]")]
+    const needs = new Map(units.map(({ dataset }) => [dataset.id, dataset.needs?.split(" ").filter(Boolean) ?? []]))
+    const light = (id?: string) => {
+      const lit = new Set(id ? [id] : [])
+      for (const each of lit) for (const need of needs.get(each) ?? []) lit.add(need)
+      for (const { dataset } of units) if (id && needs.get(dataset.id)?.includes(id)) lit.add(dataset.id ?? "")
+      for (const unit of units) unit.classList.toggle("is-waiting", lit.size > 0 && !lit.has(unit.dataset.id ?? ""))
+    }
+
     for (const unit of document.querySelectorAll<HTMLElement>("[data-touches]")) {
       const { from = "", to = "" } = JSON.parse(unit.dataset.touches ?? "{}")
       unit.addEventListener("pointerenter", (event) => {
@@ -127,8 +144,12 @@ const near = (ids: string[]) => ids.map((id) => numbers.get(id)).join(" ")
         for (const index of from) is.set(index, "from")
         if (own >= 0) is.set(own, "me")
         show(is)
+        light(unit.closest<HTMLElement>("[data-id]")?.dataset.id)
       })
-      unit.addEventListener("pointerleave", rest)
+      unit.addEventListener("pointerleave", () => {
+        rest()
+        light()
+      })
     }
   }
 </script>

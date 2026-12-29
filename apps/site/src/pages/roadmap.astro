@@ -1,4 +1,5 @@
 ---
+import Depth from "@/components/roadmap/Depth.astro"
 import UnitList from "@/components/roadmap/UnitList.astro"
 import RoadmapLayout from "@/layouts/RoadmapLayout.astro"
 import { getRoadmap } from "@/lib/roadmap"
@@ -13,6 +14,7 @@ const places = segments.map(({ id, strand }) => ({ id, strand }))
     <p class="lead">{subjects.length} subjects and {segments.length} units, in one order of study that begins with the first measurement. Choose a subject to see only that one.</p>
     <p class="key">Point at a subject and the list answers: <span>a full dot</span> is something it grows from, <span class="open">an open dot</span> is something it leads to.</p>
   </Fragment>
+  <Depth />
   <div class="groups">
     {subjects.map(({ id, slug, title, units }) => (
       <section id={slug} aria-labelledby={`${slug}-title`}>
