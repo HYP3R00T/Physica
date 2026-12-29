@@ -512,7 +512,7 @@
   /* First the rest leaves, then what was chosen moves, and what is new comes last, so that no words cross. */
   html:active-view-transition-type(fold) {
     &::view-transition-group(.grow) {
-      animation-duration: 0.9s;
+      animation-duration: 0.65s;
       animation-timing-function: cubic-bezier(0.45, 0.05, 0.15, 1);
     }
 
@@ -520,33 +520,33 @@
     &::view-transition-new(.grow),
     &::view-transition-old(subjects),
     &::view-transition-new(subjects) {
-      animation-duration: 0.45s;
+      animation-duration: 0.32s;
     }
 
     &::view-transition-old(root),
     &::view-transition-old(.grow):only-child {
-      animation-duration: 0.28s;
+      animation-duration: 0.2s;
     }
 
     &::view-transition-new(root),
     &::view-transition-new(.grow):only-child {
-      animation-delay: 0.55s;
-      animation-duration: 0.4s;
+      animation-delay: 0.4s;
+      animation-duration: 0.28s;
     }
   }
 
   /* One that was out of sight fades in where it starts, and fades out where it ends. */
   html:active-view-transition-type(bring)::view-transition-image-pair(.grow) {
-    animation: appear 0.35s 0.1s both;
+    animation: appear 0.25s 0.07s both;
   }
 
   html:active-view-transition-type(take) {
     &::view-transition-image-pair(.grow) {
-      animation: disappear 0.25s 0.32s both;
+      animation: disappear 0.18s 0.23s both;
     }
 
     &::view-transition-new(root) {
-      animation-delay: 0.46s;
+      animation-delay: 0.33s;
     }
   }
 }
