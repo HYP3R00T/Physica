@@ -9,48 +9,39 @@ import { getLessons } from "@/lib/lessons"
 import { getRoadmap, type RoadmapEntry, type Subject } from "@/lib/roadmap"
 
 export async function getStaticPaths() {
-  const { entries, subjects } = await getRoadmap()
-  const byId = new Map(entries.map((entry) => [entry.id, entry]))
-  return subjects.flatMap((subject) =>
-    subject.units.map((unit, index) => ({
-      params: { subject: subject.slug, unit: unit.id },
-      props: { subject, unit, index, entry: byId.get(unit.id) },
-    })),
-  )
+  const { entries, segments, subjects } = await getRoadmap()
+  return segments.map((unit, index) => {
+    const subject = subjects.find(({ id }) => id === unit.strand)
+    return { params: { subject: subject?.slug, unit: unit.id }, props: { unit, entry: entries[index], subject } }
+  })
 }
 
-const { subject, unit, index, entry } = Astro.props as {
-  subject: Subject
-  unit: RoadmapSegment
-  index: number
-  entry: RoadmapEntry
-}
+const { unit, entry, subject } = Astro.props as { unit: RoadmapSegment; entry: RoadmapEntry; subject: Subject }
 const { modulesBySegment } = await getRoadmap()
 const { Content } = await render(entry)
 const lessons = (await getLessons()).filter((lesson) => lesson.unit.id === unit.id)
 const module = modulesBySegment.get(unit.id)
 const { length } = readTopics(entry.body ?? "")
-const before = subject.units[index - 1]
-const next = subject.units[index + 1]
+const place = subject.units.findIndex(({ id }) => id === unit.id)
+const before = subject.units[place - 1]
+const next = subject.units[place + 1]
 ---
 
-<RoadmapLayout title={unit.title} description={`The topics of ${unit.title}, a unit of ${subject.title}, in the order to study them.`}>
+<RoadmapLayout title={unit.title} description={`What to study in ${unit.title}, a unit of ${subject.title}: ${length} topics, in order.`}>
   <Fragment slot="opening">
     <Trail subject={subject} unit={unit.id} />
     <h1 data-grow={unitAddress(unit).slice("/roadmap/".length)}>{unit.title}</h1>
   </Fragment>
-  <div class="unit" data-subject={unit.strand}>
-    <p class="count">{length} {length === 1 ? "topic" : "topics, in order"}</p>
+  <div class="unit" data-subject={unit.strand} data-unit={unit.id}>
+    <p class="heads">{length} {length === 1 ? "topic" : "topics, in order"}</p>
     {lessons.map(({ slug, data }) => <a class="taught" href={`/lessons/${slug}`}><small>Read the lesson</small>{data.title}</a>)}
     {module && <a class="taught" href={`/${getModuleSlug(module)}`}><small>Read the notes</small>{module.data.title}</a>}
-    <div class="prose" data-unit={unit.id}><Content components={{ a: RoadmapLink }} /></div>
+    <Content components={{ a: RoadmapLink }} />
     {unit.draft && <p class="draft">This list is a first draft. It may change as we review it.</p>}
-    {(before || next) && (
-      <nav class="ways" aria-label={`Other units of ${subject.title}`}>
-        {before && <a href={unitAddress(before)}><small>Unit before</small>{before.title}</a>}
-        {next && <a class="next" href={unitAddress(next)}><small>Next unit</small>{next.title}</a>}
-      </nav>
-    )}
+    <nav class="ways" aria-label={`Other units of ${subject.title}`}>
+      {before && <a href={unitAddress(before)}><small>Unit before</small>{before.title}</a>}
+      {next && <a class="next" href={unitAddress(next)}><small>Next unit</small>{next.title}</a>}
+    </nav>
   </div>
 </RoadmapLayout>
 

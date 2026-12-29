@@ -1,5 +1,5 @@
 ---
-// The two views of the whole roadmap.
+// The two views of the whole roadmap. The one a reader opened last is where the pages below it lead back to.
 interface Props {
   now: "subjects" | "units"
 }
@@ -8,7 +8,14 @@ const { now } = Astro.props
 const current = (view: string) => (view === now ? "page" : undefined)
 ---
 
-<nav class="views" aria-label="Views of the roadmap">
+<nav class="views" aria-label="Views of the roadmap" data-now={now}>
   <a href="/roadmap" aria-current={current("subjects")}>Subjects</a>
   <a href="/roadmap/units" aria-current={current("units")}>Units</a>
 </nav>
+<script is:inline>
+  try {
+    sessionStorage.setItem("physica.roadmap.view", document.querySelector(".views").dataset.now)
+  } catch {
+    // It is a help, not a need.
+  }
+</script>

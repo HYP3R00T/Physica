@@ -30,7 +30,7 @@ const about = overview && (await render(overview))
 
 <RoadmapLayout title={subject.title} description={`${subject.title} in ${subject.units.length} units, in the order to study them, with what it grows from and leads to.`}>
   <Fragment slot="opening">
-    <Trail from={subject.slug} />
+    <Trail subject={subject} />
     <h1 data-grow={subject.slug}>{subject.title}</h1>
   </Fragment>
   <div class="near" data-subject={subject.id}>

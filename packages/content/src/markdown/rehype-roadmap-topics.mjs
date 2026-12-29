@@ -24,7 +24,7 @@ const topic = (item) => {
   ])
 }
 
-/** Lists of topics become names to open, in one column, with the name of each group before its own topics. */
+/** Lists of topics become names to open, in the order to study them, each group with its own name beside it. */
 export default function rehypeRoadmapTopics() {
   return (tree, file) => {
     if (!/\/content\/roadmap\//.test(String(file.path ?? "").replaceAll("\\", "/"))) return
@@ -34,28 +34,27 @@ export default function rehypeRoadmapTopics() {
     const end = after < 0 ? tree.children.length : after
 
     const groups = []
-    const begin = (heading) => {
-      const list = element("div", {}, [])
-      groups.push(element("section", {}, [...heading, list]))
-      return list
-    }
-    let list
     for (const node of tree.children.slice(start + 1, end)) {
       if (isSpace(node)) continue
+      if (isTag(node, "h3") || groups.length === 0) groups.push(element("section", {}, []))
+      const group = groups.at(-1)
       // The page's title is the only heading above these.
-      if (isTag(node, "h3")) {
-        list = begin([{ ...node, tagName: "h2" }])
-        continue
-      }
-      list ??= begin([])
-      if (isTag(node, "h4")) list.children.push({ ...node, tagName: "h3" })
+      if (isTag(node, "h3")) group.children.push({ ...node, tagName: "h2" })
+      else if (isTag(node, "h4")) group.children.push({ ...node, tagName: "h3" })
       else if (isTag(node, "ul") && node.children.some(isTopic)) {
-        list.children.push(
+        group.children.push(
           ...node.children.filter((item) => !isSpace(item)).map((item) => (isTopic(item) ? topic(item) : item)),
         )
-      } else list.children.push(node)
+      } else group.children.push(node)
     }
-    const topics = element("div", { className: ["topics"] }, groups)
+
+    // The name of a group stands beside its topics.
+    const sections = groups.map((group) => {
+      const named = isTag(group.children[0], "h2") ? 1 : 0
+      const rest = element("div", {}, group.children.slice(named))
+      return element("section", {}, [...group.children.slice(0, named), rest])
+    })
+    const topics = element("div", { className: ["topics"] }, sections)
     tree.children.splice(start, end - start, topics)
   }
 }

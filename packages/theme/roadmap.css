@@ -13,6 +13,7 @@
 
   h1 {
     margin-bottom: 8px;
+    overflow-wrap: anywhere;
   }
 
   /* The title and what the view shows, side by side, so that more of the view fits below. */
@@ -28,7 +29,7 @@
   }
 }
 
-/* Subjects and Units, or on a page inside them the way back out. */
+/* Subjects and Units, or the way back up to them from a page below. */
 .views {
   display: flex;
   gap: 22px;
@@ -50,7 +51,7 @@
     }
   }
 
-  &.is-trail {
+  &.trail {
     gap: 10px;
 
     a + a::before {
@@ -61,11 +62,6 @@
 
     a[data-subject] {
       color: var(--subject);
-    }
-
-    a:hover {
-      text-decoration: underline 1px;
-      text-underline-offset: 4px;
     }
   }
 }
@@ -430,7 +426,7 @@
   vector-effect: non-scaling-stroke;
 }
 
-/* One subject: what each of its units needs comes in from the left, and what it opens goes out to the right. */
+/* One subject: what it needs comes in from the left, and what it opens goes out to the right. */
 .near {
   /* The page fills these in for each side: how many links there are, and which one this is, from 0. */
   --count: 1;
@@ -707,31 +703,34 @@
   }
 }
 
-/* One unit: its topics in one column, with the name of each group beside them. */
+/* One unit: its topics on its line, where the units stand on the page of its subject, and their groups beside them. */
 .unit {
+  --in: 92px;
+  --out: 64px;
+  --line: 26px;
+  /* From the top of a topic to the middle of its name. */
+  --middle: 21px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 0 40px;
+  grid-template-columns: minmax(0, 25fr) var(--in) minmax(0, 44fr) var(--out) minmax(0, 25fr);
   margin-top: 24px;
+  overflow-wrap: anywhere;
 
   > * {
-    grid-column: 2;
+    grid-column: 3;
   }
 
-  > .prose {
-    display: grid;
-    grid-template-columns: subgrid;
-    grid-column: 1 / -1;
-
-    > * {
-      grid-column: 2;
-    }
-  }
-
-  .count {
+  .heads {
     margin-bottom: 14px;
     color: var(--quiet);
     font-style: italic;
+  }
+
+  .taught {
+    margin-bottom: 18px;
+  }
+
+  .draft {
+    margin-top: 28px;
   }
 }
 
@@ -755,49 +754,102 @@
   }
 }
 
-.unit .topics {
+.topics {
   display: grid;
-  grid-template-columns: subgrid;
   grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  font-size: var(--size-note);
+  line-height: 1.45;
 
   section {
     display: grid;
-    grid-template-columns: subgrid;
     grid-column: 1 / -1;
-    margin-bottom: 34px;
-  }
+    grid-template-columns: subgrid;
 
-  section > div {
-    grid-column: 2;
-    border-top: 1px solid var(--edge);
+    > div {
+      position: relative;
+      grid-column: 3;
+      padding-bottom: 22px;
+
+      /* The line that holds them all. */
+      &::before {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(-1 * var(--line));
+        width: 1px;
+        background: var(--line-quiet);
+        content: "";
+      }
+    }
+
+    /* A note is not a topic. */
+    &:not(:has(.topic)) > div::before {
+      display: none;
+    }
+
+    &:last-child > div {
+      padding-bottom: 0;
+    }
   }
 
   h2 {
+    grid-column: 1;
     margin: 0;
-    padding: 12px 0;
+    padding-top: calc(var(--middle) - 0.68em);
     color: var(--subject);
-    font: italic 400 var(--size-lead) / 1.35 var(--text);
+    font: italic 400 var(--size-4) / 1.35 var(--text);
+    text-align: right;
   }
 
   h3 {
-    margin: 22px 0 4px;
+    margin: 10px 0 2px;
     color: var(--quiet);
-    font: italic 400 var(--size-note) / 1.35 var(--text);
+    font-size: var(--size-note);
+  }
+
+  /* It begins at the first one and ends at the last one, also when that is open. */
+  section:first-child .topic:not(.topic ~ .topic)::before,
+  section:not(:has(~ section .topic)) .topic:not(:has(~ .topic))::after {
+    position: absolute;
+    left: calc(-1 * var(--line));
+    width: 1px;
+    background: var(--paper);
+    content: "";
+  }
+
+  section:first-child .topic:not(.topic ~ .topic)::before {
+    top: -45px;
+    height: calc(45px + var(--middle));
+  }
+
+  section:not(:has(~ section .topic)) .topic:not(:has(~ .topic))::after {
+    top: var(--middle);
+    bottom: -140px;
   }
 }
 
 .topic {
-  max-width: none;
-  margin: 0;
-  border: 0;
-
-  &:not(:last-child) {
-    border-bottom: 1px solid var(--rule);
-  }
+  position: relative;
 
   summary {
-    padding: 12px 0;
-    line-height: 1.35;
+    position: relative;
+    padding: 8px 0;
+    font-size: var(--size-body);
+    line-height: 26px;
+
+    &::before {
+      position: absolute;
+      top: calc(var(--middle) - 5px);
+      left: calc(-1 * var(--line) - 5px);
+      z-index: 1;
+      width: 11px;
+      height: 11px;
+      border: 1.5px solid var(--subject);
+      border-radius: 50%;
+      background: var(--paper);
+      content: "";
+    }
 
     &:hover {
       color: var(--subject);
@@ -808,12 +860,15 @@
     color: var(--subject);
   }
 
+  /* Its dot is filled while it is open, and once it has been studied. */
+  &:is([open], :has(:checked)) > summary::before {
+    background: var(--subject);
+  }
+
   :is(ul, ol) {
     margin: 0;
-    padding: 0 0 6px 18px;
+    padding: 0 0 6px;
     color: var(--quiet);
-    font-size: var(--size-note);
-    line-height: 1.45;
     list-style: none;
   }
 
@@ -829,7 +884,6 @@
     align-items: center;
     width: fit-content;
     min-height: var(--press);
-    padding-left: 18px;
     font-style: italic;
     cursor: pointer;
   }
@@ -868,7 +922,7 @@
     margin-left: 235px;
   }
 
-  .near {
+  :is(.near, .unit) {
     --in: 60px;
     --out: 36px;
   }
@@ -1039,13 +1093,29 @@
   }
 
   .unit {
+    --line: 20px;
     display: block;
-    margin-top: 8px;
+    margin-top: 12px;
+    padding-left: 26px;
+  }
 
-    > .prose,
-    .topics,
-    .topics section {
+  .topics {
+    display: block;
+
+    section {
       display: block;
+      position: relative;
+
+      /* The line runs on past the name of the next group. */
+      &:not(:first-child) > div {
+        position: static;
+      }
+    }
+
+    h2 {
+      padding: 0 0 4px;
+      text-align: left;
     }
   }
+
 }

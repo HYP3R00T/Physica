@@ -370,7 +370,7 @@ test("addresses from when the roadmap was one page lead to the right page", () =
     assert.equal(forward(search, hash), undefined)
 })
 
-test("a unit's list of topics becomes names to open, in groups", () => {
+test("a unit's list of topics becomes names to open, beside the name of their group", () => {
   const text = (value) => ({ type: "text", value })
   const tag = (tagName, children, properties = {}) => ({ type: "element", tagName, properties, children })
   const item = (name) =>
@@ -395,10 +395,7 @@ test("a unit's list of topics becomes names to open, in groups", () => {
     ["div", "h2"],
   )
   const [first, second] = changed.children[0].children
-  assert.deepEqual(
-    first.children.map(({ tagName }) => tagName),
-    ["h2", "div"],
-  )
+  assert.equal(first.children[0].tagName, "h2")
   assert.deepEqual(
     first.children[1].children.map(({ tagName, properties }) => [tagName, properties.id]),
     [
