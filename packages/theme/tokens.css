@@ -25,7 +25,7 @@
   --size-step: clamp(26px, 2.2vw, 34px);
   --size-part: clamp(28px, 2.9vw, 44px);
   --size-1: clamp(34px, 3.5vw, 52px);
-  --size-cover: clamp(40px, 6.3vw, 96px);
+  --size-cover: clamp(40px, 5.7vw, 88px);
 
   /* How much of the top the header keeps while reading, the page's side margin, and how wide text and a page may grow. */
   --bar: 72px;

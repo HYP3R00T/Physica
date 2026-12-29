@@ -1,242 +1,325 @@
 ---
-import { getCollection } from "astro:content"
-import PostRow from "@/components/content/PostRow.astro"
+import { unitAddress, wayTo } from "@physica/content/roadmap"
 import BaseLayout from "@/layouts/BaseLayout.astro"
-import { getLessons } from "@/lib/lessons"
 import { getRoadmap } from "@/lib/roadmap"
 
-const [lesson] = await getLessons()
-const posts = (await getCollection("posts", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDatetime.valueOf() - a.data.pubDatetime.valueOf())
-  .slice(0, 3)
-const lessonHref = `/lessons/${lesson.slug}`
+const { segments, subjects } = await getRoadmap()
 
-const { subjects } = await getRoadmap()
-/** A link to a subject, once the roadmap shows it. */
-const toSubject = (name: string) => {
-  const subject = subjects.find(({ slug }) => slug === name)
-  return subject && { href: `/roadmap/${subject.slug}`, words: subject.title }
-}
+/* One question leads to the next, and each answer names the unit of the roadmap that takes it up. The line beside the words
+   changes with them, so a change in the number or the order of these also needs one in packages/figures/src/home. */
+const CLOCK = "precision-atomic-and-molecular-measurements"
+const story = [
+  {
+    answer: "You count something that repeats. A small weight on a metre of string crosses from one side to the other in about a second, again and again.",
+    unit: "oscillations",
+  },
+  {
+    question: "But it slows down and stops. Where does the motion go?",
+    answer: "Into the air and the string. Their atoms jiggle a little faster than before, so both are a little warmer. None of the energy is lost.",
+    unit: "thermodynamic-foundations-and-laws",
+  },
+  {
+    question: "Why do very hot things glow?",
+    answer: "Jiggling charges give off light. But when physicists worked out how much, the answer came to infinity. It came right only if energy is given out in small, separate steps.",
+    unit: "quantum-foundations-and-wave-mechanics",
+  },
+  {
+    question: "What do those steps do to an atom?",
+    answer: "It can hold certain energies and nothing in between. When it drops from one to another it gives off light at one exact rate, the same for every atom of its kind.",
+    unit: "atomic-structure-spectra-and-external-fields",
+  },
+  {
+    question: "Then could an atom be the clock?",
+    answer: "It is. Since 1967, a second has been 9,192,631,770 cycles of the radiation that belongs to one such step in a caesium atom.",
+    unit: CLOCK,
+  },
+  {
+    question: "So do all clocks agree now?",
+    answer: "No. Raise one of two atomic clocks by a third of a metre and it runs faster than the other. Neither is wrong. Time itself passes faster higher up.",
+    unit: "spacetime-geometry-and-general-relativity",
+  },
+  {
+    question: "Did time have a beginning?",
+    answer: "Nobody knows. This is as far as the line goes for now.",
+    unit: "inflation-and-early-universe-physics",
+  },
+].map((part) => ({ ...part, unit: segments.find(({ id }) => id === part.unit) }))
 
-const plates = [
+const before = wayTo(segments, CLOCK).length
+const reasons = [
   {
-    name: "mountain",
-    title: "Throw it hard enough, and it never comes down",
-    text: "Newton imagined this. The Moon stays up for the same reason: it is falling, and it keeps missing the Earth. The mountain is drawn far too high, and the air is left out, so that the paths are clear.",
-    picture: "The Earth with a very high mountain. A ball thrown from its top lands farther away the faster it goes, until it goes all the way round. Arrow keys change the speed, and Enter throws.",
-    link: toSubject("classical-mechanics"),
+    title: "You always know what comes first",
+    text: `${before > 0 ? `The atomic clock has ${before} units before it, and the first is measurement. ` : ""}The roadmap has already put them in order.`,
   },
   {
-    name: "prism",
-    title: "The colours were in the light already",
-    text: "A prism adds nothing to white light. It bends each colour by a slightly different amount, and so they come apart.",
-    picture: "A ray of white light passing through a glass prism and spreading into colours. Arrow keys turn the prism.",
-    link: toSubject("optics"),
+    title: "What happens, and then the mathematics",
+    text: "A lesson begins with something you can watch. The equation comes when there is something for it to say.",
   },
-  {
-    name: "swing",
-    title: "A wide swing takes hardly longer than a small one",
-    text: "The pictures of the ball are equal moments apart. It has farther to go on a wide swing, but it also goes faster.",
-    picture: "A pendulum drawn at thirteen equal moments of half a swing. Arrow keys change how far it is pulled, and Enter lets it go.",
-    link: { href: lessonHref, words: "Read the lesson" },
-  },
+  { title: "You can check it", text: "Lessons list their sources, and leave some questions open on purpose." },
+  { title: "It is still being written", text: "The roadmap is laid out in full. The lessons are arriving one at a time." },
 ]
+/* The colours the line passes through: ink, then those of the subjects it reaches. */
+const inks = [undefined, "physics/classical-mechanics", "physics/classical-mechanics", "physics/quantum-mechanics", "physics/quantum-mechanics", "physics/relativity"]
 ---
 
-<BaseLayout class="home" title="Physica | Physics, from the ground up" description="Every subject of physics in one order, and every idea joined to the ones it grows from. Lessons with figures you can take hold of, notes and articles.">
-  <header>
-    <h1>Physics, from the ground up</h1>
-    <p>Every subject in one order, and every idea joined to the ones it grows from.</p>
-    <p class="actions"><a class="action main" href="/roadmap">Open the roadmap</a><a class="action" href={lessonHref}>Read a lesson</a></p>
-  </header>
+<BaseLayout class="home" title="Physica | How do you know that a second has passed?" description={`A proper answer takes you right across physics. Physica is a free place to follow it: ${subjects.length} subjects in one order of study, from the first measurement to the questions nobody has answered.`}>
+  <svg class="line" data-line="picture" aria-hidden="true">
+    <defs>
+      <linearGradient id="ink" data-line="ink" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0">
+        {inks.map((subject) => <stop data-subject={subject} />)}
+      </linearGradient>
+      <clipPath id="drawn"><rect data-line="drawn" width="100%" height="0" /></clipPath>
+    </defs>
+    <g clip-path="url(#drawn)" stroke="url(#ink)">
+      <path data-line="live" /><path data-line="still" /><path data-line="left" /><path data-line="right" />
+      <path class="open" data-line="open" data-subject="physics/cosmology" />
+    </g>
+    <path data-line="hook" /><path data-line="string" />
+    <circle data-line="weight" /><circle data-line="pen" />
+  </svg>
 
-  {plates.map(({ name, title, text, picture, link }) => (
-    <section class:list={["plate", name]} data-plate={name} aria-labelledby={name}>
-      <canvas tabindex="0" role="img" aria-label={picture}></canvas>
-      <div>
-        <p class="says" aria-live="polite" data-says></p>
-        <h2 id={name}>{title}</h2>
-        <p>{text}</p>
-        {link && <a class="action main" href={link.href}>{link.words}</a>}
-      </div>
+  <header data-line="opening">
+    <h1>How do you know that a second has passed?</h1>
+    <p class="lead">A proper answer takes you right across physics. Physica is a free place to follow it, in order, from the first measurement to the questions nobody has answered.</p>
+    <a class="action main" href="/roadmap">Open the roadmap</a>
+  </header>
+  <p class="note" data-line="note">The weight crosses once a second. The line is its record, with time running down the page.</p>
+
+  {story.map(({ question, answer, unit }) => (
+    <section class="part" data-part>
+      {question && <h2>{question}</h2>}
+      <p>{answer}</p>
+      {unit && <a class="unit" href={unitAddress(unit)} data-subject={unit.strand}>{unit.title}<small>{unit.subject}</small></a>}
     </section>
   ))}
 
-  <section class="articles" aria-labelledby="articles">
-    <h2 id="articles">From the articles</h2>
-    <ul class="rows">{posts.map((post) => <PostRow post={post} />)}</ul>
+  <section class="teach">
+    <div>
+      <h2>Follow it from the beginning</h2>
+      <p>That was one question. Physica sets out {subjects.length} subjects in one order of study, and shows what each grows from and leads to.</p>
+      <a class="action main" href="/roadmap">Open the roadmap</a>
+    </div>
+    <dl>
+      {reasons.map(({ title, text }) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
+    </dl>
   </section>
 
   <script>
-    import { startPlates } from "@physica/figures/home"
+    import { startLine } from "@physica/figures/home"
 
     const page = document.querySelector<HTMLElement>("#main")
-    if (page) startPlates(page)
+    if (page) startLine(page)
   </script>
 </BaseLayout>
 
 <style>
   :global(.home) {
-    max-width: var(--page);
-    margin: 0 auto;
-    padding: 0 max(var(--gutter), 5vw);
+    position: relative;
+    overflow-x: clip;
+  }
 
-    > header {
-      padding-top: clamp(32px, 7vh, 78px);
-      text-align: center;
+  .line {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+    pointer-events: none;
 
-      p {
-        max-width: none;
-        margin: 20px 0 0;
-        color: var(--quiet);
-        font-size: var(--size-lead);
-        text-wrap: balance;
+    stop {
+      stop-color: var(--ink);
+
+      &[data-subject] {
+        stop-color: var(--subject);
       }
     }
 
-    h1 {
-      margin: 0;
-      font-size: var(--size-cover);
-      line-height: 1.02;
-      letter-spacing: -0.035em;
+    .open {
+      stroke: var(--subject);
     }
 
-    h2 {
-      margin: 0;
-      font: 400 var(--size-part) / 1.14 var(--title);
-      letter-spacing: -0.02em;
+    circle {
+      fill: var(--ink);
+      stroke: none;
     }
 
-    .actions {
-      justify-content: center;
+    [data-line="string"] {
+      stroke-width: 1;
     }
   }
 
-  canvas {
-    display: block;
-    width: 100%;
-    cursor: grab;
-    outline-offset: 6px;
-    touch-action: pan-y;
+  header,
+  .part,
+  .teach {
+    position: relative;
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 0 max(var(--gutter), 5vw);
+  }
 
-    &:active {
-      cursor: grabbing;
+  h1 {
+    max-width: 10.5em;
+    margin: 0;
+    font-size: var(--size-cover);
+    line-height: 1.03;
+    letter-spacing: -0.032em;
+  }
+
+  h2 {
+    max-width: 13em;
+    margin: 0 0 18px;
+    font: 400 var(--size-part) / 1.14 var(--title);
+    letter-spacing: -0.02em;
+  }
+
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: calc(100svh - var(--bar));
+    padding-bottom: 9vh;
+
+    .lead {
+      max-width: 29em;
+      margin: 26px 0 14px;
+      color: var(--quiet);
     }
   }
 
-  .plate {
-    display: grid;
-    grid-template-columns: 7fr 5fr;
-    gap: clamp(36px, 6vw, 96px);
-    align-items: center;
-    padding-top: min(20vh, 180px);
+  .note {
+    position: absolute;
+    width: 172px;
+    margin: 0;
+    color: var(--quiet);
+    font-size: var(--size-small);
+    font-style: italic;
+    line-height: 1.4;
+  }
 
-    canvas {
-      height: clamp(300px, 58vh, 540px);
-    }
+  /* Without its script there is no line, and nothing for this to explain. */
+  .note:not([style]) {
+    display: none;
+  }
+
+  .part {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 88vh;
 
     p {
-      margin: 16px 0 10px;
+      max-width: 460px;
+      margin: 0;
+      font-size: var(--size-lead);
+      line-height: 1.55;
+    }
+  }
+
+  header ~ .part:nth-of-type(1) {
+    min-height: 56vh;
+  }
+
+  .unit {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 460px;
+    min-height: 52px;
+    margin-top: 16px;
+    padding-left: 20px;
+    line-height: 1.3;
+    text-decoration: none;
+
+    &::before {
+      position: absolute;
+      top: 0.65em;
+      left: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--subject);
+      content: "";
+    }
+
+    &:hover {
+      color: var(--subject);
+    }
+
+    small {
       color: var(--quiet);
-      font-size: var(--size-body);
-      line-height: 1.58;
-    }
-
-    /* Room for its longest words, so that nothing moves while they change. */
-    .says {
-      display: flex;
-      align-items: flex-end;
-      min-height: 3.16em;
-      margin: 0 0 18px;
-      color: var(--red);
-      font-style: italic;
+      font-size: var(--size-small);
     }
   }
 
-  .swing {
-    grid-template-columns: 5fr 7fr;
-
-    canvas {
-      order: 2;
-    }
-  }
-
-  .mountain {
-    display: block;
-    padding-top: clamp(20px, 4vh, 44px);
-    text-align: center;
-
-    canvas {
-      height: clamp(520px, 88vh, 800px);
-    }
-
-    > div {
-      max-width: 620px;
-      margin: 0 auto;
-    }
-
-    .says {
-      align-items: flex-start;
-      justify-content: center;
-      margin-bottom: 26px;
-      text-wrap: balance;
-    }
-  }
-
-  .articles {
+  .teach {
     display: grid;
     grid-template-columns: 5fr 7fr;
-    gap: 20px 60px;
-    padding: min(20vh, 180px) 0 min(16vh, 150px);
+    gap: 20px 6vw;
+    padding-top: 40px;
+    padding-bottom: 130px;
 
-    .rows {
-      margin: 0;
+    p {
+      color: var(--quiet);
+      font-size: var(--size-lead);
+      line-height: 1.55;
     }
 
-    :global(li:first-child) {
-      padding-top: 4px;
-      border-top: 0;
+    dl {
+      margin: 6px 0 0;
+
+      div {
+        padding: 22px 0;
+        border-top: 1px solid var(--rule);
+      }
+    }
+
+    dt {
+      font: 450 var(--size-3) / 1.28 var(--text);
+      letter-spacing: -0.008em;
+    }
+
+    dd {
+      max-width: 34em;
+      margin: 6px 0 0;
+      color: var(--quiet);
+      font-size: var(--size-4);
+      line-height: 1.5;
     }
   }
 
   @media (max-width: 860px) {
-    :global(.home) > header p {
-      margin-top: 14px;
+    /* The weight hangs in the space below the words. */
+    header {
+      display: block;
+      min-height: 0;
+      padding-top: 44px;
+      padding-bottom: 430px;
     }
 
-    .plate,
-    .swing {
-      display: block;
-      padding-top: 84px;
+    .note {
+      width: 128px;
+    }
 
-      canvas {
-        height: 320px;
-        margin-bottom: 20px;
-      }
+    .part,
+    header ~ .part:nth-of-type(1) {
+      min-height: 0;
+      padding: 0 var(--gutter) 150px 104px;
 
       p {
-        font-size: var(--size-4);
-      }
-
-      .says {
-        align-items: flex-start;
-        margin-bottom: 12px;
+        font-size: var(--size-body);
       }
     }
 
-    .mountain {
-      padding-top: 18px;
-
-      canvas {
-        height: auto;
-        margin-bottom: 8px;
-        aspect-ratio: 1 / 0.93;
-      }
-    }
-
-    .articles {
+    .teach {
       grid-template-columns: 1fr;
-      padding: 84px 0 90px;
+      padding-top: 0;
+      padding-bottom: 80px;
     }
   }
 </style>

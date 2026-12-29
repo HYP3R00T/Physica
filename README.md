@@ -6,7 +6,7 @@ Physica is a place to study physics. This repository holds its content and the w
 | --- | --- |
 | `content` | Lessons, notes, posts, the roadmap and authors. No code |
 | `packages/content` | What each kind of content is, how it is checked and ordered, and how its Markdown is rendered |
-| `packages/figures` | The live figures in lessons and on the home page, drawn on a canvas with a small kit of our own |
+| `packages/figures` | The live figures in lessons, drawn on a canvas with a small kit of our own, and the line on the home page |
 | `packages/theme` | The design of every page: colours, type, spacing and the pieces pages are made of |
 | `apps/site` | The Astro website |
 
