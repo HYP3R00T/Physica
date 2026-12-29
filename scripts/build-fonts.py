@@ -16,6 +16,9 @@ import urllib.request
 from pathlib import Path
 
 from fontTools import subset
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
@@ -59,6 +62,28 @@ TEXT_FONTS = [
     ("Literata", "italic", 400, 18),
     ("Literata Display", "normal", 370, 60),
 ]
+
+
+# The width of every root sign, and the measures of fractions and limits, in thousandths of the size of the letters.
+ROOT_WIDTH = 850
+# Where the upright line begins in the pieces of the tallest root.
+PIECE_LINE = 849
+MEASURES = {
+    # The bar of a fraction comes out one pixel thick, finer than a minus sign, and stands clear of what is above and below it.
+    "FractionRuleThickness": 46,
+    "FractionNumeratorDisplayStyleShiftUp": 670,
+    "FractionDenominatorDisplayStyleShiftDown": 690,
+    "FractionNumDisplayStyleGapMin": 190,
+    "FractionDenomDisplayStyleGapMin": 190,
+    "FractionNumeratorGapMin": 85,
+    "FractionDenominatorGapMin": 85,
+    # The line of a root in a sentence or under a bar stays off its letters.
+    "RadicalVerticalGap": 120,
+    # What stands over and under a sum belongs to it.
+    "UpperLimitGapMin": 110,
+    "LowerLimitGapMin": 110,
+    "LowerLimitBaselineDropMin": 600,
+}
 
 
 def download(url: str) -> bytes:
@@ -112,18 +137,55 @@ def with_pieces(font: TTFont, codes: set[int]) -> set[str]:
     return found
 
 
-def mend_arrows(source: bytes) -> bytes:
-    """Let → grow. STIX gives its head the join on the wrong side, so browsers can't put a longer line behind it."""
+def refine(source: bytes) -> bytes:
+    """Change what browsers would set less well than a good book does."""
     font = TTFont(io.BytesIO(source))
+    mend_arrows(font)
+    narrow_roots(font)
+    constants = font["MATH"].table.MathConstants
+    for name, value in MEASURES.items():
+        getattr(constants, name).Value = value
+    font.flavor = None
+    refined = io.BytesIO()
+    font.save(refined)
+    return refined.getvalue()
+
+
+def mend_arrows(font: TTFont) -> None:
+    """Let → grow. STIX gives its head the join on the wrong side, so browsers can't put a longer line behind it."""
     for construction in font["MATH"].table.MathVariants.HorizGlyphConstruction:
         pieces = construction.GlyphAssembly.PartRecords if construction.GlyphAssembly else []
         if len(pieces) > 1 and pieces[-1].StartConnectorLength == 0:
             last = pieces[-1]
             last.StartConnectorLength, last.EndConnectorLength = last.EndConnectorLength, 0
-    font.flavor = None
-    mended = io.BytesIO()
-    font.save(mended)
-    return mended.getvalue()
+
+
+def narrow_roots(font: TTFont) -> None:
+    """Make every size of root as wide as the smallest. Chrome leaves room for the widest one after each root, and the
+    larger ones of STIX are half as wide again, which leaves a hole after a root."""
+    glyphs = font.getGlyphSet()
+    charstrings = font["CFF "].cff.topDictIndex[0].CharStrings
+    variants = font["MATH"].table.MathVariants
+    root = font.getBestCmap()[0x221A]
+    construction = variants.VertGlyphConstruction[variants.VertGlyphCoverage.glyphs.index(root)]
+    pieces = [part.glyph for part in construction.GlyphAssembly.PartRecords]
+    for name in dict.fromkeys([record.VariantGlyph for record in construction.MathGlyphVariantRecord] + pieces):
+        outline = DecomposingRecordingPen(glyphs)
+        glyphs[name].draw(outline)
+        width = glyphs[name].width
+        # The tallest root is built from pieces. Their upright line keeps its thickness, and only the hook is squeezed.
+        hook = PIECE_LINE if name in pieces else width
+        squeeze = (ROOT_WIDTH - (width - hook)) / hook
+
+        pen = T2CharStringPen(ROOT_WIDTH, None)
+        bounds = BoundsPen(None)
+        for operator, points in outline.value:
+            placed = [(x * squeeze if x <= hook else ROOT_WIDTH - (width - x), y) for x, y in points]
+            getattr(pen, operator)(*placed)
+            getattr(bounds, operator)(*placed)
+        old = charstrings[name]
+        charstrings[name] = pen.getCharString(old.private, old.globalSubrs)
+        font["hmtx"][name] = (ROOT_WIDTH, round(bounds.bounds[0]))
 
 
 def split(source: bytes, name: str, face: str, parts: dict[str, str], last: str, features: list[str]) -> list[str]:
@@ -169,7 +231,7 @@ def main() -> None:
 
     # Script letters (ss01), primes (ss04) and dotless letters under accents (dtls). The font's separate shapes for
     # small text (ssty) would more than double the first part, so they are left out.
-    math = mend_arrows(download(f"{STIX}/fonts/static_otf_woff2/STIXTwoMath-Regular.woff2"))
+    math = refine(download(f"{STIX}/fonts/static_otf_woff2/STIXTwoMath-Regular.woff2"))
     face = 'font-family: "STIX Two Math";'
     css = split(math, "stix-two-math", face, MATH_PARTS, "symbols", ["dtls", "ss01", "ss04"])
     write_text("math.css", "\n\n".join([note, *css]))
