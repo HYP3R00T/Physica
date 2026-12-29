@@ -8,6 +8,7 @@ import {
   isModule,
   validateContent,
 } from "@physica/content/lessons"
+import { readTopics, unitAddress } from "@physica/content/roadmap"
 import { about } from "@physica/figures/about"
 import { getLessons } from "@/lib/lessons"
 import { getRoadmap } from "@/lib/roadmap"
@@ -78,19 +79,45 @@ export async function buildSearchIndex(): Promise<SearchIndex> {
       body: post.body?.replace(/\s+/g, " ").trim() ?? "",
     })
   }
-  const { entries: roadmapEntries, segments } = await getRoadmap()
-  const bodies = new Map(roadmapEntries.map(({ id, body }) => [id, body ?? ""]))
-  for (const segment of segments) {
+  const { entries: units, segments, subjects } = await getRoadmap()
+  for (const { id, slug, title, units } of subjects) {
+    const about = `${units.length} units`
     items.push({
-      id: `roadmap:${segment.id}`,
+      id: `subject:${id}`,
       type: "roadmap",
-      url: `/roadmap#segment-${segment.id}`,
-      title: segment.title,
-      moduleTitle: segment.subject,
-      description: segment.subject,
-      tags: [segment.domain, segment.strand, segment.id],
-      body: (bodies.get(segment.id) ?? "").replace(/\s+/g, " ").trim(),
+      url: `/roadmap/${slug}`,
+      title,
+      moduleTitle: about,
+      tags: [],
+      body: "",
     })
+  }
+  const names = new Map(subjects.map(({ id, title }) => [id, title]))
+  for (const [index, segment] of segments.entries()) {
+    const url = unitAddress(segment)
+    const subject = names.get(segment.strand) ?? segment.subject
+    items.push({
+      id: `unit:${segment.id}`,
+      type: "roadmap",
+      url,
+      title: segment.title,
+      moduleTitle: subject,
+      tags: [],
+      body: "",
+    })
+    for (const { title, slug, points } of readTopics(units[index].body ?? "")) {
+      const id = `topic:${segment.id}#${slug}`
+      const place = `${subject}, ${segment.title}`
+      items.push({
+        id,
+        type: "roadmap",
+        url: `${url}#${slug}`,
+        title,
+        moduleTitle: place,
+        tags: [],
+        body: points.join(". "),
+      })
+    }
   }
   return { items }
 }

@@ -8,31 +8,24 @@ import { estimateReadTime, formatDate } from "@/lib/utils";
 
 export async function getStaticPaths() {
   const posts = await getCollection("posts", ({ data }) => !data.draft);
-  const headings = await Promise.all(posts.map((entry: PostEntry) => render(entry).then((data) => data.headings)));
-
-  const posts_: PostPath[] = posts.map((entry: PostEntry, index: number) => ({
-    params: { slug: entry.id },
-    props: { entry, headings: headings[index] },
-  }));
-  return posts_;
+  return posts.map((entry: PostEntry): PostPath => ({ params: { slug: entry.id }, props: { entry } }));
 }
-const { entry, headings } = Astro.props as PostDetailPageProps;
+const { entry } = Astro.props as PostDetailPageProps;
 const { title, description, pubDatetime, tags, authors, cover, coverAlt } = entry.data;
 const { Content } = await render(entry);
 ---
 
-<ReadingLayout title={title} description={description} image={cover} imageAlt={coverAlt} headings={headings} contentsTitle="In this article">
+<ReadingLayout title={title} description={description} image={cover} imageAlt={coverAlt}>
   <Fragment slot="opening">
     <p class="place"><a href="/post">Articles</a></p>
     <h1>{title}</h1>
     <p class="lead">{description}</p>
     <p class="facts">
-      {authors.length > 0 && <><AuthorLinks authors={authors} />. </>}
-      <time datetime={pubDatetime.toISOString()}>{formatDate(pubDatetime)}</time>. {estimateReadTime(entry.body ?? "")} minutes to read.
+      <time datetime={pubDatetime.toISOString()}>{formatDate(pubDatetime)}</time>{authors.length > 0 && <>, <AuthorLinks authors={authors} /></>}. {estimateReadTime(entry.body ?? "")} minutes to read.
       {tags.length > 0 && <><br />About {tags.join(", ")}.</>}
     </p>
-    <Image src={cover} alt={coverAlt || title} class="cover sheet" />
+    <Image src={cover} alt={coverAlt || title} class="cover" />
   </Fragment>
   <Content />
-  <p slot="after"><a class="button" href="/post">All articles</a></p>
+  <p slot="after"><a class="action" href="/post">All articles</a></p>
 </ReadingLayout>

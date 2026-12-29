@@ -1,5 +1,5 @@
 import type { CollectionEntry } from "astro:content"
-import type { ImageMetadata, MarkdownHeading } from "astro"
+import type { ImageMetadata } from "astro"
 
 export type SEOImage = string | ImageMetadata
 
@@ -55,10 +55,9 @@ export interface PostsPageProps {
 
 export interface PostPath {
   params: { slug: string }
-  props: { entry: PostEntry; headings: MarkdownHeading[] }
+  props: { entry: PostEntry }
 }
 
 export interface PostDetailPageProps {
   entry: PostEntry
-  headings: MarkdownHeading[]
 }

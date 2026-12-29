@@ -8,6 +8,8 @@
     "./schemas": "./src/schemas.ts",
     "./lessons": "./src/lessons.ts",
     "./roadmap": "./src/roadmap/index.ts",
+    "./roadmap/browser": "./src/roadmap/browser.ts",
+    "./roadmap/everyday": "./src/roadmap/everyday.ts",
     "./markdown": "./src/markdown/index.ts",
     "./lesson": "./src/lesson/components.ts",
     "./lesson-text": "./src/lesson/text.ts"

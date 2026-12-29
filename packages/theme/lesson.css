@@ -2,11 +2,11 @@
 /* The figure comes first in the page, so that it sits above the text on a phone. */
 .lesson.has-stage {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
 
   article {
     grid-area: 1 / 1;
-    padding: 0 56px 0 var(--gutter);
+    padding: 0 max(28px, 4vw) 0 max(calc(var(--gutter) + 56px), 6vw);
   }
 
   .stage {
@@ -15,31 +15,113 @@
 }
 
 .lesson:not(.has-stage) article {
-  max-width: 46rem;
+  max-width: calc(var(--column) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 var(--gutter);
 }
 
 .stage {
   position: sticky;
   top: var(--bar);
   height: calc(100vh - var(--bar));
-  padding: 0 20px 20px 0;
+  padding: 0 3vw 0 0;
 
   .figure {
     height: 100%;
   }
 }
 
+/* A thread down the side with a knot for each part of the lesson. */
+.thread {
+  position: fixed;
+  z-index: 4;
+  top: 50%;
+  left: calc(var(--gutter) - 6px);
+  translate: 0 -50%;
+
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    --line: var(--edge);
+    position: relative;
+    height: clamp(30px, 6vh, 50px);
+
+    &:not(:last-child)::before {
+      position: absolute;
+      top: 50%;
+      left: 19px;
+      width: 1px;
+      height: 100%;
+      background: var(--line);
+      content: "";
+    }
+  }
+
+  a {
+    position: absolute;
+    inset: 0 auto 0 0;
+    display: flex;
+    align-items: center;
+    width: 40px;
+    text-decoration: none;
+  }
+
+  a::before {
+    position: absolute;
+    left: 15.5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--paper);
+    box-shadow: 0 0 0 1px var(--line);
+    content: "";
+  }
+
+  span {
+    position: absolute;
+    left: 36px;
+    padding: 4px 12px;
+    background: var(--paper);
+    box-shadow: 0 0 0 1px var(--rule);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  a:is(:hover, :focus-visible) span {
+    opacity: 1;
+  }
+
+  /* The parts that have been read, and the one being read. */
+  li:has(~ li [aria-current]) {
+    --line: var(--red);
+  }
+
+  li:is(:has(~ li [aria-current]), :has([aria-current])) a::before {
+    background: var(--red);
+    box-shadow: none;
+  }
+
+  [aria-current]::before {
+    scale: 1.55;
+  }
+}
+
 .needs {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 20px;
+  gap: 2px 18px;
   margin: 0;
   font-size: var(--size-note);
 
   dt {
     color: var(--quiet);
+    font-style: italic;
+    font-weight: 400;
   }
 
   dd {
@@ -51,17 +133,24 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 88vh;
-  padding: 64px 0;
-
-  & + & {
-    border-top: 1px solid var(--rule);
-  }
+  min-height: 80vh;
+  padding: 9vh 0;
 
   .opening + & {
     justify-content: start;
-    min-height: 70vh;
+    min-height: 66vh;
     padding-top: 40px;
+  }
+}
+
+/* The part the figure shows is dark, and the rest waits. */
+@media (min-width: 861px) {
+  .lesson.is-followed .step {
+    transition: opacity 0.4s;
+
+    &:not(.is-here, :hover, :focus-within) {
+      opacity: 0.4;
+    }
   }
 }
 
@@ -71,38 +160,32 @@
 }
 
 .lesson .equation-scroll math {
-  font-size: 1.7em;
+  font-size: 1.6em;
 }
 
 .lesson .kind {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   color: var(--quiet);
-  font-size: var(--size-small);
-  font-weight: 600;
+  font: italic 400 var(--size-4) / 1.3 var(--text);
 
   svg {
     fill: none;
     stroke: currentColor;
-    stroke-width: 1.5;
+    stroke-width: 1.3;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
 }
 
 .part {
-  padding: 0;
-  border: 0;
-  border-bottom: 1.5px dotted;
-  background: none;
-  font-weight: 600;
-  line-height: 1.2;
-  text-align: left;
+  display: inline;
+  text-decoration: underline 1.5px var(--red);
+  text-underline-offset: 4px;
 
   &:is(:hover, :focus-visible) {
-    border-bottom-style: solid;
     color: var(--red);
   }
 }
@@ -119,7 +202,7 @@
 
 .value {
   color: var(--red);
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 fieldset {
@@ -131,35 +214,44 @@ fieldset {
 }
 
 legend {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   padding: 0;
-  font-weight: 600;
+  font-style: italic;
 }
 
+/* Answers to pick from, one on each line. */
 .guess {
   label {
+    position: relative;
     display: flex;
+    gap: 14px;
     align-items: center;
     min-height: 48px;
-    margin-bottom: 8px;
-    padding: 6px 18px;
-    border: 1px solid;
-    border-radius: 2px;
-    font-size: var(--size-note);
+    padding: 6px 0;
+    border-top: 1px solid var(--rule);
     line-height: 1.3;
     cursor: pointer;
 
-    &:hover {
-      background: var(--film);
+    &::before {
+      flex: none;
+      width: 10px;
+      height: 10px;
+      border: 1px solid var(--quiet);
+      border-radius: 50%;
+      content: "";
     }
 
-    &:has(:checked) {
-      background: var(--ink);
-      color: var(--paper);
+    &:is(:hover, :has(:checked)) {
+      color: var(--red);
+    }
+
+    &:has(:checked)::before {
+      border-color: var(--red);
+      background: var(--red);
     }
 
     &:has(:focus-visible) {
-      outline: 3px solid var(--red);
+      outline: 2px solid var(--red);
       outline-offset: 2px;
     }
   }
@@ -172,7 +264,8 @@ legend {
   /* The space is kept, so nothing jumps when the reply appears. */
   .reply {
     visibility: hidden;
-    padding-top: 8px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
   }
 
   &:has(:checked) .reply {
@@ -190,11 +283,10 @@ legend {
   justify-content: space-between;
   max-width: var(--measure);
   margin: 10px 0 20px;
-  font-weight: 600;
 
   output {
     color: var(--red);
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
   [type="range"] {
@@ -206,30 +298,30 @@ legend {
   }
 
   [type="range"]::-webkit-slider-runnable-track {
-    height: 2px;
-    background: currentColor;
+    height: 1px;
+    background: var(--quiet);
   }
 
   [type="range"]::-moz-range-track {
-    height: 2px;
-    background: currentColor;
+    height: 1px;
+    background: var(--quiet);
   }
 
   [type="range"]::-webkit-slider-thumb {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     margin-top: -10px;
     border-radius: 50%;
     appearance: none;
-    background: currentColor;
+    background: var(--ink);
   }
 
   [type="range"]::-moz-range-thumb {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     border: 0;
     border-radius: 50%;
-    background: currentColor;
+    background: var(--ink);
   }
 }
 
@@ -242,28 +334,26 @@ legend {
     gap: 8px;
     min-height: var(--press);
     margin-right: 24px;
-    font-weight: 400;
     cursor: pointer;
   }
 
   input {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     margin: 0;
-    accent-color: var(--ink);
+    accent-color: var(--red);
   }
 }
 
 .answer {
   max-width: var(--measure);
   margin: 0 0 20px;
-  border: solid var(--ink);
+  border: solid var(--rule);
   border-width: 1px 0;
 
   summary {
     padding: 11px 0;
-    font-weight: 600;
-    cursor: pointer;
+    font-style: italic;
   }
 }
 
@@ -276,12 +366,12 @@ legend {
     max-width: 100%;
     fill: none;
     stroke: var(--red);
-    stroke-width: 2.5;
+    stroke-width: 1.5;
   }
 
   p {
     margin: 16px 0 10px;
-    font: italic var(--size-open) / 1.28 var(--serif);
+    font: italic 400 var(--size-2) / 1.3 var(--text);
     text-wrap: balance;
   }
 
@@ -292,9 +382,10 @@ legend {
 }
 
 .sources {
-  padding: 40px 0 72px;
+  padding: 32px 0 72px;
   border-top: 1px solid var(--rule);
   font-size: var(--size-note);
+  line-height: 1.5;
 
   h2 {
     margin: 0 0 12px;
@@ -307,14 +398,19 @@ legend {
     display: block;
 
     article {
-      padding: 0 20px;
+      padding: 0 var(--gutter);
     }
+  }
+
+  .thread {
+    display: none;
   }
 
   .stage {
     z-index: 2;
-    height: 47vh;
-    padding: 0 8px 8px;
+    height: 46vh;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--rule);
     background: var(--paper);
   }
 

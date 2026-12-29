@@ -1,5 +1,5 @@
 ---
-// A long read, such as a note or an article: the text, with its contents on a sheet beside it.
+// A long read: an article by itself, or a note with the pages it belongs with beside it.
 import CodeCopyButton from "@/components/common/CodeCopyButton.astro"
 import ContentChecklist from "@/components/common/ContentChecklist.astro"
 import Contents from "@/components/content/Contents.astro"
@@ -8,22 +8,23 @@ import type { HeadSEOProps } from "@/lib/types"
 
 interface Props extends HeadSEOProps {
   title: string
-  headings: { depth: number; slug: string; text: string }[]
-  contentsTitle: string
+  /** What to list beside it. Leave these out for a page that stands alone. */
+  headings?: { depth: number; slug: string; text: string }[]
+  contentsTitle?: string
   pages?: { title: string; href: string; current: boolean }[]
 }
 
-const { title, headings, contentsTitle, pages, ...seo } = Astro.props
+const { title, headings = [], contentsTitle = "", pages, ...seo } = Astro.props
 ---
 
-<BaseLayout class="reading" title={`${title} | Physica`} contentType="article" {...seo}>
+<BaseLayout class={pages ? "reading has-contents" : "reading"} title={`${title} | Physica`} contentType="article" {...seo}>
+  {pages && <Contents headings={headings} title={contentsTitle} pages={pages} form="side" />}
   <article>
     <header class="opening"><slot name="opening" /></header>
-    <Contents headings={headings} title={contentsTitle} pages={pages} form="fold" />
+    {pages && <Contents headings={headings} title={contentsTitle} pages={pages} form="fold" />}
     <div class="prose"><slot /></div>
     <slot name="after" />
   </article>
-  <Contents headings={headings} title={contentsTitle} pages={pages} form="side" />
   <CodeCopyButton />
   <ContentChecklist />
 </BaseLayout>

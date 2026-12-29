@@ -6,7 +6,7 @@ Physica is a place to study physics. This repository holds its content and the w
 | --- | --- |
 | `content` | Lessons, notes, posts, the roadmap and authors. No code |
 | `packages/content` | What each kind of content is, how it is checked and ordered, and how its Markdown is rendered |
-| `packages/figures` | The live figures in lessons, drawn on a canvas with a small kit of our own |
+| `packages/figures` | The live figures in lessons and on the home page, drawn on a canvas with a small kit of our own |
 | `packages/theme` | The design of every page: colours, type, spacing and the pieces pages are made of |
 | `apps/site` | The Astro website |
 
@@ -48,10 +48,14 @@ The build also writes each lesson as plain Markdown at `/lessons/<name>.md`, and
 Every page draws on `packages/theme`, so a change there shows everywhere:
 
 - `tokens.css` names every colour, typeface, text size and shared measure. Change one here to change it on the whole website.
-- `parts.css` holds the pieces pages are made of, such as the header, buttons, lists, sheets and figures.
-- `prose.css` styles written text in lessons, notes, articles and the roadmap, and `lesson.css` adds what only lessons have.
+- `parts.css` holds the pieces pages are made of, such as the header, lists and figures.
+- `prose.css` styles written text in lessons, notes, articles and the roadmap, and `lesson.css` and `roadmap.css` add what only those pages have.
 
-A test fails when any other stylesheet or component uses a colour, a typeface or a text size of its own.
+The look is one light page in ink: one typeface (Literata), no boxes, and colour only where it means something, as each physics subject keeps one colour everywhere. A test fails when any other stylesheet or component uses a colour, a typeface or a text size of its own.
+
+## Roadmap
+
+A unit is one MDX file at `content/roadmap/<domain>/<subject>/<unit>.mdx`, and its page is `/roadmap/<subject>/<unit>`. A subject's `index.mdx` introduces it at `/roadmap/<subject>`; `hide: true` there keeps the subject and its units off the website. The order of study is worked out from `dependencies` and `follows` in `packages/content/src/roadmap/study.ts`: physics sets the pace, and mathematics comes just before it is needed. `everyday.ts` beside it lists everyday words that search should understand.
 
 ## Other content
 

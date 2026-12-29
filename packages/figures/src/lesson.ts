@@ -17,6 +17,7 @@ class Figure {
   /** The view the text asks for. Before the drawing code arrives, this is what it will open with. */
   view: string
   #scene?: Scene
+  #step?: HTMLElement
   #element: HTMLElement
   #controls: HTMLInputElement[]
   #values: HTMLElement[]
@@ -47,6 +48,9 @@ class Figure {
   }
 
   show(step: HTMLElement) {
+    this.#step?.classList.remove("is-here")
+    step.classList.add("is-here")
+    this.#step = step
     const { view = "", words } = step.dataset
     this.#element.dataset.words = words
     if (view === this.view) return
@@ -145,6 +149,7 @@ export function startLesson(root: HTMLElement) {
   const stage = root.querySelector("[data-stage]")
   const main = stage && figures.get(stage)
   if (!main) return
+  root.classList.add("is-followed")
   const phone = matchMedia("(max-width: 860px)")
   let watch: IntersectionObserver | undefined
   const follow = () => {

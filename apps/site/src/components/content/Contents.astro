@@ -11,18 +11,23 @@ interface Props {
   title: string
   /** The other pages it belongs with. Leave them out for a page that stands alone. */
   pages?: { title: string; href: string; current: boolean }[]
-  /** Beside the text on a wide screen, or folded away above it on a narrow one. */
-  form: "side" | "fold"
+  /** Beside the text on a wide screen, folded away above it on a narrow one, or a thread down the side of a lesson. */
+  form: "side" | "fold" | "thread"
 }
 
 const { title, pages, form } = Astro.props
-const sections = Astro.props.headings.filter(({ depth }) => depth === 2 || depth === 3)
+const sections = Astro.props.headings.filter(({ depth }) => depth === 2 || (depth === 3 && form !== "thread"))
 const Frame = form === "side" ? "aside" : "details"
 const Title = form === "side" ? "h2" : "summary"
 ---
 
-{(pages || sections.length > 0) && (
-  <Frame class="contents sheet" data-contents aria-label={title}>
+{form === "thread" && sections.length > 0 && (
+  <nav class="thread" data-contents aria-label={title}>
+    <ol class="parts">{sections.map(({ slug, text }) => <li><a href={`#${slug}`}><span>{text}</span></a></li>)}</ol>
+  </nav>
+)}
+{form !== "thread" && (pages || sections.length > 0) && (
+  <Frame class="contents" data-contents aria-label={title}>
     <Title>{title}</Title>
     <ol class="pages">
       {(pages ?? [{ title: "", href: "", current: true }]).map((page) => (

@@ -30,7 +30,9 @@ export default function studio(): AstroIntegration {
           const follow = async (text: string, from: string) => {
             const names = text.matchAll(/["'`(]([^"'`()\s]*[\w-]\.(?:js|css|woff2))["'`)]/g)
             for (const [, name] of names) {
-              const path = decodeURI(new URL(name, new URL(from, "file:///")).pathname).slice(1)
+              // Vite lists the files a script loads later by their place on the site, with no slash in front.
+              const place = name.startsWith("_astro/") ? `/${name}` : name
+              const path = decodeURI(new URL(place, new URL(from, "file:///")).pathname).slice(1)
               if (found.has(path)) continue
               found.add(path)
               if (path.endsWith(".woff2")) continue

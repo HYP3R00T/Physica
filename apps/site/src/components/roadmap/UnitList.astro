@@ -1,0 +1,40 @@
+---
+// Units in study order, each with a line that opens it.
+import { type RoadmapSegment, unitAddress } from "@physica/content/roadmap"
+import { getRoadmap } from "@/lib/roadmap"
+import { listed } from "@/lib/utils"
+
+interface Props {
+  units: RoadmapSegment[]
+  /** What stands at the end of each line: the subject a unit belongs to, or the other subjects it comes after. */
+  note: "subject" | "after"
+}
+
+const { units, note } = Astro.props
+const { segments, subjects } = await getRoadmap()
+const byId = new Map(segments.map((unit) => [unit.id, unit]))
+const names = new Map(subjects.map(({ id, title }) => [id, title]))
+const numbers = new Map(subjects.map(({ id }, index) => [id, index]))
+
+const others = (unit: RoadmapSegment, ids: string[]) =>
+  [...new Set(ids.map((id) => byId.get(id)?.strand ?? ""))].filter((strand) => strand && strand !== unit.strand)
+const after = (unit: RoadmapSegment) => {
+  const before = others(unit, unit.dependencies).map((strand) => names.get(strand) ?? "")
+  return before.length > 0 ? `after ${listed(before, 2)}` : ""
+}
+const touches = (unit: RoadmapSegment) => {
+  const opened = segments.filter(({ dependencies }) => dependencies.includes(unit.id)).map(({ id }) => id)
+  const place = (ids: string[]) => others(unit, ids).map((strand) => numbers.get(strand))
+  return JSON.stringify({ from: place(unit.dependencies), to: place(opened) })
+}
+---
+
+<ol class="units">
+  {units.map((unit) => (
+    <li data-subject={unit.strand}>
+      <a href={unitAddress(unit)} data-touches={touches(unit)}>
+        {unit.title}<small>{note === "after" ? after(unit) : names.get(unit.strand)}</small>
+      </a>
+    </li>
+  ))}
+</ol>

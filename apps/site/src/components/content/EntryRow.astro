@@ -12,10 +12,7 @@ const { label, title, href, description, note } = Astro.props
 ---
 
 <li>
-  <span class="label">{label}</span>
-  <div>
-    <a class="title" href={href}>{title}</a>
-    {description && <p>{description}</p>}
-  </div>
-  {note && <span class="note">{note}</span>}
+  <span class="label">{note ? `${label}, ${note.charAt(0).toLowerCase()}${note.slice(1)}` : label}</span>
+  <a class="title" href={href}>{title}</a>
+  {description && <p>{description}</p>}
 </li>

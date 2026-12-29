@@ -5,7 +5,7 @@ import remarkLesson from "../lesson/remark-lesson.ts"
 import rehypeCodeBlocks from "./rehype-code-blocks.mjs"
 import rehypeEquationReferences from "./rehype-equation-references.mjs"
 import rehypeMath from "./rehype-math.mjs"
-import rehypeRoadmapContent from "./rehype-roadmap-content.mjs"
+import rehypeRoadmapTopics from "./rehype-roadmap-topics.mjs"
 
 export { remarkLesson }
 export const remarkPlugins: RemarkPlugins = [remarkMath]
@@ -14,6 +14,5 @@ export const rehypePlugins: RehypePlugins = [
   rehypeEquationReferences,
   rehypeMath,
   [rehypeCodeBlocks, { theme: "github-light" }],
-  // Scope roadmap heading links to each segment’s descriptive slug.
-  rehypeRoadmapContent,
+  rehypeRoadmapTopics,
 ]

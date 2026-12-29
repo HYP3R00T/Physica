@@ -2,7 +2,7 @@
 @import "./fonts/math.css";
 @import "temml/dist/Temml-Local.css";
 
-/* STIX Two looks a little smaller than Barlow at the same size. */
+/* STIX Two looks a little smaller than Literata at the same size. */
 math {
   font-family: "STIX Two Math", math;
   font-size: 1.08em;

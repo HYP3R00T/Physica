@@ -17,8 +17,8 @@ export const SITE: SiteConfig = {
 
 // "inside" lists the addresses that belong to each place, so the header can mark where the reader is.
 export const navItems: NavItem[] = [
-  { href: "/modules", label: "Lessons", inside: ["/modules", "/lessons"] },
   { href: "/roadmap", label: "Roadmap", inside: ["/roadmap"] },
+  { href: "/modules", label: "Lessons", inside: ["/modules", "/lessons"] },
   { href: "/post", label: "Articles", inside: ["/post"] },
 ]
 

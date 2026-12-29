@@ -9,4 +9,4 @@ interface Props {
 const authors = await getEntries(Astro.props.authors)
 ---
 
-{authors.length > 0 && <span>By {authors.map(({ id, data }, index) => <>{index > 0 && ", "}<a href={`/author/${id}`}>{data.name}</a></>)}</span>}
+{authors.length > 0 && <span>by {authors.map(({ id, data }, index) => <>{index > 0 && ", "}<a href={`/author/${id}`}>{data.name}</a></>)}</span>}

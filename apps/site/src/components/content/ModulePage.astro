@@ -1,7 +1,9 @@
 ---
 import { render } from "astro:content"
 import { getModuleSlug, getNoteSlug } from "@physica/content/lessons"
+import { unitAddress } from "@physica/content/roadmap"
 import BaseLayout from "@/layouts/BaseLayout.astro"
+import { getRoadmap } from "@/lib/roadmap"
 import type { LearningEntry } from "@/lib/types"
 import AuthorLinks from "./AuthorLinks.astro"
 import EntryRow from "./EntryRow.astro"
@@ -15,6 +17,7 @@ interface Props {
 const { module, notes, modules } = Astro.props
 const { data } = module
 const { Content } = await render(module)
+const unit = (await getRoadmap()).segments.find(({ id }) => id === data.roadmap)
 const related = data.related.flatMap((slug) => modules.find((entry) => getModuleSlug(entry) === slug) ?? [])
 ---
 
@@ -27,7 +30,7 @@ const related = data.related.flatMap((slug) => modules.find((entry) => getModule
     {data.authors.length > 0 && <p class="facts"><AuthorLinks authors={data.authors} /></p>}
   </header>
   <div class="prose"><Content /></div>
-  {data.roadmap && <p><a class="button" href={`/roadmap#segment-${data.roadmap}`}>See it on the path</a></p>}
+  {unit && <p><a class="action" href={unitAddress(unit)}>See it on the roadmap</a></p>}
 
   <section class="section" aria-labelledby="notes">
     <h2 id="notes">Notes, in reading order</h2>

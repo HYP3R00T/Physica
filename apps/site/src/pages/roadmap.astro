@@ -1,37 +1,34 @@
 ---
-import RoadmapExplorer from "@/components/roadmap/RoadmapExplorer"
-import RoadmapPanel from "@/components/roadmap/RoadmapPanel.astro"
-import RoadmapSubjectPanel from "@/components/roadmap/RoadmapSubjectPanel.astro"
-import "@/components/roadmap/roadmap.css"
-import BaseLayout from "@/layouts/BaseLayout.astro"
-import { getLessons } from "@/lib/lessons"
+import UnitList from "@/components/roadmap/UnitList.astro"
+import RoadmapLayout from "@/layouts/RoadmapLayout.astro"
 import { getRoadmap } from "@/lib/roadmap"
 
-const { entries, segments, strands, modulesBySegment, overviews } = await getRoadmap()
-const lessons = await getLessons()
-const subjectOverviews = overviews.map(({ data }) => ({ id: `${data.domain}/${data.strand}`, title: data.title }))
+const { segments, subjects } = await getRoadmap()
+const places = segments.map(({ id, strand }) => ({ id, strand }))
 ---
 
-<BaseLayout class="roadmap-page" title="Roadmap | Physica" description="See how the topics of physics and its mathematics connect, what each one needs, and where it leads.">
-  <noscript>
-    <style is:inline>
-      .roadmap-page [hidden] { display: revert !important; }
-      .roadmap .map, .roadmap .tabs { display: none !important; }
-      .roadmap .about { display: block !important; }
-    </style>
-  </noscript>
-  <RoadmapExplorer client:load segments={segments} strands={strands} subjectOverviews={subjectOverviews}>
-    <div>
-      {overviews.map((entry) => <RoadmapSubjectPanel entry={entry} />)}
-      {entries.map((entry) => (
-        <RoadmapPanel
-          entry={entry}
-          module={modulesBySegment.get(entry.id)}
-          lessons={lessons.filter(({ unit }) => unit.id === entry.id)}
-          needs={segments.filter(({ id }) => entry.data.dependencies.includes(id))}
-          leadsTo={segments.filter(({ dependencies }) => dependencies.includes(entry.id))}
-        />
-      ))}
-    </div>
-  </RoadmapExplorer>
-</BaseLayout>
+<RoadmapLayout title="Roadmap" description="Every subject of physics and its mathematics in one order of study, with what each one grows from and leads to.">
+  <Fragment slot="opening">
+    <h1>The roadmap</h1>
+    <p class="lead">{subjects.length} subjects and {segments.length} units, in one order of study that begins with the first measurement. Choose a subject to see its units.</p>
+    <p class="key">Point at a subject and the list answers: <span>a full dot</span> is something it grows from, <span class="open">an open dot</span> is something it leads to.</p>
+  </Fragment>
+  <section class="section first" aria-labelledby="first">
+    <h2 id="first">The first units to study</h2>
+    <UnitList units={segments.slice(0, 10)} note="subject" />
+  </section>
+</RoadmapLayout>
+
+<script is:inline type="application/json" id="places" set:html={JSON.stringify(places)} />
+<script>
+  import { forwardRoadmap } from "@physica/content/roadmap/browser"
+
+  const forward = () => {
+    if (!location.search && !location.hash) return
+    const units = JSON.parse(document.getElementById("places")?.textContent ?? "[]")
+    const address = forwardRoadmap(location.search, location.hash, units)
+    if (address) location.replace(address)
+  }
+  forward()
+  addEventListener("hashchange", forward)
+</script>

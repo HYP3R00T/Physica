@@ -1,3 +1,4 @@
+import type Fuse from "fuse.js"
 import type { IFuseOptions } from "fuse.js"
 import type { SearchItem } from "./types"
 
@@ -23,6 +24,21 @@ export const options: IFuseOptions<SearchItem> = {
   ignoreLocation: true,
   minMatchCharLength: 2,
   threshold: 0.35,
+}
+
+/** Pages with these very words in their names come first, then pages that say them. Only when no page does is it worth
+    looking for words that are merely close, as when one is misspelt. */
+export function find(items: SearchItem[], fuse: Fuse<SearchItem>, query: string): SearchItem[] {
+  /** "Black-hole" and "black hole" are the same to a reader. */
+  const plain = (text: string) => ` ${text.toLowerCase().replace(/[\s-]+/g, " ")}`
+  const words = plain(query).trim().split(" ")
+  const holds = (text: string) => words.every((word) => plain(text).includes(` ${word}`))
+  const named = items.filter(({ title }) => holds(title))
+  const saying = items.filter(({ title, moduleTitle, description, tags, body }) =>
+    holds([title, moduleTitle, description, ...tags, body].join(" ")),
+  )
+  const exact = [...new Set([...named, ...saying])]
+  return exact.length > 0 ? exact : fuse.search(query).map(({ item }) => item)
 }
 
 const groupOf = ({ type }: SearchItem) => (type === "article" || type === "roadmap" ? type : "learn")

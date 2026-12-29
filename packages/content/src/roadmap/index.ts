@@ -1,12 +1,13 @@
 import { type LearningEntry, mapRoadmapModules } from "../lessons.ts"
 import type { RoadmapData } from "../schemas.ts"
-import { getRoadmapStrands } from "./strands.ts"
+import { getSubjects, studyOrder } from "./study.ts"
 import { getVisibleRoadmap, validateRoadmap } from "./validation.ts"
 
+export * from "./browser.ts"
 export * from "./domain.ts"
-export * from "./geometry.ts"
-export * from "./identity.ts"
-export * from "./strands.ts"
+export * from "./everyday.ts"
+export * from "./study.ts"
+export * from "./topics.ts"
 export * from "./validation.ts"
 
 type ContentEntry = { id: string; data: RoadmapData }
@@ -21,7 +22,7 @@ const isSegment = <T extends ContentEntry>(entry: T): entry is SegmentEntry<T> =
 const isShownOverview = <T extends ContentEntry>(entry: T): entry is OverviewEntry<T> =>
   entry.data.overview && !entry.data.hide && Boolean(entry.data.title && entry.data.strand)
 
-/** Check the roadmap's files, put them in reading order and join them to the modules that teach them. */
+/** Check the roadmap's files, put them in study order and join them to the modules that teach them. */
 export function buildRoadmap<T extends ContentEntry, L extends LearningEntry>(all: T[], learning: L[]) {
   const segmentEntries = all.filter(isSegment)
   const overviews = all.filter(isShownOverview)
@@ -35,7 +36,8 @@ export function buildRoadmap<T extends ContentEntry, L extends LearningEntry>(al
     overviewKeys.add(key)
   }
   const modulesBySegment = mapRoadmapModules(learning, segmentEntries)
-  const entries = validateRoadmap(visibleEntries)
+  const place = new Map(studyOrder(segmentEntries).map(({ id }, index) => [id, index]))
+  const entries = validateRoadmap(visibleEntries).sort((a, b) => (place.get(a.id) ?? 0) - (place.get(b.id) ?? 0))
   const segments: RoadmapSegment[] = entries.map(({ id, data }) => {
     const { hide: _hide, ...metadata } = data
     return {
@@ -45,5 +47,6 @@ export function buildRoadmap<T extends ContentEntry, L extends LearningEntry>(al
       subject: data.subject ?? data.strand.replaceAll("-", " ").replace(/^./, (letter) => letter.toUpperCase()),
     }
   })
-  return { entries, segments, strands: getRoadmapStrands(segments), overviews, modulesBySegment }
+  const titles = new Map(overviews.map(({ data }) => [`${data.domain}/${data.strand}`, data.title]))
+  return { entries, segments, subjects: getSubjects(segments, titles), overviews, modulesBySegment }
 }

@@ -1,0 +1,107 @@
+---
+import { render } from "astro:content"
+import { getModuleSlug } from "@physica/content/lessons"
+import { type RoadmapSegment, unitAddress, wayTo } from "@physica/content/roadmap"
+import RoadmapLink from "@/components/roadmap/RoadmapLink.astro"
+import RoadmapLayout from "@/layouts/RoadmapLayout.astro"
+import { getLessons } from "@/lib/lessons"
+import { getRoadmap, type RoadmapEntry } from "@/lib/roadmap"
+
+export async function getStaticPaths() {
+  const { entries, segments } = await getRoadmap()
+  return segments.map((unit, index) => ({
+    params: { subject: unit.strand.split("/").at(-1), unit: unit.id },
+    props: { unit, entry: entries[index], index },
+  }))
+}
+
+const { unit, entry, index } = Astro.props as { unit: RoadmapSegment; entry: RoadmapEntry; index: number }
+const { segments, subjects, modulesBySegment } = await getRoadmap()
+const { Content } = await render(entry)
+const subject = subjects.find(({ id }) => id === unit.strand)
+const names = new Map(subjects.map(({ id, title }) => [id, title]))
+const lessons = (await getLessons()).filter((lesson) => lesson.unit.id === unit.id)
+const module = modulesBySegment.get(unit.id)
+const sides = [
+  { title: "Read first", units: segments.filter(({ id }) => unit.dependencies.includes(id)), none: "Nothing. You can start here." },
+  { title: "Leads to", units: segments.filter(({ dependencies }) => dependencies.includes(unit.id)), none: "Nothing further yet." },
+]
+const way = wayTo(segments, unit.id)
+const before = segments[index - 1]
+const next = segments[index + 1]
+---
+
+<RoadmapLayout title={unit.title} subject={unit.strand} description={`What to study in ${unit.title}, what to read first and where it leads.`}>
+  <Fragment slot="opening">
+    <p class="place" data-subject={unit.strand}><a class="to-contents" href="/roadmap#subjects">Contents</a><a class="within" href={`/roadmap/${subject?.slug}`}>{subject?.title}</a></p>
+    <h1>{unit.title}</h1>
+  </Fragment>
+  <div data-subject={unit.strand}>
+    <div class="neighbours">
+      {sides.map(({ title, units, none }) => (
+        <nav aria-label={title}>
+          <h2>{title}</h2>
+          {units.length === 0 ? <p>{none}</p> : (
+            <ul>{units.map((other) => <li><a href={unitAddress(other)} data-subject={other.strand}>{other.title}<small>{names.get(other.strand)}</small></a></li>)}</ul>
+          )}
+        </nav>
+      ))}
+      {way.length > unit.dependencies.length && (
+        <details>
+          <summary>The whole way here, {way.length} units</summary>
+          <ol>{way.map((other) => <li><a href={unitAddress(other)} data-subject={other.strand}>{other.title}</a></li>)}</ol>
+        </details>
+      )}
+    </div>
+    {lessons.map(({ slug, data }) => <a class="taught" href={`/lessons/${slug}`}><small>Read the lesson</small>{data.title}</a>)}
+    {module && <a class="taught" href={`/${getModuleSlug(module)}`}><small>Read the notes</small>{module.data.title}</a>}
+    <div class="prose" data-unit={unit.id}><Content components={{ a: RoadmapLink }} /></div>
+    {unit.draft && <p class="draft">This list is a first draft. It may change as we review it.</p>}
+    <nav class="ways" aria-label="Before and after">
+      {before && <a href={unitAddress(before)}><small>Page before</small>{before.title}</a>}
+      {next && <a class="next" href={unitAddress(next)}><small>Next page</small>{next.title}</a>}
+    </nav>
+  </div>
+</RoadmapLayout>
+
+<script>
+  import { readRoadmapProgress } from "@physica/content/roadmap/browser"
+
+  // What the reader has studied stays in this browser.
+  const KEY = "physica.roadmap.checklist.v1"
+  const unit = document.querySelector<HTMLElement>("[data-unit]")
+  let studied = new Set<string>()
+  try {
+    studied = readRoadmapProgress(JSON.parse(localStorage.getItem(KEY) ?? "[]"))
+  } catch {
+    // The boxes still work where a browser keeps nothing.
+  }
+  for (const topic of unit?.querySelectorAll<HTMLElement>(".topic") ?? []) {
+    const label = topic.querySelector<HTMLElement>(".tick")
+    const box = label?.querySelector("input")
+    if (!label || !box) continue
+    const text = [...topic.children].filter((part) => part !== label).map((part) => part.textContent).join("\n")
+    const key = JSON.stringify([unit?.dataset.unit, text.replace(/\s+/g, " ").trim()])
+    box.checked = studied.has(key)
+    label.hidden = false
+    box.addEventListener("change", () => {
+      if (box.checked) studied.add(key)
+      else studied.delete(key)
+      try {
+        localStorage.setItem(KEY, JSON.stringify([...studied]))
+      } catch {
+        // Keeping it is a help, not a need.
+      }
+    })
+  }
+
+  // Search leads to a topic by its name, so open the one that was asked for.
+  const open = () => {
+    const topic = document.getElementById(decodeURIComponent(location.hash.slice(1)))
+    if (!(topic instanceof HTMLDetailsElement)) return
+    topic.open = true
+    topic.scrollIntoView({ block: "center" })
+  }
+  open()
+  addEventListener("hashchange", open)
+</script>

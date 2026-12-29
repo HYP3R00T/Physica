@@ -1,0 +1,499 @@
+/* The roadmap: every subject on the left, and on the right the one, or the unit of it, that the reader has chosen. */
+.roadmap {
+  display: grid;
+  grid-template-columns: minmax(max-content, 31fr) minmax(0, 69fr);
+
+  > article {
+    width: 100%;
+    max-width: calc(780px + 2 * var(--gutter));
+    padding: 0 var(--gutter) 80px clamp(28px, 5vw, 84px);
+  }
+
+  .opening {
+    padding-top: clamp(12px, 3vh, 28px);
+  }
+
+  h1 {
+    margin-bottom: 14px;
+  }
+}
+
+.subjects {
+  /* The page fills these in: how many subjects there are, and from which row the line runs and how far. */
+  --count: 26;
+  --first: 0;
+  --span: 0;
+  --row: clamp(25px, calc((100vh - var(--bar) - 38px) / var(--count)), 34px);
+  position: sticky;
+  top: var(--bar);
+  align-self: start;
+  max-height: calc(100vh - var(--bar));
+  padding: 14px 12px 24px calc(var(--gutter) + 18px);
+  overflow: hidden auto;
+  scrollbar-width: none;
+  view-transition-name: subjects;
+
+  ol {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    height: var(--row);
+    font-size: calc(var(--row) * 0.55);
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: opacity 0.2s;
+
+    &::before {
+      position: absolute;
+      left: -17px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--subject);
+      content: "";
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    &:is(:hover, [aria-current]) {
+      color: var(--subject);
+    }
+
+    &[aria-current] {
+      font-weight: 600;
+    }
+  }
+
+  [data-subject^="mathematics/"] {
+    font-style: italic;
+
+    /* The italic has one weight. */
+    &[aria-current] {
+      font-weight: 400;
+    }
+  }
+
+  /* One line joins the subject in question to its neighbours. */
+  .join {
+    position: absolute;
+    top: calc(var(--row) * (var(--first) + 0.5));
+    left: -14px;
+    width: 1px;
+    height: calc(var(--row) * var(--span));
+    background: var(--edge);
+    opacity: 0;
+    transition:
+      top 0.35s cubic-bezier(0.3, 0.7, 0.2, 1),
+      height 0.35s cubic-bezier(0.3, 0.7, 0.2, 1),
+      opacity 0.25s;
+  }
+
+  /* While one is in question, the subjects it touches stay dark and the rest wait. */
+  .is-asked {
+    .join {
+      opacity: 1;
+    }
+
+    a:not([data-is], :hover, :focus-visible) {
+      opacity: 0.5;
+    }
+
+    [data-is]::before {
+      opacity: 1;
+    }
+
+    [data-is="me"]::before {
+      scale: 1.5;
+    }
+
+    [data-is="to"]::before {
+      background: var(--paper);
+      box-shadow: inset 0 0 0 1.5px var(--subject);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subjects .join {
+    transition: none;
+  }
+}
+
+/* The two dots, explained. */
+.key {
+  color: var(--quiet);
+
+  span {
+    white-space: nowrap;
+
+    &::before {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin: 0 6px 2px 0;
+      border-radius: 50%;
+      background: var(--quiet);
+      content: "";
+    }
+  }
+
+  .open::before {
+    background: none;
+    box-shadow: inset 0 0 0 1.5px var(--quiet);
+  }
+}
+
+.relations {
+  margin-bottom: 26px;
+  font-size: var(--size-body);
+  line-height: 1.55;
+
+  a {
+    color: var(--subject);
+    text-decoration-color: color-mix(in oklch, var(--subject) 45%, transparent);
+
+    &:hover {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  span {
+    white-space: nowrap;
+  }
+}
+
+/* A numbered line for each unit. */
+.units {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: unit;
+
+  li {
+    border-top: 1px solid var(--rule);
+    counter-increment: unit;
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) fit-content(38%);
+    gap: 0 12px;
+    align-items: center;
+    min-height: clamp(40px, 5.1vh, 48px);
+    font-size: var(--size-4);
+    line-height: 1.3;
+    text-decoration: none;
+
+    &::before {
+      color: var(--subject);
+      content: counter(unit);
+    }
+
+    &:hover {
+      color: var(--subject);
+    }
+  }
+
+  small {
+    color: var(--quiet);
+    font-size: var(--size-small);
+    text-align: right;
+  }
+}
+
+/* What a unit needs and what it opens. */
+.neighbours {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 36px;
+  margin: 8px 0 0;
+  padding: 14px 0;
+  border: solid var(--edge);
+  border-width: 1px 0;
+
+  h2 {
+    margin: 0 0 4px;
+    color: var(--quiet);
+    font: italic 400 var(--size-4) / 1.35 var(--text);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li a {
+    position: relative;
+    display: block;
+    padding: 7px 0 7px 20px;
+    line-height: 1.28;
+    text-decoration: none;
+
+    &::before {
+      position: absolute;
+      top: calc(7px + 0.4em);
+      left: 0;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--subject);
+      content: "";
+    }
+
+    &:hover {
+      color: var(--subject);
+    }
+  }
+
+  small {
+    display: block;
+    margin-top: 1px;
+    color: var(--quiet);
+    font-size: var(--size-small);
+  }
+
+  p {
+    margin: 0;
+    padding: 7px 0;
+    color: var(--quiet);
+  }
+
+  details {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+
+  summary {
+    justify-content: start;
+    width: fit-content;
+    padding: 8px 0;
+    font-style: italic;
+
+    &:hover {
+      color: var(--subject);
+    }
+  }
+
+  ol {
+    columns: 2 240px;
+    column-gap: 36px;
+    margin: 4px 0 8px;
+    padding: 0 0 0 30px;
+    color: var(--quiet);
+    line-height: 1.35;
+  }
+
+  ol li {
+    padding: 4px 0 4px 4px;
+    break-inside: avoid;
+  }
+
+  ol a {
+    color: var(--ink);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--subject);
+    }
+  }
+}
+
+/* A lesson or notes that teach this unit. */
+.taught {
+  display: block;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--edge);
+  font-size: var(--size-body);
+  line-height: 1.35;
+  text-decoration: none;
+
+  small {
+    display: block;
+    color: var(--red);
+    font-size: var(--size-note);
+  }
+
+  &:hover {
+    color: var(--red);
+  }
+}
+
+.topics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 40px;
+  margin-top: 32px;
+  font-size: var(--size-note);
+  line-height: 1.45;
+
+  h2 {
+    margin: 0 0 6px;
+    color: var(--subject);
+    font: italic 400 var(--size-4) / 1.35 var(--text);
+  }
+
+  h3 {
+    margin: 10px 0 2px;
+    color: var(--quiet);
+    font-size: var(--size-note);
+  }
+
+  section {
+    margin-bottom: 26px;
+  }
+}
+
+.topic {
+  margin: 0;
+  border: 0;
+
+  summary {
+    padding: 7px 0;
+    line-height: 1.35;
+
+    &:hover {
+      color: var(--subject);
+    }
+  }
+
+  &[open] > summary {
+    color: var(--subject);
+  }
+
+  :is(ul, ol) {
+    margin: 0;
+    padding: 0 0 6px 18px;
+    color: var(--quiet);
+    list-style: none;
+  }
+
+  li,
+  li + li {
+    margin: 0;
+    padding: 3px 0;
+  }
+
+  .tick {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    width: fit-content;
+    min-height: var(--press);
+    padding-left: 18px;
+    font-style: italic;
+    cursor: pointer;
+  }
+
+  input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--subject);
+  }
+
+  /* One that has been studied keeps a tick where the plus was. */
+  &:not([open]):has(:checked) > summary {
+    color: var(--quiet);
+
+    &::after {
+      content: "\2713";
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  .roadmap {
+    display: block;
+
+    > article {
+      padding: 0 var(--gutter) 40px;
+    }
+
+    /* The list is a page of its own here, and the chosen page takes its place. */
+    &:not(.is-start) .subjects {
+      display: none;
+    }
+
+    &.is-start {
+      display: flex;
+      flex-direction: column;
+
+      > article {
+        order: -1;
+        padding-bottom: 0;
+      }
+
+      :is(.key, .first) {
+        display: none;
+      }
+    }
+
+    .opening {
+      padding-top: 20px;
+    }
+
+    &:not(.is-start) .opening {
+      padding-top: 6px;
+    }
+  }
+
+  .subjects {
+    --row: 44px;
+    position: static;
+    max-height: none;
+    padding: 0 var(--gutter) 60px;
+
+    a {
+      width: 100%;
+      font-size: var(--size-4);
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      white-space: normal;
+    }
+  }
+
+  .units a {
+    grid-template-columns: 26px minmax(0, 1fr);
+    align-items: baseline;
+    padding: 11px 0;
+    min-height: 52px;
+  }
+
+  .units small {
+    grid-column: 2;
+    text-align: left;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  .neighbours {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .topics {
+    grid-template-columns: 1fr;
+
+    summary {
+      padding: 10px 0;
+    }
+  }
+}
+
+@media (min-width: 861px) {
+  .to-contents {
+    display: none !important;
+  }
+}

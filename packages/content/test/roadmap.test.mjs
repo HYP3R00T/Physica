@@ -1,11 +1,11 @@
 import assert from "node:assert/strict"
 import { test } from "vitest"
 import { mapRoadmapModules } from "../src/lessons.ts"
-import rehypeRoadmapContent from "../src/markdown/rehype-roadmap-content.mjs"
-import { filterRoadmap, roadmapFileIdentity } from "../src/roadmap/domain.ts"
-import { getRoadmapEdges } from "../src/roadmap/geometry.ts"
-import { readRoadmapProgress, readRoadmapSubject, resolveRoadmapHash, roadmapUrl } from "../src/roadmap/identity.ts"
-import { getRoadmapStrands } from "../src/roadmap/strands.ts"
+import rehypeRoadmapTopics from "../src/markdown/rehype-roadmap-topics.mjs"
+import { forwardRoadmap, readRoadmapProgress } from "../src/roadmap/browser.ts"
+import { roadmapFileIdentity } from "../src/roadmap/domain.ts"
+import { getSubjects, studyOrder, unitAddress, wayTo } from "../src/roadmap/study.ts"
+import { readTopics } from "../src/roadmap/topics.ts"
 import { getVisibleRoadmap, validateRoadmap } from "../src/roadmap/validation.ts"
 
 const entry = (id, dependencies = [], strand = "physics", draft = false) => ({
@@ -57,19 +57,6 @@ test("draft segments remain visible and can be prerequisites", () => {
   )
   assert.deepEqual(getVisibleRoadmap(entries)[1].data.dependencies, ["draft"])
 })
-test("resolves current slugs and scoped heading links", () => {
-  const segments = [{ id: "atomic-structure" }]
-  assert.deepEqual(resolveRoadmapHash("#segment-atomic-structure--references", segments), {
-    id: "atomic-structure",
-    hash: "#segment-atomic-structure--references",
-  })
-  assert.deepEqual(resolveRoadmapHash("#segment-atomic-structure", segments), {
-    id: "atomic-structure",
-    hash: "#segment-atomic-structure",
-  })
-  assert.equal(resolveRoadmapHash("#segment-missing", segments), undefined)
-  assert.equal(resolveRoadmapHash("#%broken", segments), undefined)
-})
 test("reads saved checklist keys and ignores malformed values", () => {
   assert.deepEqual(
     [
@@ -83,50 +70,6 @@ test("reads saved checklist keys and ignores malformed values", () => {
     [JSON.stringify(["atomic-structure", "Hydrogen"]), JSON.stringify(["unavailable-segment", "Saved topic"])],
   )
 })
-test("MDX headings, equation IDs and local links are scoped to their segment", () => {
-  const tree = {
-    type: "root",
-    children: [
-      { type: "element", tagName: "h2", properties: {}, children: [{ type: "text", value: "What to study" }] },
-      { type: "element", tagName: "figure", properties: { id: "energy" }, children: [] },
-      { type: "element", tagName: "a", properties: { href: "#what-to-study" }, children: [] },
-      { type: "element", tagName: "a", properties: { href: "#energy" }, children: [] },
-      {
-        type: "element",
-        tagName: "a",
-        properties: { href: "/roadmap#segment-differential-calculus" },
-        children: [],
-      },
-    ],
-  }
-  const path = "/project/content/roadmap/mathematics/algebra/nested/functions-and-vectors.mdx"
-  rehypeRoadmapContent()(tree, { path, history: [path], data: {} })
-  assert.equal(tree.children[0].properties.id, "segment-functions-and-vectors--what-to-study")
-  assert.equal(tree.children[0].tagName, "h2")
-  assert.equal(tree.children[1].properties.id, "segment-functions-and-vectors--energy")
-  assert.equal(tree.children[2].properties.href, "#segment-functions-and-vectors--what-to-study")
-  assert.equal(tree.children[3].properties.href, "#segment-functions-and-vectors--energy")
-  assert.equal(tree.children[4].properties.href, "/roadmap#segment-differential-calculus")
-})
-test("leaves notes and posts unchanged", () => {
-  const tree = {
-    type: "root",
-    children: [{ type: "element", tagName: "h2", properties: { id: "intro" }, children: [] }],
-  }
-  const before = structuredClone(tree)
-  rehypeRoadmapContent()(tree, { path: "/project/content/posts/example.mdx" })
-  assert.deepEqual(tree, before)
-})
-
-test("lists each strand once, in the order they first appear", () => {
-  const names = Array.from({ length: 11 }, (_, i) => `strand-${i}`)
-  assert.deepEqual(
-    getRoadmapStrands([{ strand: names[0] }, ...names.map((strand) => ({ strand }))]),
-    names.map((id) => ({ id })),
-  )
-  assert.deepEqual(getRoadmapStrands([]), [])
-})
-
 test("maps modules to roadmap segments from module metadata", () => {
   const module = {
     id: "demo/index",
@@ -179,32 +122,6 @@ test("derives domains from folders while keeping slugs stable", () => {
   )
 })
 
-test("domain filtering removes hidden edges without bridging or mutating prerequisites", () => {
-  const segments = [
-    { id: "math", domain: "mathematics", strand: "algebra", dependencies: [] },
-    { id: "physics", domain: "physics", strand: "mechanics", dependencies: ["math"] },
-    { id: "more-math", domain: "mathematics", strand: "algebra", dependencies: ["physics"] },
-    { id: "last-math", domain: "mathematics", strand: "algebra", dependencies: ["math", "more-math"] },
-  ]
-  const view = filterRoadmap(segments, "mathematics")
-  assert.deepEqual(
-    view.map(({ id }) => id),
-    ["math", "more-math", "last-math"],
-  )
-  assert.deepEqual(view[1].dependencies, [])
-  assert.deepEqual(segments[2].dependencies, ["physics"])
-  const edges = getRoadmapEdges(view, getRoadmapStrands(view))
-  assert.deepEqual(
-    edges.map(({ source, target }) => [source, target]),
-    [
-      ["math", "last-math"],
-      ["more-math", "last-math"],
-    ],
-  )
-  assert.deepEqual(filterRoadmap(segments, "all"), segments)
-  assert.deepEqual(filterRoadmap(segments.slice(0, 1), "physics"), [])
-})
-
 test("reading succession orders independent topics without adding prerequisites", () => {
   const a = entry("root")
   const b = entry("z-first", ["root"])
@@ -253,98 +170,6 @@ test("hidden reading steps are skipped without hiding independent published topi
   assert.equal(getVisibleRoadmap(validateRoadmap([a, b, c, d]))[0].data.follows, undefined)
 })
 
-test("strand focus includes only direct prerequisites and excludes their ancestors", () => {
-  const segments = [
-    { id: "math", domain: "mathematics", strand: "mathematics/algebra", dependencies: [] },
-    { id: "unrelated", domain: "physics", strand: "physics/mechanics", dependencies: [] },
-    { id: "base", domain: "physics", strand: "physics/mechanics", dependencies: ["math"], follows: "unrelated" },
-    { id: "em", domain: "physics", strand: "physics/electromagnetism", dependencies: ["base"] },
-    { id: "em-next", domain: "physics", strand: "physics/electromagnetism", dependencies: ["em"], follows: "em" },
-    { id: "optics", domain: "physics", strand: "physics/optics", dependencies: ["em"] },
-  ]
-  const original = structuredClone(segments)
-  const view = filterRoadmap(segments, "physics", "physics/electromagnetism")
-  assert.deepEqual(
-    view.map(({ id }) => id),
-    ["base", "em", "em-next"],
-  )
-  assert.equal(view[0].follows, undefined)
-  assert.equal(view[2].follows, "em")
-  assert.deepEqual(view[0].dependencies, [])
-  assert.deepEqual(view[1].dependencies, ["base"])
-  assert.deepEqual(segments, original)
-  assert.deepEqual(filterRoadmap(segments, "all", "physics/missing"), [])
-  assert.equal(filterRoadmap(segments, "all").length, segments.length)
-})
-
-test("strand focus handles shared prerequisites and distinguishes domain-qualified strands", () => {
-  const segments = [
-    { id: "math", domain: "mathematics", strand: "mathematics/shared", dependencies: [] },
-    { id: "a", domain: "physics", strand: "physics/shared", dependencies: ["math"] },
-    { id: "b", domain: "physics", strand: "physics/shared", dependencies: ["math", "a"] },
-  ]
-  assert.deepEqual(
-    filterRoadmap(segments, "all", "mathematics/shared").map(({ id }) => id),
-    ["math"],
-  )
-  assert.deepEqual(
-    filterRoadmap(segments, "all", "physics/shared").map(({ id }) => id),
-    ["math", "a", "b"],
-  )
-})
-
-test("domain and strand filters intersect independently, including mathematics for a physics strand", () => {
-  const segments = [
-    { id: "earlier", domain: "mathematics", strand: "mathematics/algebra", dependencies: [] },
-    { id: "math", domain: "mathematics", strand: "mathematics/calculus", dependencies: ["earlier"] },
-    { id: "mechanics", domain: "physics", strand: "physics/mechanics", dependencies: ["math"] },
-    { id: "other", domain: "physics", strand: "physics/optics", dependencies: [] },
-  ]
-  const original = structuredClone(segments)
-  const ids = (domain, strand) => filterRoadmap(segments, domain, strand).map(({ id }) => id)
-  assert.deepEqual(ids("all", "physics/mechanics"), ["math", "mechanics"])
-  assert.deepEqual(ids("physics", "physics/mechanics"), ["mechanics"])
-  assert.deepEqual(ids("mathematics", "physics/mechanics"), ["math"])
-  assert.deepEqual(ids("all", "physics/mechanics"), ["math", "mechanics"])
-  assert.deepEqual(ids("physics", ""), ["mechanics", "other"])
-  assert.deepEqual(ids("mathematics", "physics/optics"), [])
-  assert.deepEqual(filterRoadmap(segments, "physics", "physics/mechanics")[0].dependencies, [])
-  assert.deepEqual(segments, original)
-})
-
-test("subject URLs round-trip independently of segment hashes and preserve unrelated parameters", () => {
-  const strands = [{ id: "physics/electromagnetism" }, { id: "mathematics/calculus" }]
-  const path = roadmapUrl("https://example.com/roadmap?ref=friend#segment-old", strands[0].id, "#segment-maxwell")
-  const url = new URL(path, "https://example.com")
-  assert.equal(readRoadmapSubject(url.search, strands), strands[0].id)
-  assert.equal(url.hash, "#segment-maxwell")
-  assert.equal(url.searchParams.get("subject"), "electromagnetism")
-  assert.equal(roadmapUrl(url.href, strands[0].id, ""), "/roadmap?ref=friend&subject=electromagnetism")
-  assert.equal(url.searchParams.get("ref"), "friend")
-  assert.equal(roadmapUrl(url.href, "", url.hash), "/roadmap?ref=friend#segment-maxwell")
-  const next = new URL(roadmapUrl(url.href, strands[1].id, "#segment-integrals"), url)
-  assert.equal(readRoadmapSubject(next.search, strands), strands[1].id)
-  assert.equal(readRoadmapSubject(url.search, strands), strands[0].id)
-  assert.equal(readRoadmapSubject("?subject=unknown", strands), "")
-  assert.equal(readRoadmapSubject("", strands), "")
-})
-
-test("subject overview headings and local links are scoped without changing segment links", () => {
-  const tree = {
-    type: "root",
-    children: [
-      { type: "element", tagName: "h2", properties: { id: "intro" }, children: [] },
-      { type: "element", tagName: "a", properties: { href: "#intro" }, children: [] },
-      { type: "element", tagName: "a", properties: { href: "#segment-kinematics" }, children: [] },
-    ],
-  }
-  const path = "/project/content/roadmap/physics/arbitrary/folder/index.mdx"
-  rehypeRoadmapContent()(tree, { path, history: [path], data: {} })
-  assert.equal(tree.children[0].properties.id, "overview-physics-arbitrary-folder-index--intro")
-  assert.equal(tree.children[1].properties.href, "#overview-physics-arbitrary-folder-index--intro")
-  assert.equal(tree.children[2].properties.href, "#segment-kinematics")
-})
-
 test("hide overrides both draft statuses and removes dangling dependency links", () => {
   const hiddenDraft = entry("hidden-draft", [], "physics", true)
   hiddenDraft.data.hide = true
@@ -374,7 +199,131 @@ test("hidden content is excluded before dependency analysis and ordering", () =>
   )
   assert.deepEqual(entries[0].data.dependencies, [])
   assert.equal(entries[0].data.follows, undefined)
-  const segments = entries.map(({ id, data }) => ({ id, ...data }))
-  assert.deepEqual(getRoadmapEdges(segments, getRoadmapStrands(segments)), [])
-  assert.equal(resolveRoadmapHash("#segment-hidden", entries), undefined)
+})
+
+const unit = (id, strand, dependencies = []) => ({
+  id,
+  title: id,
+  strand,
+  domain: strand.split("/")[0],
+  subject: strand.split("/")[1],
+  dependencies,
+})
+
+test("mathematics comes just before the physics that first uses it, and what physics never uses comes last", () => {
+  const maths = (id, dependencies = [], follows = undefined) => ({
+    id,
+    data: { domain: "mathematics", strand: "calculus", dependencies, follows, draft: false },
+  })
+  const entries = validateRoadmap([
+    maths("arithmetic"),
+    maths("derivatives", ["arithmetic"]),
+    maths("knots"),
+    entry("measuring"),
+    entry("motion", ["measuring", "derivatives"]),
+  ])
+  assert.deepEqual(
+    studyOrder(entries).map(({ id }) => id),
+    ["measuring", "arithmetic", "derivatives", "motion", "knots"],
+  )
+  const later = maths("integrals", ["arithmetic"], "derivatives")
+  assert.deepEqual(
+    studyOrder(validateRoadmap([maths("arithmetic"), later, maths("derivatives"), entry("motion", ["integrals"])])).map(
+      ({ id }) => id,
+    ),
+    ["arithmetic", "derivatives", "integrals", "motion"],
+  )
+})
+
+test("a subject knows what it grows from and leads to, strongest first, and never both for one subject", () => {
+  const units = [
+    unit("motion", "physics/mechanics"),
+    unit("limits", "mathematics/calculus"),
+    unit("forces", "physics/mechanics", ["motion", "limits"]),
+    unit("fields", "physics/electromagnetism", ["forces"]),
+    unit("light", "physics/electromagnetism", ["fields", "limits"]),
+    unit("charges", "physics/electromagnetism", ["limits"]),
+    unit("plasma-motion", "physics/mechanics", ["fields"]),
+  ]
+  const subjects = getSubjects(units, new Map([["physics/mechanics", "Classical mechanics"]]))
+  assert.deepEqual(
+    subjects.map(({ slug, title, from, to }) => [slug, title, from, to]),
+    [
+      ["mechanics", "Classical mechanics", ["mathematics/calculus"], ["physics/electromagnetism"]],
+      ["calculus", "calculus", [], ["physics/electromagnetism", "physics/mechanics"]],
+      ["electromagnetism", "electromagnetism", ["mathematics/calculus", "physics/mechanics"], []],
+    ],
+  )
+  assert.equal(unitAddress(units[4]), "/roadmap/electromagnetism/light")
+  assert.deepEqual(
+    wayTo(units, "light").map(({ id }) => id),
+    ["motion", "limits", "forces", "fields"],
+  )
+  assert.throws(
+    () => getSubjects([unit("a", "physics/optics"), unit("b", "mathematics/optics")]),
+    /Two roadmap subjects/,
+  )
+})
+
+test("addresses from when the roadmap was one page lead to the right page", () => {
+  const units = [unit("oscillations", "physics/classical-mechanics"), unit("lasers", "physics/optics")]
+  const forward = (search, hash) => forwardRoadmap(search, hash, units)
+  assert.equal(forward("", "#segment-oscillations"), "/roadmap/classical-mechanics/oscillations")
+  assert.equal(forward("?subject=optics", "#segment-Lasers--reading"), "/roadmap/optics/lasers#reading")
+  assert.equal(forward("?subject=optics", ""), "/roadmap/optics")
+  assert.equal(forward("?subject=optics", "#segment-missing"), "/roadmap/optics")
+  for (const [search, hash] of [
+    ["", ""],
+    ["?subject=alchemy", ""],
+    ["", "#segment-missing"],
+    ["", "#%broken"],
+  ])
+    assert.equal(forward(search, hash), undefined)
+})
+
+test("a unit's list of topics becomes names to open, in two columns", () => {
+  const text = (value) => ({ type: "text", value })
+  const tag = (tagName, children, properties = {}) => ({ type: "element", tagName, properties, children })
+  const item = (name) =>
+    tag("li", [tag("input", []), text(` ${name}\n`), tag("ul", [tag("li", [text("A point")])])], {
+      className: ["task-list-item"],
+    })
+  const tree = () => ({
+    type: "root",
+    children: [
+      tag("h2", [text("What to study")]),
+      tag("h3", [text("First")]),
+      tag("ul", [item("Newton's rings"), item("Lenses")]),
+      tag("h3", [text("Second")]),
+      tag("ul", [item("Mirrors")]),
+      tag("h2", [text("Reading")]),
+    ],
+  })
+  const changed = tree()
+  rehypeRoadmapTopics()(changed, { path: "/project/content/roadmap/physics/optics/light.mdx" })
+  assert.deepEqual(
+    changed.children.map(({ tagName }) => tagName),
+    ["div", "h2"],
+  )
+  const [left, right] = changed.children[0].children
+  assert.deepEqual(
+    left.children[0].children.map(({ tagName, properties }) => [tagName, properties.id]),
+    [
+      ["h2", undefined],
+      ["details", "newtons-rings"],
+      ["details", "lenses"],
+    ],
+  )
+  assert.equal(right.children[0].children.length, 2)
+  const note = tree()
+  rehypeRoadmapTopics()(note, { path: "/project/content/notes/light.mdx" })
+  assert.deepEqual(note, tree())
+})
+
+test("search reads the same topics and names as the page", () => {
+  const body = "## What to study\n\n### First\n\n- [ ] Newton's rings\n    - Bright and *dark* rings\n- [ ] Lenses\n"
+  assert.deepEqual(readTopics(body), [
+    { title: "Newton's rings", slug: "newtons-rings", points: ["Bright and dark rings"] },
+    { title: "Lenses", slug: "lenses", points: [] },
+  ])
 })

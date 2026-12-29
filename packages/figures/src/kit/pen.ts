@@ -1,5 +1,6 @@
 // Draws solid things and labels on a flat canvas, like a working drawing seen from any side. There is no WebGL and no
 // library: shapes are projected, shaded by which way they face, sorted from far to near, and painted.
+import { color } from "./color.ts"
 import type { Camera, Point } from "./types.ts"
 
 /** The part of the canvas API that the pen uses. `still.ts` implements the same part to write SVG. */
@@ -30,18 +31,7 @@ export type Surface = Pick<
   | "textBaseline"
 >
 
-export const color = {
-  ink: "#17191b",
-  quiet: "#5b6164",
-  ground: "#e6e9e3",
-  body: "#b9c0bf",
-  dark: "#6d7678",
-  brass: "#c79a3f",
-  paper: "#ffffff",
-  red: "#b82d0f",
-  teal: "#00736a",
-  violet: "#6a3aa6",
-}
+export { color }
 
 export const TAU = Math.PI * 2
 export const lerp = (a: number, b: number, k: number) => a + (b - a) * k
@@ -52,7 +42,7 @@ const blend = (a: number[], b: number[], k: number) => a.map((value, i) => lerp(
 const css = (rgb: number[], alpha = 1) => `rgba(${rgb.map(Math.round).join(",")},${alpha})`
 export const faint = (hex: string, alpha: number) => css(channels(hex), alpha)
 
-const TEXT = "Barlow, Arial, sans-serif"
+const TEXT = "Literata, Georgia, serif"
 const MATH = '"STIX Two Math", "Cambria Math", serif'
 
 export type Look = {

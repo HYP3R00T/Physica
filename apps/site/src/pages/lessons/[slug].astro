@@ -9,10 +9,10 @@ export async function getStaticPaths() {
 }
 
 const { lesson } = Astro.props
-const { Content } = await render(lesson)
+const { Content, headings } = await render(lesson)
 const view = lesson.body?.match(/<Step\s[^>]*view="([^"]+)"/)?.[1]
 ---
 
-<LessonLayout lesson={lesson} view={view}>
+<LessonLayout lesson={lesson} view={view} headings={headings}>
   <Content components={components} />
 </LessonLayout>

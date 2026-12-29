@@ -1,44 +1,84 @@
 /* Physica's design in one place. Every colour, typeface, text size and shared measure is named here, and every page uses
    these names. A test stops any other stylesheet or component from adding its own. */
 :root {
-  /* White page, one pale sheet for figures, ink for text, and red for what the reader follows. */
-  --paper: #fff;
-  --film: #e6e9e3;
-  --ink: #17191b;
-  --quiet: #565c5f;
-  --rule: #c3c9c1;
-  --red: #b82d0f;
+  /* One warm page, ink for text, and red for what the reader can do or is following. */
+  --paper: #f4f2ea;
+  --tint: #eae7db;
+  --ink: #25272a;
+  --quiet: #66645d;
+  --rule: #dcd8cb;
+  --edge: #bab5a6;
+  --red: oklch(0.47 0.13 28);
 
-  --text: Barlow, "Arial Narrow", Arial, sans-serif;
-  --narrow: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
-  --serif: "STIX Two Text", "Times New Roman", serif;
+  /* Literata's letters for large titles are drawn finer, so they are a typeface of their own. */
+  --text: Literata, Georgia, serif;
+  --title: "Literata Display", Literata, Georgia, serif;
   --code: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
-  --size-mark: 13px;
-  --size-small: 15px;
+  --size-small: 15.5px;
   --size-note: 17px;
-  --size-body: 18px;
+  --size-4: 18px;
+  --size-body: 19px;
   --size-lead: 20px;
-  --size-4: 20px;
   --size-3: 24px;
-  --size-2: 30px;
-  --size-step: clamp(30px, 3.1vw, 42px);
-  --size-1: clamp(36px, 4.2vw, 58px);
-  --size-cover: clamp(42px, 5.2vw, 76px);
-  --size-open: clamp(25px, 2.2vw, 31px);
+  --size-2: 28px;
+  --size-step: clamp(26px, 2.2vw, 34px);
+  --size-part: clamp(28px, 2.9vw, 44px);
+  --size-1: clamp(34px, 3.5vw, 52px);
+  --size-cover: clamp(40px, 6.3vw, 96px);
 
-  /* The header's height, the page's side margin, and how wide text and a page may grow. */
-  --bar: 60px;
-  --gutter: max(40px, 5vw);
-  --measure: 60ch;
-  --page: 1560px;
+  /* How much of the top the header keeps while reading, the page's side margin, and how wide text and a page may grow. */
+  --bar: 72px;
+  --gutter: max(22px, 2.8vw);
+  --measure: 36em;
+  --column: 720px;
+  --page: 1360px;
   /* The smallest height of anything to press. */
   --press: 44px;
 }
 
 @media (max-width: 860px) {
   :root {
-    --bar: 56px;
-    --gutter: 20px;
+    --bar: 0px;
   }
+}
+
+/* One quiet colour for each subject of physics. Related subjects share one, and mathematics is close to ink. */
+[data-subject] {
+  --hue: 27;
+  --subject: oklch(0.49 0.105 var(--hue));
+}
+
+[data-subject^="mathematics/"] {
+  --subject: oklch(0.49 0.01 262);
+}
+
+[data-subject="physics/waves-and-acoustics"],
+[data-subject="physics/optics"] {
+  --hue: 88;
+}
+
+[data-subject="physics/electromagnetism"],
+[data-subject="physics/electronics-and-semiconductor-devices"],
+[data-subject="physics/plasma-physics"] {
+  --hue: 160;
+}
+
+[data-subject="physics/quantum-mechanics"],
+[data-subject="physics/atomic-and-molecular-physics"],
+[data-subject="physics/condensed-matter-physics"],
+[data-subject="physics/quantum-information"] {
+  --hue: 228;
+}
+
+[data-subject="physics/nuclear-physics"],
+[data-subject="physics/particle-physics"],
+[data-subject="physics/quantum-field-theory"] {
+  --hue: 278;
+}
+
+[data-subject="physics/relativity"],
+[data-subject="physics/astrophysics"],
+[data-subject="physics/cosmology"] {
+  --hue: 325;
 }

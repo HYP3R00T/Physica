@@ -1,5 +1,6 @@
+import { everydayWords } from "@physica/content/roadmap/everyday"
 import Fuse from "fuse.js"
-import { group, options } from "./find"
+import { find, group, options } from "./find"
 import type { SearchIndex, SearchItem } from "./types"
 
 /** Bring the open search box to life. */
@@ -21,7 +22,7 @@ export async function start(dialog: HTMLDialogElement) {
     const about = document.createElement("span")
     link.href = item.url
     title.textContent = item.title
-    about.textContent = (item.type === "note" ? item.moduleTitle : item.description) ?? ""
+    about.textContent = item.type === "article" ? "" : item.moduleTitle
     link.append(title, about)
     const row = document.createElement("li")
     row.append(link)
@@ -30,7 +31,9 @@ export async function start(dialog: HTMLDialogElement) {
 
   const show = () => {
     const query = input.value.trim()
-    const { groups, shown, total } = group(query ? fuse.search(query).map(({ item }) => item) : items, filter)
+    const covered = everydayWords[query.toLowerCase()]
+    const matches = query ? find(items, fuse, covered ?? query) : items
+    const { groups, shown, total } = group(matches, filter)
     results.replaceChildren(
       ...groups.flatMap(({ label, items }) => {
         const heading = document.createElement("h2")
@@ -42,6 +45,7 @@ export async function start(dialog: HTMLDialogElement) {
     )
     if (total === 0) status.textContent = "Nothing found. Try another word."
     else if (!query) status.textContent = "Type a word, or choose from the list."
+    else if (covered) status.textContent = `“${query}” is part of ${covered}`
     else if (total > shown) status.textContent = `The best ${shown} of ${total} results`
     else status.textContent = total === 1 ? "1 result" : `${total} results`
     results.parentElement?.scrollTo(0, 0)

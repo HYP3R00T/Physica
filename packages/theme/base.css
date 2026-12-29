@@ -1,7 +1,7 @@
 /* Plain elements, before any page or component adds to them. */
 :root {
   color-scheme: light;
-  scroll-padding-top: calc(var(--bar) + 20px);
+  scroll-padding-top: calc(var(--bar) + 24px);
 }
 
 *,
@@ -17,7 +17,10 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: var(--size-body) / 1.55 var(--text);
+  font: var(--size-note) / 1.45 var(--text);
+  font-variant-numeric: oldstyle-nums;
+  -webkit-font-smoothing: antialiased;
+  text-size-adjust: 100%;
 }
 
 main {
@@ -27,11 +30,8 @@ main {
 
 a {
   color: inherit;
-  text-underline-offset: 3px;
-}
-
-a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
 button,
@@ -50,9 +50,16 @@ summary,
   cursor: pointer;
 }
 
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
 :focus-visible {
-  outline: 3px solid var(--red);
-  outline-offset: 2px;
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
 }
 
 [tabindex="-1"]:focus {
@@ -74,26 +81,60 @@ h1,
 h2,
 h3,
 h4 {
-  margin: 0 0 18px;
-  font: 600 var(--size-step) / 1.08 var(--narrow);
+  margin: 0 0 16px;
+  font: 450 var(--size-3) / 1.28 var(--text);
+  letter-spacing: -0.008em;
   text-wrap: balance;
   overflow-wrap: break-word;
 }
 
 h1 {
-  font-size: var(--size-1);
+  font: 400 var(--size-1) / 1.1 var(--title);
+  letter-spacing: -0.018em;
 }
 
-h3 {
-  font-size: var(--size-3);
-}
-
-h4 {
-  font-size: var(--size-4);
+:is(h3, h4) {
+  font: italic 400 var(--size-4) / 1.35 var(--text);
+  letter-spacing: 0;
 }
 
 p {
   max-width: var(--measure);
   margin: 0 0 16px;
   text-wrap: pretty;
+}
+
+/* A line that opens and closes what it stands above, with its own sign in place of the browser's triangle. */
+summary {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  justify-content: space-between;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::after {
+    color: var(--quiet);
+    content: "+";
+  }
+
+  [open] > &::after {
+    content: "\2212";
+  }
+}
+
+/* One page gives way to the next, and what both have stays where it is. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.2s;
+  }
 }

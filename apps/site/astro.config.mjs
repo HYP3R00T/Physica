@@ -2,7 +2,6 @@
 
 import { unified } from "@astrojs/markdown-remark"
 import mdx from "@astrojs/mdx"
-import react from "@astrojs/react"
 import { rehypePlugins, remarkLesson, remarkPlugins } from "@physica/content/markdown"
 import { about } from "@physica/figures/about"
 import { defineConfig } from "astro/config"
@@ -33,7 +32,6 @@ export default defineConfig({
       ],
     }),
     mdx(),
-    react(),
     studio(),
   ],
 })

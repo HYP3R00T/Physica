@@ -1,254 +1,242 @@
 ---
 import { getCollection } from "astro:content"
-import { getModuleNotes, getModuleSlug, getVisibleLearning, isModule } from "@physica/content/lessons"
-import EntryRow from "@/components/content/EntryRow.astro"
-import Figure from "@/components/lesson/Figure.astro"
+import PostRow from "@/components/content/PostRow.astro"
 import BaseLayout from "@/layouts/BaseLayout.astro"
 import { getLessons } from "@/lib/lessons"
 import { getRoadmap } from "@/lib/roadmap"
 
-const lessons = await getLessons()
-const learning = getVisibleLearning(await getCollection("learning"))
-const modules = learning.filter(isModule)
-const [first] = lessons
+const [lesson] = await getLessons()
+const posts = (await getCollection("posts", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDatetime.valueOf() - a.data.pubDatetime.valueOf())
+  .slice(0, 3)
+const lessonHref = `/lessons/${lesson.slug}`
 
-const { segments } = await getRoadmap()
-// How many units of each subject the table shows, spread evenly from its first to its last.
-const SHOWN = 4
-const subjects = [
-  { name: "Classical mechanics", strand: "classical-mechanics", question: "How does the world move?" },
-  { name: "Electromagnetism", strand: "electromagnetism", question: "How do charges shape our world?" },
-  { name: "Thermodynamics", strand: "thermodynamics-and-statistical-mechanics", question: "How does the small become the large?" },
-  { name: "Quantum mechanics", strand: "quantum-mechanics", question: "What changes when things are very small?" },
-  { name: "Relativity", strand: "relativity", question: "What do space and time have in common?" },
-].map((subject) => {
-  const units = segments.filter(({ strand }) => strand === `physics/${subject.strand}`)
-  if (units.length < SHOWN) throw new Error(`The home page shows ${SHOWN} units of "${subject.strand}", and the roadmap has ${units.length}`)
-  const stops = Array.from({ length: SHOWN }, (_, index) => units[Math.round((index * (units.length - 1)) / (SHOWN - 1))])
-  return { ...subject, stops }
-})
+const { subjects } = await getRoadmap()
+/** A link to a subject, once the roadmap shows it. */
+const toSubject = (name: string) => {
+  const subject = subjects.find(({ slug }) => slug === name)
+  return subject && { href: `/roadmap/${subject.slug}`, words: subject.title }
+}
+
+const plates = [
+  {
+    name: "mountain",
+    title: "Throw it hard enough, and it never comes down",
+    text: "Newton imagined this. The Moon stays up for the same reason: it is falling, and it keeps missing the Earth. The mountain is drawn far too high, and the air is left out, so that the paths are clear.",
+    picture: "The Earth with a very high mountain. A ball thrown from its top lands farther away the faster it goes, until it goes all the way round. Arrow keys change the speed, and Enter throws.",
+    link: toSubject("classical-mechanics"),
+  },
+  {
+    name: "prism",
+    title: "The colours were in the light already",
+    text: "A prism adds nothing to white light. It bends each colour by a slightly different amount, and so they come apart.",
+    picture: "A ray of white light passing through a glass prism and spreading into colours. Arrow keys turn the prism.",
+    link: toSubject("optics"),
+  },
+  {
+    name: "swing",
+    title: "A wide swing takes hardly longer than a small one",
+    text: "The pictures of the ball are equal moments apart. It has farther to go on a wide swing, but it also goes faster.",
+    picture: "A pendulum drawn at thirteen equal moments of half a swing. Arrow keys change how far it is pulled, and Enter lets it go.",
+    link: { href: lessonHref, words: "Read the lesson" },
+  },
+]
 ---
 
-<BaseLayout class="home" title="Physica | Physics you can walk around" description="Learn physics from lessons with figures you can turn, notes to study in order, and a path that shows how the ideas connect.">
-  <section class="hero">
-    <div>
-      <h1>Physics you can walk around</h1>
-      <p class="lead">Every lesson starts with something that happens. Turn it, and you are looking at the mathematics.</p>
-      <h2>Where do you want to begin?</h2>
-      <ul class="rows">
-        <EntryRow label="Start here" title={first.data.title} href={`/lessons/${first.slug}`} />
-        <EntryRow label="See the path" title="How the topics connect" href="/roadmap" />
-        <EntryRow label="Look it up" title="All lessons and notes" href="/modules" />
-      </ul>
-    </div>
-    <Figure name="pendulum" view="paper" />
-  </section>
+<BaseLayout class="home" title="Physica | Physics, from the ground up" description="Every subject of physics in one order, and every idea joined to the ones it grows from. Lessons with figures you can take hold of, notes and articles.">
+  <header>
+    <h1>Physics, from the ground up</h1>
+    <p>Every subject in one order, and every idea joined to the ones it grows from.</p>
+    <p class="actions"><a class="action main" href="/roadmap">Open the roadmap</a><a class="action" href={lessonHref}>Read a lesson</a></p>
+  </header>
 
-  <section class="plain">
-    <div class="section">
-      <h2>Lessons and notes</h2>
-      <ul class="rows">
-        {lessons.slice(0, 6).map(({ slug, unit, data }) => (
-          <EntryRow label="Lesson" title={data.title} href={`/lessons/${slug}`} description={data.description} note={unit.title} />
-        ))}
-        {modules.slice(0, 6).map((module) => {
-          const count = getModuleNotes(learning, module).length
-          return <EntryRow label="Notes" title={module.data.title} href={`/${getModuleSlug(module)}`} description={module.data.description} note={count === 1 ? "1 note" : `${count} notes`} />
-        })}
-      </ul>
-    </div>
-
-    <div class="section">
-      <h2>How each subject unfolds</h2>
-      <p>These are a few stops from each one, in the order you would meet them. The path shows every stop and what it needs.</p>
-      <div class="subjects">
-        {subjects.map(({ name, strand, question, stops }) => (
-          <section aria-label={name}>
-            <h3><a href={`/roadmap?subject=${strand}`}>{name}</a></h3>
-            <p>{question}</p>
-            <ol>{stops.map(({ id, title }) => <li><a href={`/roadmap#segment-${id}`}>{title}</a></li>)}</ol>
-          </section>
-        ))}
+  {plates.map(({ name, title, text, picture, link }) => (
+    <section class:list={["plate", name]} data-plate={name} aria-labelledby={name}>
+      <canvas tabindex="0" role="img" aria-label={picture}></canvas>
+      <div>
+        <p class="says" aria-live="polite" data-says></p>
+        <h2 id={name}>{title}</h2>
+        <p>{text}</p>
+        {link && <a class="action main" href={link.href}>{link.words}</a>}
       </div>
-    </div>
+    </section>
+  ))}
+
+  <section class="articles" aria-labelledby="articles">
+    <h2 id="articles">From the articles</h2>
+    <ul class="rows">{posts.map((post) => <PostRow post={post} />)}</ul>
   </section>
-  <p id="figure-help" hidden>Drag the figure, or use the arrow keys, to look from another side.</p>
+
   <script>
-    import { startLesson } from "@physica/figures/lesson"
+    import { startPlates } from "@physica/figures/home"
 
     const page = document.querySelector<HTMLElement>("#main")
-    if (page) startLesson(page)
+    if (page) startPlates(page)
   </script>
 </BaseLayout>
 
 <style>
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 56px;
-    min-height: min(100vh - var(--bar), 860px);
-    padding: 0 20px 20px var(--gutter);
+  :global(.home) {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 0 max(var(--gutter), 5vw);
 
-    > div {
-      align-self: center;
-      padding: 40px 0;
+    > header {
+      padding-top: clamp(32px, 7vh, 78px);
+      text-align: center;
+
+      p {
+        max-width: none;
+        margin: 20px 0 0;
+        color: var(--quiet);
+        font-size: var(--size-lead);
+        text-wrap: balance;
+      }
     }
 
-    :global(.figure) {
-      height: 100%;
+    h1 {
+      margin: 0;
+      font-size: var(--size-cover);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
     }
 
     h2 {
-      margin: 44px 0 0;
-      font-size: var(--size-3);
-    }
-
-    :global(.rows) {
-      margin-top: 14px;
-    }
-
-    :global(.rows li) {
-      grid-template-columns: 110px minmax(0, 1fr);
-      padding: 13px 0 14px;
-    }
-  }
-
-  h1 {
-    font-size: var(--size-cover);
-    line-height: 1;
-  }
-
-  .subjects {
-    margin-top: 28px;
-    border-top: 1px solid var(--ink);
-
-    section {
-      display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
-      gap: 4px 28px;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    h3 {
       margin: 0;
+      font: 400 var(--size-part) / 1.14 var(--title);
+      letter-spacing: -0.02em;
     }
 
-    h3 a:not(:hover) {
-      text-decoration: none;
+    .actions {
+      justify-content: center;
+    }
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    cursor: grab;
+    outline-offset: 6px;
+    touch-action: pan-y;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  .plate {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: clamp(36px, 6vw, 96px);
+    align-items: center;
+    padding-top: min(20vh, 180px);
+
+    canvas {
+      height: clamp(300px, 58vh, 540px);
     }
 
     p {
-      grid-column: 1;
-      margin: 0;
+      margin: 16px 0 10px;
       color: var(--quiet);
-      font-size: var(--size-note);
+      font-size: var(--size-body);
+      line-height: 1.58;
     }
 
-    ol {
-      display: grid;
-      grid-area: 1 / 2 / 3;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px 0;
+    /* Room for its longest words, so that nothing moves while they change. */
+    .says {
+      display: flex;
+      align-items: flex-end;
+      min-height: 3.16em;
+      margin: 0 0 18px;
+      color: var(--red);
+      font-style: italic;
+    }
+  }
+
+  .swing {
+    grid-template-columns: 5fr 7fr;
+
+    canvas {
+      order: 2;
+    }
+  }
+
+  .mountain {
+    display: block;
+    padding-top: clamp(20px, 4vh, 44px);
+    text-align: center;
+
+    canvas {
+      height: clamp(520px, 88vh, 800px);
+    }
+
+    > div {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .says {
+      align-items: flex-start;
+      justify-content: center;
+      margin-bottom: 26px;
+      text-wrap: balance;
+    }
+  }
+
+  .articles {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 20px 60px;
+    padding: min(20vh, 180px) 0 min(16vh, 150px);
+
+    .rows {
       margin: 0;
-      padding: 0;
-      font-size: var(--size-note);
-      line-height: 1.3;
-      list-style: none;
     }
 
-    /* A line with a stop on it for each unit, as on the path. */
-    li {
-      position: relative;
-      padding: 26px 20px 0 0;
-
-      &::before {
-        position: absolute;
-        top: 8px;
-        right: 0;
-        left: 0;
-        height: 1px;
-        background: var(--ink);
-        content: "";
-      }
-
-      &::after {
-        position: absolute;
-        top: 3px;
-        left: 0;
-        width: 11px;
-        height: 11px;
-        border: 1px solid var(--ink);
-        border-radius: 50%;
-        background: var(--paper);
-        content: "";
-      }
-
-      &:hover::after {
-        border-color: var(--red);
-        background: var(--red);
-      }
-
-      &:last-child::before {
-        right: auto;
-        width: 6px;
-      }
+    :global(li:first-child) {
+      padding-top: 4px;
+      border-top: 0;
     }
   }
 
   @media (max-width: 860px) {
-    .hero {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      min-height: 0;
-      padding: 0 20px;
+    :global(.home) > header p {
+      margin-top: 14px;
+    }
 
-      > div {
-        align-self: stretch;
-        padding: 24px 0 32px;
+    .plate,
+    .swing {
+      display: block;
+      padding-top: 84px;
+
+      canvas {
+        height: 320px;
+        margin-bottom: 20px;
       }
 
-      :global(.figure) {
-        height: 60vh;
+      p {
+        font-size: var(--size-4);
       }
 
-      :global(.rows li) {
-        grid-template-columns: 104px minmax(0, 1fr);
+      .says {
+        align-items: flex-start;
+        margin-bottom: 12px;
       }
     }
 
-    .subjects {
-      section {
-        display: block;
+    .mountain {
+      padding-top: 18px;
+
+      canvas {
+        height: auto;
+        margin-bottom: 8px;
+        aspect-ratio: 1 / 0.93;
       }
+    }
 
-      ol {
-        display: block;
-        margin-top: 12px;
-      }
-
-      li {
-        padding: 4px 0 12px 26px;
-
-        &::before,
-        &:last-child::before {
-          top: 14px;
-          right: auto;
-          bottom: -14px;
-          left: 5px;
-          width: 1px;
-          height: auto;
-        }
-
-        &:last-child::before {
-          display: none;
-        }
-
-        &::after {
-          top: 10px;
-        }
-      }
+    .articles {
+      grid-template-columns: 1fr;
+      padding: 84px 0 90px;
     }
   }
 </style>

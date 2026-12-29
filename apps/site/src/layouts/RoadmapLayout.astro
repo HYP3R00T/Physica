@@ -1,0 +1,101 @@
+---
+// Every subject on the left, and on the right the subject or unit the reader has chosen.
+import "@physica/theme/roadmap.css"
+import BaseLayout from "@/layouts/BaseLayout.astro"
+import type { HeadSEOProps } from "@/lib/types"
+import { getRoadmap } from "@/lib/roadmap"
+
+interface Props extends HeadSEOProps {
+  title: string
+  /** The subject this page belongs to. Leave it out for the first page. */
+  subject?: string
+}
+
+const { title, subject, ...seo } = Astro.props
+const { subjects } = await getRoadmap()
+const numbers = new Map(subjects.map(({ id }, index) => [id, index]))
+const near = (ids: string[]) => ids.map((id) => numbers.get(id)).join(" ")
+---
+
+<BaseLayout class={subject ? "roadmap" : "roadmap is-start"} title={`${title} | Physica`} {...seo}>
+  <slot name="head" slot="head" />
+  <nav class="subjects" id="subjects" aria-label="Subjects" style={`--count: ${subjects.length}`}>
+    <ol data-subjects>
+      {subjects.map(({ id, slug, title: name, from, to }) => (
+        <li>
+          <a
+            href={`/roadmap/${slug}`}
+            data-subject={id}
+            data-from={near(from)}
+            data-to={near(to)}
+            aria-current={id === subject ? "true" : undefined}
+          >{name}</a>
+        </li>
+      ))}
+      <li class="join" aria-hidden="true"></li>
+    </ol>
+  </nav>
+  <article>
+    <header class="opening"><slot name="opening" /></header>
+    <slot />
+  </article>
+</BaseLayout>
+
+<script>
+  // Point at a subject, or at a unit, and the list shows what it is joined to.
+  const list = document.querySelector<HTMLElement>("[data-subjects]")
+  if (list) {
+    const links = [...list.querySelectorAll<HTMLElement>("a")]
+    const chosen = links.findIndex((link) => link.hasAttribute("aria-current"))
+    const read = (link: HTMLElement, name: "from" | "to") => (link.dataset[name] ?? "").split(" ").filter(Boolean).map(Number)
+
+    const show = (is: Map<number, string>) => {
+      for (const [index, link] of links.entries()) {
+        const role = is.get(index)
+        if (role) link.dataset.is = role
+        else delete link.dataset.is
+      }
+      list.classList.toggle("is-asked", is.size > 0)
+      if (is.size === 0) return
+      const first = Math.min(...is.keys())
+      list.style.setProperty("--first", String(first))
+      list.style.setProperty("--span", String(Math.max(...is.keys()) - first))
+    }
+    const ask = (index: number) => {
+      const is = new Map<number, string>()
+      if (index >= 0) {
+        for (const other of read(links[index], "from")) is.set(other, "from")
+        for (const other of read(links[index], "to")) is.set(other, "to")
+        is.set(index, "me")
+      }
+      show(is)
+    }
+    const rest = () => ask(chosen)
+    rest()
+    links[chosen]?.scrollIntoView({ block: "nearest" })
+
+    list.addEventListener("pointerover", (event) => {
+      const index = links.indexOf((event.target as Element).closest("a") as HTMLElement)
+      if (index >= 0 && event.pointerType === "mouse") ask(index)
+    })
+    list.addEventListener("pointerleave", rest)
+    list.addEventListener("focusin", (event) => {
+      if ((event.target as Element).matches(":focus-visible")) ask(links.indexOf(event.target as HTMLElement))
+    })
+    list.addEventListener("focusout", rest)
+
+    for (const unit of document.querySelectorAll<HTMLElement>("[data-touches]")) {
+      const { from = "", to = "" } = JSON.parse(unit.dataset.touches ?? "{}")
+      unit.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse") return
+        const own = links.findIndex(({ dataset }) => dataset.subject === unit.closest<HTMLElement>("[data-subject]")?.dataset.subject)
+        const is = new Map<number, string>()
+        for (const index of to) is.set(index, "to")
+        for (const index of from) is.set(index, "from")
+        if (own >= 0) is.set(own, "me")
+        show(is)
+      })
+      unit.addEventListener("pointerleave", rest)
+    }
+  }
+</script>

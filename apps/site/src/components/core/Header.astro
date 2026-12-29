@@ -8,17 +8,9 @@ const isCurrent = (inside: string[]) => inside.some((place) => path === place ||
 
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
-  <a class="brand" href="/">
-    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
-      <path d="M4 3h18M13 3 6.5 18.500"></path>
-      <circle cx="5.6" cy="20.6" r="3"></circle>
-      <path d="M13 3v20" stroke-dasharray="2.5 2.5"></path>
-    </svg>
-    Physica
-  </a>
-  <nav id="menu" popover aria-label="Main">
+  <a class="brand" href="/">Physica</a>
+  <nav aria-label="Main">
     {navItems.map(({ href, label, inside }) => <a href={href} aria-current={isCurrent(inside) ? "page" : undefined}>{label}</a>)}
   </nav>
   <Search />
-  <button type="button" class="button menu-button" popovertarget="menu">Menu</button>
 </header>

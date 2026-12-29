@@ -1,0 +1,25 @@
+/** Words people use every day, and the word on the roadmap that covers each. Search tries the second when the first finds
+    little by itself. */
+export const everydayWords: Record<string, string> = {
+  aeroplane: "drag",
+  battery: "electric current",
+  boat: "buoyancy",
+  camera: "lens",
+  chip: "transistor",
+  computer: "qubit",
+  fridge: "refrigerator",
+  glasses: "lens",
+  guitar: "standing waves",
+  ice: "phase transition",
+  lightning: "breakdown",
+  magnet: "magnetism",
+  mirror: "reflection",
+  moon: "orbit",
+  planet: "orbit",
+  radioactivity: "decay",
+  rainbow: "dispersion",
+  sky: "scattering",
+  speed: "velocity",
+  swing: "pendulum",
+  weight: "gravity",
+}

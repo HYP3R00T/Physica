@@ -3,7 +3,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["fonttools[woff]==4.60.1"]
 # ///
-"""Split the lesson fonts into parts, so that a reader downloads only the part a page's characters need.
+"""Split the fonts into parts, so that a reader downloads only the part a page's characters need.
 
 Usage: uv run scripts/build-fonts.py
 Writes the font files and their CSS to packages/theme/fonts. Run it again only to change the parts below.
@@ -16,10 +16,11 @@ from pathlib import Path
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
 
 FOLDER = Path(__file__).resolve().parent.parent / "packages/theme/fonts"
 STIX = "https://raw.githubusercontent.com/stipub/stixfonts/v2.13b171"
-NPM = "https://registry.npmjs.org/@fontsource/{0}/-/{0}-5.3.1.tgz"
+LITERATA = "https://registry.npmjs.org/@fontsource-variable/literata/-/literata-6.0.2.tgz"
 
 # Each character goes to the first part that lists it. What no part lists goes to the last one.
 MATH_PARTS = {
@@ -41,11 +42,13 @@ MATH_PARTS = {
 TEXT_PARTS = {
     "basic": "20-7E,A0,B0-B3,B7,BC,BD,D7,2009-200A,2011,2013,2014,2018,2019,201C,201D,2022,2026,2212",
 }
+# Literata has one set of shapes for reading and one for large titles. Two files hold just those two, because the font that
+# can take every size between them is three times as heavy.
 TEXT_FONTS = [
-    ("Barlow", "barlow", 400, "normal"),
-    ("Barlow", "barlow", 600, "normal"),
-    ("Barlow Semi Condensed", "barlow-semi-condensed", 600, "normal"),
-    ("STIX Two Text", "stix-two-text", 400, "italic"),
+    # family, style, weights, size the shapes are drawn for
+    ("Literata", "normal", (400, 600), 18),
+    ("Literata", "italic", 400, 18),
+    ("Literata Display", "normal", 370, 60),
 ]
 
 
@@ -115,16 +118,23 @@ def main() -> None:
     write_text("STIX-LICENSE.txt", download(f"{STIX}/OFL.txt").decode())
 
     css = []
-    for family, package, weight, style in TEXT_FONTS:
-        with tarfile.open(fileobj=io.BytesIO(download(NPM.format(package)))) as archive:
-            file = f"package/files/{package}-latin-{weight}-{style}.woff2"
-            source = archive.extractfile(file).read()
-            licence = archive.extractfile("package/LICENSE").read().decode()
-        name = f"{package}-{weight}" + ("-italic" if style == "italic" else "")
-        face = f'font-family: "{family}";\n  font-style: {style};\n  font-weight: {weight};'
-        css += split(source, name, face, TEXT_PARTS, "more", ["kern", "tnum"])
-        if family == "Barlow":
-            write_text("Barlow-LICENSE.txt", licence)
+    with tarfile.open(fileobj=io.BytesIO(download(LITERATA))) as archive:
+        sources = {
+            style: archive.extractfile(f"package/files/literata-latin-opsz-{style}.woff2").read()
+            for style in ("normal", "italic")
+        }
+        write_text("Literata-LICENSE.txt", archive.extractfile("package/LICENSE").read().decode())
+    for family, style, weight, size in TEXT_FONTS:
+        font = instantiateVariableFont(TTFont(io.BytesIO(sources[style])), {"wght": weight, "opsz": size})
+        # The parts are written as woff2 later, so this step skips packing.
+        font.flavor = None
+        source = io.BytesIO()
+        font.save(source)
+        name = family.lower().replace(" ", "-") + ("-italic" if style == "italic" else "")
+        weights = " ".join(map(str, weight)) if isinstance(weight, tuple) else weight
+        face = f'font-family: "{family}";\n  font-style: {style};\n  font-weight: {weights};'
+        features = ["ccmp", "kern", "liga", "lnum", "mark", "onum", "pnum", "tnum"]
+        css += split(source.getvalue(), name, face, TEXT_PARTS, "more", features)
     write_text("text.css", "\n\n".join([note, *css]))
 
 

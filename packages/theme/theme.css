@@ -1,4 +1,4 @@
-/* The Plate look, on every page. Order matters: later files build on earlier ones. */
+/* The design of every page. Order matters: later files build on earlier ones. */
 @import "./tokens.css";
 @import "./fonts/text.css";
 @import "./math.css";

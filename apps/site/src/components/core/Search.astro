@@ -3,17 +3,14 @@
 import { filters } from "@/lib/search/find"
 ---
 
-<button type="button" class="button" data-search title="Search (Ctrl K or ⌘ K)"><span>Search<span class="wide"> topics</span></span></button>
+<button type="button" data-search title="Search (/ or Ctrl K)">Search</button>
 <dialog id="search" class="search" aria-label="Search Physica">
   <div class="ask">
-    <label>
-      What are you looking for?
-      <input class="field" type="search" autocomplete="off" spellcheck="false" placeholder="pendulum, energy, vectors" />
-    </label>
-    <button type="button" class="button" data-close>Close</button>
+    <input type="search" aria-label="What are you looking for?" autocomplete="off" spellcheck="false" placeholder="Rainbow, friction, black hole" />
+    <button type="button" data-close>Close</button>
   </div>
-  <div class="kinds" role="group" aria-label="Show">
-    {filters.map(({ value, label }) => <button type="button" class="button" data-filter={value} aria-pressed={value === "all" ? "true" : "false"}>{label}</button>)}
+  <div class="kinds actions" role="group" aria-label="Show">
+    {filters.map(({ value, label }) => <button type="button" class="action" data-filter={value} aria-pressed={value === "all" ? "true" : "false"}>{label}</button>)}
   </div>
   <div class="found">
     <p role="status">Getting the list of pages…</p>
@@ -41,7 +38,8 @@ import { filters } from "@/lib/search/find"
   }
   document.querySelector("[data-search]")?.addEventListener("click", open)
   document.addEventListener("keydown", (event) => {
-    if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) return
+    const writing = (event.target as Element).closest("input, textarea, select")
+    if (!(event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)) && !(event.key === "/" && !writing)) return
     event.preventDefault()
     if (dialog?.open) dialog.close()
     else open()

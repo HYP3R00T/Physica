@@ -20,7 +20,7 @@ const stylesIn = (path) => {
     .join("\n")
 }
 
-const styled = [...files("packages/theme", /\.css$/), ...files("apps/site/src", /\.(css|astro|tsx)$/)].filter(
+const styled = [...files("packages/theme", /\.css$/), ...files("apps/site/src", /\.(css|astro)$/)].filter(
   (path) => !path.endsWith("tokens.css"),
 )
 
@@ -31,7 +31,7 @@ test.each(styled)("%s takes its colours, typefaces and text sizes from the token
   expect(styles.match(/font-size:\s*[^;]*\d(?:px|rem|pt|vw)/g) ?? [], "a text size of its own").toEqual([])
   if (!path.endsWith("math.css"))
     expect(
-      styles.match(/font-family:[^;]+|font:(?![^;]*(?:inherit|var\(--(?:text|narrow|serif|code)\)))[^;]+/g) ?? [],
+      styles.match(/font-family:[^;]+|font:(?![^;]*(?:inherit|var\(--(?:text|title|code)\)))[^;]+/g) ?? [],
       "a typeface of its own",
     ).toEqual([])
 

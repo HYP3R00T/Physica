@@ -11,10 +11,7 @@ const { id, data } = Astro.props.post
 ---
 
 <li>
-  <time class="label" datetime={data.pubDatetime.toISOString()}>{formatDate(data.pubDatetime)}</time>
-  <div>
-    <a class="title" href={`/post/${id}`}>{data.title}</a>
-    <p>{data.description}</p>
-  </div>
-  {data.authors.length > 0 && <span class="note"><AuthorLinks authors={data.authors} /></span>}
+  <span class="label"><time datetime={data.pubDatetime.toISOString()}>{formatDate(data.pubDatetime)}</time>{data.authors.length > 0 && <Fragment>, <AuthorLinks authors={data.authors} /></Fragment>}</span>
+  <a class="title" href={`/post/${id}`}>{data.title}</a>
+  <p>{data.description}</p>
 </li>

@@ -1,0 +1,39 @@
+---
+import { render } from "astro:content"
+import RoadmapLink from "@/components/roadmap/RoadmapLink.astro"
+import UnitList from "@/components/roadmap/UnitList.astro"
+import RoadmapLayout from "@/layouts/RoadmapLayout.astro"
+import { getRoadmap, type Subject } from "@/lib/roadmap"
+
+export async function getStaticPaths() {
+  const { subjects } = await getRoadmap()
+  return subjects.map((subject) => ({ params: { subject: subject.slug }, props: { subject } }))
+}
+
+const { subject } = Astro.props as { subject: Subject }
+const { subjects, overviews } = await getRoadmap()
+const named = (ids: string[]) => ids.flatMap((id) => subjects.find((other) => other.id === id) ?? [])
+const relations = [
+  { words: "Grows from", others: named(subject.from) },
+  { words: "Leads to", others: named(subject.to) },
+].filter(({ others }) => others.length > 0)
+const overview = overviews.find(({ data }) => `${data.domain}/${data.strand}` === subject.id)
+const about = overview && (await render(overview))
+const joint = (index: number, count: number) => (index === count - 1 ? "." : index === count - 2 ? " and " : ", ")
+---
+
+<RoadmapLayout title={subject.title} subject={subject.id} description={`${subject.title} in ${subject.units.length} units, in the order to study them, with what it grows from and leads to.`}>
+  <Fragment slot="opening">
+    <p class="place to-contents"><a href="/roadmap#subjects">Contents</a></p>
+    <h1>{subject.title}</h1>
+    {relations.length > 0 && (
+      <p class="relations">
+        {relations.map(({ words, others }) => (
+          <Fragment>{words}{" "}{others.map((other, index) => <Fragment><a href={`/roadmap/${other.slug}`} data-subject={other.id}>{other.title}</a>{joint(index, others.length)}</Fragment>)}{" "}</Fragment>
+        ))}
+      </p>
+    )}
+  </Fragment>
+  <UnitList units={subject.units} note="after" />
+  {about && <div class="prose section"><about.Content components={{ a: RoadmapLink }} /></div>}
+</RoadmapLayout>

@@ -1,17 +1,17 @@
 :not(pre) > code {
   padding: 1px 5px;
-  background: var(--film);
-  font: 0.86em var(--code);
+  background: var(--tint);
+  font: 0.84em var(--code);
 }
 
-/* The language or file name sits on the sheet, and the code on the page. */
 .code-block {
   margin: 28px 0;
-  border: 1px solid var(--ink);
+  border: solid var(--edge);
+  border-width: 1px 0;
 
   pre {
     margin: 0;
-    padding: 14px 18px;
+    padding: 14px 0;
     overflow-x: auto;
     font: var(--size-small) / 1.6 var(--code);
   }
@@ -28,9 +28,8 @@
   justify-content: space-between;
   gap: 16px;
   min-height: var(--press);
-  padding-left: 18px;
-  border-bottom: 1px solid var(--ink);
-  background: var(--film);
+  border-bottom: 1px solid var(--rule);
+  color: var(--quiet);
   font-size: var(--size-small);
 }
 
@@ -41,7 +40,7 @@
 }
 
 .code-block__language {
-  font-weight: 600;
+  font-style: italic;
 }
 
 .code-block__filename {
@@ -52,12 +51,8 @@
 
 .code-block__copy {
   align-self: stretch;
-  padding: 0 16px;
-  border: 0;
-  border-left: 1px solid var(--ink);
-  background: none;
 
   &:hover {
-    background: var(--paper);
+    color: var(--red);
   }
 }

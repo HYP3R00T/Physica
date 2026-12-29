@@ -1,0 +1,12 @@
+---
+import { unitAddress } from "@physica/content/roadmap"
+import { getRoadmap } from "@/lib/roadmap"
+
+/** A link in the roadmap's own text. It stays plain words while the page it leads to is hidden. */
+const { href, ...rest } = Astro.props
+const { segments, subjects } = await getRoadmap()
+const pages = [...segments.map(unitAddress), ...subjects.map(({ slug }) => `/roadmap/${slug}`)]
+const hidden = href?.startsWith("/roadmap/") && !pages.includes(href.split("#")[0])
+---
+
+{hidden ? <slot /> : <a href={href} {...rest}><slot /></a>}
