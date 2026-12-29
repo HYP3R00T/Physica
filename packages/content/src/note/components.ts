@@ -23,15 +23,23 @@ export const KINDS = [
   "formula",
 ] as const
 
+/** What a part of a note does for the reader. The top of the note lists the ones it has. */
+export const MARKS = ["question", "try", "happens", "maths", "move", "limit", "check"] as const
+/** How a note goes about its topic. */
+export const FORMS = ["quantity", "law", "derivation", "method"] as const
+
 type Rule = { needs?: string[]; takes?: string[] }
 const rules: Record<string, Rule> = {
-  Step: { needs: ["view"], takes: ["kind"] },
+  Step: { needs: ["view"], takes: ["mark", "kind"] },
   Figure: { needs: ["name", "view"] },
   Part: { needs: ["name"] },
   Control: { needs: ["name"] },
   Value: { needs: ["name"] },
   Guess: { needs: ["question", "options"] },
+  Check: { needs: ["question", "options", "right", "why"] },
   Answer: {},
+  Task: { needs: ["name"] },
+  Say: { needs: ["name"] },
   LeftOpen: {},
   Cite: { needs: ["source"] },
   Definition: { takes: ["title"] },
@@ -60,6 +68,9 @@ export const optionsOf = (value: string): string[] => {
   return options as string[]
 }
 
+/** Numbers inside an equation that come from the figure, written as \\live{name}. */
+export const liveIn = (latex: string) => [...latex.matchAll(/\\live\{([\w-]+)\}/g)].map(([, name]) => name)
+
 /** Check every component in a note, and write onto each what it needs to know from around it. */
 export function prepareNote(tree: Root, facts: NoteFacts, figures: Figures, fail: Fail) {
   const sources = facts.sources ?? []
@@ -71,6 +82,11 @@ export function prepareNote(tree: Root, facts: NoteFacts, figures: Figures, fail
   const walk = (node: any, around: Around) => {
     let inside = around
     if (node.type === "mdxJsxFlowElement" || node.type === "mdxJsxTextElement") inside = check(node, around)
+    if (node.type === "math" || node.type === "inlineMath") {
+      for (const name of liveIn(node.value)) {
+        if (!figures[around.figure ?? ""]?.readouts[name]) fail(`\\live{${name}} is no number of this figure`, node)
+      }
+    }
     for (const child of node.children ?? []) walk(child, inside)
   }
 
@@ -107,12 +123,17 @@ export function prepareNote(tree: Root, facts: NoteFacts, figures: Figures, fail
       if (given.kind && !(KINDS as readonly string[]).includes(given.kind)) {
         fail(`Unknown kind "${given.kind}". Use one of: ${KINDS.join(", ")}`, node)
       }
+      if (given.mark && !(MARKS as readonly string[]).includes(given.mark)) {
+        fail(`Unknown mark "${given.mark}". Use one of: ${MARKS.join(", ")}`, node)
+      }
       if (name === "Step" && figure) add({ figure })
       return { figure, view: given.view }
     }
 
-    if (name === "Part" || name === "Control" || name === "Value") {
-      const list = { Part: "parts", Control: "controls", Value: "readouts" }[name] as "parts" | "controls" | "readouts"
+    if (["Part", "Control", "Value", "Say", "Task"].includes(name)) {
+      type List = "parts" | "controls" | "readouts" | "tasks"
+      const lists: Record<string, List> = { Part: "parts", Control: "controls", Task: "tasks" }
+      const list = lists[name] ?? "readouts"
       const known = figures[around.figure ?? ""]?.[list]
       if (!known) fail(`<${name}> must sit inside a <Step> or a <Figure>`, node)
       else if (!known[given.name]) {
@@ -121,6 +142,18 @@ export function prepareNote(tree: Root, facts: NoteFacts, figures: Figures, fail
           node,
         )
       } else if (name !== "Part") add({ figure: around.figure ?? "", view: around.view ?? "" })
+    }
+    if (name === "Check") {
+      try {
+        const [options, why] = [optionsOf(given.options), optionsOf(given.why)]
+        if (options.length !== why.length) throw new Error()
+        if (!options[Number(given.right) - 1]) throw new Error()
+      } catch {
+        fail(
+          'A <Check> needs options={["…", "…"]}, one reason for each in why={["…", "…"]}, and right="1" for the first',
+          node,
+        )
+      }
     }
     if (name === "Guess") {
       try {
@@ -133,7 +166,12 @@ export function prepareNote(tree: Root, facts: NoteFacts, figures: Figures, fail
       }
     }
     // The page draws these later, where a mistake could no longer name its line.
-    const words = [given.title, given.question, ...(given.options ? optionsOf(given.options) : [])]
+    const words = [
+      given.title,
+      given.question,
+      ...(given.options ? optionsOf(given.options) : []),
+      ...(given.why ? optionsOf(given.why) : []),
+    ]
     for (const value of words.filter(Boolean)) {
       try {
         // In a list of answers, \\t and \\f are a tab and a new page rather than the start of \\theta and \\frac.

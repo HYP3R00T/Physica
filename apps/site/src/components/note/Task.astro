@@ -1,0 +1,18 @@
+---
+// Something to do with the figure. It fills its dot once the reader has done it.
+import { about } from "@physica/figures/about"
+
+interface Props {
+  name: string
+  /** Filled in from the step or figure around it. */
+  figure: string
+  view: string
+}
+
+const { name, figure } = Astro.props
+---
+
+<div class="task" data-task={name}>
+  <slot />
+  <small>{about[figure].tasks?.[name]}</small>
+</div>

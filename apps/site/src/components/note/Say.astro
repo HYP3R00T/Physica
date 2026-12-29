@@ -1,0 +1,15 @@
+---
+// A sentence from the figure, which changes with what the reader does.
+import { numberOf } from "@/lib/figures"
+
+interface Props {
+  name: string
+  /** Filled in from the step or figure around it. */
+  figure: string
+  view: string
+}
+
+const { name, figure, view } = Astro.props
+---
+
+<p class="say" aria-live="polite" data-value={name}>{numberOf(figure, view, name)}</p>

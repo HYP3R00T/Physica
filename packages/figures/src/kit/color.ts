@@ -12,4 +12,11 @@ export const color = {
   brass: "#b08a3c",
   teal: "#2c6f69",
   violet: "#6a4c93",
+  /** The page's own colour for the edges of things. */
+  edge: "#bab5a6",
+  /** A light fill, for the inside of things. */
+  wash: "#e3dfd0",
+  /** Two more for figures in which things have to be told apart from the red one. */
+  blue: "#006b8f",
+  plum: "#7e4a81",
 }

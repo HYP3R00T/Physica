@@ -1,7 +1,8 @@
 // Draws one moment of a figure as SVG while the site is built. Readers see it at once, before any script runs, and it
 // is all they need if none ever does.
 import { Pen, type Surface } from "./pen.ts"
-import type { Scene, Values } from "./types.ts"
+import { Sheet } from "./sheet.ts"
+import type { FlatScene, Scene, Values } from "./types.ts"
 
 const round = (value: number) => Math.round(value * 10) / 10
 const escaped = (text: string) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")
@@ -69,7 +70,9 @@ class SvgSurface {
   }
   /** Close enough to keep words inside the picture: letters are about half as wide as they are tall. */
   measureText(text: string) {
-    return { width: text.length * Number.parseFloat(this.font.split(" ")[1]) * 0.5 } as TextMetrics
+    return {
+      width: text.length * Number.parseFloat(this.font.replace("italic ", "").split(" ")[1]) * 0.5,
+    } as TextMetrics
   }
   strokeText(text: string, x: number, y: number) {
     this.#text(text, x, y, `fill="none" stroke="${this.strokeStyle}" stroke-width="${this.lineWidth}"`)
@@ -78,9 +81,9 @@ class SvgSurface {
     this.#text(text, x, y, `fill="${this.fillStyle}"`)
   }
   #text(text: string, x: number, y: number, look: string) {
-    const [, weight, size, family] = this.font.match(/^(\d+) (\d+)px (.*)$/) ?? []
+    const [, slant, weight, size, family] = this.font.match(/^(italic )?(\d+) (\d+)px (.*)$/) ?? []
     const anchor = { center: "middle", right: "end" }[this.textAlign as string] ?? "start"
-    const font = `font-family="${escaped(family)}" font-size="${size}" font-weight="${weight}"`
+    const font = `font-family="${escaped(family)}" font-size="${size}" font-weight="${weight}"${slant ? ' font-style="italic"' : ""}`
     const place = `x="${round(x)}" y="${round(y)}" dy=".35em" text-anchor="${anchor}"`
     this.parts.push(`<text ${place} ${font} ${look}${this.#alpha()}>${escaped(text)}</text>`)
   }
@@ -105,7 +108,41 @@ class SvgSurface {
 const WIDTH = 750
 const HEIGHT = 600
 
-export function still(scene: Scene, name: string, id: string, values: Values = {}): string {
+/** The room a flat figure is given while the site is built. In the browser it has whatever the page leaves it. */
+export const ROOM = { width: 800, height: 760, small: false }
+
+const write = (surface: SvgSurface, width: number, height: number) => {
+  const gradients = surface.gradients.length ? `<defs>${surface.gradients.join("")}</defs>` : ""
+  const lines = 'stroke-linecap="round" stroke-linejoin="round"'
+  return `<svg viewBox="0 0 ${width} ${height}" aria-hidden="true" ${lines}>${gradients}${surface.parts.join("")}</svg>`
+}
+
+/** What a flat figure holds when a view opens. */
+export const opened = (scene: FlatScene, view: string) => ({
+  values: { ...scene.values, ...scene.views[view].set },
+  memory: scene.memory?.(ROOM),
+  room: ROOM,
+  view,
+})
+
+function stillFlat(scene: FlatScene, view: string, id: string) {
+  const surface = new SvgSurface(id)
+  const sheet = new Sheet(surface as unknown as Surface)
+  sheet.begin(ROOM.width, ROOM.height)
+  scene.draw(sheet, {
+    ...opened(scene, view),
+    now: 0,
+    on: (...views) => (views.includes(view) ? 1 : 0),
+    ease: (_, to) => to,
+    run: () => 1,
+    busy: () => {},
+    tell: () => {},
+  })
+  return write(surface, ROOM.width, ROOM.height)
+}
+
+export function still(scene: Scene | FlatScene, name: string, id: string, values: Values = {}): string {
+  if ("flat" in scene) return stillFlat(scene, name, id)
   const view = scene.views[name]
   const surface = new SvgSurface(id)
   const pen = new Pen(surface as unknown as Surface)
@@ -117,7 +154,5 @@ export function still(scene: Scene, name: string, id: string, values: Values = {
     shown: (layer) => view.show[layer] ?? 0,
   })
   pen.end()
-  const gradients = surface.gradients.length ? `<defs>${surface.gradients.join("")}</defs>` : ""
-  const lines = 'stroke-linecap="round" stroke-linejoin="round"'
-  return `<svg viewBox="0 0 ${WIDTH} ${HEIGHT}" aria-hidden="true" ${lines}>${gradients}${surface.parts.join("")}</svg>`
+  return write(surface, WIDTH, HEIGHT)
 }

@@ -1,0 +1,245 @@
+---
+title: Units of measurement
+description: Why a number on its own says nothing, and what has to stand beside it.
+topics:
+    - units-of-measurement
+parts:
+    SI base quantities and base units: whose-thumb
+    SI derived quantities and derived units: units-multiply-too
+    Dimensionless quantities and units: when-the-units-cancel
+    Unit prefixes and unit conversion: how-to-change-a-unit-safely
+    Scientific notation and orders of magnitude: moving-the-decimal-point
+authors:
+    - rajesh
+tags:
+    - units
+    - SI
+    - conversion
+    - radian
+    - prefixes
+    - scientific notation
+created: 2026-12-29
+state: draft
+form: quantity
+figure: units
+sources:
+    - id: bipm-base
+      by: BIPM
+      title: SI base units
+      url: https://www.bipm.org/en/measurement-units/si-base-units
+      supports: The seven base units and their symbols.
+    - id: bipm-metre
+      by: BIPM
+      title: "SI base unit: metre"
+      url: https://bipm.org/en/si-base-units/metre
+      supports: The metre is defined by fixing the speed of light at 299 792 458 m/s.
+    - id: nist-metre
+      by: NIST
+      title: Meter
+      url: https://www.nist.gov/si-redefinition/meter
+      supports: The metre was once a metal bar, and is now defined through light.
+    - id: mars-report
+      by: Mars Climate Orbiter Mishap Investigation Board
+      title: Phase I report, 1999
+      url: https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf
+      supports: Thruster data was in pound-force seconds instead of newton seconds, a factor of 4.45. The planned height was 226 km and the later estimate 57 km.
+    - id: nist-prefixes
+      by: NIST
+      title: Metric (SI) prefixes
+      url: https://nist.gov/pml/weights-and-measures/metric-si-prefixes
+      supports: The names and sizes of the prefixes.
+check:
+    question: A tile is 20 cm on each side. How many square metres does it cover?
+    answer: Each side is 0.20 m, so the area is 0.20 m × 0.20 m = 0.040 m². Dividing 400 by 100 gives 4, which is wrong, because a square metre holds 10 000 square centimetres.
+leftOpen: Not chosen. The note on Dimensions touches it, and a later note on fundamental constants could take it up.
+notes:
+    - The wrong ideas this note works on are that a unit is a label added at the end, and that a square metre holds a hundred square centimetres.
+    - That the second is fixed by a caesium atom has no source beside it yet.
+    - Nobody has checked the physics yet. The sources were read by an agent, so a person should open them.
+---
+
+<Step view="thumbs" mark="question">
+
+You measure a line with your thumb. It is 5 thumbs long.
+
+A friend measures the same line, just as carefully, and gets 6.
+
+**Which of you is wrong?**
+
+Neither. You both counted well, and the line didn't change between you. Yet 5 is not 6. So what exactly did each of you find out?
+
+</Step>
+
+<Step view="unit" mark="try">
+
+## Bigger unit, smaller number
+
+Measure the line with blocks of any size you like.
+
+<Control name="size" />
+
+Small blocks give a big number. Big blocks give a small one. But look at the two together:
+
+$$
+\live{number}\times\live{unit}\,\mathrm{cm}=12\,\mathrm{cm}
+$$
+
+The product never moves. That is the line. The number alone tells you about the line *and* the block, mixed together, and you can't separate them until somebody tells you the block.
+
+So a unit isn't a label you add at the end to please a teacher. A quantity is a number **times** a unit, and if you drop the unit you have thrown away half of what you measured.
+
+</Step>
+
+<Step view="mars" mark="happens">
+
+## What a missing unit can do
+
+In 1999 a spacecraft was about to go into orbit around Mars. It was meant to pass 226 km above the surface. It came in at about 57 km, far too deep in the air, and it was lost <Cite source="mars-report" />.
+
+Nothing had broken. One program worked out how hard the small engines had pushed, and wrote down numbers. Another program read them. The first was using pounds of force. The second took them for newtons. Each number was too small by a factor of 4.45, and every number looked perfectly reasonable.
+
+A wrong number can look odd. A number read in the wrong unit looks perfectly normal.
+
+</Step>
+
+<Step view="light" mark="happens">
+
+## Whose thumb?
+
+To compare measurements we have to share a unit. Your thumb won't do, because your friend doesn't have it, and it was smaller when you were six.
+
+For a long time the shared metre was a metal bar, and everyone else had copies <Cite source="nist-metre" />. But a bar can be scratched or lost. And if it shrank a little, how would anyone know? By definition it would still be exactly one metre.
+
+So people looked for something that everybody has and nobody can damage. Light in empty space always goes at the same speed. We agreed to call that speed exactly $299\,792\,458$ metres per second <Cite source="bipm-metre" />, and the second was already fixed, by the steady ticking of a caesium atom. Together they settle how long a metre is.
+
+<Control name="time" />
+
+The light has gone <Value name="gone" />. **A metre is how far light gets in** $\tfrac{1}{299\,792\,458}$ **of a second.** Anyone with a good enough clock can make one, anywhere.
+
+A few such agreements are enough for all of science. The system is called the **SI**, and it starts from seven base units <Cite source="bipm-base" />:
+
+| Base quantity | Unit | Symbol |
+| --- | --- | --- |
+| time | second | s |
+| length | metre | m |
+| mass | kilogram | kg |
+| electric current | ampere | A |
+| temperature | kelvin | K |
+| amount of substance | mole | mol |
+| luminous intensity | candela | cd |
+
+</Step>
+
+<Step view="square" mark="move">
+
+## How to change a unit safely
+
+A metre and a hundred centimetres are the same length, so one divided by the other is just 1:
+
+$$
+\frac{100\,\mathrm{cm}}{1\,\mathrm{m}}=1
+$$
+
+Multiplying by 1 changes nothing. So write your quantity, multiply by a 1 of this kind, and choose which way up it goes so that the old unit cancels:
+
+$$
+72\,\frac{\mathrm{km}}{\mathrm{h}}\times\frac{1000\,\mathrm{m}}{1\,\mathrm{km}}\times\frac{1\,\mathrm{h}}{3600\,\mathrm{s}}=20\,\frac{\mathrm{m}}{\mathrm{s}}
+$$
+
+If you get it upside down, you'll see km² and h² in the answer, and you'll know. The units check your work for you.
+
+Now a trap. There are 100 cm in a metre. How many square centimetres are in a square metre? Cut the sides and count.
+
+<Control name="cuts" />
+
+You have <Value name="tiles" /> tiles, each <Value name="tile" /> wide. Take it all the way to 100 pieces. The metre gets cut *twice*, once along each side, so you need the 1 twice as well:
+
+$$
+1\,\mathrm{m^2}\times\frac{100\,\mathrm{cm}}{1\,\mathrm{m}}\times\frac{100\,\mathrm{cm}}{1\,\mathrm{m}}=10\,000\,\mathrm{cm^2}
+$$
+
+</Step>
+
+<Step view="square" mark="maths">
+
+## Units multiply too
+
+The square shows something else. We never had to invent a unit for area. A metre times a metre gave us one.
+
+Every other unit in the SI is made this way, by multiplying and dividing the seven. These are the **derived units**. Some are used so often that they have a name of their own:
+
+| Quantity | How it is made | Unit |
+| --- | --- | --- |
+| speed | length ÷ time | m/s |
+| acceleration | speed ÷ time | m/s² |
+| force | mass × acceleration | kg·m/s², called a newton, N |
+| energy | force × length | N·m, called a joule, J |
+| power | energy ÷ time | J/s, called a watt, W |
+| pressure | force ÷ area | N/m², called a pascal, Pa |
+
+The names are only short forms. When you are stuck, take a newton apart into $\mathrm{kg\,m/s^2}$ and it will often tell you what to do next.
+
+</Step>
+
+<Step view="wheel" mark="happens">
+
+## When the units cancel
+
+How far have these wheels turned?
+
+<Control name="turn" />
+
+The rim of the small one moved $\live{small}\,\mathrm{cm}$. The rim of the big one moved $\live{big}\,\mathrm{cm}$. But they turned together, so the turn itself must be the same. Divide each arc by its own radius:
+
+$$
+\theta=\frac{\live{small}\,\mathrm{cm}}{10\,\mathrm{cm}}=\frac{\live{big}\,\mathrm{cm}}{20\,\mathrm{cm}}=\live{angle}
+$$
+
+The centimetres cancel. What is left is a plain number that would be the same in inches or in thumbs. We call such a quantity **dimensionless**.
+
+A plain number can still do with a name, so that people know what was divided by what. For arc over radius the name is **radian**, rad. It is really just another way to write 1. A degree is a plain number too, but a less natural one. Somebody chose to cut a full turn into 360.
+
+</Step>
+
+<Step view="powers" mark="move">
+
+## Moving the decimal point
+
+A unit made for people gets awkward far away from people. Here is a length in metres. Slide it.
+
+<Control name="power" />
+
+There are two good ways to escape the zeros.
+
+One is to count them. <Value name="full" /> is <Value name="science" />. This is **scientific notation**: a number from 1 up to 10, and a power of ten that says how many places the point moved. The power is the first thing to look at, because it carries the size. With the same number in front, one more in the power makes a length ten times as long. We say the two are one **order of magnitude** apart.
+
+The other way is to change the unit so that it fits. That makes it <Value name="prefix" />. The letter in front of the m is a **prefix** <Cite source="nist-prefixes" />: n (nano) for a billionth, µ (micro) for a millionth, m (milli) for a thousandth, k (kilo) for a thousand, M (mega) for a million and G (giga) for a billion. Near one metre you need none.
+
+A prefix sticks tightly to its unit. So $1\,\mathrm{km^2}$ means one square kilometre, $(1000\,\mathrm{m})^2$, which is a *million* square metres.
+
+<Task name="far">
+
+Move the slider until the length reads 450 km.
+
+</Task>
+
+</Step>
+
+<Step view="powers" mark="check">
+
+## Fill a tank
+
+<Check
+  question="A tank holds 1 cubic metre of water. How many cubic centimetres is that?"
+  options={["100", "10 000", "1 000 000"]}
+  right="3"
+  why={["That is how many centimetres lie along one edge. A cube has three edges to cut.", "That is one face of the cube, or a single layer of the tank one centimetre deep. There are 100 such layers.", "Each of the three edges is cut into 100, and 100 × 100 × 100 is a million. The 1 is used three times."]}
+/>
+
+</Step>
+
+<LeftOpen>
+
+Suppose everything doubled in size overnight, every ruler included. Could you find out in the morning?
+
+</LeftOpen>

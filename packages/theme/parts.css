@@ -537,6 +537,15 @@
     touch-action: pan-y;
   }
 
+  &.flat canvas {
+    cursor: default;
+  }
+
+  &.by-hand canvas {
+    cursor: crosshair;
+    touch-action: none;
+  }
+
   canvas.is-held {
     cursor: grabbing;
   }

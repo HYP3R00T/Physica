@@ -21,8 +21,10 @@ export default defineConfig({
   // Where pages were before every note had its own place under /notes.
   redirects: {
     "/modules": "/notes",
-    "/quantities-and-units": "/notes/quantities-and-units",
-    "/dimensions-and-dimensional-analysis": "/notes/dimensions-and-dimensional-analysis",
+    "/quantities-and-units": "/notes/units-of-measurement",
+    "/notes/quantities-and-units": "/notes/units-of-measurement",
+    "/dimensions-and-dimensional-analysis": "/notes/dimensions",
+    "/notes/dimensions-and-dimensional-analysis": "/notes/dimensions",
     "/physical-quantities-and-measurement": "/roadmap/classical-mechanics/physical-quantities-and-measurement",
     "/lessons/pendulum-period": "/notes/pendulum-period",
   },

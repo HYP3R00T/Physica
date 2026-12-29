@@ -1,6 +1,6 @@
 ---
 // A number from the figure, kept up to date as the reader changes it.
-import { scenes } from "@physica/figures/scenes"
+import { numberOf } from "@/lib/figures"
 
 interface Props {
   name: string
@@ -10,8 +10,6 @@ interface Props {
 }
 
 const { name, figure, view } = Astro.props
-const { values, views, readouts } = scenes[figure]
-const text = readouts?.[name]({ ...values, ...views[view].set })
 ---
 
-<b class="value" data-value={name}>{text}</b>
+<b class="value" data-value={name}>{numberOf(figure, view, name)}</b>

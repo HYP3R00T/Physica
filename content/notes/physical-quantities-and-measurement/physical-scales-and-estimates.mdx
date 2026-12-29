@@ -1,0 +1,187 @@
+---
+title: Physical scales and estimates
+description: How to get a feeling for numbers far too big or too small to picture.
+topics:
+    - physical-scales-and-estimates
+parts:
+    "Characteristic length, time and mass scales": one-number-that-stands-for-a-thing
+    Order-of-magnitude estimates: how-to-guess-well
+    Dimensionless ratios and scale comparisons: why-there-are-no-giants
+authors:
+    - rajesh
+tags:
+    - scale
+    - order of magnitude
+    - estimate
+    - logarithmic scale
+    - ratio
+created: 2026-12-29
+state: draft
+form: method
+figure: scales
+sources:
+    - id: pdg-constants
+      by: Particle Data Group
+      title: Physical constants, 2025
+      url: https://pdg.lbl.gov/2025/reviews/rpp2025-rev-phys-constants.pdf
+      supports: The size of a hydrogen atom (Bohr radius) and the masses of the electron and the proton.
+    - id: pdg-astro
+      by: Particle Data Group
+      title: Astrophysical constants and parameters, 2025
+      url: https://pdg.lbl.gov/2025/reviews/rpp2025-rev-astrophysical-constants.pdf
+      supports: The age of the universe.
+    - id: nasa-sun
+      by: NASA
+      title: Sun fact sheet
+      url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html?level=1
+      supports: The sizes and masses of the Sun and the Earth.
+    - id: galileo
+      by: Galileo Galilei, translated by Crew and de Salvio
+      title: "Two New Sciences, first day"
+      url: https://galileoandeinstein.phys.virginia.edu/tns1.htm
+      supports: A giant with our proportions would need harder bones or would be weaker than us.
+    - id: nasa-earth
+      by: NASA
+      title: Earth fact sheet
+      url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+      supports: The mass of the atmosphere and its mean molecular weight.
+check:
+    question: You make a cube of jelly ten times as wide, long and high. How do its weight and the load on each bit of its base change?
+    answer: Its weight grows a thousand times and its base a hundred times, so each bit of the base carries ten times as much.
+leftOpen: Not chosen. A later note on the strength of matter or on fundamental constants could take it up.
+notes:
+    - The wrong ideas this note works on are that an estimate is a lazy calculation, and that a larger copy of a thing works the way the small one does.
+    - Everyday sizes and masses (paper, a mountain, a grain of sand, a room, a person) are common knowledge rounded to a power of ten, without a source.
+    - The number of molecules in a breath takes half a litre of air and about 24 litres to a mole. No source is cited for these two.
+    - Nobody has checked the physics yet. The sources were read by an agent, so a person should open them.
+---
+
+<Step view="guess" mark="question">
+
+Think of an atom. Now think of the Sun.
+
+Starting from an atom, make something ten times as big, then ten times as big again, and keep going until you reach the Sun. Somewhere on the way you pass yourself.
+
+**Are you closer to the atom or to the Sun?**
+
+<Control name="guess" />
+
+Trust your first feeling and read on.
+
+</Step>
+
+<Step view="ruler" mark="try">
+
+## The ruler we need
+
+Put them all on an ordinary ruler, with zero at one end and the Sun at the other.
+
+It's useless. The Earth is almost at zero, and you, a mountain, a sheet of paper and an atom are all on the same spot. The ruler isn't wrong. It just cares only about the biggest thing on it.
+
+Now bend the ruler, until each step is *ten times* the last one instead of one *more* than the last.
+
+<Control name="bend" />
+
+Suddenly everything has a place. From you down to an atom takes 10 steps. From you up to the Sun takes 9 <Cite source="pdg-constants" /> <Cite source="nasa-sun" />.
+
+<Say name="guessed" /> You are nearly in the middle, and just a little closer to the Sun.
+
+This is a **logarithmic** scale. Equal distances on it mean equal *ratios*. It is how you have to think as soon as things are very different in size, because "how many times bigger" stays useful long after "how much bigger" has stopped saying anything.
+
+</Step>
+
+<Step view="kinds" mark="happens">
+
+## One number that stands for a thing
+
+How big is a person? Some are 1.5 m and some are 2 m, but nobody is 10 m or 10 cm. So "about a metre" already says a lot. One rough number that stands for a whole kind of thing is its **characteristic scale**.
+
+Lengths are not the only kind.
+
+<Control name="kind" />
+
+<Say name="range" />
+
+Look at where the things sit, and at the gaps between them <Cite source="pdg-constants" /> <Cite source="pdg-astro" /> <Cite source="nasa-sun" />.
+
+Once you know the scale of a thing, you can often tell what matters to it. An ant hardly notices its weight, but a drop of water can trap it. A star is held together by its own gravity. The laws are the same for both. Which of them matters most depends on the size.
+
+</Step>
+
+<Step view="breaths" mark="move">
+
+## How to guess well
+
+How many times will you breathe in your life?
+
+Your first thought may be that nobody can know that. But you don't need to *know*. You need the right number of zeros. So break the question into pieces that you can guess:
+
+<Control name="pace" />
+<Control name="years" />
+
+Follow <Part name="pace">breaths in a minute</Part>, <Part name="year">minutes in a year</Part> and <Part name="life">years in a life</Part>. On this ruler, multiplying is just putting arrows end to end.
+
+$$
+\live{breaths}\ \text{breaths}
+$$
+
+The nearest power of ten on the ruler is <Value name="power" />. That is the **order of magnitude** of the answer.
+
+Now try to spoil it. Move both sliders to the silliest values they allow. Even then the answer is only four to six times bigger or smaller. When you multiply guesses, some come out too high and others too low, and they tend to undo each other.
+
+That gives you a way of working:
+
+1. Break the question into pieces you can guess.
+2. If you can't guess a piece, find a value that is surely too small and one that is surely too big, and take the one in the middle *on this ruler*. Between 1 and 100, that is 10, not 50.
+3. Multiply, and keep one digit at most.
+
+An estimate isn't a lazy calculation. Do it *before* the real one, and it will tell you when the calculator, or the person holding it, has slipped.
+
+</Step>
+
+<Step view="giant" mark="happens">
+
+## Why there are no giants
+
+In stories, a giant is a person made larger. Make one.
+
+<Control name="k" />
+
+Your giant is $k$ times as tall, $k$ times as wide and $k$ times as deep. So there is $k\times k\times k$ as much of them to carry: <Value name="weight" /> times the weight.
+
+What carries it is bone, and what counts is the *area* you would see if you sawed straight across it. That grew only $k\times k$, or <Value name="bone" /> times.
+
+$$
+\frac{\text{load}}{\text{bone area}}\ \text{grows as}\ \frac{k^3}{k^2}=k
+$$
+
+So each bit of the giant's bone carries <Value name="load" /> times as much as yours. At some size it breaks. Galileo saw this almost four hundred years ago: a giant with our shape would need harder bones than ours, or be weaker than us <Cite source="galileo" />. That is why an elephant isn't shaped like a large mouse. Its legs are far thicker for its height.
+
+Notice what $k$ is. It's a length divided by a length, a plain number, with no unit left. Such **dimensionless ratios** are the best tool there is for comparing things of different size. "Is 3 metres big?" has no answer. "Is this 3 times as tall as that?" does.
+
+</Step>
+
+<Step view="air" mark="check">
+
+## The oldest breath
+
+Think of the last breath of somebody who died long ago, Julius Caesar for instance. By now it has mixed with all the air on Earth. How much of it is in the breath you just took?
+
+Here is what you need. One breath holds about $10^{22}$ molecules. All the air on Earth holds about $10^{44}$ <Cite source="nasa-earth" />.
+
+<Check
+  question="How many molecules of that old breath are in the one you just took?"
+  options={["Certainly none", "About one", "About a million"]}
+  right="2"
+  why={["It feels that way, because the air is so large. But a breath holds as many molecules as there are breaths in all the air, so the two huge numbers cancel.", "The old breath is one part in 10²² of the air. Your breath holds 10²² molecules. One part in 10²² of that is about one. It could be none and it could be three, but it isn't a million.", "For that, a breath would have to be a larger share of the air. It is one part in 10²², and you took in 10²² molecules."]}
+/>
+
+We assumed that the old molecules are well mixed and that none were used up. That is the kind of thing to say aloud whenever you estimate.
+
+</Step>
+
+<LeftOpen>
+
+You stand near the middle, between an atom and the Sun. Is that luck, or is there a reason why something that can ask this question has to be about this big?
+
+</LeftOpen>

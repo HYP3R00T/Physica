@@ -1,0 +1,199 @@
+---
+title: Physical quantities
+description: What you can say about a thing that somebody else could check.
+topics:
+    - physical-quantities
+parts:
+    Base and derived quantities: two-measurements-make-a-third
+    Scalars and vectors: some-quantities-point-somewhere
+    Operational definitions and observable quantities: what-does-long-mean
+authors:
+    - rajesh
+tags:
+    - measurement
+    - base quantities
+    - derived quantities
+    - scalar
+    - vector
+    - displacement
+    - operational definition
+created: 2026-12-29
+state: draft
+form: quantity
+figure: line
+sources:
+    - id: vim-quantity
+      by: Joint Committee for Guides in Metrology
+      title: "International vocabulary of metrology, entries 1.1, 1.4 and 1.5"
+      url: https://www.iso.org/sites/JCGM/VIM/JCGM_200e_FILES/MAIN_JCGM_200e/01_e.html
+      supports: What a quantity is, and that base quantities are chosen by agreement.
+    - id: bipm-base
+      by: BIPM
+      title: SI base units
+      url: https://www.bipm.org/en/measurement-units/si-base-units
+      supports: The seven base quantities.
+    - id: mandelbrot
+      by: Benoit Mandelbrot
+      title: "How long is the coast of Britain? Science, 1967"
+      url: https://ui.adsabs.harvard.edu/abs/1967Sci...156..636M/abstract
+      supports: The measured length of a coast grows as the step used to measure it shrinks.
+check:
+    question: You walk once around a field and stop where you began. What are your distance and your displacement?
+    answer: The distance is the whole way around the field. The displacement is zero, because you ended where you began.
+leftOpen: Not chosen. Fractals and self-similarity could take it up.
+notes:
+    - The wrong ideas this note works on are that a quantity exists before anyone says how to measure it, and that distance and displacement are the same thing.
+    - Lengths assume a typical screen, 96 pixels to an inch, and a phone with about 157. On another screen they are a little off, and the note says so.
+    - Nobody has checked the physics yet. The sources were read by an agent, so a person should open them.
+---
+
+<Step view="draw" mark="question">
+
+Draw a line in the empty space, any shape you like. Use the mouse or a finger.
+
+Now imagine a friend on the phone who can't see it. You want to tell them about your line. **Which of the things you could say could they have checked, sitting beside you with a ruler and a clock?**
+
+This note is about the line you drew. Draw another whenever you want, and every number on the page will follow it.
+
+<Control name="another" />
+
+</Step>
+
+<Step view="ask" mark="try">
+
+## What can you say about it?
+
+<Control name="ask" />
+
+<Say name="answer" />
+
+The first three have something in common. Each comes with something to *do*, and anyone who does it gets the same answer as you. The last one doesn't. Grace may be real, and it may be the best thing about your line, but physics has no way to take hold of it.
+
+A **physical quantity** is a property that you can put a number on by comparing it with something <Cite source="vim-quantity" />. When we say the line is $\live{s}\,\mathrm{cm}$ long, we are comparing it with a centimetre.
+
+</Step>
+
+<Step view="walk" mark="try">
+
+## What does "long" mean?
+
+It sounds like a silly question until you try. Your line bends and a ruler doesn't. So what exactly do you do?
+
+Here is one way. Open a pair of dividers, the tool with two points, to a fixed step. Walk them along the line and count.
+
+<Control name="step" />
+
+That takes <Value name="walked" />.
+
+A wide step cuts across the bends, so it comes out short. Make the step smaller and the answer may jump about at first, but then it settles and hardly changes at all. The value it settles on is what we agree to call the length, $s$.
+
+Notice what happened. We didn't look up what length means and then measure it. We said what to do, and *that* became what length means. A meaning given by a procedure is called an **operational definition**. Without one, you and your friend could both say "length", both measure with care, and be talking about different numbers.
+
+</Step>
+
+<Step view="clock" mark="maths">
+
+## Two measurements make a third
+
+While you were drawing, a clock was running. Move through the time and watch the pen.
+
+<Control name="moment" />
+
+The dots are equal times apart. Where they spread out, your hand was fast. Where they crowd together, it was slow.
+
+How fast was it overall? There is nothing new to measure. You already have both things you need:
+
+$$
+\bar{v}=\frac{s}{t}=\frac{\live{s}\,\mathrm{cm}}{\live{t}\,\mathrm{s}}=\live{v}\,\mathrm{cm/s}
+$$
+
+The bar over the $v$ says that this is an average. On the graph it is the steepness of the dashed line.
+
+Speed was built from two other quantities, so we call it a **derived quantity**. Area, density and force are derived too. Keep asking what each one is built from and you soon reach a few that you simply have to start with, such as length and time. Those are the **base quantities**.
+
+There are seven of them in the system that science uses: time, length, mass, electric current, temperature, amount of substance and luminous intensity <Cite source="bipm-base" />. It is tempting to think that nature chose those seven. It didn't. People did, by agreement <Cite source="vim-quantity" />. You could start from speed and time instead, and then length would be the derived one.
+
+</Step>
+
+<Step view="arrow" mark="happens">
+
+## Some quantities point somewhere
+
+You told your friend how long the line is. They still can't say where it ends. For that they need the straight way from start to finish: how far, *and which way*.
+
+That arrow is called the **displacement**, $\Delta\vb{r}$. Turn the drawing and see what changes.
+
+<Control name="turn" />
+
+$$
+\Delta\vb{r}=(\Delta x,\;\Delta y)=(\live{x},\;\live{y})\,\mathrm{cm}
+$$
+
+$$
+\abs{\Delta\vb{r}}=\sqrt{(\Delta x)^{2}+(\Delta y)^{2}}=\live{r}\,\mathrm{cm}
+$$
+
+The length along the line, all the way round the bends, is the **distance**. It stays at $\live{s}\,\mathrm{cm}$ whichever way the drawing faces. One number says all there is to say. A quantity like that is a **scalar**. Time, mass and temperature are scalars too.
+
+The two parts of the arrow do change, though the arrow keeps its size. A quantity with a direction is a **vector**, and we print it in bold.
+
+A minus sign alone doesn't make a vector. A temperature of −5 °C is below zero, but it doesn't point anywhere.
+
+</Step>
+
+<Step view="cut" mark="maths">
+
+## Arrows add in their own way
+
+Suppose you drew the line in two goes. Each go has a displacement of its own.
+
+<Control name="cut" />
+
+Follow <Part name="first">the first arrow</Part>, then <Part name="second">the second</Part>, and you always end up where <Part name="way">the straight way</Part> takes you. Move the cut anywhere you like. This never fails:
+
+$$
+\vb{a}+\vb{b}=\Delta\vb{r}
+$$
+
+Now look at the sizes alone. The two arrows are <Value name="arrows" /> long together, but the straight way is $\live{r}\,\mathrm{cm}$. Nothing has gone missing. The arrows point different ways, so part of the first is spent on something the second has to undo.
+
+The two pieces of the line itself are scalars, and they just add: <Value name="pieces" />.
+
+This is the real difference between the two kinds. It isn't only that a vector has a direction. It is that vectors add tip to tail.
+
+</Step>
+
+<Step view="tasks" mark="check">
+
+## Draw one of each
+
+You know enough now to do these on purpose.
+
+<Task name="loop">
+
+Draw a line at least 10 cm long whose displacement is zero, or very nearly.
+
+</Task>
+
+<Task name="straight">
+
+Draw a line whose distance and displacement are the same size.
+
+</Task>
+
+<Check
+  question="Can the displacement ever be larger than the distance?"
+  options={["Yes, if the line has enough bends", "No, never", "Only for a straight line"]}
+  right="2"
+  why={["Bends make the line longer. The arrow from start to end stays as it is.", "The arrow is the straight way between two points, and nothing between them is shorter. The best a line can do is match it, by being straight.", "For a straight line the two are equal, and that is as close as the arrow can get."]}
+/>
+
+The lengths on this page assume a typical screen, so yours may be a little off. How would you find out? You would need something whose length you trust, and that is where the next note begins.
+
+</Step>
+
+<LeftOpen>
+
+Walk dividers along a coastline and the answer never settles. The smaller the step, the longer the coast <Cite source="mandelbrot" />. So how long is it?
+
+</LeftOpen>

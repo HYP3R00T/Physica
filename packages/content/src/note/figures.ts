@@ -4,8 +4,16 @@ export type About = {
   views: Record<string, { title: string; note: string; description: string }>
   controls: Record<
     string,
-    { label: string; min: number; max: number; unit: string; options?: { label: string; value: number }[] }
+    {
+      label: string
+      min: number
+      max: number
+      unit: string
+      options?: { label: string; value: number }[]
+      press?: true
+    }
   >
   readouts: Record<string, string>
   parts: Record<string, string>
+  tasks?: Record<string, string>
 }

@@ -2,7 +2,7 @@
 
 This describes `dev` on 29 December 2026. "Notes" in the root README lists every component with an example, and `noteSchema` in `packages/content/src/schemas.ts` lists every field. When they and this page disagree, follow them and correct this page.
 
-Copy the shape of `content/notes/oscillations/pendulum-period.mdx`, not its physics: it is still a draft.
+Copy the shape of the six notes in `content/notes/physical-quantities-and-measurement`, not their physics: they are still drafts.
 
 ## Where a lesson lives
 
@@ -26,6 +26,7 @@ An unknown field stops the build, so don't invent any.
 | `authors` | File names from `content/authors` |
 | `updated` | The date of a later change to the lesson |
 | `state` | `draft`, which the page shows. Only a person who has checked the physics changes it to `reviewed` |
+| `form` | `quantity`, `law`, `derivation` or `method`. The page shows it at the top, with the sections to expect |
 | `figure` | The main figure, which stays beside the text |
 | `needs` | What the lesson truly uses. A lesson's name, or plain words while there is no such lesson |
 | `follows` | The one lesson before it on the path. It must exist, so leave the field out until it does |
@@ -43,12 +44,15 @@ Symbols have no field. Explain them in the text.
 
 Components need no import. `Definition`, `Callout` and `Video` are there too, for notes that are mostly text.
 
-- **A beat is one or more `<Step>`s.** Each names the view its figure turns to. Add `kind` when the kind of physics changes. `formula` is allowed there too, but the text must still say what sort of equation it is.
+- **A beat is one or more `<Step>`s.** Each names the view its figure turns to, and in `mark` what kind of section it is: `question`, `try`, `happens`, `maths`, `move`, `limit` or `check`. Use the ones the topic needs, in the order it needs them. Add `kind` when the kind of physics changes. `formula` is allowed there too, but the text must still say what sort of equation it is.
 - **A guess** shows the same contents whichever answer is picked. Use them to send the reader to the figure. Put what the guess reveals in the next `<Step>`, which may use the same view, and answer the reason behind each choice there.
 - **`<Answer>`** folds away the working of an exercise.
 - **`<LeftOpen>`** appears once at most and has no answer after it.
 - **`<Cite source="id" />`** sits at the claim.
-- **`<Part>`, `<Control>` and `<Value>`** belong to the figure of the step they are in. Their names come from that figure's `about.ts`.
+- **`<Check>`** asks one question at the end. `right` counts from 1, and `why` answers every choice, the wrong ones too.
+- **`<Task>`** asks the reader to do something with the figure, and ticks itself when it is done.
+- **`<Say>`** prints a whole sentence that the figure keeps up to date. In an equation, `\live{name}` does that for a number. Make sure that the rounded numbers on the page still add up.
+- **`<Part>`, `<Control>`, `<Value>`, `<Say>` and `<Task>`** belong to the figure of the step they are in. Their names come from that figure's `about.ts`.
 - Links between lessons go in `needs`, `follows` and `leadsTo`. An echo, a crossing or a limit is an ordinary sentence with a link to `/notes/<name>`.
 - Equations are LaTeX, written as under Equations below.
 - Start at `##`. The page prints the title.
@@ -72,7 +76,8 @@ Write ordinary LaTeX, with `$...$` in a line and `$$` on lines of their own. A m
 
 A figure is a folder in `packages/figures/src`. Look there first: a new view of a figure that exists is less work than a new figure.
 
-- `about.ts` holds its words: views, controls, readouts and parts.
+- `about.ts` holds its words: views, controls, readouts, parts and tasks.
+- Let one thing stay on screen for the whole note and change with each view, as the red line does in `units`. `kit/morph.ts` turns one line into another.
 - `scene.ts` draws it. Keep the physics in a file of its own, as `pendulum/physics.ts` does, so that it can be tested in `packages/figures/test`.
 - Register it in `about.ts`, `scenes.ts` and `lesson.ts` beside the folders.
 

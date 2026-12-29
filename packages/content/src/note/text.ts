@@ -39,7 +39,8 @@ const describe = (figures: Figures, figure: string, view: string) => {
 }
 
 const range = (figures: Figures, figure: string, name: string) => {
-  const { label, min, max, unit, options } = figures[figure].controls[name]
+  const { label, min, max, unit, options, press } = figures[figure].controls[name]
+  if (press) return `The reader can press: ${label}.`
   const values = options ? options.map((option) => option.label).join(" or ") : `${min}${unit} to ${max}${unit}`
   return `The reader can change: ${label.toLowerCase()} (${values}).`
 }
@@ -59,6 +60,22 @@ const plain: Record<string, (given: Given, children: Node[], figures: Figures) =
       children: optionsOf(options).map((option) => ({ type: "listItem", children: [paragraph(...words(option))] })),
     },
     ...children,
+  ],
+  Say: ({ figure, name }, _, figures) => [
+    paragraph(text(`[from the figure: ${figures[figure].readouts[name].toLowerCase()}]`)),
+  ],
+  Task: (_, children) => [paragraph(strong("To do with the figure:")), ...children],
+  Check: ({ question, options, right, why }) => [
+    paragraph(strong(`Check yourself: ${question}`)),
+    {
+      type: "list",
+      spread: false,
+      children: optionsOf(options).map((option) => ({ type: "listItem", children: [paragraph(...words(option))] })),
+    },
+    paragraph(
+      strong("Answer:"),
+      ...words(` ${optionsOf(options)[Number(right) - 1]}. ${optionsOf(why)[Number(right) - 1]}`),
+    ),
   ],
   Answer: (_, children) => [paragraph(strong("Answer:")), ...children],
   LeftOpen: (_, children) => [paragraph(strong("Left open, on purpose:")), ...children],
@@ -82,6 +99,10 @@ const convert = (nodes: Node[], figures: Figures, fail: (message: string, node: 
     if (node.type === "mdxFlowExpression" || node.type === "mdxTextExpression") {
       if (!/^\s*\/\*[\s\S]*\*\/\s*$/.test(node.value)) fail("A note can't hold code in braces", node)
       return []
+    }
+    // A number that moves with the figure has a name in place of its value.
+    if (node.type === "math" || node.type === "inlineMath") {
+      return [{ ...node, value: node.value.replace(/\\live\{([\w-]+)\}/g, "\\text{[$1]}") }]
     }
     return [children ? { ...node, children } : node]
   })

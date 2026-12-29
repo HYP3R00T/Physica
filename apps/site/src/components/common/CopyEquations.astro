@@ -22,7 +22,8 @@
     event.clipboardData.setData("text/html", copied.innerHTML)
 
     for (const math of equations) {
-      const { latex } = math.dataset
+      // A number that follows the figure is copied as it stands.
+      const latex = math.dataset.latex?.replace(/\\live\{([\w-]+)\}/g, (_, name) => math.querySelector(`[data-value="${name}"]`)?.textContent ?? "")
       math.replaceWith(math.getAttribute("display") === "block" ? `\n\n$$\n${latex}\n$$\n\n` : `$${latex}$`)
     }
     for (const number of copied.querySelectorAll(".equation-number")) number.replaceWith("")

@@ -88,6 +88,11 @@ export class Live {
     this.restart()
   }
 
+  /** A number worked out from the values, ready to print. */
+  read(name: string) {
+    return this.#scene.readouts?.[name]?.(this.values)
+  }
+
   highlight(part?: string) {
     this.#pen.highlight = part
     this.wake()

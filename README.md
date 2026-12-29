@@ -27,17 +27,20 @@ A note is what there is to read about one topic of the roadmap. It is one MDX fi
 
 On the page of a unit, every topic opens to show its points, and one with a note has "Read" beside it. A topic has one note at most. `parts` says which of the points under its topics a note has a heading about, and those points lead there.
 
-A note can be plain text, as `physical-quantities-and-measurement/quantities-and-units.mdx` is, or have a live figure that follows the text, as `oscillations/pendulum-period.mdx` has. When a page moves, add its old address to `redirects` in `apps/site/astro.config.mjs`.
+A note can be plain text, or have a live figure that stays beside the text and changes with it. The six under `physical-quantities-and-measurement` show how. `form` says what kind of note it is, `quantity`, `law`, `derivation` or `method`, and the page shows that at the top with a list of the sections to expect. When a page moves, add its old address to `redirects` in `apps/site/astro.config.mjs`.
 
 These components need no import, and a mistake in one stops the build with a reason:
 
 | Component | What it does |
 | --- | --- |
-| `<Step view="graph" kind="quantity">` | One screen of text. The main figure, named by `figure` at the top of the file, turns to this view |
+| `<Step view="graph" mark="try">` | One section of text. The main figure, named by `figure` at the top of the file, turns to this view. `mark` says what kind of section it is: `question`, `try`, `happens`, `maths`, `move`, `limit` or `check` |
 | `<Figure name="pendulum" view="graph">` | One more figure, inside the text |
 | `<Part name="bob">the weight</Part>` | Words that light up a part of the figure |
-| `<Control name="length" />` | A slider or a choice that changes the figure |
+| `<Control name="length" />` | A slider, a choice or a button that changes the figure |
 | `<Value name="period" />` | A number from the figure, kept up to date |
+| `<Say name="answer" />` | A sentence from the figure, kept up to date |
+| `<Task name="loop">Draw a loop</Task>` | Something to do with the figure, ticked once it is done |
+| `<Check question="…" options={["…", "…"]} right="2" why={["…", "…"]} />` | A question with one right answer, and what to say to each choice |
 | `<Guess question="…" options={["…", "…"]}>` | Asks first. What is inside shows after the reader picks |
 | `<Answer>` | An answer the reader opens after trying |
 | `<LeftOpen>` | A question left unanswered on purpose, at most one per note. `leftOpen` at the top says which note takes it up |
@@ -46,9 +49,9 @@ These components need no import, and a mistake in one stops the build with a rea
 | `<Callout title="Check the units">` | A remark beside the text. `color="red"` makes it a warning |
 | `<Video id="…" title="…" />` | A YouTube video |
 
-Equations are LaTeX, and become MathML when the site is built. `packages/content/src/markdown/math-macros.mjs` adds the usual physics commands, and `math-units.mjs` beside it those for numbers and units. An equation that can't be read stops the build and names its line. `.agents/skills/physica-lesson/references/files-and-components.md` lists what authors can write.
+Equations are LaTeX, and become MathML when the site is built. `\live{period}` in one is a number from the figure, kept up to date. `packages/content/src/markdown/math-macros.mjs` adds the usual physics commands, and `math-units.mjs` beside it those for numbers and units. An equation that can't be read stops the build and names its line. `.agents/skills/physica-lesson/references/files-and-components.md` lists what authors can write.
 
-A figure is a folder in `packages/figures/src`: `scene.ts` draws it and `about.ts` holds its words, including the description that agents and screen readers get. Add it to `about.ts`, `scenes.ts` and `lesson.ts` beside those folders. A figure's code is loaded only when a reader comes near it.
+A figure is a folder in `packages/figures/src`: `scene.ts` draws it and `about.ts` holds its words, including the description that agents and screen readers get. A flat figure draws lines, arrows, graphs and words on a `Sheet` (`kit/sheet.ts`), as `units` does. A figure in space uses the kit that `pendulum` uses. Add it to `about.ts`, `scenes.ts` and `lesson.ts` beside those folders. A figure's code is loaded only when a reader comes near it.
 
 The build also writes each note as plain Markdown at `/notes/<name>.md`, and packs it for the Physica studio in `/studio`: `notes.json` lists every note with a version, and `<name>.json` holds its page, its text and the files it needs. A page or a script that grows past 30 KB compressed stops the build.
 

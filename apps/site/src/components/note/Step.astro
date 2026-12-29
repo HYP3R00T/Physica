@@ -1,17 +1,22 @@
 ---
 // One screen of a note. The main figure turns to `view` when the reader gets here.
 import type { KINDS } from "@physica/content/note"
-import { wordsFor } from "@/lib/figures"
+import { fillValues, wordsFor } from "@/lib/figures"
+import type { Mark as MarkName } from "@/lib/marks"
 import Kind from "./Kind.astro"
+import Mark from "./Mark.astro"
 
 interface Props {
   view: string
+  /** What this part does for the reader. */
+  mark?: MarkName
   kind?: (typeof KINDS)[number]
   /** Filled in from the note's frontmatter. */
   figure: string
 }
 
-const { view, kind, figure } = Astro.props
+const { view, mark, kind, figure } = Astro.props
+const text = fillValues(await Astro.slots.render("default"), figure, view)
 ---
 
 <section
@@ -20,6 +25,7 @@ const { view, kind, figure } = Astro.props
   data-view={view}
   data-words={wordsFor(figure, view)}
 >
+  {mark && <Mark mark={mark} />}
   {kind && <Kind kind={kind} />}
-  <slot />
+  <Fragment set:html={text} />
 </section>

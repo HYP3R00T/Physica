@@ -15,14 +15,16 @@ interface Props {
 
 const { name, view, stage = false } = Astro.props
 const { title, note, description } = about[name].views[view]
+const scene = scenes[name]
+const flat = "flat" in scene
 ---
 
-<figure class="figure" data-figure={name} data-view={view} data-words={wordsFor(name, view)} data-stage={stage || undefined}>
+<figure class:list={["figure", { flat, "by-hand": flat && scene.hand }]} data-figure={name} data-view={view} data-words={wordsFor(name, view)} data-stage={stage || undefined}>
   <div class="picture">
-    <Fragment set:html={still(scenes[name], view, `${name}-${view}`)} />
-    <canvas role="img" tabindex="0" aria-label={description} aria-describedby="figure-help"></canvas>
+    <Fragment set:html={still(scene, view, `${name}-${view}`)} />
+    <canvas role="img" tabindex={flat ? undefined : 0} aria-label={description} aria-describedby={flat ? undefined : "figure-help"}></canvas>
   </div>
-  <figcaption>
+  {!flat && <figcaption>
     <div class="tools">
       <button type="button" data-play>Play</button>
       <button type="button" data-restart>Start again</button>
@@ -34,6 +36,6 @@ const { title, note, description } = about[name].views[view]
       <strong data-title>{title}</strong>
       <span data-note>{note}</span>
     </div>
-  </figcaption>
+  </figcaption>}
   <slot />
 </figure>
