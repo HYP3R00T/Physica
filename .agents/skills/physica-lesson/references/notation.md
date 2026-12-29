@@ -5,7 +5,7 @@ One symbol means one thing inside a framework. If velocity is dx/dt in the first
 ## Style
 
 - Quantities italic, units upright with a space: *m* is a mass, 3 m is a length.
-- Vectors bold italic. Existing notes use upright bold, so match the file you are in until that changes everywhere.
+- Vectors upright bold, written `\vb{F}`. The `\mathbf{F}` of existing notes looks the same and may stay, and `\vb*{F}` gives slanted bold. This is trial: NIST sets vectors in bold italic, and the author hasn't confirmed either.
 - e, π and the d in dx/dt upright.
 - Subscripts upright for words, italic for quantities.
 - Radians in every formula, degrees only for description.
