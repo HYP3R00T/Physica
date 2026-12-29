@@ -85,7 +85,22 @@ describe("set as a good book sets it", () => {
 
   test("words beside a step are its reason", async () => {
     const code = await page(display(String.raw`\begin{align}a &= b && \text{by symmetry}\end{align}`))
-    expect(code).toMatch(/<mtd class="tml-left equation-reason"/)
+    expect(code).toMatch(/<mtd class="tml-left equation-reason equation-beside"/)
+    expect(code).toMatch(/<mtr class="equation-below">.*<mtext>by\ssymmetry<\/mtext>/)
+  })
+
+  test("a reason under its step on a phone does not take the number a second time", async () => {
+    const code = await page(
+      display(String.raw`\begin{align}a &= b && \text{by symmetry} \label{it} \\ &= c\end{align}`),
+    )
+    expect(code.match(/id="it"/g)).toHaveLength(1)
+    expect(code.match(/tml-tag/g)).toHaveLength(2)
+  })
+
+  test("a power hangs on the bracket before it", async () => {
+    expect(await page(String.raw`$(2\pi)^3$`)).toMatch(
+      /<mi>π<\/mi><msup><mpadded[^>]*><mo[^>]*>\)<\/mo><\/mpadded><mn>3<\/mn><\/msup>/,
+    )
   })
 })
 

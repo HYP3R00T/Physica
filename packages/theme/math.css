@@ -138,6 +138,29 @@ mtable.tml-jot > mtr > mtd {
   font-size: 0.86em;
 }
 
+/* On a phone there is no room beside the step, so the reason goes under it. */
+.equation-below {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .equation-beside {
+    display: none;
+  }
+
+  .equation-below {
+    display: table-row;
+  }
+
+  mtable.tml-jot > mtr:has(+ .equation-below) > mtd {
+    padding-bottom: 0;
+  }
+
+  mtable.tml-jot > .equation-below > mtd {
+    padding-block: 0.4em 0.6em;
+  }
+}
+
 /* Temml has its own small font for these two; STIX Two already holds both shapes. */
 math .mathcal {
   font-feature-settings: normal;
@@ -177,6 +200,26 @@ math .mathscr {
   border: 0;
 }
 
+/* A fraction stands clear of a minus sign or a bracket beside it. Alone in a sentence it needs no more than a word does. */
+mfrac:not([linethickness]) {
+  margin-inline: 0.12em;
+}
+
+math:not([display="block"]) > :is(mfrac, mrow:only-child > mfrac):only-child {
+  margin-inline: 0;
+}
+
+/* Chrome leaves room for the lean of an integral a second time when it has a lower limit only. */
+@supports (not (-webkit-backdrop-filter: blur(1px))) and (not (-moz-appearance: none)) {
+  .integral-low {
+    margin-right: -0.17em;
+  }
+
+  math[display="block"] .integral-low {
+    margin-right: -0.42em;
+  }
+}
+
 /* Firefox puts what stands at the foot of an integral too far to the right, and doubles the space after sin. */
 @supports (-moz-appearance: none) {
   .integral-foot {
@@ -187,9 +230,13 @@ math .mathscr {
     margin-left: -0.1667em;
   }
 
-  /* With this, words in an index come out at full size. */
-  mtext {
-    font-size-adjust: none;
+  mtable.tml-jot > .equation-below > mtd {
+    padding-block: 0 0.4em;
+  }
+
+  /* It has some of this space already, but not after a minus sign. */
+  mfrac:not([linethickness]) {
+    margin-inline: 0.1em 0.04em;
   }
 }
 

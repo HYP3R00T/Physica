@@ -41,6 +41,41 @@ const joinStaggered = (children) => {
   return joined
 }
 
+/** (2\pi)^3: LaTeX hangs the power on the bracket. Browsers hang it on all of the brackets and raise it above them. */
+const hangOnBracket = (node) => {
+  const [base, ...rest] = node.children
+  if (!isTag(node, "msub", "msup", "msubsup") || !isTag(base, "mrow") || base.children.length < 2) return
+  const bracket = base.children.at(-1)
+  if (!isTag(bracket, "mo") || bracket.properties.fence !== "true" || !isSimple(bracket)) return
+  const scripted = element(node.tagName, [bracket, ...rest], node.properties)
+  Object.assign(node, element("mrow", [...base.children.slice(0, -1), scripted]))
+  return scripted
+}
+
+/** The reason of a step a second time, in a row of its own under it. The stylesheet shows one of the two. */
+const reasonBelow = (table) => {
+  const column = Math.max(
+    ...table.children.flatMap((row) => row.children.map((cell, at) => (hasClass(cell, "equation-reason") ? at : 0))),
+  )
+  if (column < 3) return
+  table.children = table.children.flatMap((row) => {
+    const reason = row.children[column]
+    // The words come with an empty cell before them, which would keep its space.
+    for (const cell of row.children.slice(column - 1, column + 1)) {
+      cell.properties.className = [...classesOf(cell), "equation-beside"]
+    }
+    if (!hasClass(reason, "equation-reason")) return [row]
+    const cells = row.children.map((cell, at) => {
+      const className = classesOf(cell).filter((name) => /^tml-(left|right)$|^equation-beside$/.test(name))
+      const properties = { className, style: cell.properties.style }
+      return element("mtd", at === column - 2 ? structuredClone(reason.children) : [], properties)
+    })
+    // As far in as the sign that the step begins with.
+    cells[column - 2].properties = { className: ["tml-left", "equation-reason"], style: "padding-left:0.32em;" }
+    return [row, element("mtr", cells, { className: ["equation-below"] })]
+  })
+}
+
 /** The thin space that Temml puts before a differential. */
 const isThin = (node) => isTag(node, "mspace") && node.properties.width === THIN
 /** Signs between two things: relations, arrows and the likes of + and ×. */
@@ -78,9 +113,10 @@ export function repairMath(math) {
 
     // Browsers move a script away from a tall or a deep letter. LaTeX does not, so that d^2 and x^2, or g_\mu and T_\mu,
     // stand at one height. A base that says it is low and flat gives the same.
-    const scripts = scriptsOf(node)
+    const hung = hangOnBracket(node) ?? node
+    const scripts = scriptsOf(hung)
     if (scripts && isSimple(scripts.base)) {
-      node.children[0] = element("mpadded", [scripts.base], { height: EVEN, depth: "0" })
+      hung.children[0] = element("mpadded", [scripts.base], { height: EVEN, depth: "0" })
     }
 
     // In \nabla^2 + V and \nabla \cdot E the second sign joins two things, though Temml takes it for the sign of one.
@@ -105,6 +141,7 @@ export function repairMath(math) {
       scripts.base.properties.rspace ??= "0.05em"
       const { sub } = scripts
       node.children[1] = element("mrow", [sub], { className: ["integral-foot"] })
+      if (!scripts.sup) node.properties.className = ["integral-low"]
     }
 
     // In physics these point a spin up or down, and are letters rather than signs between two things.
@@ -130,13 +167,18 @@ export function repairMath(math) {
       }
     }
 
+    if (hasClass(node, "tml-jot")) reasonBelow(node)
+
     // The stylesheet draws Feynman's slash over the letter, and needs a box around it to draw in.
     if (hasClass(node, "slashed") && node.tagName !== "mrow") {
       const letter = { ...node, properties: { ...node.properties, className: undefined } }
       Object.assign(node, element("mrow", [letter], { className: ["slashed"] }))
     }
 
-    // Firefox draws a prime at full size when nothing is around it.
+    // Firefox draws words in an index at full size when nothing is around them, and a prime too.
+    for (const index of SMALL[node.tagName] ?? []) {
+      if (isTag(node.children[index], "mtext")) node.children[index] = element("mrow", [node.children[index]])
+    }
     for (const [index, child] of node.children.entries()) {
       if (index > 0 && isTag(node, "msup", "msubsup") && hasClass(child, "tml-prime")) {
         node.children[index] = element("mrow", [child, element("mspace", [])])

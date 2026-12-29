@@ -151,7 +151,7 @@
 
 .equation {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   max-width: var(--measure);
   margin: -8px 0 12px;
 }
