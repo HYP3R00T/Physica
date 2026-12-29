@@ -48,40 +48,50 @@ const next = subject.units[place + 1]
 <script>
   import { readRoadmapProgress } from "@physica/content/roadmap/browser"
 
-  // What the reader has studied stays in this browser.
+  // The topics a reader has crossed off stay in this browser.
   const KEY = "physica.roadmap.checklist.v1"
   const unit = document.querySelector<HTMLElement>("[data-unit]")
-  let studied = new Set<string>()
+  let crossed = new Set<string>()
   try {
-    studied = readRoadmapProgress(JSON.parse(localStorage.getItem(KEY) ?? "[]"))
+    crossed = readRoadmapProgress(JSON.parse(localStorage.getItem(KEY) ?? "[]"))
   } catch {
-    // The boxes still work where a browser keeps nothing.
+    // Crossing off still works where a browser keeps nothing.
   }
   for (const topic of unit?.querySelectorAll<HTMLElement>(".topic") ?? []) {
-    const label = topic.querySelector<HTMLElement>(".tick")
-    const box = label?.querySelector("input")
-    if (!label || !box) continue
-    const text = [...topic.children].filter((part) => part !== label).map((part) => part.textContent).join("\n")
+    const name = topic.querySelector<HTMLElement>(".name")
+    if (!name) continue
+    const text = [...topic.children].map((part) => part.textContent).join("\n")
     const key = JSON.stringify([unit?.dataset.unit, text.replace(/\s+/g, " ").trim()])
-    box.checked = studied.has(key)
-    label.hidden = false
-    box.addEventListener("change", () => {
-      if (box.checked) studied.add(key)
-      else studied.delete(key)
+    // The dot does it by touch and by keyboard, and a right click anywhere on the name.
+    const dot = document.createElement("button")
+    dot.type = "button"
+    dot.title = "Cross off (or right-click the name)"
+    dot.setAttribute("aria-label", `Cross off ${name.textContent?.trim()}`)
+    const show = () => {
+      topic.classList.toggle("is-crossed", crossed.has(key))
+      dot.setAttribute("aria-pressed", String(crossed.has(key)))
+    }
+    const cross = (event: Event) => {
+      event.preventDefault()
+      if (!crossed.delete(key)) crossed.add(key)
+      show()
       try {
-        localStorage.setItem(KEY, JSON.stringify([...studied]))
+        localStorage.setItem(KEY, JSON.stringify([...crossed]))
       } catch {
         // Keeping it is a help, not a need.
       }
-    })
+    }
+    show()
+    dot.addEventListener("click", cross)
+    name.addEventListener("contextmenu", cross)
+    name.prepend(dot)
   }
 
   // Search leads to a topic by its name, so open the one that was asked for.
   const open = () => {
     const topic = document.getElementById(decodeURIComponent(location.hash.slice(1)))
-    if (!(topic instanceof HTMLDetailsElement)) return
-    topic.open = true
-    topic.scrollIntoView({ block: "center" })
+    if (topic instanceof HTMLDetailsElement) topic.open = true
+    topic?.scrollIntoView({ block: "center" })
   }
   open()
   addEventListener("hashchange", open)

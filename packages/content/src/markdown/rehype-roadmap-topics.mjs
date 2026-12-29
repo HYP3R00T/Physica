@@ -6,21 +6,17 @@ const isTag = (node, name) => node.type === "element" && node.tagName === name
 const isSpace = (node) => node.type === "text" && !node.value.trim()
 const isTopic = (node) => isTag(node, "li") && hasClass(node, "task-list-item")
 
-/** One topic: its name, which opens the points under it and a box to tick once it has been studied. */
+/** One topic: its name, which opens the points under it if it has any. */
 const topic = (item) => {
   // A list with blank lines between its items puts each name in a paragraph.
   const children = item.children.flatMap((node) => (isTag(node, "p") ? node.children : [node]))
   const lists = children.filter((node) => isTag(node, "ul") || isTag(node, "ol"))
   const name = children.filter((node) => !lists.includes(node) && !isTag(node, "input"))
   const title = name.map(textOf).join("").trim()
-  const tick = element("label", { className: ["tick"], hidden: true }, [
-    element("input", { type: "checkbox" }, []),
-    { type: "text", value: "Studied" },
-  ])
-  return element("details", { className: ["topic"], id: topicSlug(title) }, [
-    element("summary", {}, name),
+  const [whole, first] = lists.length > 0 ? ["details", "summary"] : ["div", "div"]
+  return element(whole, { className: ["topic"], id: topicSlug(title) }, [
+    element(first, { className: ["name"] }, [element("span", {}, name)]),
     ...lists,
-    tick,
   ])
 }
 

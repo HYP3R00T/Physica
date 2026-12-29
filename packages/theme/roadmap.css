@@ -832,12 +832,14 @@
 .topic {
   position: relative;
 
-  summary {
+  .name {
     position: relative;
-    padding: 8px 0;
+    display: block;
+    padding: 8px 34px 8px 0;
     font-size: var(--size-body);
     line-height: 26px;
 
+    /* The dot of a topic. */
     &::before {
       position: absolute;
       top: calc(var(--middle) - 5px);
@@ -849,59 +851,111 @@
       border-radius: 50%;
       background: var(--paper);
       content: "";
+      transition: background 0.3s;
     }
 
-    &:hover {
-      color: var(--subject);
+    &::after {
+      position: absolute;
+      top: 8px;
+      right: 0;
+    }
+
+    /* The line that crosses it off is drawn from its first word to its last, also over two lines. */
+    > span {
+      background: linear-gradient(currentcolor, currentcolor) 0 58% / 0 1px no-repeat;
+      transition:
+        background-size 0.35s,
+        color 0.35s;
     }
   }
 
+  summary:hover,
   &[open] > summary {
     color: var(--subject);
   }
 
-  /* Its dot is filled while it is open, and once it has been studied. */
-  &:is([open], :has(:checked)) > summary::before {
-    background: var(--subject);
+  /* What crosses it off is its dot, with room around it for a finger. */
+  button {
+    position: absolute;
+    top: 0;
+    left: calc(-1 * var(--line) - 20px);
+    z-index: 2;
+    width: 40px;
+    height: calc(2 * var(--middle));
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .name:has(> button:hover)::before {
+    background: var(--line-quiet);
+  }
+
+  &.is-crossed > .name {
+    > span {
+      color: var(--quiet);
+      background-size: 100% 1px;
+    }
+
+    &::before {
+      background: var(--subject);
+    }
   }
 
   :is(ul, ol) {
     margin: 0;
-    padding: 0 0 6px;
+    padding: 0;
     color: var(--quiet);
     list-style: none;
   }
 
   li,
   li + li {
+    position: relative;
     margin: 0;
-    padding: 3px 0;
+    padding: 3px 0 3px 20px;
   }
 
-  .tick {
-    display: flex;
-    gap: 9px;
-    align-items: center;
-    width: fit-content;
-    min-height: var(--press);
-    font-style: italic;
-    cursor: pointer;
+  li::before {
+    position: absolute;
+    top: calc(3px + 0.725em - 2px);
+    left: 3px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--line-quiet);
+    content: "";
   }
 
-  input {
-    width: 16px;
-    height: 16px;
-    margin: 0;
-    accent-color: var(--subject);
+  > :is(ul, ol) > li:last-child {
+    margin-bottom: 12px;
   }
 
-  /* One that has been studied keeps a tick where the plus was. */
-  &:not([open]):has(:checked) > summary {
-    color: var(--quiet);
+  /* It opens and closes at the pace of a page that folds, in less time because it is less far. */
+  &::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
 
-    &::after {
-      content: "\2713";
-    }
+  &[open]::details-content {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  > :is(ul, ol) {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .topic::details-content {
+    transition:
+      grid-template-rows 0.4s cubic-bezier(0.45, 0.05, 0.15, 1),
+      opacity 0.4s,
+      content-visibility 0.4s allow-discrete;
   }
 }
 
