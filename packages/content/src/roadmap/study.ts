@@ -20,10 +20,14 @@ export type RoadmapSubject<T extends Unit = Unit> = {
   to: string[]
 }
 
-type Entry = { id: string; data: { domain: string; dependencies: string[]; follows?: string } }
+type Entry = { id: string; data: { domain: string; strand: string; dependencies: string[]; follows?: string } }
 
-/** One order for everything. Physics sets the pace, and mathematics comes just before the first unit that uses it. Give it
-    hidden entries too, so that a unit keeps its place when those are shown one day. */
+/** How many mathematics units may come at once before physics goes on. */
+const PORTION = 7
+
+/** One order for everything, which stays with a subject for as long as what it needs is there. Physics sets the pace, and
+    mathematics comes in portions, just before the physics that uses it. Give it hidden entries too, so that a unit keeps its
+    place when those are shown one day. */
 export function studyOrder<T extends Entry>(entries: T[]): T[] {
   const byId = new Map(entries.map((entry) => [entry.id, entry]))
   const before = ({ data }: T) =>
@@ -39,19 +43,60 @@ export function studyOrder<T extends Entry>(entries: T[]): T[] {
     depths.set(entry.id, found)
     return found
   }
-  const nearestFirst = (list: T[]) => [...list].sort((a, b) => depth(a) - depth(b) || (a.id < b.id ? -1 : 1))
+  const all = [...entries].sort((a, b) => depth(a) - depth(b) || (a.id < b.id ? -1 : 1))
+  const isPhysics = ({ data }: T) => data.domain === "physics"
+  const subjectOf = ({ data }: T) => `${data.domain}/${data.strand}`
 
   const order = new Set<T>()
-  const seen = new Set<T>()
-  const take = (entry: T) => {
-    if (seen.has(entry)) return
-    seen.add(entry)
-    for (const other of nearestFirst(before(entry))) take(other)
-    order.add(entry)
+  /** What still has to come before a unit, near and far. */
+  const missing = (entry: T) => {
+    const found = new Set<T>()
+    const visit = (other: T) => {
+      for (const needed of before(other)) {
+        if (order.has(needed) || found.has(needed)) continue
+        found.add(needed)
+        visit(needed)
+      }
+    }
+    visit(entry)
+    return found
   }
-  const all = nearestFirst(entries)
-  for (const entry of all) if (entry.data.domain === "physics") take(entry)
-  for (const entry of all) take(entry)
+  /** Take these units, and stay with one subject among them for as long as it can go on. */
+  let subject = ""
+  const take = (units: Iterable<T>) => {
+    const waiting = new Set(units)
+    while (waiting.size > 0) {
+      const ready = all.filter((entry) => waiting.has(entry) && before(entry).every((other) => order.has(other)))
+      const next = ready.find((entry) => subjectOf(entry) === subject) ?? ready[0]
+      if (!next) throw new Error("Circular roadmap")
+      subject = subjectOf(next)
+      order.add(next)
+      waiting.delete(next)
+    }
+  }
+
+  let current = ""
+  for (;;) {
+    const open = all.filter((entry) => isPhysics(entry) && !order.has(entry) && ![...missing(entry)].some(isPhysics))
+    const next = open.find((entry) => subjectOf(entry) === current) ?? open[0]
+    if (!next) break
+    current = subjectOf(next)
+    // How far this subject can go before it needs another part of physics, or too much mathematics at once.
+    const run = new Set<T>()
+    const maths = new Set<T>()
+    for (const entry of all) {
+      if (subjectOf(entry) !== current || order.has(entry)) continue
+      const needed = [...missing(entry)]
+      if (needed.some((other) => isPhysics(other) && !run.has(other))) continue
+      const more = new Set([...maths, ...needed.filter((other) => !isPhysics(other))])
+      if (run.size > 0 && more.size > PORTION) break
+      run.add(entry)
+      for (const other of more) maths.add(other)
+    }
+    take(maths)
+    take(run)
+  }
+  take(all.filter((entry) => !order.has(entry)))
   return [...order]
 }
 

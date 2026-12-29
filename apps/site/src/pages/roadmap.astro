@@ -1,26 +1,19 @@
 ---
-import UnitList from "@/components/roadmap/UnitList.astro"
+import Strands from "@/components/roadmap/Strands.astro"
 import RoadmapLayout from "@/layouts/RoadmapLayout.astro"
 import { getRoadmap } from "@/lib/roadmap"
 
-const { segments, subjects } = await getRoadmap()
+const { segments } = await getRoadmap()
 const places = segments.map(({ id, strand }) => ({ id, strand }))
 ---
 
 <RoadmapLayout title="Roadmap" description="Every subject of physics and its mathematics in one order of study, with what each one grows from and leads to.">
   <Fragment slot="opening">
     <h1>The roadmap</h1>
-    <p class="lead">{subjects.length} subjects and {segments.length} units, in one order of study that begins with the first measurement. Choose a subject to see only that one.</p>
-    <p class="key">Point at a subject and the list answers: <span>a full dot</span> is something it grows from, <span class="open">an open dot</span> is something it leads to.</p>
+    <p class="lead">Read from the top. Each subject is a strand. It begins where others make it possible, and it bends into every subject that needs it.</p>
+    <p class="key">Mathematics runs in ink on the left, physics in colour on the right.</p>
   </Fragment>
-  <div class="groups">
-    {subjects.map(({ id, slug, title, units }) => (
-      <section id={slug} aria-labelledby={`${slug}-title`}>
-        <h2 id={`${slug}-title`} data-subject={id}><a href={`/roadmap/${slug}`} data-grow={slug}>{title}</a></h2>
-        <UnitList units={units} />
-      </section>
-    ))}
-  </div>
+  <Strands />
 </RoadmapLayout>
 
 <script is:inline type="application/json" id="places" set:html={JSON.stringify(places)} />

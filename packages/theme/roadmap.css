@@ -1,20 +1,16 @@
 /* The roadmap: every subject on the left, and on the right the one, or the unit of it, that the reader has chosen. */
 .roadmap {
   display: grid;
-  grid-template-columns: minmax(max-content, 31fr) minmax(0, 69fr);
+  grid-template-columns: minmax(max-content, 25fr) minmax(0, 75fr);
 
   > article {
     width: 100%;
-    max-width: calc(780px + 2 * var(--gutter));
-    padding: 0 var(--gutter) 80px clamp(28px, 5vw, 84px);
+    max-width: calc(1220px + 2 * var(--gutter));
+    padding: 0 var(--gutter) 80px clamp(24px, 3.5vw, 64px);
   }
 
   .opening {
     padding-top: clamp(12px, 3vh, 28px);
-  }
-
-  &.is-start > article {
-    max-width: calc(1080px + 2 * var(--gutter));
   }
 
   h1 {
@@ -23,16 +19,14 @@
 }
 
 .subjects {
-  /* The page fills these in: how many subjects there are, and from which row the line runs and how far. */
+  /* The page fills in how many subjects there are. */
   --count: 26;
-  --first: 0;
-  --span: 0;
   --row: clamp(25px, calc((100vh - var(--bar) - 38px) / var(--count)), 34px);
   position: sticky;
   top: var(--bar);
   align-self: start;
   max-height: calc(100vh - var(--bar));
-  padding: 14px 12px 24px calc(var(--gutter) + 18px);
+  padding: 14px 12px 24px calc(var(--gutter) + 12px);
   overflow: hidden auto;
   scrollbar-width: none;
   view-transition-name: subjects;
@@ -56,18 +50,6 @@
     text-decoration: none;
     transition: opacity 0.2s;
 
-    &::before {
-      position: absolute;
-      left: -17px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--subject);
-      content: "";
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-
     &:is(:hover, [aria-current]) {
       color: var(--subject);
     }
@@ -86,129 +68,426 @@
     }
   }
 
-  /* One line joins the subject in question to its neighbours. */
-  .join {
-    position: absolute;
-    top: calc(var(--row) * (var(--first) + 0.5));
-    left: -14px;
-    width: 1px;
-    height: calc(var(--row) * var(--span));
-    background: var(--edge);
-    opacity: 0;
-    transition:
-      top 0.35s cubic-bezier(0.3, 0.7, 0.2, 1),
-      height 0.35s cubic-bezier(0.3, 0.7, 0.2, 1),
-      opacity 0.25s;
-  }
-
-  /* While one is in question, the subjects it touches stay dark and the rest wait. */
-  .is-asked {
-    .join {
-      opacity: 1;
-    }
-
-    a:not([data-is], :hover, :focus-visible) {
-      opacity: 0.5;
-    }
-
-    [data-is]::before {
-      opacity: 1;
-    }
-
-    [data-is="me"]::before {
-      scale: 1.5;
-    }
-
-    [data-is="to"]::before {
-      background: var(--paper);
-      box-shadow: inset 0 0 0 1.5px var(--subject);
-    }
+  &.is-asked a:not(.is-kept) {
+    opacity: 0.4;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .subjects .join {
-    transition: none;
-  }
-}
-
-/* The two dots, explained. */
 .key {
   color: var(--quiet);
-
-  span {
-    white-space: nowrap;
-
-    &::before {
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      margin: 0 6px 2px 0;
-      border-radius: 50%;
-      background: var(--quiet);
-      content: "";
-    }
-  }
-
-  .open::before {
-    background: none;
-    box-shadow: inset 0 0 0 1.5px var(--quiet);
-  }
 }
 
-.relations {
-  margin-bottom: 26px;
-  font-size: var(--size-body);
-  line-height: 1.55;
-
-  a {
-    color: var(--subject);
-    text-decoration-color: color-mix(in oklch, var(--subject) 45%, transparent);
-
-    &:hover {
-      text-decoration-color: currentColor;
-    }
-  }
-
-  span {
-    white-space: nowrap;
-  }
-}
-
-/* The whole roadmap: each subject with its units under it. */
-.groups {
-  margin-top: 36px;
-  container-type: inline-size;
+/* The whole roadmap. Each unit is a row, and the lines are laid over the same rows, so they fit whatever height the words take. */
+.strands {
+  /* The page fills these in: how many places the lines take side by side, which place a line has, how many places it crosses
+     where it bends, and the rows it runs through, also as passages, which are the rows on a phone. */
+  --lanes: 1;
+  --lane: 0;
+  --wide: 0;
+  --from: 1;
+  --to: 1;
+  --part: 1;
+  --part-to: 1;
+  --gap: 11px;
+  --name: 214px;
+  /* From the top of a row to the middle of its first line of words. */
+  --middle: 13px;
+  --draw: calc((var(--lanes) - 1) * var(--gap) + 12px + 26px);
+  position: relative;
+  display: grid;
+  margin-top: 26px;
+  padding-left: var(--draw);
 
   section {
-    padding: 12px 0 16px;
-    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-row: var(--from) / span var(--count);
+    grid-template-rows: subgrid;
+    grid-template-columns: var(--name) minmax(0, 1fr);
+    gap: 0 24px;
+    margin-bottom: 14px;
+    scroll-margin-top: calc(var(--bar) + 12px);
   }
 
   h2 {
+    position: relative;
+    grid-row: 1 / -1;
     margin: 0;
+    font: 450 var(--size-4) / 1.25 var(--text);
+    transition: opacity 0.2s;
 
     a {
-      display: block;
-      width: fit-content;
-      padding: 4px 0;
+      padding: 2px 0;
       color: var(--subject);
       text-decoration: none;
 
       &:hover {
         text-decoration: underline 1px;
+        text-underline-offset: 4px;
       }
+    }
+
+    small {
+      margin-left: 8px;
+      color: var(--quiet);
+      font: italic 400 var(--size-small) / 1.3 var(--text);
+    }
+
+    .count {
+      display: none;
+    }
+  }
+
+  ol {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    grid-column: 2;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    display: flex;
+    gap: 20px;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 2px 0;
+    font-size: var(--size-note);
+    line-height: 1.3;
+    transition: opacity 0.2s;
+
+    a {
+      text-decoration: none;
+
+      &:hover {
+        color: var(--subject);
+      }
+    }
+
+    small {
+      flex: none;
+      max-width: 46%;
+      color: var(--quiet);
+      font-size: var(--size-small);
+      text-align: right;
+    }
+
+    i {
+      color: var(--subject);
+      font-style: normal;
+    }
+  }
+
+  /* The dot of a unit on its line. */
+  li::before,
+  h2::before {
+    position: absolute;
+    top: calc(var(--middle) - 4px);
+    left: calc(var(--lane) * var(--gap) + 2px - var(--draw) - var(--name) - 24px);
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--subject);
+    border-radius: 50%;
+    background: var(--paper);
+    content: "";
+  }
+
+  h2::before {
+    display: none;
+  }
+
+  li:hover::before {
+    background: var(--subject);
+  }
+
+  > :is(i, svg) {
+    position: absolute;
+    left: calc(var(--lane) * var(--gap) + 6px);
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  /* A strand is thin while it waits, and firm while it is studied. */
+  .wait,
+  .run {
+    top: var(--middle);
+    bottom: calc(0px - var(--middle));
+    grid-row: var(--from) / var(--to);
+    width: 2px;
+    margin-left: -1px;
+    background: var(--subject);
+  }
+
+  .wait {
+    width: 1px;
+    margin-left: -0.5px;
+    opacity: 0.38;
+
+    /* It ends where it bends for the last time. */
+    &.is-lent {
+      bottom: calc(26px - var(--middle));
+    }
+  }
+
+  .bend {
+    top: calc(var(--middle) - 26px);
+    grid-row: var(--from);
+    width: calc(var(--wide) * var(--gap));
+    height: 26px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--subject);
+    stroke-width: 1.5px;
+    opacity: 0.85;
+
+    /* One line from each subject is enough for a passage, until a reader asks about one unit. */
+    &.is-more {
+      opacity: 0;
+    }
+  }
+
+  &.is-asked {
+    :is(li, h2) {
+      opacity: 0.22;
+    }
+
+    :is(.is-kept > h2, li.is-kept) {
+      opacity: 1;
+    }
+
+    .bend {
+      opacity: 0;
+    }
+
+    .is-kept.bend {
+      opacity: 1;
+    }
+
+    :is(.wait, .run) {
+      opacity: 0.08;
+    }
+
+    .is-kept.wait {
+      opacity: 0.3;
+    }
+
+    .is-kept.run {
+      opacity: 0.8;
     }
   }
 }
 
-/* With room to spare, its name stands beside its units. */
-@container (min-width: 940px) {
-  .groups section {
+:is(.strands, .near) path {
+  vector-effect: non-scaling-stroke;
+}
+
+/* One subject, or one unit: what it needs comes in from the left, and what it opens goes out to the right. */
+.near {
+  /* The page fills these in for each side: how many links there are, and which one this is, from 0. */
+  --count: 1;
+  --index: 0;
+  --in: 92px;
+  --out: 64px;
+  --sides: minmax(0, 25fr) var(--in) minmax(0, 44fr) var(--out) minmax(0, 25fr);
+  /* How far the line that holds the units stands to the left of their names. */
+  --line: 26px;
+  margin-top: 24px;
+  overflow-wrap: anywhere;
+
+  :is(ol, ul) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .heads,
+  > ol > li {
     display: grid;
-    grid-template-columns: 236px minmax(0, 1fr);
-    gap: 0 40px;
-    align-items: baseline;
+    grid-template-columns: var(--sides);
+  }
+
+  .heads {
+    max-width: none;
+    margin-bottom: 10px;
+    color: var(--quiet);
+    font-style: italic;
+
+    :first-child {
+      text-align: right;
+    }
+
+    :nth-child(2) {
+      grid-column: 3;
+    }
+
+    :last-child {
+      grid-column: 5;
+    }
+  }
+
+  > ol > li {
+    position: relative;
+    align-items: center;
+    min-height: 58px;
+    padding: 8px 0;
+  }
+
+  .me {
+    position: relative;
+    display: flex;
+    grid-row: 1;
+    grid-column: 3;
+    gap: 12px;
+    align-items: center;
+    font-size: var(--size-body);
+    line-height: 1.28;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--subject);
+    }
+  }
+
+  /* The dot of a unit, and the line from its name to where what it opens parts. */
+  .me::before,
+  h1::before {
+    position: absolute;
+    top: calc(50% - 5px);
+    left: calc(-1 * var(--line) - 5px);
+    z-index: 1;
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid var(--subject);
+    border-radius: 50%;
+    background: var(--paper);
+    content: "";
+  }
+
+  li:has(> .out) .me::after {
+    flex: 1 0 28px;
+    height: 1px;
+    background: var(--subject);
+    content: "";
+    opacity: 0.55;
+  }
+
+  /* The line that holds them all. */
+  > ol > li::before {
+    grid-row: 1;
+    grid-column: 3;
+    align-self: stretch;
+    width: 2px;
+    margin: -8px 0 -8px calc(-1 * var(--line) - 1px);
+    background: var(--subject);
+    content: "";
+  }
+
+  > ol > li:first-child::before {
+    align-self: end;
+    height: calc(50% + 8px);
+    margin-top: 0;
+  }
+
+  > ol > li:last-child::before {
+    align-self: start;
+    height: calc(50% + 8px);
+    margin-bottom: 0;
+  }
+
+  > ol > li:only-child::before {
+    display: none;
+  }
+
+  :is(.in, .out) {
+    grid-row: 1;
+
+    h2 {
+      display: none;
+      margin: 0;
+      color: var(--quiet);
+      font: italic 400 var(--size-note) / 1.35 var(--text);
+    }
+
+    ul {
+      display: grid;
+      grid-auto-rows: 1fr;
+    }
+
+    li {
+      position: relative;
+      display: grid;
+      align-items: center;
+    }
+
+    a {
+      display: block;
+      padding: 5px 0;
+      color: var(--subject);
+      font-size: var(--size-note);
+      line-height: 1.25;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline 1px;
+        text-underline-offset: 4px;
+      }
+    }
+
+    small {
+      display: block;
+      color: var(--quiet);
+      font-size: var(--size-small);
+    }
+
+    /* From the middle of these words to the unit, which stands level with the middle of the list. */
+    svg {
+      --away: calc((var(--count) - 1) / 2 - var(--index));
+      position: absolute;
+      top: 50%;
+      height: calc(var(--away) * 100% + 0.1px);
+      overflow: visible;
+      fill: none;
+      stroke: var(--subject);
+      stroke-width: 1.5px;
+      pointer-events: none;
+    }
+
+    .is-low svg {
+      top: calc(50% + var(--away) * 100%);
+      height: calc(var(--away) * -100% + 0.1px);
+    }
+  }
+
+  .in {
+    grid-column: 1;
+    text-align: right;
+
+    svg {
+      left: calc(100% + 10px);
+      width: calc(var(--in) - var(--line) - 10px);
+    }
+
+    .is-low svg {
+      scale: 1 -1;
+    }
+  }
+
+  .out {
+    grid-column: 5;
+
+    svg {
+      right: calc(100% + 10px);
+      width: calc(var(--out) - 10px);
+      opacity: 0.55;
+      stroke-width: 1px;
+      scale: 1 -1;
+    }
+
+    .is-low svg {
+      scale: none;
+    }
   }
 }
 
@@ -272,133 +551,95 @@
   }
 }
 
-/* A numbered line for each unit. */
-.units {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  counter-reset: unit;
-
-  li {
-    border-top: 1px solid var(--rule);
-    counter-increment: unit;
-  }
-
-  a {
-    display: grid;
-    grid-template-columns: 30px minmax(0, 1fr) fit-content(38%);
-    gap: 0 12px;
-    align-items: center;
-    min-height: clamp(40px, 5.1vh, 48px);
-    padding: 6px 0;
-    font-size: var(--size-4);
-    line-height: 1.3;
-    text-decoration: none;
-
-    &::before {
-      color: var(--subject);
-      content: counter(unit);
-    }
-
-    &:hover {
-      color: var(--subject);
-    }
-  }
-
-  small {
-    color: var(--quiet);
-    font-size: var(--size-small);
-    text-align: right;
-  }
-}
-
-/* Close together, in two columns. */
-.units.is-close {
-  columns: 2 300px;
-  column-gap: 36px;
-
-  li {
-    border: 0;
-    break-inside: avoid;
-  }
-
-  a {
-    grid-template-columns: 26px minmax(0, 1fr);
-    align-items: baseline;
-    gap: 0;
-    min-height: 0;
-    padding: 4px 0;
-    font-size: var(--size-note);
-  }
-}
-
-/* What a unit needs and what it opens. */
-.neighbours {
+/* One unit, with its topics under its name. */
+.near.is-unit {
+  --sides: minmax(0, 22fr) var(--in) minmax(0, 52fr) var(--out) minmax(0, 22fr);
+  /* From the top to the middle of the first line of the name. */
+  --level: 27px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 36px;
-  margin: 8px 0 0;
-  padding: 14px 0;
-  border: solid var(--edge);
-  border-width: 1px 0;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: var(--sides);
+  margin-top: 48px;
 
-  h2 {
-    margin: 0 0 4px;
-    color: var(--quiet);
-    font: italic 400 var(--size-4) / 1.35 var(--text);
-  }
-
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  li a {
+  h1 {
     position: relative;
-    display: block;
-    padding: 7px 0 7px 20px;
-    line-height: 1.28;
-    text-decoration: none;
+    display: flex;
+    grid-row: 1;
+    grid-column: 3;
+    gap: 16px;
+    margin: 0 0 16px;
+    padding-top: calc(var(--level) - 0.575em);
+    font-size: var(--size-part);
+    line-height: 1.15;
 
     &::before {
-      position: absolute;
-      top: calc(7px + 0.4em);
-      left: 0;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
+      top: calc(var(--level) - 6px);
+      left: calc(-1 * var(--line) - 6px);
+      width: 12px;
+      height: 12px;
       background: var(--subject);
-      content: "";
-    }
-
-    &:hover {
-      color: var(--subject);
     }
   }
 
-  small {
-    display: block;
-    margin-top: 1px;
-    color: var(--quiet);
-    font-size: var(--size-small);
+  &:has(> .out li) h1::after {
+    flex: 1;
+    height: 1px;
+    margin-top: 0.575em;
+    background: var(--subject);
+    content: "";
+    opacity: 0.55;
   }
 
-  p {
-    margin: 0;
-    padding: 7px 0;
-    color: var(--quiet);
+  :is(.in, .out) {
+    grid-row: 1 / 3;
+
+    h2 {
+      display: block;
+      height: 34px;
+      margin-top: -34px;
+    }
+
+    li {
+      min-height: calc(2 * var(--level));
+    }
+
+    svg {
+      top: calc(var(--level) - var(--index) * 100%);
+      height: calc(var(--index) * 100% + 50% - var(--level) + 0.1px);
+    }
+
+    p {
+      margin: 0;
+      padding-top: calc(var(--level) - 0.7em);
+      color: var(--quiet);
+      font-size: var(--size-note);
+      font-style: italic;
+    }
   }
 
-  details {
-    grid-column: 1 / -1;
-    margin-top: 8px;
+  .in svg {
+    scale: 1 -1;
   }
+
+  .out svg {
+    scale: none;
+  }
+
+  .about {
+    grid-row: 2;
+    grid-column: 3;
+    min-width: 0;
+  }
+}
+
+.way {
+  margin: 0 0 8px;
 
   summary {
     justify-content: start;
     width: fit-content;
     padding: 8px 0;
+    color: var(--quiet);
     font-style: italic;
 
     &:hover {
@@ -407,20 +648,21 @@
   }
 
   ol {
-    columns: 2 240px;
+    columns: 2 220px;
     column-gap: 36px;
     margin: 4px 0 8px;
     padding: 0 0 0 30px;
     color: var(--quiet);
+    font-size: var(--size-note);
     line-height: 1.35;
   }
 
-  ol li {
+  li {
     padding: 4px 0 4px 4px;
     break-inside: avoid;
   }
 
-  ol a {
+  a {
     color: var(--ink);
     text-decoration: none;
 
@@ -452,9 +694,9 @@
 
 .topics {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 0 40px;
-  margin-top: 32px;
+  margin-top: 18px;
   font-size: var(--size-note);
   line-height: 1.45;
 
@@ -533,31 +775,39 @@
   }
 }
 
-@media (max-width: 860px) {
+/* Where there is less room, the lines stand closer and the notes beside the units give way. */
+@media (max-width: 1150px) {
   .roadmap {
     display: block;
+  }
 
-    > article {
-      padding: 0 var(--gutter) 40px;
-    }
+  .subjects {
+    display: none;
+  }
+}
 
-    /* The list is a page of its own here, and the chosen page takes its place. */
-    &:not(.is-start) .subjects {
+@media (min-width: 861px) and (max-width: 1280px) {
+  .strands {
+    --gap: 8px;
+    --name: 168px;
+
+    li small {
       display: none;
     }
+  }
+}
 
-    &.is-start {
-      display: flex;
-      flex-direction: column;
+@media (min-width: 861px) and (max-width: 1400px) {
+  .near {
+    --in: 60px;
+    --out: 36px;
+  }
+}
 
-      > article {
-        order: -1;
-        padding-bottom: 0;
-      }
-
-      :is(.key, .groups) {
-        display: none;
-      }
+@media (max-width: 860px) {
+  .roadmap {
+    > article {
+      padding: 0 var(--gutter) 40px;
     }
 
     .opening {
@@ -569,62 +819,156 @@
     }
   }
 
-  .subjects {
-    --row: 44px;
-    position: static;
-    max-height: none;
-    padding: 0 var(--gutter) 60px;
+  /* Each passage is one row here, and its units are one tap away. */
+  .strands {
+    --gap: 4.6px;
+    --middle: 22px;
+    --draw: calc((var(--lanes) - 1) * var(--gap) + 12px + 14px);
+    margin-top: 20px;
 
-    a {
-      justify-content: space-between;
-      width: 100%;
-      font-size: var(--size-4);
-      letter-spacing: -0.01em;
-      line-height: 1.2;
-      white-space: normal;
+    section {
+      display: block;
+      grid-row: var(--part);
+      margin: 0;
     }
-  }
 
-  .subjects small {
-    flex: none;
-    margin-left: 16px;
-    color: var(--quiet);
-    font-size: var(--size-small);
-    font-style: normal;
-  }
+    h2 {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      min-height: 44px;
 
-  .units a {
-    grid-template-columns: 26px minmax(0, 1fr);
-    align-items: baseline;
-    padding: 11px 0;
-    min-height: 52px;
-  }
+      &::before {
+        top: calc(var(--middle) - 3px);
+        left: calc(var(--lane) * var(--gap) + 3px - var(--draw));
+        display: block;
+        width: 6px;
+        height: 6px;
+      }
 
-  .units small {
-    grid-column: 2;
-    text-align: left;
+      a {
+        flex: 1;
+        padding: 10px 0;
+      }
 
-    &:empty {
+      small {
+        display: none;
+      }
+
+      .count {
+        display: block;
+        flex: none;
+      }
+    }
+
+    ol,
+    .run {
       display: none;
     }
-  }
 
-  .neighbours {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
+    .wait {
+      grid-row: var(--part) / var(--part-to);
+    }
 
-  .topics {
-    grid-template-columns: 1fr;
-
-    summary {
-      padding: 10px 0;
+    .bend {
+      grid-row: var(--part);
     }
   }
-}
 
-@media (min-width: 861px) {
-  .subjects small {
-    display: none;
+  .near {
+    --line: 20px;
+    margin-top: 12px;
+    padding-left: 26px;
+
+    .heads {
+      display: none;
+    }
+
+    > ol > li {
+      display: block;
+      padding: 12px 0;
+
+      &::before {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(-1 * var(--line) - 1px);
+        margin: 0;
+      }
+
+      &:first-child::before {
+        top: 34px;
+        align-self: stretch;
+        height: auto;
+      }
+
+      &:last-child::before {
+        height: 34px;
+      }
+    }
+
+    .me {
+      min-height: var(--press);
+    }
+
+    li:has(> .out) .me::after,
+    :is(.in, .out) svg {
+      display: none;
+    }
+
+    :is(.in, .out) {
+      text-align: left;
+
+      h2 {
+        display: block;
+        padding-top: 4px;
+        font-size: var(--size-small);
+      }
+
+      ul {
+        grid-auto-rows: auto;
+      }
+
+      a {
+        padding: 9px 0;
+      }
+    }
+  }
+
+  .near.is-unit {
+    display: block;
+    margin-top: 0;
+    padding-left: 0;
+
+    h1 {
+      padding: 0;
+
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+
+    :is(.in, .out) {
+      margin-bottom: 14px;
+
+      h2 {
+        height: auto;
+        margin: 0;
+        font-size: var(--size-note);
+      }
+
+      li {
+        min-height: 0;
+      }
+
+      p {
+        padding: 6px 0;
+      }
+    }
+  }
+
+  .topics summary {
+    padding: 10px 0;
   }
 }

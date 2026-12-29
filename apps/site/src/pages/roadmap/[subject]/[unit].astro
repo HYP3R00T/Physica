@@ -3,6 +3,7 @@ import { render } from "astro:content"
 import { getModuleSlug } from "@physica/content/lessons"
 import { type RoadmapSegment, unitAddress, wayTo } from "@physica/content/roadmap"
 import RoadmapLink from "@/components/roadmap/RoadmapLink.astro"
+import UnitLinks from "@/components/roadmap/UnitLinks.astro"
 import RoadmapLayout from "@/layouts/RoadmapLayout.astro"
 import { getLessons } from "@/lib/lessons"
 import { getRoadmap, type RoadmapEntry } from "@/lib/roadmap"
@@ -22,10 +23,10 @@ const subject = subjects.find(({ id }) => id === unit.strand)
 const names = new Map(subjects.map(({ id, title }) => [id, title]))
 const lessons = (await getLessons()).filter((lesson) => lesson.unit.id === unit.id)
 const module = modulesBySegment.get(unit.id)
-const sides = [
-  { title: "Read first", units: segments.filter(({ id }) => unit.dependencies.includes(id)), none: "Nothing. You can start here." },
-  { title: "Leads to", units: segments.filter(({ dependencies }) => dependencies.includes(unit.id)), none: "Nothing further yet." },
-]
+const linked = (units: RoadmapSegment[]) =>
+  units.map((other) => ({ href: unitAddress(other), title: other.title, strand: other.strand, subject: names.get(other.strand) }))
+const needs = linked(segments.filter(({ id }) => unit.dependencies.includes(id)))
+const opens = linked(segments.filter(({ dependencies }) => dependencies.includes(unit.id)))
 const way = wayTo(segments, unit.id)
 const before = segments[index - 1]
 const next = segments[index + 1]
@@ -34,25 +35,18 @@ const next = segments[index + 1]
 <RoadmapLayout title={unit.title} subject={unit.strand} description={`What to study in ${unit.title}, what to read first and where it leads.`}>
   <Fragment slot="opening">
     <p class="place" data-subject={unit.strand}><a href={`/roadmap#${subject?.slug}`}>All subjects</a><a class="within" href={`/roadmap/${subject?.slug}`} data-grow={subject?.slug}>{subject?.title}</a></p>
-    <h1 data-grow={unitAddress(unit).slice("/roadmap/".length)}>{unit.title}</h1>
   </Fragment>
-  <div data-subject={unit.strand}>
-    <div class="neighbours">
-      {sides.map(({ title, units, none }) => (
-        <nav aria-label={title}>
-          <h2>{title}</h2>
-          {units.length === 0 ? <p>{none}</p> : (
-            <ul>{units.map((other) => <li><a href={unitAddress(other)} data-subject={other.strand}>{other.title}<small>{names.get(other.strand)}</small></a></li>)}</ul>
-          )}
-        </nav>
-      ))}
-      {way.length > unit.dependencies.length && (
-        <details>
-          <summary>The whole way here, {way.length} units</summary>
-          <ol>{way.map((other) => <li><a href={unitAddress(other)} data-subject={other.strand}>{other.title}</a></li>)}</ol>
-        </details>
-      )}
-    </div>
+  <div class="near is-unit" data-subject={unit.strand}>
+    <h1 data-grow={unitAddress(unit).slice("/roadmap/".length)}>{unit.title}</h1>
+    <UnitLinks side="in" label="Read first" links={needs} none="Nothing. You can start here." />
+    <UnitLinks side="out" label="Leads to" links={opens} none="Nothing further yet." />
+    <div class="about">
+    {way.length > unit.dependencies.length && (
+      <details class="way">
+        <summary>The whole way here, {way.length} units</summary>
+        <ol>{way.map((other) => <li><a href={unitAddress(other)} data-subject={other.strand}>{other.title}</a></li>)}</ol>
+      </details>
+    )}
     {lessons.map(({ slug, data }) => <a class="taught" href={`/lessons/${slug}`}><small>Read the lesson</small>{data.title}</a>)}
     {module && <a class="taught" href={`/${getModuleSlug(module)}`}><small>Read the notes</small>{module.data.title}</a>}
     <div class="prose" data-unit={unit.id}><Content components={{ a: RoadmapLink }} /></div>
@@ -61,6 +55,7 @@ const next = segments[index + 1]
       {before && <a href={unitAddress(before)}><small>Page before</small>{before.title}</a>}
       {next && <a class="next" href={unitAddress(next)}><small>Next page</small>{next.title}</a>}
     </nav>
+    </div>
   </div>
 </RoadmapLayout>
 

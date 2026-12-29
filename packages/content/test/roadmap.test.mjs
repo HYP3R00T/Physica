@@ -4,6 +4,7 @@ import { mapRoadmapModules } from "../src/lessons.ts"
 import rehypeRoadmapTopics from "../src/markdown/rehype-roadmap-topics.mjs"
 import { forwardRoadmap, readRoadmapProgress } from "../src/roadmap/browser.ts"
 import { roadmapFileIdentity } from "../src/roadmap/domain.ts"
+import { drawStrands } from "../src/roadmap/strands.ts"
 import { getSubjects, studyOrder, unitAddress, wayTo } from "../src/roadmap/study.ts"
 import { readTopics } from "../src/roadmap/topics.ts"
 import { getVisibleRoadmap, validateRoadmap } from "../src/roadmap/validation.ts"
@@ -210,7 +211,7 @@ const unit = (id, strand, dependencies = []) => ({
   dependencies,
 })
 
-test("mathematics comes just before the physics that first uses it, and what physics never uses comes last", () => {
+test("mathematics comes before the physics that first uses it, and what physics never uses comes last", () => {
   const maths = (id, dependencies = [], follows = undefined) => ({
     id,
     data: { domain: "mathematics", strand: "calculus", dependencies, follows, draft: false },
@@ -224,7 +225,7 @@ test("mathematics comes just before the physics that first uses it, and what phy
   ])
   assert.deepEqual(
     studyOrder(entries).map(({ id }) => id),
-    ["measuring", "arithmetic", "derivatives", "motion", "knots"],
+    ["arithmetic", "derivatives", "measuring", "motion", "knots"],
   )
   const later = maths("integrals", ["arithmetic"], "derivatives")
   assert.deepEqual(
@@ -233,6 +234,70 @@ test("mathematics comes just before the physics that first uses it, and what phy
     ),
     ["arithmetic", "derivatives", "integrals", "motion"],
   )
+})
+
+test("the order of study stays with a subject until it needs more, and takes mathematics in portions", () => {
+  const topic =
+    (domain, strand) =>
+    (id, dependencies = []) => ({ id, data: { domain, strand, dependencies, draft: false } })
+  const maths = topic("mathematics", "algebra")
+  const heat = topic("physics", "heat")
+  const motion = topic("physics", "motion")
+  const long = Array.from({ length: 8 }, (_, index) => maths(`m${index}`, index > 0 ? [`m${index - 1}`] : []))
+  const order = (entries) => studyOrder(validateRoadmap(entries)).map(({ id }) => id)
+  assert.deepEqual(
+    order([
+      motion("a-forces"),
+      heat("b-warmth"),
+      motion("c-work", ["a-forces"]),
+      heat("d-engines", ["b-warmth", "c-work"]),
+    ]),
+    ["a-forces", "c-work", "b-warmth", "d-engines"],
+  )
+  // Eight units of mathematics are too many to put before the first unit of physics.
+  assert.deepEqual(order([motion("a-forces"), ...long, motion("c-work", ["m7"])]), [
+    "a-forces",
+    ...long.map(({ id }) => id),
+    "c-work",
+  ])
+})
+
+test("a strand runs from its first unit to the last that uses it, and bends into the subjects that need it", () => {
+  const units = [
+    unit("numbers", "mathematics/algebra"),
+    unit("motion", "physics/mechanics", ["numbers"]),
+    unit("forces", "physics/mechanics", ["motion", "numbers"]),
+    unit("groups", "mathematics/algebra", ["numbers"]),
+    unit("fields", "physics/electromagnetism", ["forces"]),
+  ]
+  const { passages, strands, joins, lanes } = drawStrands(units)
+  assert.deepEqual(
+    passages.map(({ strand, first, units: own }) => [strand, first, own.length]),
+    [
+      ["mathematics/algebra", 0, 1],
+      ["physics/mechanics", 1, 2],
+      ["mathematics/algebra", 3, 1],
+      ["physics/electromagnetism", 4, 1],
+    ],
+  )
+  assert.deepEqual(
+    strands.map(({ id, first, last, isLent }) => [id, first, last, isLent]),
+    [
+      ["mathematics/algebra", 0, 3, false],
+      ["physics/mechanics", 1, 4, true],
+      ["physics/electromagnetism", 4, 4, false],
+    ],
+  )
+  assert.deepEqual(
+    joins.map(({ from, to, isFirst }) => [from, to, isFirst]),
+    [
+      ["numbers", "motion", true],
+      ["numbers", "forces", false],
+      ["forces", "fields", true],
+    ],
+  )
+  assert.equal(lanes, 3)
+  assert.equal(strands[0].lane, 0)
 })
 
 test("a subject knows what it grows from and leads to, strongest first, and never both for one subject", () => {

@@ -1,7 +1,8 @@
 ---
 import { render } from "astro:content"
+import { unitAddress } from "@physica/content/roadmap"
 import RoadmapLink from "@/components/roadmap/RoadmapLink.astro"
-import UnitList from "@/components/roadmap/UnitList.astro"
+import UnitLinks from "@/components/roadmap/UnitLinks.astro"
 import RoadmapLayout from "@/layouts/RoadmapLayout.astro"
 import { getRoadmap, type Subject } from "@/lib/roadmap"
 
@@ -11,29 +12,41 @@ export async function getStaticPaths() {
 }
 
 const { subject } = Astro.props as { subject: Subject }
-const { subjects, overviews } = await getRoadmap()
-const named = (ids: string[]) => ids.flatMap((id) => subjects.find((other) => other.id === id) ?? [])
-const relations = [
-  { words: "Grows from", others: named(subject.from) },
-  { words: "Leads to", others: named(subject.to) },
-].filter(({ others }) => others.length > 0)
+const { segments, subjects, overviews } = await getRoadmap()
+const byId = new Map(segments.map((unit) => [unit.id, unit]))
+const rows = subject.units.map((unit) => {
+  const opened = new Set(segments.filter(({ dependencies }) => dependencies.includes(unit.id)).map(({ strand }) => strand))
+  return {
+    unit,
+    needs: unit.dependencies.flatMap((id) => byId.get(id) ?? []).filter(({ strand }) => strand !== unit.strand),
+    opens: subjects.filter(({ id }) => id !== unit.strand && opened.has(id)),
+  }
+})
+const { length } = subject.units
 const overview = overviews.find(({ data }) => `${data.domain}/${data.strand}` === subject.id)
 const about = overview && (await render(overview))
-const joint = (index: number, count: number) => (index === count - 1 ? "." : index === count - 2 ? " and " : ", ")
 ---
 
 <RoadmapLayout title={subject.title} subject={subject.id} description={`${subject.title} in ${subject.units.length} units, in the order to study them, with what it grows from and leads to.`}>
   <Fragment slot="opening">
     <p class="place"><a href={`/roadmap#${subject.slug}`}>All subjects</a></p>
     <h1 data-grow={subject.slug}>{subject.title}</h1>
-    {relations.length > 0 && (
-      <p class="relations">
-        {relations.map(({ words, others }) => (
-          <Fragment>{words}{" "}{others.map((other, index) => <Fragment><a href={`/roadmap/${other.slug}`} data-subject={other.id}>{other.title}</a>{joint(index, others.length)}</Fragment>)}{" "}</Fragment>
-        ))}
-      </p>
-    )}
   </Fragment>
-  <UnitList units={subject.units} after />
+  <div class="near" data-subject={subject.id}>
+    <p class="heads" aria-hidden="true">
+      <span>{rows.some(({ needs }) => needs.length > 0) && "What comes in"}</span>
+      <span>{length} {length === 1 ? "unit" : "units, in order"}</span>
+      <span>{rows.some(({ opens }) => opens.length > 0) && "What it opens"}</span>
+    </p>
+    <ol>
+      {rows.map(({ unit, needs, opens }) => (
+        <li>
+          <a class="me" href={unitAddress(unit)}><span data-grow={unitAddress(unit).slice("/roadmap/".length)}>{unit.title}</span></a>
+          <UnitLinks side="in" label="Needs" links={needs.map((other) => ({ href: unitAddress(other), title: other.title, strand: other.strand }))} />
+          <UnitLinks side="out" label="Leads to" links={opens.map(({ slug, title, id }) => ({ href: `/roadmap/${slug}`, title, strand: id }))} />
+        </li>
+      ))}
+    </ol>
+  </div>
   {about && <div class="prose section"><about.Content components={{ a: RoadmapLink }} /></div>}
 </RoadmapLayout>

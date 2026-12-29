@@ -1,0 +1,127 @@
+---
+// The whole roadmap in one order of study. Beside the units runs a line for each subject, and it bends into the ones that need it.
+import { drawStrands, unitAddress } from "@physica/content/roadmap"
+import { getRoadmap } from "@/lib/roadmap"
+
+const { segments, subjects } = await getRoadmap()
+const { passages, strands, joins, lanes } = drawStrands(segments)
+const rows = new Map(segments.map(({ id }, row) => [id, row]))
+const about = new Map(subjects.map((subject) => [subject.id, subject]))
+const lane = new Map(strands.map((strand) => [strand.id, strand.lane]))
+const passageOf = passages.flatMap(({ units }, index) => units.map(() => index))
+
+/** The part of a long name that is enough to know it by, such as "Atomic physics". */
+const brief = (title = "") => title.replace(/ and .*? physics$/, " physics").replace(/ and .*/, "")
+/** Where something stands: its rows here, and its rows on a phone, where each passage is one row. */
+const span = (first: number, last: number) =>
+  `--from: ${first + 1}; --to: ${last + 1}; --part: ${passageOf[first] + 1}; --part-to: ${passageOf[last] + 1};`
+
+const parts = passages.map((passage, index) => {
+  const told = new Set<string>()
+  return {
+    ...passage,
+    subject: about.get(passage.strand),
+    isContinued: passages.findIndex(({ strand }) => strand === passage.strand) < index,
+    units: passage.units.map((unit) => {
+      const needs = joins.filter(({ to }) => to === unit.id).map(({ from }) => segments[rows.get(from) ?? 0].strand)
+      const fresh = needs.filter((strand) => !told.has(strand))
+      for (const strand of fresh) told.add(strand)
+      return { unit, needs: fresh }
+    }),
+  }
+})
+const bends = joins.map(({ from, to, row, isFirst }) => {
+  const source = segments[rows.get(from) ?? 0].strand
+  const [start, end] = [lane.get(source) ?? 0, lane.get(segments[row].strand) ?? 0]
+  return { from: rows.get(from), to: rows.get(to), source, row, isFirst, start, end }
+})
+---
+
+<div class="strands" style={`--lanes: ${lanes}`}>
+  {strands.map(({ id, lane: place, first, last, isLent }) => (
+    <i class:list={["wait", { "is-lent": isLent }]} data-subject={id} style={`--lane: ${place}; ${span(first, last)}`}></i>
+  ))}
+  {passages.filter(({ units }) => units.length > 1).map(({ strand, units, first }) => (
+    <i class="run" data-subject={strand} data-first={first} style={`--lane: ${lane.get(strand)}; ${span(first, first + units.length - 1)}`}></i>
+  ))}
+  {bends.map(({ from, to, source, row, isFirst, start, end }) => (
+    <svg class:list={["bend", { "is-more": !isFirst }]} data-subject={source} data-from={from} data-to={to} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style={`--lane: ${Math.min(start, end)}; --wide: ${Math.abs(end - start)}; ${span(row, row)}`}>
+      <path d={start < end ? "M0 0C0 60 100 40 100 100" : "M100 0C100 60 0 40 0 100"} />
+    </svg>
+  ))}
+  {parts.map(({ strand, subject, isContinued, first, units }) => (
+    <section id={isContinued ? undefined : subject?.slug} data-of={subject?.slug} data-subject={strand} style={`--lane: ${lane.get(strand)}; --count: ${units.length}; ${span(first, first)}`}>
+      <h2><a href={`/roadmap/${subject?.slug}`} data-grow={subject?.slug}>{subject?.title}</a>{isContinued && <small>continued</small>}<small class="count">{units.length} {units.length === 1 ? "unit" : "units"}</small></h2>
+      <ol>
+        {units.map(({ unit, needs }) => (
+          <li data-row={rows.get(unit.id)} data-needs={unit.dependencies.map((id) => rows.get(id)).join(" ")}>
+            <a href={unitAddress(unit)} data-grow={unitAddress(unit).slice("/roadmap/".length)}>{unit.title}</a>
+            {needs.length > 0 && <small>needs {needs.map((id, index) => <Fragment>{index > 0 && ", "}<i data-subject={id}>{brief(about.get(id)?.title)}</i></Fragment>)}</small>}
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</div>
+
+<script>
+  // Point at a unit, and its whole way here and what it opens stay dark while the rest waits. Point at a subject in the list,
+  // and its units do, with what they touch.
+  const drawing = document.querySelector<HTMLElement>(".strands")
+  const list = document.querySelector<HTMLElement>("#subjects")
+  if (drawing && list) {
+    const rows = [...drawing.querySelectorAll<HTMLElement>("[data-row]")]
+    const needs = rows.map(({ dataset }) => (dataset.needs ?? "").split(" ").filter(Boolean).map(Number))
+    const opens = rows.map((_, row) => needs.flatMap((all, other) => (all.includes(row) ? [other] : [])))
+    const subjectOf = (part: HTMLElement) => part.closest<HTMLElement>("[data-subject]")?.dataset.subject
+    const subjects = rows.map(subjectOf)
+    const bends = [...drawing.querySelectorAll(".bend")] as SVGElement[]
+    const runs = [...drawing.querySelectorAll<HTMLElement>(".run")]
+    const waits = [...drawing.querySelectorAll<HTMLElement>(".wait")]
+    const sections = [...drawing.querySelectorAll<HTMLElement>("section")]
+    const links = [...list.querySelectorAll<HTMLElement>("a")]
+
+    const light = (kept?: Set<number>) => {
+      const touched = new Set([...(kept ?? [])].map((row) => subjects[row]))
+      const set = (part: Element, isKept: boolean) => {
+        part.classList.toggle("is-kept", isKept)
+      }
+      for (const [row, part] of rows.entries()) set(part, !!kept?.has(row))
+      for (const part of sections) set(part, !!part.querySelector(".is-kept"))
+      for (const part of [...links, ...waits]) set(part, touched.has(part.dataset.subject))
+      for (const part of bends) set(part, !!kept?.has(Number(part.dataset.from)) && !!kept.has(Number(part.dataset.to)))
+      for (const part of runs) set(part, !!sections.find((section) => section.contains(rows[Number(part.dataset.first)]))?.matches(".is-kept"))
+      for (const part of [drawing, list]) part.classList.toggle("is-asked", !!kept)
+    }
+    const around = (row: number) => {
+      const kept = new Set([row])
+      for (const reached of kept) for (const need of needs[reached]) kept.add(need)
+      for (const opened of opens[row]) kept.add(opened)
+      return kept
+    }
+    const ask = (target: EventTarget | null) => {
+      const part = target instanceof Element ? target.closest<HTMLElement>("[data-row], #subjects a") : null
+      if (!part) return light()
+      if (part.dataset.row) return light(around(Number(part.dataset.row)))
+      const own = rows.flatMap((_, row) => (subjects[row] === part.dataset.subject ? [row] : []))
+      light(new Set([...own, ...own.flatMap((row) => [...needs[row], ...opens[row]])]))
+    }
+
+    let wait: ReturnType<typeof setTimeout>
+    for (const place of [drawing, list]) {
+      place.addEventListener("pointerover", (event) => {
+        if (event.pointerType !== "mouse") return
+        clearTimeout(wait)
+        wait = setTimeout(ask, 90, event.target)
+      })
+      place.addEventListener("pointerleave", () => {
+        clearTimeout(wait)
+        wait = setTimeout(light, 90)
+      })
+      place.addEventListener("focusin", ({ target }) => {
+        if ((target as Element).matches(":focus-visible")) ask(target)
+      })
+      place.addEventListener("focusout", () => light())
+    }
+  }
+</script>

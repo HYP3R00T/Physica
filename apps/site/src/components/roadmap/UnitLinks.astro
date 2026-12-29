@@ -1,0 +1,30 @@
+---
+// What stands beside a unit: what it needs on the left, or what it opens on the right, each with its own line to the unit.
+interface Props {
+  side: "in" | "out"
+  label: string
+  links: { href: string; title: string; strand: string; subject?: string }[]
+  none?: string
+}
+
+const { side, label, links, none } = Astro.props
+---
+
+{(links.length > 0 || none) && (
+  <nav class={side} aria-label={label}>
+    <h2>{label}</h2>
+    {links.length === 0 ? <p>{none}</p> : (
+      <ul style={`--count: ${links.length}`}>
+        {links.map(({ href, title, strand, subject }, index) => {
+          const isLow = index > (links.length - 1) / 2
+          return (
+            <li style={`--index: ${index}`} class={isLow ? "is-low" : undefined}>
+              <a href={href} data-subject={strand}>{title}{subject && <small>{subject}</small>}</a>
+              <svg data-subject={side === "in" ? strand : undefined} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C50 0 50 100 100 100" /></svg>
+            </li>
+          )
+        })}
+      </ul>
+    )}
+  </nav>
+)}

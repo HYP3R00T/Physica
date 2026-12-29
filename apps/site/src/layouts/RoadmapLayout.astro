@@ -13,8 +13,6 @@ interface Props extends HeadSEOProps {
 
 const { title, subject, ...seo } = Astro.props
 const { subjects } = await getRoadmap()
-const numbers = new Map(subjects.map(({ id }, index) => [id, index]))
-const near = (ids: string[]) => ids.map((id) => numbers.get(id)).join(" ")
 ---
 
 <BaseLayout class={subject ? "roadmap" : "roadmap is-start"} title={`${title} | Physica`} {...seo}>
@@ -37,11 +35,12 @@ const near = (ids: string[]) => ids.map((id) => numbers.get(id)).join(" ")
           brought = undefined
           for (const words of document.querySelectorAll("[data-grow]")) words.removeAttribute("style")
         }
-        // A subject further down the page stands in for the first one while it moves, so that each of them moves like the first.
+        // A subject that is out of sight stands in for the first one while it moves, so that each of them moves like the first.
         const bring = (subject) => {
-          const section = document.querySelector(`.groups > [id="${subject}"]`)
-          if (!section?.checkVisibility() || isInSight(section)) return false
-          const first = section.parentElement.firstElementChild.getBoundingClientRect().top + scrollY
+          const passages = [...document.querySelectorAll(`.strands > [data-of="${subject}"]`)]
+          const section = passages[0]
+          if (!section?.checkVisibility() || passages.some(isInSight)) return false
+          const first = section.parentElement.querySelector("section").getBoundingClientRect().top + scrollY
           // Only the pictures the browser takes of its words are to be seen. Left as an anchor for scrolling, it would mislead the
           // browser about where the reader was.
           section.style.cssText = `overflow-anchor: none; opacity: 0; transform: translateY(${first - section.getBoundingClientRect().top}px)`
@@ -57,11 +56,10 @@ const near = (ids: string[]) => ids.map((id) => numbers.get(id)).join(" ")
           const subject = long[1]
           const isBrought = here === short && long.length === 2 && bring(subject)
           const found = new Map()
-          // The list on the left has the same names, and they move only where the list is the whole page.
-          const isList = document.querySelector(".groups")?.checkVisibility() === false
-          for (const words of document.querySelectorAll(isList ? "[data-grow]" : "article [data-grow]")) {
+          for (const words of document.querySelectorAll("[data-grow]")) {
             const { grow } = words.dataset
-            if ((grow === subject || grow.startsWith(`${subject}/`)) && isInSight(words)) found.set(grow, words)
+            const isOurs = grow === subject || grow.startsWith(`${subject}/`)
+            if (isOurs && !found.has(grow) && isInSight(words)) found.set(grow, words)
           }
           for (const [grow, words] of found)
             words.style.cssText = `view-transition-name: at-${grow.replace("/", "-")}; view-transition-class: grow`
@@ -93,19 +91,10 @@ const near = (ids: string[]) => ids.map((id) => numbers.get(id)).join(" ")
     <link rel="expect" href="#whole" blocking="render" />
   </Fragment>
   <nav class="subjects" id="subjects" aria-label="Subjects" style={`--count: ${subjects.length}`}>
-    <ol data-subjects>
-      {subjects.map(({ id, slug, title: name, units, from, to }) => (
-        <li>
-          <a
-            href={`/roadmap/${slug}`}
-            data-subject={id}
-            data-from={near(from)}
-            data-to={near(to)}
-            aria-current={id === subject ? "true" : undefined}
-          ><span data-grow={slug}>{name}</span><small>{units.length} {units.length === 1 ? "unit" : "units"}</small></a>
-        </li>
+    <ol>
+      {subjects.map(({ id, slug, title: name }) => (
+        <li><a href={`/roadmap/${slug}`} data-subject={id} aria-current={id === subject ? "true" : undefined}>{name}</a></li>
       ))}
-      <li class="join" aria-hidden="true"></li>
     </ol>
   </nav>
   <article>
@@ -116,60 +105,5 @@ const near = (ids: string[]) => ids.map((id) => numbers.get(id)).join(" ")
 </BaseLayout>
 
 <script>
-  // Point at a subject, or at a unit, and the list shows what it is joined to.
-  const list = document.querySelector<HTMLElement>("[data-subjects]")
-  if (list) {
-    const links = [...list.querySelectorAll<HTMLElement>("a")]
-    const chosen = links.findIndex((link) => link.hasAttribute("aria-current"))
-    const read = (link: HTMLElement, name: "from" | "to") => (link.dataset[name] ?? "").split(" ").filter(Boolean).map(Number)
-
-    const show = (is: Map<number, string>) => {
-      for (const [index, link] of links.entries()) {
-        const role = is.get(index)
-        if (role) link.dataset.is = role
-        else delete link.dataset.is
-      }
-      list.classList.toggle("is-asked", is.size > 0)
-      if (is.size === 0) return
-      const first = Math.min(...is.keys())
-      list.style.setProperty("--first", String(first))
-      list.style.setProperty("--span", String(Math.max(...is.keys()) - first))
-    }
-    const ask = (index: number) => {
-      const is = new Map<number, string>()
-      if (index >= 0) {
-        for (const other of read(links[index], "from")) is.set(other, "from")
-        for (const other of read(links[index], "to")) is.set(other, "to")
-        is.set(index, "me")
-      }
-      show(is)
-    }
-    const rest = () => ask(chosen)
-    rest()
-    links[chosen]?.scrollIntoView({ block: "nearest" })
-
-    list.addEventListener("pointerover", (event) => {
-      const index = links.indexOf((event.target as Element).closest("a") as HTMLElement)
-      if (index >= 0 && event.pointerType === "mouse") ask(index)
-    })
-    list.addEventListener("pointerleave", rest)
-    list.addEventListener("focusin", (event) => {
-      if ((event.target as Element).matches(":focus-visible")) ask(links.indexOf(event.target as HTMLElement))
-    })
-    list.addEventListener("focusout", rest)
-
-    for (const unit of document.querySelectorAll<HTMLElement>("[data-touches]")) {
-      const { from = "", to = "" } = JSON.parse(unit.dataset.touches ?? "{}")
-      unit.addEventListener("pointerenter", (event) => {
-        if (event.pointerType !== "mouse") return
-        const own = links.findIndex(({ dataset }) => dataset.subject === unit.closest<HTMLElement>("[data-subject]")?.dataset.subject)
-        const is = new Map<number, string>()
-        for (const index of to) is.set(index, "to")
-        for (const index of from) is.set(index, "from")
-        if (own >= 0) is.set(own, "me")
-        show(is)
-      })
-      unit.addEventListener("pointerleave", rest)
-    }
-  }
+  document.querySelector("#subjects [aria-current]")?.scrollIntoView({ block: "nearest" })
 </script>
