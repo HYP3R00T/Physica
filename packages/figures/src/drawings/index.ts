@@ -1,4 +1,5 @@
 // The still drawings of the notes, by name. A note puts one in with <Drawing name="…"> or <Aside drawing="…">.
+import { anatomy } from "./anatomy.ts"
 import { data } from "./data.ts"
 import { dimensions } from "./dimensions.ts"
 import type { Drawing } from "./ink.ts"
@@ -8,6 +9,7 @@ import { uncertainty } from "./uncertainty.ts"
 import { units } from "./units.ts"
 
 export const drawings: Record<string, Drawing> = {
+  ...anatomy,
   ...quantities,
   ...units,
   ...dimensions,
