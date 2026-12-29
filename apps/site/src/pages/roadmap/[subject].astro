@@ -1,6 +1,5 @@
 ---
 import { render } from "astro:content"
-import Depth from "@/components/roadmap/Depth.astro"
 import RoadmapLink from "@/components/roadmap/RoadmapLink.astro"
 import UnitList from "@/components/roadmap/UnitList.astro"
 import RoadmapLayout from "@/layouts/RoadmapLayout.astro"
@@ -35,7 +34,6 @@ const joint = (index: number, count: number) => (index === count - 1 ? "." : ind
       </p>
     )}
   </Fragment>
-  <Depth />
   <UnitList units={subject.units} after />
   {about && <div class="prose section"><about.Content components={{ a: RoadmapLink }} /></div>}
 </RoadmapLayout>

@@ -127,8 +127,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .subjects .join,
-  .depth::after {
+  .subjects .join {
     transition: none;
   }
 }
@@ -176,102 +175,14 @@
   }
 }
 
-/* Two words choose how much shows, and stay in reach while the page scrolls. */
-.depth {
-  position: sticky;
-  z-index: 2;
-  top: var(--bar);
-  display: grid;
-  grid-template-columns: 76px 76px;
-  margin: 12px 0 0 -8px;
-  background: linear-gradient(var(--paper) 76%, transparent);
-  /* Nothing shows between them and the header. */
-  box-shadow: 0 -24px var(--paper);
-
-  button {
-    min-height: calc(var(--press) + 8px);
-    padding-bottom: 8px;
-    color: var(--quiet);
-    text-align: center;
-    transition: color 0.2s;
-  }
-
-  &::after {
-    position: absolute;
-    bottom: 13px;
-    left: 8px;
-    width: 60px;
-    height: 1px;
-    background: var(--red);
-    content: "";
-    transition: translate 0.35s cubic-bezier(0.3, 0.7, 0.2, 1);
-  }
-
-  &[data-asked="topics"]::after {
-    translate: 76px;
-  }
-
-  button:is(:hover, [aria-pressed="true"]) {
-    color: var(--red);
-  }
-}
-
-/* What a link points at stops below them, and only the script scrolls while the page opens or closes. */
-:root:has(.depth) {
-  scroll-padding-top: calc(var(--bar) + 60px);
-  overflow-anchor: none;
-}
-
-/* The topics inside each unit. */
-.topics-of {
-  display: none;
-  margin: 0;
-  padding: 2px 0 20px 42px;
-  columns: 2 250px;
-  column-gap: 32px;
-  list-style: none;
-  color: var(--quiet);
-  font-size: var(--size-small);
-  line-height: 1.35;
-
-  li {
-    break-inside: avoid;
-  }
-
-  a {
-    display: block;
-    width: fit-content;
-    padding: 3px 0;
-    text-decoration: none;
-
-    &:hover {
-      color: var(--subject);
-    }
-  }
-
-  :root[data-show="topics"] & {
-    display: block;
-  }
-}
-
 /* The whole roadmap: each subject with its units under it. */
 .groups {
-  margin-top: 8px;
+  margin-top: 36px;
   container-type: inline-size;
 
   section {
-    position: relative;
-    padding: 13px 0 16px;
-
-    /* The rule above it moves by itself when the page opens or closes. */
-    &::before {
-      position: absolute;
-      top: 0;
-      width: 100%;
-      height: 1px;
-      background: var(--rule);
-      content: "";
-    }
+    padding: 12px 0 16px;
+    border-top: 1px solid var(--rule);
   }
 
   h2 {
@@ -326,27 +237,17 @@
 
 /* A numbered line for each unit. */
 .units {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   counter-reset: unit;
 
-  > ol {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  > ol > li {
+  li {
     border-top: 1px solid var(--rule);
     counter-increment: unit;
-    transition: opacity 0.25s;
-
-    /* Passing over the list on the way elsewhere changes nothing. */
-    &.is-waiting {
-      opacity: 0.32;
-      transition-delay: 0.12s;
-    }
   }
 
-  .unit {
+  a {
     display: grid;
     grid-template-columns: 30px minmax(0, 1fr) fit-content(38%);
     gap: 0 12px;
@@ -376,20 +277,15 @@
 
 /* Close together, in two columns. */
 .units.is-close {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  gap: 0 36px;
+  columns: 2 300px;
+  column-gap: 36px;
 
-  > ol > li {
+  li {
     border: 0;
+    break-inside: avoid;
   }
 
-  .topics-of {
-    padding: 0 0 14px 26px;
-    columns: auto;
-  }
-
-  .unit {
+  a {
     grid-template-columns: 26px minmax(0, 1fr);
     align-items: baseline;
     gap: 0;
@@ -622,7 +518,7 @@
         padding-bottom: 0;
       }
 
-      :is(.key, .depth, .groups) {
+      :is(.key, .groups) {
         display: none;
       }
     }
@@ -660,15 +556,7 @@
     font-style: normal;
   }
 
-  .units .topics-of {
-    padding-left: 38px;
-
-    a {
-      padding: 9px 0;
-    }
-  }
-
-  .units .unit {
+  .units a {
     grid-template-columns: 26px minmax(0, 1fr);
     align-items: baseline;
     padding: 11px 0;
