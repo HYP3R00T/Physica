@@ -66,6 +66,10 @@ TEXT_FONTS = [
 
 # The width of every root sign, and the measures of fractions and limits, in thousandths of the size of the letters.
 ROOT_WIDTH = 850
+# Heights of root signs to add to those of STIX. Its smallest is too tall for one letter, and its steps are so far apart
+# that a root hangs far below its line.
+SMALLEST_ROOT = 860
+ROOT_HEIGHTS = (950, 1060, 1290, 1400, 1520, 1680, 2010, 2190, 2540, 2710)
 # Where the upright line begins in the pieces of the tallest root.
 PIECE_LINE = 849
 MEASURES = {
@@ -142,6 +146,7 @@ def refine(source: bytes) -> bytes:
     font = TTFont(io.BytesIO(source))
     mend_arrows(font)
     narrow_roots(font)
+    add_roots(font)
     constants = font["MATH"].table.MathConstants
     for name, value in MEASURES.items():
         getattr(constants, name).Value = value
@@ -186,6 +191,59 @@ def narrow_roots(font: TTFont) -> None:
         old = charstrings[name]
         charstrings[name] = pen.getCharString(old.private, old.globalSubrs)
         font["hmtx"][name] = (ROOT_WIDTH, round(bounds.bounds[0]))
+
+
+def add_roots(font: TTFont) -> None:
+    """Draw roots of the heights that STIX lacks, each from the next smaller one or from the smallest."""
+    glyphs = font.getGlyphSet()
+    top_index = font["CFF "].cff.topDictIndex[0]
+    charstrings = top_index.CharStrings
+    variants = font["MATH"].table.MathVariants
+    root = font.getBestCmap()[0x221A]
+    construction = variants.VertGlyphConstruction[variants.VertGlyphCoverage.glyphs.index(root)]
+    drawn = {record.AdvanceMeasurement: record.VariantGlyph for record in construction.MathGlyphVariantRecord}
+    old = charstrings[root]
+    first = min(drawn)
+
+    def draw(height: int) -> tuple[object, int]:
+        outline = DecomposingRecordingPen(glyphs)
+        glyphs[drawn[max((one for one in drawn if one <= height), default=first)]].draw(outline)
+        bounds = BoundsPen(None)
+        outline.replay(bounds)
+        left, bottom, _, top = bounds.bounds
+        # The line that runs on over the letters keeps its thickness.
+        line = top - 80
+        more = height - (top - bottom)
+        stretch = (line - bottom + more) / (line - bottom)
+        pen = T2CharStringPen(ROOT_WIDTH, None)
+        for operator, points in outline.value:
+            getattr(pen, operator)(*((x, y + more if y > line else bottom + (y - bottom) * stretch) for x, y in points))
+        return pen.getCharString(old.private, old.globalSubrs), round(left)
+
+    # The sign itself becomes the smallest, because browsers try it before the others. Its old shape gets a new name.
+    shapes = {height: draw(height) for height in (SMALLEST_ROOT, first, *ROOT_HEIGHTS)}
+    order = list(font.getGlyphOrder())
+    names = {**drawn, SMALLEST_ROOT: root}
+    for height, (shape, left) in shapes.items():
+        if height == SMALLEST_ROOT:
+            charstrings[root] = shape
+            font["hmtx"][root] = (ROOT_WIDTH, left)
+            continue
+        name = names[height] = f"{root}.h{height}"
+        charstrings.charStrings[name] = len(charstrings.charStringsIndex)
+        charstrings.charStringsIndex.append(shape)
+        if name not in top_index.charset:
+            top_index.charset.append(name)
+        order.append(name)
+        font["hmtx"][name] = (ROOT_WIDTH, left)
+    font.setGlyphOrder(order)
+
+    kind = type(construction.MathGlyphVariantRecord[0])
+    construction.MathGlyphVariantRecord = []
+    for height in sorted(names):
+        record = kind()
+        record.VariantGlyph, record.AdvanceMeasurement = names[height], height
+        construction.MathGlyphVariantRecord.append(record)
 
 
 def split(source: bytes, name: str, face: str, parts: dict[str, str], last: str, features: list[str]) -> list[str]:
