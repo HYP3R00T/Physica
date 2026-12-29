@@ -38,7 +38,7 @@ const next = segments[index + 1]
     <Views subject={subject?.slug}><a href={`/roadmap/${subject?.slug}`} data-subject={unit.strand} data-grow={subject?.slug}>{subject?.title}</a></Views>
   </Fragment>
   <div class="near is-unit" data-subject={unit.strand}>
-    <h1 data-grow={unitAddress(unit).slice("/roadmap/".length)}>{unit.title}</h1>
+    <h1><span data-grow={unitAddress(unit).slice("/roadmap/".length)}><span class="words">{unit.title}</span></span></h1>
     <UnitLinks side="in" label="Read first" links={needs} none="Nothing. You can start here." />
     <UnitLinks side="out" label="Leads to" links={opens} none="Nothing further yet." />
     <div class="about">

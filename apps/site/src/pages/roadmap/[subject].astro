@@ -42,7 +42,7 @@ const about = overview && (await render(overview))
     <ol>
       {rows.map(({ unit, needs, opens }) => (
         <li>
-          <a class="me" href={unitAddress(unit)}><span data-grow={unitAddress(unit).slice("/roadmap/".length)}>{unit.title}</span></a>
+          <a class="me" href={unitAddress(unit)}><span data-grow={unitAddress(unit).slice("/roadmap/".length)}><span class="words">{unit.title}</span></span></a>
           <UnitLinks side="in" label="Needs" links={needs.map((other) => ({ href: unitAddress(other), title: other.title, strand: other.strand }))} />
           <UnitLinks side="out" label="Leads to" links={opens.map(({ slug, title, id }) => ({ href: `/roadmap/${slug}`, title, strand: id }))} />
         </li>

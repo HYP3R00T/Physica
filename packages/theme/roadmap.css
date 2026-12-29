@@ -460,8 +460,9 @@
     display: flex;
     grid-row: 1;
     grid-column: 3;
-    gap: 12px;
     align-items: center;
+    /* The line to what it opens stays above the page and below the name. */
+    isolation: isolate;
     font-size: var(--size-body);
     line-height: 1.28;
     text-decoration: none;
@@ -471,7 +472,7 @@
     }
   }
 
-  /* The dot of a unit, and the line from its name to where what it opens parts. */
+  /* The dot of a unit. */
   .me::before,
   h1::before {
     position: absolute;
@@ -486,12 +487,27 @@
     content: "";
   }
 
-  li:has(> .out) .me::after {
-    flex: 1 0 28px;
+  /* The line from its name to where what it opens parts. It runs behind the name, which covers it as far as its words reach,
+     so it starts where they end also when they take two lines. */
+  li:has(> .out) .me::after,
+  &:has(> .out li) h1::after {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    z-index: -1;
     height: 1px;
     background: var(--subject);
     content: "";
     opacity: 0.55;
+  }
+
+  .words {
+    padding-right: 12px;
+    /* Only the lower part, or a second line would cover the feet of the first. */
+    background: linear-gradient(transparent 40%, var(--paper) 40%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
   /* The line that holds them all. */
@@ -667,10 +683,9 @@
 
   h1 {
     position: relative;
-    display: flex;
     grid-row: 1;
     grid-column: 3;
-    gap: 16px;
+    isolation: isolate;
     margin: 0 0 16px;
     padding-top: calc(var(--level) - 0.575em);
     font-size: var(--size-part);
@@ -686,12 +701,11 @@
   }
 
   &:has(> .out li) h1::after {
-    flex: 1;
-    height: 1px;
-    margin-top: 0.575em;
-    background: var(--subject);
-    content: "";
-    opacity: 0.55;
+    top: var(--level);
+  }
+
+  h1 > span {
+    display: block;
   }
 
   :is(.in, .out) {
