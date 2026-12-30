@@ -2,6 +2,7 @@
 // packages physics, derivative, braket, slashed, tensor and siunitx, so that what an author knows works here, and so
 // that anyone who reads the LaTeX knows what it means. How a vector or a derivative looks is decided here, once.
 import { unitMacros } from "./math-units.mjs"
+import { colourMacros } from "./term-colours.mjs"
 
 const D = "\\mathrm{d}"
 /** What is taller than a line, so that brackets around it have to grow. An accent alone is not. */
@@ -89,6 +90,7 @@ const nabla = "\\nabla"
 
 const commands = {
   ...unitMacros,
+  ...colourMacros,
 
   // Vectors. An upright bold letter, or a slanted one with a star.
   "\\vb": vector,

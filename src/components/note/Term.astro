@@ -1,0 +1,8 @@
+---
+// Words in the colour of the term they name. In an equation, \blue{…}, \plum{…} and \red{…} do the same.
+interface Props {
+  color: "blue" | "plum" | "red"
+}
+---
+
+<span class={`in-${Astro.props.color}`}><slot /></span>

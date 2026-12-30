@@ -8,6 +8,7 @@ import remarkParse from "remark-parse"
 import remarkStringify from "remark-stringify"
 import { unified } from "unified"
 import remarkEquations from "../../markdown/remark-equations.mjs"
+import { withoutColour } from "../../markdown/term-colours.mjs"
 import type { NoteData as WholeNote } from "../../schemas.ts"
 import { attributesOf, prepareNote } from "./check.ts"
 import { type Drawings, type Figures, list, type Node } from "./list.ts"
@@ -37,7 +38,7 @@ const convert = (nodes: Node[], figures: Figures, drawings: Drawings, fail: Tell
     }
     // A number that moves with the figure has a name in place of its value.
     if (node.type === "math" || node.type === "inlineMath") {
-      return [{ ...node, value: node.value.replace(/\\live\{([\w-]+)\}/g, "\\text{[$1]}") }]
+      return [{ ...node, value: withoutColour(node.value).replace(/\\live\{([\w-]+)\}/g, "\\text{[$1]}") }]
     }
     return [children ? { ...node, children } : node]
   })

@@ -54,6 +54,8 @@ test.each([
   ['<Aside kind="law">x</Aside>', /needs both/],
   ['<Aside kind="fact" name="Falling">x</Aside>', /Unknown kind "fact"/],
   ['<Drawing name="cliff">x</Drawing>', /no drawing "cliff"\. There are: ledge/],
+  ['<Term color="green">x</Term>', /Unknown color "green"/],
+  ["<Term>x</Term>", /color/],
   ['import x from "y"', /can't import/],
 ])("%s is refused with a reason", (body, reason) => {
   assert.throws(() => text(body), reason)
@@ -98,4 +100,9 @@ test("labels, the margin, drawings and key equations keep their meaning as text"
     assert.ok(result.includes(part), `${part} is missing from:\n${result}`)
   }
   assert.doesNotMatch(result, /<[A-Z]/)
+})
+
+test("words and terms in a colour read as plain words and plain LaTeX", () => {
+  const result = text(`The <Term color="blue">squared term</Term> $\\blue{3x^2}$ wins.`)
+  assert.match(result, /The squared term \$3x\^2\$ wins\./)
 })

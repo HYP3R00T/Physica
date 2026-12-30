@@ -4,6 +4,7 @@ import temml from "temml"
 import { classesOf } from "./hast.mjs"
 import { mathMacros } from "./math-macros.mjs"
 import { repairMath } from "./math-markup.mjs"
+import { checkColours, holdColours, withoutColour } from "./term-colours.mjs"
 
 /** Temml's words, without the lines it draws under letters, which stop a reader from searching for the text. */
 const reasonOf = (error, source) => {
@@ -27,7 +28,8 @@ const markLive = (node) => {
 /** `latex` is what the author wrote, where `source` is no longer quite that. */
 export function renderMath(source, displayMode = false, latex = source) {
   try {
-    const live = source.replace(/\\live\{([\w-]+)\}/g, "\\class{live-$1}{0}")
+    checkColours(source)
+    const live = holdColours(source).replace(/\\live\{([\w-]+)\}/g, "\\class{live-$1}{0}")
     const html = temml.renderToString(live, {
       displayMode,
       // Lets an equation in a sentence break after an operator, as TeX does, where a screen is narrower than it.
@@ -41,7 +43,7 @@ export function renderMath(source, displayMode = false, latex = source) {
     const math = repairMath(fromHtml(html, { fragment: true }).children[0])
     markLive(math)
     // For copying, for saved checklists and for anyone who reads the page as code.
-    math.properties.dataLatex = latex.trim()
+    math.properties.dataLatex = withoutColour(latex).trim()
     return math
   } catch (error) {
     const mistake = new Error(`Can't read this equation: ${reasonOf(error, source)}`)

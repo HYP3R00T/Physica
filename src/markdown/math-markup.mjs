@@ -17,6 +17,19 @@ const isSimple = (node) =>
   (isTag(node, "mo") && node.properties.stretchy === "false" && /^[)\]}⟩|∇]$/.test(textOf(node))) ||
   (isTag(node, "mrow") && node.children.length === 2 && isTag(node.children[1], "mspace") && isSimple(node.children[0]))
 
+const colourOf = (node) => classesOf(node).find((name) => name.startsWith("in-"))
+
+/** A coloured -4x after another term keeps the space around its sign, which Temml takes for that of a negative number. */
+const spaceColoured = (children) => {
+  for (const [index, child] of children.entries()) {
+    if (index === 0 || !colourOf(child) || isTag(children[index - 1], "mo")) continue
+    const sign = isTag(child, "mo") ? child : child.children[0]
+    if (!isTag(sign, "mo") || sign.properties.form !== "prefix" || !/^[+\u2212±∓]$/.test(textOf(sign))) continue
+    for (const name of ["lspace", "rspace"]) delete sign.properties[name]
+    sign.properties.form = "infix"
+  }
+}
+
 /** The base and the scripts of an msub, msup or msubsup. */
 const scriptsOf = (node) => {
   if (!isTag(node, "msub", "msup", "msubsup")) return undefined
@@ -47,8 +60,23 @@ const hangOnBracket = (node) => {
   if (!isTag(node, "msub", "msup", "msubsup") || !isTag(base, "mrow") || base.children.length < 2) return
   const bracket = base.children.at(-1)
   if (!isTag(bracket, "mo") || bracket.properties.fence !== "true" || !isSimple(bracket)) return
-  const scripted = element(node.tagName, [bracket, ...rest], node.properties)
-  Object.assign(node, element("mrow", [...base.children.slice(0, -1), scripted]))
+  // In \blue{(a+b)^2} all of it has the colour. In \blue{(a+b)}^2 the brackets keep theirs and the power doesn't take it.
+  const [whole, inner] = [colourOf(node), colourOf(base)]
+  const own = classesOf(node).filter((name) => name !== whole)
+  const scripted = element(node.tagName, [bracket, ...rest], {
+    ...node.properties,
+    className: own.length ? own : undefined,
+  })
+  const before = base.children.slice(0, -1)
+  if (inner) bracket.properties.className = [...classesOf(bracket), inner]
+  Object.assign(
+    node,
+    element(
+      "mrow",
+      [...(inner ? [element("mrow", before, { className: [inner] })] : before), scripted],
+      whole ? { className: [whole] } : undefined,
+    ),
+  )
   return scripted
 }
 
@@ -189,6 +217,7 @@ export function repairMath(math) {
 
     if (hasClass(node, "tml-jot")) reasonBelow(node)
     if (isTag(node, "msqrt", "mroot")) drawRoot(node)
+    spaceColoured(node.children)
 
     // The stylesheet draws Feynman's slash over the letter, and needs a box around it to draw in.
     if (hasClass(node, "slashed") && node.tagName !== "mrow") {

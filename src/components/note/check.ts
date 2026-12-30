@@ -2,6 +2,7 @@
 // also one that an agent can read.
 import type { Root } from "mdast"
 import { renderMath } from "../../markdown/math-render.mjs"
+import { COLOURS } from "../../markdown/term-colours.mjs"
 import { splitWords } from "../../markdown/words.ts"
 import { type Drawings, type Figures, type Given, KINDS, list, optionsOf, ROLES } from "./list.ts"
 import { MARKS } from "./marks.ts"
@@ -72,6 +73,7 @@ export function prepareNote(
     oneOf("kind", given.kind, KINDS)
     oneOf("mark", name === "Label" ? given.is : given.mark, MARKS)
     oneOf("role", given.role, ROLES)
+    if (name === "Term") oneOf("color", given.color, COLOURS)
     if (Boolean(given.kind) !== Boolean(given.name) && name === "Aside") {
       fail('An <Aside> that names an idea needs both: kind="law" name="Hooke’s law"', node)
     }

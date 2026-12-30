@@ -99,7 +99,7 @@ These components need no import, and a mistake in one stops the build with a rea
 
 A rare note may need one figure that stays in view and changes with the text. It names the figure in `figure` at the top and is divided into `<Step view="graph" mark="try">`, as `oscillations/pendulum-period.mdx` is.
 
-Equations are LaTeX, and become MathML when the site is built. `\live{period}` in one is a number from the figure, kept up to date. `src/markdown/math-macros.mjs` adds the usual physics commands, and `math-units.mjs` beside it those for numbers and units. An equation that can't be read stops the build and names its line. `.agents/skills/physica-note/references/components.md` lists what authors can write.
+Equations are LaTeX, and become MathML when the site is built. `\live{period}` in one is a number from the figure, kept up to date. `\blue{3x^2}`, `\plum{2x}` and `\red{d}` give a term a colour, and `<Term color="blue">` gives it to the words about that term. `src/markdown/math-macros.mjs` adds the usual physics commands, and `math-units.mjs` beside it those for numbers and units. An equation that can't be read stops the build and names its line. `.agents/skills/physica-note/references/components.md` lists what authors can write.
 
 A still drawing is a few lines of SVG in `src/figures/drawings`, with the description that agents and screen readers get. It costs a reader nothing to load, so it is the usual choice. Compute every point that stands for a number.
 

@@ -206,3 +206,62 @@ test("the styles hide a root sign only where ours is drawn, and never what stand
     "physica-roots-firefox.woff2?inline",
   ])
 })
+
+describe("a term in a colour", () => {
+  test("carries the class of its colour, and the LaTeX to copy is without it", async () => {
+    const code = await page(String.raw`$y = \blue{3x^2} + \plum{2x} + \red{d}$`)
+    for (const colour of ["blue", "plum", "red"]) expect(code).toContain(`class="in-${colour}"`)
+    expect(code).toContain('data-latex="y = 3x^2 + 2x + d"')
+    expect(code).not.toContain("style=")
+  })
+
+  test.each([
+    [String.raw`\frac{\blue{a}}{\plum{b}}`, String.raw`\frac{a}{b}`],
+    [String.raw`\sqrt{\blue{x}+1}`, String.raw`\sqrt{x+1}`],
+    [String.raw`x_{\blue{i}}^{\plum{2}}`, "x_{i}^{2}"],
+    [String.raw`x_\blue{ab}^\plum{c_\blue{d}}`, "x_{ab}^{c_{d}}"],
+    [String.raw`\sqrt\blue{ab}`, String.raw`\sqrt{ab}`],
+    [String.raw`\Delta\blue{x}`, String.raw`\Delta{x}`],
+    [String.raw`\blue{\frac{a}{\plum{b}}}`, String.raw`\frac{a}{b}`],
+    [
+      String.raw`\begin{align*} y &= \blue{x} \\ &= \plum{2} \end{align*}`,
+      String.raw`\begin{align*} y &= x \\ &= 2 \end{align*}`,
+    ],
+    [String.raw`\blue{\left(\frac{a}{b}\right)}^2`, String.raw`\left(\frac{a}{b}\right)^2`],
+  ])("%s works, and copies as %s", async (latex, plain) => {
+    const code = await page(display(latex))
+    expect(code).toMatch(/class="[^"]*in-(blue|plum)/)
+    expect(code.replaceAll("&#x26;", "&").replaceAll("&amp;", "&")).toContain(`data-latex="${plain}"`)
+  })
+
+  test("colours a bracket with a power whole, and a power outside it not at all", async () => {
+    expect(await page(String.raw`$\blue{(x+h)^2}$`)).toMatch(
+      /<math[^>]*><mrow class="in-blue">(?:<mrow>)?<mo[^>]*>\(<\/mo>/,
+    )
+    const outside = await page(String.raw`$\blue{(x+h)}^2$`)
+    expect(outside).toMatch(/<mo[^>]*class="in-blue"[^>]*>\)<\/mo>(?:<\/mpadded>)?<mn>2<\/mn><\/msup>/)
+    expect(outside).not.toMatch(/<msup[^>]*in-blue/)
+  })
+
+  test("is spaced as it would be in ink", async () => {
+    const without = (code) => code.replace(/ class="in-\w+"/g, "").replace(/<\/?mrow>/g, "")
+    for (const [coloured, plain] of [
+      [String.raw`$x\blue{-4x}$`, "$x-4x$"],
+      [String.raw`$\blue{(a+b)}^2$`, "$(a+b)^2$"],
+    ]) {
+      const spaces = async (source) =>
+        [...without(await page(source)).matchAll(/<mo[^>]*>/g)].map(([mo]) =>
+          mo.replace(/ (?:form|stretchy)="\w+"/g, ""),
+        )
+      expect(await spaces(coloured)).toEqual(await spaces(plain))
+    }
+  })
+
+  test.each([
+    [String.raw`\green{x}`, /\\green is no colour for a term\. Use \\blue\{…\}, \\plum\{…\} or \\red\{…\}/],
+    [String.raw`\textcolor{green}{x}`, /\\textcolor\{green\} is no colour for a term/],
+    [String.raw`\color{teal} x`, /\\color\{teal\} is no colour for a term/],
+  ])("%s stops the build and names the colours there are", async (latex, reason) => {
+    await expect(page(`$${latex}$`)).rejects.toThrow(reason)
+  })
+})

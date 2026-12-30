@@ -149,6 +149,19 @@
   }
 }
 
+/* A term of an equation and the words about it, in one colour. */
+.in-blue {
+  color: var(--blue);
+}
+
+.in-plum {
+  color: var(--plum);
+}
+
+.in-red {
+  color: var(--red);
+}
+
 .equation {
   display: flex;
   align-items: baseline;

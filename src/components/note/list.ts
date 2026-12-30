@@ -146,6 +146,7 @@ export const list: Record<string, Component> = {
       paragraph(text(`[from the figure: ${figures[figure].readouts[name].toLowerCase()}]`)),
     ],
   },
+  Term: { needs: ["color"], text: (_, inside) => inside },
   Part: { needs: ["name"], text: (_, inside) => inside },
   Task: { needs: ["name"], text: (_, inside) => [paragraph(strong("To do with the figure:")), ...inside] },
 }
