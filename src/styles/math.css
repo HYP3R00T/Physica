@@ -1,5 +1,6 @@
 /* Browsers draw the equations themselves, from MathML. Temml's CSS evens out differences between browsers. */
 @import "./fonts/math.css";
+@import "./fonts/roots.css";
 @import "temml/dist/Temml-Local.css";
 
 /* STIX Two looks a little smaller than Literata at the same size. */
@@ -207,6 +208,74 @@ mfrac:not([linethickness]) {
 
 math:not([display="block"]) > :is(mfrac, mrow:only-child > mfrac):only-child {
   margin-inline: 0;
+}
+
+/* A browser draws the line of a root on whole pixels and its hook between them, so the two never quite meet. Here the
+   browser only makes room, with a font whose root sign is empty, and the hook and the line are drawn as one shape. Safari
+   keeps its own roots. */
+@supports not (-webkit-backdrop-filter: blur(1px)) {
+  :is(msqrt, mroot) {
+    font-family: "Physica Roots";
+    /* Hides the line Firefox draws. */
+    -webkit-text-fill-color: transparent;
+
+    @supports (-moz-appearance: none) {
+      font-family: "Physica Roots Firefox";
+    }
+  }
+
+  .root,
+  .root-index > * {
+    font-family: "STIX Two Math", math;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .root {
+    --thin: max(1.1px, 0.05em);
+    --thick: max(1.7px, 0.085em);
+    --soft: 0.5px;
+    padding: 0 0 0.1em 0.68em;
+    /* The long stroke up to the line, the heavy one down, and the small one it starts with. */
+    background:
+      linear-gradient(
+          to bottom right,
+          transparent calc(50% - var(--thin) - var(--soft)),
+          currentColor calc(50% - var(--thin) + var(--soft)) calc(50% - var(--soft)),
+          transparent calc(50% + var(--soft))
+        )
+        0.36em 0 / 0.32em 100% no-repeat,
+      linear-gradient(
+          to top right,
+          transparent calc(50% - var(--thick) / 2 - var(--soft)),
+          currentColor calc(50% - var(--thick) / 2 + var(--soft)) calc(50% + var(--thick) / 2 - var(--soft)),
+          transparent calc(50% + var(--thick) / 2 + var(--soft))
+        )
+        0.13em 100% / 0.26em 0.5em no-repeat,
+      linear-gradient(
+          to bottom right,
+          transparent calc(50% - var(--thin) / 2 - var(--soft)),
+          currentColor calc(50% - var(--thin) / 2 + var(--soft)) calc(50% + var(--thin) / 2 - var(--soft)),
+          transparent calc(50% + var(--thin) / 2 + var(--soft))
+        )
+        0 calc(100% - 0.4em) / 0.17em 0.11em no-repeat;
+    print-color-adjust: exact;
+
+    /* Chrome gives the empty sign one pixel. */
+    @supports not (-moz-appearance: none) {
+      position: relative;
+      left: -1px;
+    }
+
+    @media (min-resolution: 1.5dppx) {
+      --soft: 0.3px;
+    }
+  }
+
+  .root-line {
+    margin-left: -0.08em;
+    padding: 0.13em 0.05em 0 0.1em;
+    border-top: 0.055em solid;
+  }
 }
 
 /* Chrome leaves room for the lean of an integral a second time when it has a lower limit only. */

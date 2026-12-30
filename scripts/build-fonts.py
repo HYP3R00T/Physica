@@ -5,7 +5,7 @@
 # ///
 """Split the fonts into parts, so that a reader downloads only the part a page's characters need.
 
-Usage: uv run scripts/build-fonts.py [math]
+Usage: uv run scripts/build-fonts.py [math|roots|text]
 Writes the font files and their CSS to src/styles/fonts. Run it again only to change the parts below.
 """
 
@@ -16,10 +16,14 @@ import urllib.request
 from pathlib import Path
 
 from fontTools import subset
+from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
-from fontTools.ttLib import TTFont
+from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib import TTFont, newTable
+from fontTools.ttLib.tables import otTables
+from fontTools.ttLib.tables.otData import otData
 from fontTools.varLib.instancer import instantiateVariableFont
 
 FOLDER = Path(__file__).resolve().parent.parent / "src/styles/fonts"
@@ -72,6 +76,8 @@ SMALLEST_ROOT = 860
 ROOT_HEIGHTS = (950, 1060, 1290, 1400, 1520, 1680, 2010, 2190, 2540, 2710)
 # Where the upright line begins in the pieces of the tallest root.
 PIECE_LINE = 849
+# Firefox leaves out the space that the stylesheet puts over the letters of a root, so its font has it.
+BLANK_ROOTS = {"Physica Roots": 0, "Physica Roots Firefox": 190}
 MEASURES = {
     # The bar of a fraction comes out one pixel thick, finer than a minus sign, and stands clear of what is above and below it.
     "FractionRuleThickness": 46,
@@ -278,6 +284,90 @@ def split(source: bytes, name: str, face: str, parts: dict[str, str], last: str,
     return css
 
 
+def blank_root(name: str, gap: int) -> None:
+    """Write a font that holds one root sign with nothing in it. A browser sets the line of a root on whole pixels and
+    its hook between them, so the two never quite meet. With this font it only makes room, and src/styles/math.css draws
+    both as one shape. `gap` is the space over the letters."""
+
+    def value(number: int) -> object:
+        record = otTables.MathValueRecord()
+        record.Value = number
+        return record
+
+    def specks(*heights: int) -> object:
+        pen = TTGlyphPen(None)
+        for y in heights:
+            pen.moveTo((0, y))
+            pen.lineTo((0, y + 1))
+            pen.lineTo((1, y))
+            pen.closePath()
+        return pen.glyph()
+
+    # Firefox passes over a sign that can't grow, so this one grows by a piece that is two specks.
+    glyphs = {".notdef": specks(0), "root": specks(), "piece": specks(0, 199)}
+    builder = FontBuilder(1000, isTTF=True)
+    builder.setupGlyphOrder(list(glyphs))
+    builder.setupCharacterMap({0x221A: "root"})
+    builder.setupGlyf(glyphs)
+    builder.setupHorizontalMetrics(dict.fromkeys(glyphs, (0, 0)))
+    builder.setupHorizontalHeader(ascent=800, descent=-200)
+    builder.setupNameTable({"familyName": name, "styleName": "Regular"})
+    builder.setupOS2(sTypoAscender=800, usWinAscent=800, usWinDescent=200)
+    builder.setupPost()
+
+    measures = {
+        "RadicalVerticalGap": gap,
+        "RadicalDisplayStyleVerticalGap": gap,
+        "RadicalKernBeforeDegree": 60,
+        "RadicalKernAfterDegree": -300,
+        "RadicalDegreeBottomRaisePercent": 60,
+    }
+    constants = otTables.MathConstants()
+    for kind, field, *_ in next(fields for table, fields in otData if table == "MathConstants"):
+        number = measures.get(field, 0)
+        setattr(constants, field, value(number) if kind == "MathValueRecord" else number)
+
+    def covers() -> object:
+        coverage = otTables.Coverage()
+        coverage.glyphs = ["root"]
+        return coverage
+
+    # Firefox refuses a table without these two, though they say nothing here.
+    info = otTables.MathGlyphInfo()
+    info.ExtendedShapeCoverage = info.MathKernInfo = None
+    info.MathItalicsCorrectionInfo = otTables.MathItalicsCorrectionInfo()
+    info.MathItalicsCorrectionInfo.Coverage = covers()
+    info.MathItalicsCorrectionInfo.ItalicsCorrection = [value(0)]
+    info.MathTopAccentAttachment = otTables.MathTopAccentAttachment()
+    info.MathTopAccentAttachment.TopAccentCoverage = covers()
+    info.MathTopAccentAttachment.TopAccentAttachment = [value(0)]
+
+    itself = otTables.MathGlyphVariantRecord()
+    itself.VariantGlyph, itself.AdvanceMeasurement = "root", 1
+    grown = otTables.MathGlyphConstruction()
+    grown.MathGlyphVariantRecord = [itself]
+    grown.GlyphAssembly = otTables.GlyphAssembly()
+    grown.GlyphAssembly.ItalicsCorrection = value(0)
+    grown.GlyphAssembly.PartRecords = []
+    for repeats in (0, 1):
+        part = otTables.GlyphPartRecord()
+        part.glyph, part.FullAdvance, part.PartFlags = "piece", 200, repeats
+        part.StartConnectorLength = part.EndConnectorLength = 190
+        grown.GlyphAssembly.PartRecords.append(part)
+    variants = otTables.MathVariants()
+    variants.MinConnectorOverlap = 0
+    variants.VertGlyphCoverage, variants.HorizGlyphCoverage = covers(), None
+    variants.VertGlyphConstruction, variants.HorizGlyphConstruction = [grown], []
+
+    math = newTable("MATH")
+    math.table = otTables.MATH()
+    math.table.Version = 0x10000
+    math.table.MathConstants, math.table.MathGlyphInfo, math.table.MathVariants = constants, info, variants
+    builder.font["MATH"] = math
+    builder.font.flavor = "woff2"
+    builder.save(FOLDER / f"{name.lower().replace(' ', '-')}.woff2")
+
+
 def write_text(name: str, text: str) -> None:
     (FOLDER / name).write_text("\n".join(line.rstrip() for line in text.strip().splitlines()) + "\n")
 
@@ -287,6 +377,21 @@ def main() -> None:
     FOLDER.mkdir(exist_ok=True)
     note = "/* Written by scripts/build-fonts.py. Change the parts there, not here. */"
 
+    if only in (None, "roots"):
+        css = []
+        for name, gap in BLANK_ROOTS.items():
+            blank_root(name, gap)
+            file = f"{name.lower().replace(' ', '-')}.woff2"
+            css.append(f'@font-face {{\n  font-family: "{name}";\n  src: url("./{file}") format("woff2");\n}}')
+        write_text("roots.css", "\n\n".join([note, *css]))
+
+    if only in (None, "math"):
+        build_math(note)
+    if only in (None, "text"):
+        build_text(note)
+
+
+def build_math(note: str) -> None:
     # Script letters (ss01), primes (ss04) and dotless letters under accents (dtls). The font's separate shapes for
     # small text (ssty) would more than double the first part, so they are left out.
     math = refine(download(f"{STIX}/fonts/static_otf_woff2/STIXTwoMath-Regular.woff2"))
@@ -294,9 +399,9 @@ def main() -> None:
     css = split(math, "stix-two-math", face, MATH_PARTS, "symbols", ["dtls", "ss01", "ss04"])
     write_text("math.css", "\n\n".join([note, *css]))
     write_text("STIX-LICENSE.txt", download(f"{STIX}/OFL.txt").decode())
-    if only == "math":
-        return
 
+
+def build_text(note: str) -> None:
     css = []
     with tarfile.open(fileobj=io.BytesIO(download(LITERATA))) as archive:
         sources = {

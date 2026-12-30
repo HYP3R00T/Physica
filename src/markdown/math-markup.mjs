@@ -76,6 +76,19 @@ const reasonBelow = (table) => {
   })
 }
 
+/**
+ * The stylesheet draws the root sign, as one shape with the line over the letters. The box it draws in holds the letters
+ * and something as tall as a capital, so that the roots of x and of 2 are of one height.
+ */
+const drawRoot = (node) => {
+  const [first, index] = node.children
+  const under = isTag(node, "mroot") ? [first] : node.children
+  const strut = element("mspace", [], { height: "0.68em" })
+  const line = element("mrow", [strut, ...under], { className: ["root-line"] })
+  node.children = [element("mrow", [line], { className: ["root"] })]
+  if (isTag(node, "mroot")) node.children.push(element("mrow", [index], { className: ["root-index"] }))
+}
+
 /** The thin space that Temml puts before a differential. */
 const isThin = (node) => isTag(node, "mspace") && node.properties.width === THIN
 /** Signs between two things: relations, arrows and the likes of + and ×. */
@@ -168,6 +181,7 @@ export function repairMath(math) {
     }
 
     if (hasClass(node, "tml-jot")) reasonBelow(node)
+    if (isTag(node, "msqrt", "mroot")) drawRoot(node)
 
     // The stylesheet draws Feynman's slash over the letter, and needs a box around it to draw in.
     if (hasClass(node, "slashed") && node.tagName !== "mrow") {

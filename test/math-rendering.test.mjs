@@ -173,3 +173,10 @@ test("words given to a component hold equations, and stay safe", () => {
   expect(wordsToText("The $x$ axis")).toBe("The x axis")
   expect(() => wordsToHtml(String.raw`$\nope$`)).toThrow(/there is no command/)
 })
+
+test("a root holds the box its sign is drawn in, and keeps its index", async () => {
+  const code = await page(String.raw`$\sqrt{x}$ and $\sqrt[3]{\sqrt{y}}$`)
+  expect(code).toMatch(/<msqrt><mrow class="root"><mrow class="root-line"><mspace height="0.68em"><\/mspace>/)
+  expect(code).toMatch(/<mroot><mrow class="root">.*<\/mrow><mrow class="root-index"><mn>3<\/mn><\/mrow><\/mroot>/)
+  expect(code.match(/class="root"/g)).toHaveLength(3)
+})
