@@ -1,0 +1,98 @@
+---
+title: Infinite integration intervals
+description: How much energy takes a stone away from the Earth for good? The way is endless, but the sum isn't.
+---
+
+<BuildsOn>Builds on [Fundamental theorem of calculus](/notes/fundamental-theorem-of-calculus), and on limits far away from [Limits of functions](/notes/limits-of-functions#far-away-instead-of-nearby).</BuildsOn>
+
+<Label is="question" />
+
+Lift a stone of $\qty{1}{kg}$, and you do work against the Earth's pull. Work is force times distance. If you want to take the stone away for good, the distance has no end. Does that take endless energy?
+
+The pull gets weaker as you go. At the distance $r$ from the centre of the Earth it is $mg\frac{R^2}{r^2}$, where $R=\qty{6370}{km}$ is the Earth's radius.
+
+<Label is="idea" />
+
+## Stop somewhere, then move the stop
+
+We can't put infinity into an antiderivative, because it isn't a number. So first go only as far as $r=b$:
+
+$$
+\begin{align*}
+\int_R^bmg\,\frac{R^2}{r^2}\dd{r}&=mgR^2\Big[-\frac1r\Big]_R^b\\
+&=mgR^2\left(\frac1R-\frac1b\right).
+\end{align*}
+$$
+
+Then let $b$ grow without end. The term $\frac1b$ goes to zero, and $mgR$ is left:
+
+$$
+\qty{1}{kg}\cdot\qty{9.8}{m/s^2}\cdot\qty{6.37e6}{m}\approx\qty{62}{MJ}.
+$$
+
+It is finite. In the units of an electricity bill, it is about 17 kilowatt hours. A heater of $\qty{1}{kW}$ uses that in 17 hours.
+
+<Aside>This is only the work against the Earth's pull. A real rocket also has to lift its fuel, and needs far more.</Aside>
+
+<Key role="definition" says="Integrate to b, then let b grow. If there is a finite limit, that is the integral.">
+
+$$
+\int_a^\infty f(x)\dd{x}=\lim_{b\to\infty}\int_a^bf(x)\dd{x}
+$$
+
+</Key>
+
+This is an **improper integral**. If the limit is a finite number, the integral **converges**. If not, it **diverges**, and has no value.
+
+<Label is="happens" />
+
+## Going to zero isn't enough
+
+<Drawing name="two-tails">Both curves sink towards the axis. The filled area adds up to 1. The area under the blue curve grows without end.</Drawing>
+
+Compare $\frac1{x^2}$ and $\frac1x$ from 1 onwards:
+
+$$
+\begin{align*}
+\int_1^b\frac{\dd{x}}{x^2}&=1-\frac1b\ \to\ 1\\
+\int_1^b\frac{\dd{x}}x&=\ln b\ \to\ \infty.
+\end{align*}
+$$
+
+Both functions go to zero. But $\frac1x$ goes too slowly. Its area passes 10 near $x=\num{22000}$ and 20 near $x=\num{490000000}$. It takes its time, and it never stops.
+
+If the Earth's pull fell only as $\frac1r$, no amount of energy would be enough to leave.
+
+<Label is="idea" />
+
+## In both directions
+
+For an integral from $-\infty$ to $\infty$, cut somewhere, for example at 0, and take each half by itself. Both must converge. Then the place of the cut makes no difference, because moving it only takes a finite piece from one half and gives it to the other.
+
+<Label is="limit" />
+
+## It can also just swing
+
+$\int_0^b\cos x\dd{x}=\sin b$. This doesn't grow without end, but it doesn't settle either. It has no limit, so the integral from 0 to $\infty$ diverges. "Diverges" means "no finite limit", and not always "infinitely large".
+
+<Label is="check" />
+
+## A leak, and a speed
+
+Water leaks from a tank at $3\,e^{-t/2}$ litres per minute, and never quite stops. How much leaks out in all?
+
+Then find how fast you must throw the stone so that it never comes back, if there were no air. The energy of its motion, $\tfrac12mv^2$, must pay for all the work against the pull.
+
+<Answer>
+
+$\int_0^b3\,e^{-t/2}\dd{t}=6\left(1-e^{-b/2}\right)$, which goes to $\qty{6}{L}$.
+
+For the stone, $\tfrac12mv^2=mgR$. The mass cancels, so $v=\sqrt{2gR}\approx\qty{11200}{m/s}$, about 11 kilometres per second. This is the escape velocity of the Earth.
+
+</Answer>
+
+<Next>
+
+Here the interval was endless. An area can be endless in height as well. A falling stone gives an example at the very moment you let it go. [Unbounded integrands](/notes/unbounded-integrands) looks at it.
+
+</Next>

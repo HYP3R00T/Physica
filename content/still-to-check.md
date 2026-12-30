@@ -239,6 +239,119 @@ What somebody should look at before a note is called reviewed. Readers never see
 
 - The wrong idea this note works on is that the acceleration is zero at the top of a throw. Trowbridge and McDermott, 1981, study how students mix up velocity and acceleration. Nobody has opened the paper for this case, so the note doesn't cite it.
 
+## [Antiderivatives and indefinite integrals](notes/antiderivatives-and-integrals/antiderivatives-and-indefinite-integrals.mdx)
+
+- The wrong idea this note works on is that a velocity alone tells where something is.
+
+## [Elementary antiderivatives](notes/antiderivatives-and-integrals/elementary-antiderivatives.mdx)
+
+- The wrong idea this note works on is that the integral of a product is the product of the integrals.
+
+## [Riemann integration](notes/antiderivatives-and-integrals/riemann-integration.mdx)
+
+- The wrong idea this note works on is that a changing speed must be multiplied by one right speed.
+- That continuous functions are integrable is made plausible and isn't proved.
+
+## [Definite integrals and signed area](notes/antiderivatives-and-integrals/definite-integrals-and-signed-area.mdx)
+
+- The wrong idea this note works on is that an integral is always the area you see.
+
+## [Fundamental theorem of calculus](notes/antiderivatives-and-integrals/fundamental-theorem-of-calculus.mdx)
+
+- The wrong idea this note works on is that the bracket can be used without looking for gaps.
+
+## [Piecewise integration](notes/antiderivatives-and-integrals/piecewise-integration.mdx)
+
+- The wrong idea this note works on is that the root of a square is the number itself.
+
+## [Average value and mean value theorem for integrals](notes/antiderivatives-and-integrals/average-value-and-mean-value-theorem-for-integrals.mdx)
+
+- The wrong idea this note works on is that the average lies halfway between start and end.
+
+## [Substitution](notes/antiderivatives-and-integrals/substitution.mdx)
+
+- The wrong idea this note works on is that dx can be renamed du.
+
+## [Integration by parts](notes/antiderivatives-and-integrals/integration-by-parts.mdx)
+
+- The wrong idea this note works on is that any choice of u is as good as another.
+
+## [Trigonometric integrals](notes/antiderivatives-and-integrals/trigonometric-integrals.mdx)
+
+- The wrong idea this note works on is that a current with average zero can't heat anything.
+- The heater is taken to have a steady resistance, which the note doesn't say. The formula for a product of two sines is used without proof.
+
+## [Trigonometric substitution](notes/antiderivatives-and-integrals/trigonometric-substitution.mdx)
+
+- The wrong idea this note works on is that a root of cos² is always the cosine.
+- The note says that this isn't a new proof of the area of a circle.
+
+## [Rational-function integration](notes/antiderivatives-and-integrals/rational-function-integration.mdx)
+
+- The wrong idea this note works on is that things spread at a steady pace.
+- The rumour is the simplest model of its kind and its numbers are made up. That every rational function splits into partial fractions is stated without proof.
+
+## [Integration strategy](notes/antiderivatives-and-integrals/integration-strategy.mdx)
+
+- The wrong idea this note works on is that every integral has a formula if you are clever enough.
+- That e^(x²), e^(−x²) and sin x / x have no elementary antiderivative has no source beside it yet. Liouville's theorem is the place to look.
+
+## [Infinite integration intervals](notes/antiderivatives-and-integrals/infinite-integration-intervals.mdx)
+
+- The wrong idea this note works on is that an endless way always takes endless work.
+- The Earth is a ball at rest here, without air and without the Sun.
+
+## [Unbounded integrands](notes/antiderivatives-and-integrals/unbounded-integrands.mdx)
+
+- The wrong idea this note works on is that a stone with speed zero can never start to move.
+
+## [Convergence and divergence](notes/antiderivatives-and-integrals/convergence-and-divergence.mdx)
+
+- The wrong idea this note works on is that an odd function always has the integral zero.
+- That the sine over x converges only conditionally is stated without a full proof.
+
+## [Midpoint, trapezoidal and Simpson's rules](notes/antiderivatives-and-integrals/midpoint-trapezoidal-and-simpsons-rules.mdx)
+
+- The wrong idea this note works on is that you need a formula to integrate.
+- The readings of the train are made up. That the midpoint rule is wrong by half as much is tested in the next note and not proved.
+
+## [Approximation error](notes/antiderivatives-and-integrals/approximation-error.mdx)
+
+- The wrong idea this note works on is that you must know the answer to know the error.
+- Both bounds are stated without proof.
+
+## [Accumulation from rates](notes/antiderivatives-and-integrals/accumulation-from-rates.mdx)
+
+- The wrong idea this note works on is that a rate tells how much there is.
+- The error of the sensor, 0.01 m/s², is our choice. Real phones differ, and they use more than one sensor.
+
+## [Areas between curves](notes/antiderivatives-and-integrals/areas-between-curves.mdx)
+
+- The wrong idea this note works on is that whoever is faster is ahead.
+
+## [Volumes](notes/antiderivatives-and-integrals/volumes.mdx)
+
+- The wrong idea this note works on is that a bowl filled to half its depth is half full.
+
+## [Arc length and surface area of revolution](notes/antiderivatives-and-integrals/arc-length-and-surface-area-of-revolution.mdx)
+
+- The wrong idea this note works on is that the slant of a thin band can be left out.
+- The valve is taken to be right on the rim, as in the note on parametric differentiation.
+
+## [Polar-coordinate integration](notes/antiderivatives-and-integrals/polar-coordinate-integration.mdx)
+
+- The wrong idea this note works on is that a wet area with the average reach is an average circle.
+- The rule for the sprinkler fits three numbers we chose. It isn't measured.
+
+## [Motion and accumulated quantities](notes/antiderivatives-and-integrals/motion-and-accumulated-quantities.mdx)
+
+- The wrong idea this note works on is that a longer tank pushes harder on its glass.
+
+## [Continuous probability densities](notes/antiderivatives-and-integrals/continuous-probability-densities.mdx)
+
+- The wrong idea this note works on is that chance zero means impossible, or that a density is a chance.
+- Real lamps wear out. The note says so.
+
 ## Hidden drafts on vectors
 
 - Old short drafts in `notes/vectors-and-vector-operations`, kept as raw material. Every topic of the unit now has a note of its own, so they may go once Rajesh agrees. Their order: coordinate vectors, vector operations, span and coefficients, dot products and norms, angles and projections, lines and planes, real vector spaces, independence and bases, cross and triple products.

@@ -1,0 +1,106 @@
+---
+title: Volumes
+description: How full is a round bowl when the water reaches half its depth? Slice it and see.
+---
+
+<BuildsOn>Builds on [Areas between curves](/notes/areas-between-curves). Slices take the place of strips.</BuildsOn>
+
+<Label is="question" />
+
+A bowl has the shape of half a ball, with a radius of $\qty{10}{cm}$. You pour in water until it is 5 centimetres deep, half the depth of the bowl.
+
+How full is the bowl? Make a guess first.
+
+<Label is="idea" />
+
+## Slice it
+
+<Drawing name="bowl-slice">Lengths in centimetres. The height y is measured from the bottom of the bowl.</Drawing>
+
+Cut the water into thin level slices. Each is nearly a flat disc. Its volume is its area times its thickness $\dd{y}$. Add them all:
+
+<Key role="result" says="The area of each slice, times its thickness, added up.">
+
+$$
+V=\int_a^bA(y)\dd{y}
+$$
+
+</Key>
+
+How large is the slice at height $y$? The triangle in the drawing has the longest side 10 and the upright side $10-y$. So the square of the slice's radius is $10^2-(10-y)^2=20y-y^2$, and
+
+$$
+\begin{align*}
+V&=\int_0^5\pi\,(20y-y^2)\dd{y}\\
+&=\pi\Big[10y^2-\frac{y^3}3\Big]_0^5\approx\qty{654}{cm^3}.
+\end{align*}
+$$
+
+The whole bowl, up to $y=10$, holds $\frac{2000\pi}3\approx\qty{2094}{cm^3}$. So it is only 31 % full. The slices near the bottom are small. Try other depths in the bracket, and you find that the bowl is half full at about $\qty{6.5}{cm}$.
+
+<Label is="idea" />
+
+## The slices needn't be round
+
+The formula asks only for the area of each slice. A pyramid has square ones. If its base has the side $s$ and its height is $h$, then at the distance $y$ below the tip the side is $s\,\frac yh$. So
+
+$$
+V=\int_0^h\frac{s^2y^2}{h^2}\dd{y}=\frac{s^2h}3.
+$$
+
+That is where the third in the formula for a pyramid comes from.
+
+<Label is="maths" />
+
+## Turning a curve
+
+Turn the graph of $f$ about the x axis, like clay on a wheel. The slices are **discs** with the radius $f(x)$ and the area $\pi f(x)^2$.
+
+If the shape is hollow, each slice is a **washer**, a disc with a hole. From the outer disc take the inner one away: $\pi\,(R^2-r^2)$. This isn't $\pi\,(R-r)^2$. Take a ring with $R=3$ and $r=2$. Its area is $5\pi$ and not $\pi$.
+
+<Label is="idea" />
+
+## Peel it like an onion
+
+Take the hill under $y=4-x^2$, from $x=0$ to 2, and turn it about the y axis. Instead of slicing it, peel it into thin **shells**. Each is an upright tube around the axis. Cut one open and unroll it, like the label of a tin. It is $2\pi x$ long, $4-x^2$ high and $\dd{x}$ thick:
+
+$$
+\begin{align*}
+V&=\int_0^22\pi x\,(4-x^2)\dd{x}\\
+&=2\pi\,(8-4)=8\pi.
+\end{align*}
+$$
+
+Level discs give the same. There the radius squared is $4-y$, and $\int_0^4\pi\,(4-y)\dd{y}=8\pi$. Use whichever is easier to write down.
+
+<Label is="limit" />
+
+## Count everything once
+
+Washers and shells need a shape that lies on one side of the axis. Take the whole hill under $y=4-x^2$, from $x=-2$ to 2, and turn it about the y axis. The right half alone already fills the whole solid, and the left half would only fill it again. Put $-2$ to 2 into the formula for shells, and it even gives 0, because $2\pi x$ is negative on the left. A distance from the axis can't be negative. So use one half only.
+
+If the two sides aren't mirror images, draw one slice of the solid first, and see from where to where it reaches.
+
+<Label is="check" />
+
+## A cone and a ring
+
+Find the volume of a cone with the radius $r$ at its base and the height $h$. Then turn the area between $y=x$ and $y=\sqrt x$, from 0 to 1, about the x axis.
+
+<Answer>
+
+At the distance $x$ from the tip the radius is $r\,\frac xh$. So $V=\int_0^h\pi\frac{r^2x^2}{h^2}\dd{x}=\tfrac13\pi r^2h$. It is a third again.
+
+The second has washers. The outer radius is $\sqrt x$ and the inner one $x$:
+
+$$
+\int_0^1\pi\,(x-x^2)\dd{x}=\pi\left(\frac12-\frac13\right)=\frac\pi6.
+$$
+
+</Answer>
+
+<Next>
+
+Strips, slices and shells fill a shape. What about its edge? The valve of a rolling wheel follows a curved path. How long is it? See [Arc length and surface area of revolution](/notes/arc-length-and-surface-area-of-revolution).
+
+</Next>

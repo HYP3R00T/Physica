@@ -1,0 +1,106 @@
+---
+title: Continuous probability densities
+description: The chance that a lamp fails at one exact moment is zero, and still it fails. Chances live in areas.
+---
+
+<BuildsOn>Builds on [Motion and accumulated quantities](/notes/motion-and-accumulated-quantities) and on [Infinite integration intervals](/notes/infinite-integration-intervals).</BuildsOn>
+
+<Label is="question" />
+
+A certain kind of lamp lasts one year on average. What is the chance that yours fails after exactly one year, to the second, to the millionth of a second and so on without end?
+
+Within a day of it the chance is small. Within a second it is much smaller. For one exact moment nothing is left: it is zero. The same is true for every other exact moment. And still the lamp will fail at one of them. How do these zeros add up to a certainty?
+
+<Label is="idea" />
+
+## Ask for an interval
+
+They don't add up, because you can't add moments one by one. Ask for a stretch of time instead. "Between one year and two years" has a chance that isn't zero.
+
+<Aside kind="concept" name="Probability density">Chance per unit of the variable, here per year. It isn't a chance itself.</Aside>
+
+It is the same with a rod. A single point has no mass, but a piece has, and there is a mass per metre. So describe the chance by a density $f$, a chance per year. Let $X$ be the time at which the lamp fails, and write $P$ for the chance:
+
+<Key role="definition" says="The chance that X lies between a and b is the area under the density.">
+
+$$
+P(a\le X\le b)=\int_a^bf(x)\dd{x}
+$$
+
+</Key>
+
+Two things must hold. A chance is never negative, so $f\ge0$. And the lamp fails at some time, so the whole area is 1. Making it so is called **normalisation**.
+
+<Label is="maths" />
+
+## A lamp that doesn't age
+
+Suppose an old lamp that still works is as good as a new one. Then in each short time the same fraction of the lamps still working fails. So their number falls at a rate proportional to itself, like $e^{-kt}$. The density is the rate at which they fail, $k\,e^{-kt}$. With $k=1$ per year the average turns out to be one year, so $f(t)=e^{-t}$, with $t$ in years. Its whole area is $\int_0^\infty e^{-t}\dd{t}=1$, as it must be.
+
+<Drawing name="chances">The filled area is the chance that the lamp fails in its second year.</Drawing>
+
+$$
+\begin{align*}
+P(1\le X\le2)&=\int_1^2e^{-t}\dd{t}\\
+&=e^{-1}-e^{-2}\approx0.23.
+\end{align*}
+$$
+
+At $t=0$ the curve is at 1 per year. That isn't certainty. It means that in the first day, 1/365 of a year, the chance is about 1/365. A density can even be larger than 1, as long as the area is 1.
+
+<Label is="maths" />
+
+## Average and spread
+
+The average is a balance point. For a rod we divided by the mass. Here the total is 1, so nothing is left to divide by. This is the **expectation**:
+
+$$
+\mu=\int x\,f(x)\dd{x}.
+$$
+
+For the lamp, integration by parts gives $\int_0^\infty t\,e^{-t}\dd{t}=1$. It is one year, as we said.
+
+How far do the values spread around $\mu$? Take the average of the squared distance. This is the **variance**:
+
+$$
+\begin{align*}
+\sigma^2&=\int(x-\mu)^2f(x)\dd{x}\\
+&=\int x^2f(x)\dd{x}-\mu^2.
+\end{align*}
+$$
+
+The second line comes from multiplying out the square. For the lamp, parts twice gives $\int_0^\infty t^2e^{-t}\dd{t}=2$, so the variance is $2-1=1$. Its root $\sigma$, the **standard deviation**, is one year too.
+
+<Label is="means" />
+
+## Average isn't typical
+
+How many lamps fail before the average is reached? $\int_0^1e^{-t}\dd{t}\approx0.63$. So 63 of 100 don't make it to one year. A few that last very long pull the average up.
+
+<Label is="limit" />
+
+## A model, and a warning
+
+Real lamps do age, so our density is only a model. It fits better for things that don't wear out, such as radioactive atoms.
+
+And not every density has an average. Take $f(x)=\frac1{x^2}$ from 1 onwards. Its area is 1, so it is a proper density. But $\int_1^\infty x\cdot\frac1{x^2}\dd{x}=\int_1^\infty\frac{\dd{x}}x$ diverges. If you averaged more and more values, the result would never settle.
+
+<Label is="check" />
+
+## Waiting for a bus
+
+A bus comes every 10 minutes, and you turn up at a random time. Every waiting time from 0 to 10 minutes is equally likely. Find the density, the chance to wait less than 3 minutes, the expectation and the standard deviation.
+
+<Answer>
+
+The density is a constant $c$ with $10c=1$, so $f=\tfrac1{10}$ per minute. The chance is $3\cdot\tfrac1{10}=0.3$.
+
+The expectation is $\int_0^{10}\frac x{10}\dd{x}=5$ minutes. For the variance, $\int_0^{10}\frac{x^2}{10}\dd{x}-25=\frac{100}3-25\approx8.3$. Its root is about 2.9 minutes.
+
+</Answer>
+
+<Next>
+
+This is the last note on integrals. Through all of them we have asked a calculator for $e^{-1}$ and $\ln99$. It can only add and multiply, so how does it know? The next unit answers that with sums that never end.
+
+</Next>

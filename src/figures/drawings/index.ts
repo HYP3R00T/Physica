@@ -11,6 +11,8 @@ import { products } from "./products.ts"
 import { quantities } from "./quantities.ts"
 import { scales } from "./scales.ts"
 import { slopes } from "./slopes.ts"
+import { spaces } from "./spaces.ts"
+import { sums } from "./sums.ts"
 import { uncertainty } from "./uncertainty.ts"
 import { units } from "./units.ts"
 import { uses } from "./uses.ts"
@@ -32,6 +34,8 @@ export const drawings: Record<string, Drawing> = {
   ...limits,
   ...slopes,
   ...uses,
+  ...sums,
+  ...spaces,
 }
 
 /** What each one shows, in words. */

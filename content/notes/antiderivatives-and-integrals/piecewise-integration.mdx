@@ -1,0 +1,88 @@
+---
+title: Piecewise integration
+description: A lift follows one rule, then another, then a third. Cut the ride where the rule changes.
+---
+
+<BuildsOn>Builds on [Fundamental theorem of calculus](/notes/fundamental-theorem-of-calculus), and on adding one stretch after another from [Definite integrals and signed area](/notes/definite-integrals-and-signed-area).</BuildsOn>
+
+<Label is="question" />
+
+A lift speeds up for 2 seconds until it rises at $\qty{2}{m/s}$. It keeps that speed until second 7. Then it slows down, and it stops at second 9. How high did it go?
+
+<Label is="maths" />
+
+## Cut where the rule changes
+
+<Aside drawing="lift-ride">Speed in metres per second, against time in seconds.</Aside>
+
+No single formula gives this speed. Three do, each for its own part:
+
+$$
+v=\begin{cases}t&\text{from 0 to 2}\\2&\text{from 2 to 7}\\9-t&\text{from 7 to 9}\end{cases}
+$$
+
+So integrate each part with its own formula, and add:
+
+$$
+\begin{align*}
+\int_0^9v\dd{t}&=\int_0^2t\dd{t}+\int_2^72\dd{t}\\
+&\quad+\int_7^9(9-t)\dd{t}\\
+&=2+10+2=\qty{14}{m}.
+\end{align*}
+$$
+
+At second 2 both formulas give the same speed. Even if they didn't, it wouldn't matter. A single moment has no width, so what happens in it adds nothing.
+
+<Label is="idea" />
+
+## The height at every moment
+
+To get the height at every moment, each part needs its own constant. The first part gives $\tfrac12t^2$, which is 2 metres at second 2. The second gives $2t+C$. It has to go on from 2 metres, or the lift would jump. So $4+C=2$ and $C=-2$. The third part needs yet another constant, chosen so that it begins at the 12 metres where the second part ends.
+
+A speed may jump on paper. A position never does.
+
+<Label is="maths" />
+
+## Absolute values
+
+Bars mean two rules in one: $\abs{u}$ is $u$ where $u$ is positive, and $-u$ where it is negative. So find where the inside changes its sign, and cut there.
+
+For $\int_0^2\abs{x^2-1}\dd{x}$ the sign changes at $x=1$. Before it $x^2-1$ is negative, so turn it round:
+
+$$
+\begin{align*}
+\int_0^2\abs{x^2-1}\dd{x}&=\int_0^1(1-x^2)\dd{x}\\
+&\quad+\int_1^2(x^2-1)\dd{x}\\
+&=\tfrac23+\tfrac43=2.
+\end{align*}
+$$
+
+Without the bars the answer would be $-\tfrac23+\tfrac43=\tfrac23$. The first part would count against the second.
+
+<Label is="limit" />
+
+## Only for tame pieces
+
+This works for a finite number of pieces on which the function stays bounded. If the function runs off to infinity at one of the cuts, the area of a piece may be infinite. [Unbounded integrands](/notes/unbounded-integrands) looks at those.
+
+<Label is="check" />
+
+## A stone and a root
+
+A stone leaves your hand upwards, with $v=20-10t$ in metres per second. For the first 3 seconds, find how high it is above your hand, and the whole distance it has flown. Then find $\int_{-1}^2\sqrt{x^2}\dd{x}$.
+
+<Answer>
+
+The height is $\int_0^3(20-10t)\dd{t}=60-45=\qty{15}{m}$.
+
+For the distance, cut where the velocity changes its sign, at $t=2$. Until then the stone rises $40-20=\qty{20}{m}$. From second 2 to 3 it falls $\qty{5}{m}$. It has flown $\qty{25}{m}$.
+
+$\sqrt{x^2}$ isn't $x$. A root is never negative, so it is $\abs{x}$. Cut at 0: $\tfrac12+2=\tfrac52$.
+
+</Answer>
+
+<Next>
+
+The lift rose 14 metres in 9 seconds. It never moved faster than $\qty{2}{m/s}$, and it was slower at both ends. What was its average speed? [Average value and mean value theorem for integrals](/notes/average-value-and-mean-value-theorem-for-integrals) says what an average means when there are infinitely many values.
+
+</Next>

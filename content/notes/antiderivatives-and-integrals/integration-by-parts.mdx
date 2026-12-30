@@ -1,0 +1,133 @@
+---
+title: Integration by parts
+description: The product rule run backwards trades one integral for another. Choose well and the new one is easier.
+---
+
+<BuildsOn>Builds on [Substitution](/notes/substitution) and on the product rule from [Differentiation rules](/notes/differentiation-rules).</BuildsOn>
+
+<Label is="question" />
+
+What is an antiderivative of $x\cos x$? We once [found it](/notes/antiderivatives-and-indefinite-integrals#you-can-always-check) by mending a wrong guess. Is there a way without luck? Each factor alone is easy. But integrals of products [don't split](/notes/elementary-antiderivatives#products-dont-split) into products of integrals.
+
+The product rule says what to do instead.
+
+<Label is="idea" />
+
+## A rectangle in two parts
+
+<Aside drawing="two-areas">$u$ is measured across and $v$ upwards. Both parts together fill the rectangle.</Aside>
+
+Let $u$ and $v$ both grow from 0, with $u$ measured across and $v$ upwards. A point with these two sides moves along a curve, and the curve cuts the rectangle $u\,v$ in two. One part is the area under the curve, $\int v\dd{u}$. The other is the area beside it, $\int u\dd{v}$. If you know the rectangle and one part, you know the other.
+
+<Label is="maths" />
+
+## From the product rule
+
+The picture is a special case. In general, start from $(uv)'=u\,v'+u'\,v$ and integrate both sides:
+
+$$
+uv=\int u\,v'\dd{x}+\int u'\,v\dd{x}.
+$$
+
+With $\dd{u}=u'\dd{x}$ and $\dd{v}=v'\dd{x}$ this is
+
+<Key role="result" says="Differentiate one factor and integrate the other. For u and v with continuous derivatives.">
+
+$$
+\int u\dd{v}=uv-\int v\dd{u}
+$$
+
+</Key>
+
+It doesn't finish the job. It swaps one integral for another, and we hope that the new one is easier.
+
+<Label is="try" />
+
+## Which factor is u?
+
+For $\int x\cos x\dd{x}$, let $u=x$, because it gets simpler when differentiated. Then $\dd{v}=\cos x\dd{x}$. For $v$ any antiderivative will do, so leave out the constant:
+
+$$
+\begin{align*}
+\dd{u}&=\dd{x},\qquad v=\sin x\\
+\int x\cos x\dd{x}&=x\sin x-\int\sin x\dd{x}\\
+&=x\sin x+\cos x+C.
+\end{align*}
+$$
+
+The other choice, $u=\cos x$ and $v=\tfrac12x^2$, leads to $\int x^2\sin x\dd{x}$. That is worse than what we had. So **let $u$ be what gets simpler when you differentiate it**, and $\dd{v}$ something you can integrate.
+
+A logarithm gets much simpler, so make it $u$ even if nothing stands beside it. For $\int\ln x\dd{x}$ take $u=\ln x$ and $\dd{v}=\dd{x}$, so $v=x$:
+
+$$
+\begin{align*}
+\int\ln x\dd{x}&=x\ln x-\int x\cdot\frac1x\dd{x}\\
+&=x\ln x-x+C.
+\end{align*}
+$$
+
+<Label is="maths" />
+
+## Again and again
+
+For $x^2e^x$, one round leaves $x\,e^x$, and a second round leaves $e^x$. For $x^5e^x$ it would take five. Do it once for a general power, with $u=x^n$ and $\dd{v}=e^x\dd{x}$, and call the integral $I_n$:
+
+$$
+I_n=\int x^n e^x\dd{x}=x^n e^x-n\,I_{n-1}.
+$$
+
+This is a **reduction formula**. It steps down the powers until $I_0=e^x+C$. So
+
+$$
+\begin{align*}
+I_2&=x^2e^x-2I_1\\
+&=x^2e^x-2\left(x\,e^x-e^x\right)+C\\
+&=(x^2-2x+2)\,e^x+C.
+\end{align*}
+$$
+
+<Label is="limit" />
+
+## A proof that 0 = 1
+
+Use the method on $\int\frac1x\dd{x}$ with $u=\frac1x$ and $\dd{v}=\dd{x}$. Then $\dd{u}=-\frac1{x^2}\dd{x}$, and two minus signs make a plus:
+
+$$
+\begin{align*}
+\int\frac1x\dd{x}&=\frac1x\cdot x+\int x\cdot\frac1{x^2}\dd{x}\\
+&=1+\int\frac1x\dd{x}.
+\end{align*}
+$$
+
+Take the integral away on both sides, and $0=1$. The mistake is in the last step. An indefinite integral is a family of functions, with any constant added. The two sides are the same family, and "1 more" changes nothing. With bounds, $uv$ becomes a difference, $1-1$, and the riddle is gone.
+
+<Label is="check" />
+
+## With bounds
+
+Find $\int_0^\pi x\sin x\dd{x}$. Then find $\int x\ln x\dd{x}$ for positive $x$. Which factor should be $u$ this time?
+
+<Answer>
+
+$u=x$ and $v=-\cos x$. The product needs its bounds too:
+
+$$
+\begin{align*}
+&\Big[-x\cos x\Big]_0^\pi+\int_0^\pi\cos x\dd{x}\\
+&\quad=\pi+0=\pi.
+\end{align*}
+$$
+
+For $x\ln x$, let $u=\ln x$, because the logarithm gets much simpler. Then $v=\tfrac12x^2$, and
+
+$$
+\frac{x^2}2\ln x-\int\frac{x}{2}\dd{x}=\frac{x^2}2\ln x-\frac{x^2}4+C.
+$$
+
+</Answer>
+
+<Next>
+
+Substitution and parts are the two main tools. Some products need a small preparation before either works. [Trigonometric integrals](/notes/trigonometric-integrals) starts with one that decides how warm a heater gets.
+
+</Next>

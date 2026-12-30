@@ -1,0 +1,123 @@
+---
+title: Arc length and surface area of revolution
+description: The valve of a bicycle travels further than the bicycle. Measure its path with very short straight steps.
+---
+
+<BuildsOn>Builds on [Parametric differentiation](/notes/parametric-differentiation), where we met the path of a valve, and on [Volumes](/notes/volumes).</BuildsOn>
+
+<Label is="question" />
+
+A wheel with radius $r$ rolls forward one full turn. The bicycle moves by the length of the rim, $2\pi r$. The valve at the rim goes up and down as well, so its path must be longer. How much longer?
+
+<Label is="idea" />
+
+## Short straight steps
+
+<Aside drawing="short-step">One short step along a curve.</Aside>
+
+A small piece of a smooth curve is nearly straight. If it goes $\dd{x}$ across and $\dd{y}$ up, Pythagoras gives its length:
+
+$$
+\dd{s}=\sqrt{\dd{x}^2+\dd{y}^2}.
+$$
+
+Add all the pieces. Usually we know $x$ and $y$ as functions of a parameter $t$, or $y$ as a function of $x$. So take $\dd{t}$ or $\dd{x}$ out of the root:
+
+<Key role="result" says="Length of a smooth curve, from a parameter or from a graph.">
+
+$$
+\begin{align*}
+L&=\int\sqrt{\left(\dv{x}{t}\right)^2+\left(\dv{y}{t}\right)^2}\dd{t}\\
+L&=\int\sqrt{1+\left(\dv{y}{x}\right)^2}\dd{x}
+\end{align*}
+$$
+
+</Key>
+
+If $t$ is the time, the first root is the speed. So the length is speed times time, added up.
+
+<Label is="maths" />
+
+## The valve
+
+When the wheel has turned by the angle $t$, the valve is at the point we found in [Parametric differentiation](/notes/parametric-differentiation):
+
+$$
+x=r\,(t-\sin t),\qquad y=r\,(1-\cos t).
+$$
+
+The two rates are $r(1-\cos t)$ and $r\sin t$. Square and add them, using $\sin^2t+\cos^2t=1$:
+
+$$
+r^2\,(2-2\cos t)=4r^2\sin^2\frac t2.
+$$
+
+The last step is the formula for half an angle. Now the root is easy, because $\sin\frac t2$ isn't negative between 0 and $2\pi$:
+
+$$
+\begin{align*}
+L&=\int_0^{2\pi}2r\sin\frac t2\dd{t}\\
+&=\Big[-4r\cos\frac t2\Big]_0^{2\pi}=8r.
+\end{align*}
+$$
+
+The bicycle moved $6.28\,r$ and the valve $8r$, about 27 % more. There is no $\pi$ in it, although the wheel is round.
+
+<Label is="idea" />
+
+## The skin of a turned shape
+
+Turn a curve about the x axis. A short step $\dd{s}$ sweeps out a narrow band. The band is $2\pi y$ long, where $y$ is its distance from the axis, and $\dd{s}$ wide:
+
+<Key role="result" says="Surface made by turning a curve about the x axis. Here y isn't negative.">
+
+$$
+S=\int2\pi y\dd{s}
+$$
+
+</Key>
+
+For a volume, a disc $\dd{x}$ thick was good enough. Its slanted rim holds only a tiny ring more or less, $\dd{x}$ thick and $\dd{y}$ wide. That is one small number times another, and it vanishes as the slices get thinner. A band is different. If it slants at 45°, it is $\sqrt2$ times as wide as $\dd{x}$, however thin you cut it. So here you need $\dd{s}$.
+
+A ball of radius $r$ comes from $y=\sqrt{r^2-x^2}$. There $\dv{y}{x}=-\frac xy$, so $\dd{s}=\sqrt{1+\frac{x^2}{y^2}}\dd{x}=\frac ry\dd{x}$, and
+
+$$
+\begin{align*}
+S&=\int_{-r}^r2\pi y\cdot\frac ry\dd{x}\\
+&=\int_{-r}^r2\pi r\dd{x}=4\pi r^2.
+\end{align*}
+$$
+
+The $y$ has cancelled. (At the two ends the curve is upright and its slope is infinite. A limit, as in [Unbounded integrands](/notes/unbounded-integrands), gives the same result.) So if you cut an orange into slices of equal thickness, every slice has the same amount of peel. Near the end the rings are smaller, but the peel is more slanted.
+
+<Label is="limit" />
+
+## Most lengths have no formula
+
+The root rarely goes away. Even for one wave of $y=\sin x$, the integral of $\sqrt{1+\cos^2x}$ has no elementary antiderivative. [Simpson's rule](/notes/midpoint-trapezoidal-and-simpsons-rules) gives the number: it is 1.22 times as long as the straight way.
+
+The formulas also need a curve with a continuous derivative that is followed only once. A parameter that runs round a circle twice gives twice its length.
+
+<Label is="check" />
+
+## A curve and a cone
+
+Find the length of $y=x^{3/2}$ from $x=0$ to 4. Then find the area of the side of a cone with radius $r$ at the base and height $h$.
+
+<Answer>
+
+The slope is $\tfrac32\sqrt x$, so $L=\int_0^4\sqrt{1+\tfrac94x}\dd{x}$. With $u=1+\tfrac94x$ this is $\tfrac8{27}\left(10^{3/2}-1\right)\approx9.07$. The straight way from $(0,0)$ to $(4,8)$ is 8.94, so this makes sense.
+
+The cone comes from the line $y=\frac rhx$. Let $\ell=\sqrt{r^2+h^2}$ be the length of its slanted side. Then $\dd{s}=\frac\ell h\dd{x}$, and
+
+$$
+S=\int_0^h2\pi\frac rhx\cdot\frac\ell h\dd{x}=\pi r\ell.
+$$
+
+</Answer>
+
+<Next>
+
+A garden sprinkler turns and wets the ground around it. Its edge is best described by a direction and a distance, and not by $x$ and $y$. [Polar-coordinate integration](/notes/polar-coordinate-integration) finds how much ground gets wet.
+
+</Next>

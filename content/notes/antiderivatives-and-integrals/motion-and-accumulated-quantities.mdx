@@ -1,0 +1,103 @@
+---
+title: Motion and accumulated quantities
+description: How hard does the water push on the glass of an aquarium? One way of thinking finds forces, work and balance points.
+---
+
+<BuildsOn>Builds on [Accumulation from rates](/notes/accumulation-from-rates) and [Definite integrals and signed area](/notes/definite-integrals-and-signed-area).</BuildsOn>
+
+<Label is="question" />
+
+The front glass of an aquarium is $\qty{1.0}{m}$ wide, and the water behind it is $\qty{0.6}{m}$ deep. How hard does the water push on the glass?
+
+And would it push harder if the aquarium reached ten times as far back?
+
+<Label is="idea" />
+
+## A thin piece where nothing changes
+
+Pressure is force per area. In water at rest it grows with the depth $h$: it is $\rho gh$, where $\rho=\qty{1000}{kg/m^3}$ is the density of water. So there is no single pressure to multiply by.
+
+<Aside drawing="glass-wall">A level strip has one depth, so it has one pressure.</Aside>
+
+Cut the glass into thin level strips. On a strip at depth $h$ the pressure hardly changes. If the glass is $w$ wide, the strip has the area $w\dd{h}$, and the push on it is $\rho gh\cdot w\dd{h}$. Add the strips down to the full depth $D$:
+
+<Key role="result" says="Force of still water on an upright wall of width w, filled to the depth D.">
+
+$$
+F=\int_0^D\rho gh\,w\dd{h}=\tfrac12\rho gwD^2
+$$
+
+</Key>
+
+Here that is about $\qty{1760}{N}$, the weight of $\qty{180}{kg}$. The outside air also pushes on the water from above and on the glass from the front, and these two cancel.
+
+How far the tank reaches back doesn't appear. But a longer tank holds more water. Where does its weight go? The longer floor carries it. The pressure at a point comes from the height of the water above it, not from how much water lies behind.
+
+<Label is="idea" />
+
+## The same recipe every time
+
+Cut so finely that on each piece the thing that varied is almost fixed. Write down the small amount for one piece. Then integrate.
+
+| To find | One thin piece |
+| --- | --- |
+| Displacement | $v\dd{t}$ |
+| Distance travelled | $\lvert v\rvert\dd{t}$ |
+| Work of a force along a line | $F\dd{x}$ |
+| Mass of a rod | $\lambda\dd{x}$, with $\lambda$ its mass per metre |
+
+<Label is="maths" />
+
+## Work on a spring
+
+To stretch a spring by $x$ you need the force $kx$, as long as you don't stretch it too far. Here $k$ says how stiff it is. The force grows on the way, so the work is
+
+$$
+W=\int_0^xk\,s\dd{s}=\tfrac12kx^2.
+$$
+
+Twice the stretch takes four times the work. With $k=\qty{200}{N/m}$, the first 10 centimetres take $\qty{1}{J}$, and the next 10 take $\qty{3}{J}$.
+
+<Label is="maths" />
+
+## Where it balances
+
+Put a rod on one finger. On each side of the finger, a piece turns the rod more the heavier it is and the further away it is. Mass times distance is called the **moment** of the piece. The rod balances where the moments of the two sides are equal. That place, $\bar x$, is the **centre of mass**. A piece at $x$ is $x-\bar x$ away from it, with a minus on one side. So all the moments together are zero: $\int(x-\bar x)\,\lambda\dd{x}=0$. Solve this for $\bar x$:
+
+$$
+\bar x=\frac{\int x\,\lambda\dd{x}}{\int\lambda\dd{x}}.
+$$
+
+It is an average of the positions, in which each counts with its mass.
+
+Say a bat is a metre long and gets heavier towards one end, with $\lambda=2x$ kilograms per metre. Its mass is $\int_0^12x\dd{x}=\qty{1}{kg}$. The integral above is $\int_0^12x^2\dd{x}=\tfrac23$, in kilogram metres. So it balances $\tfrac23$ of a metre from the light end.
+
+<Label is="limit" />
+
+## Cut in the right direction
+
+If you cut the glass into upright strips, each one has all depths in it, and no single pressure. Then the recipe fails at its first step. Before you integrate, ask what stays the same on one piece.
+
+The formula for the pressure also needs water at rest. Waves and currents change it.
+
+<Label is="check" />
+
+## Deeper water, and a walk
+
+A dam holds back water 10 metres deep. The level rises to 20 metres. How many times as large is the force?
+
+Then take a walk with $v=t^2-4t+3$, in metres per second, for 3 seconds. Find the displacement and the distance.
+
+<Answer>
+
+The force goes with the square of the depth, so it is 4 times as large, for a dam that is equally wide all the way down.
+
+An antiderivative of $v$ is $\tfrac13t^3-2t^2+3t$, which is 0 at both $t=0$ and $t=3$. So the displacement is zero. The velocity changes its sign at $t=1$. Until then you go $\tfrac43$ of a metre forward, and after that $\tfrac43$ back. The distance is $\tfrac83\approx\qty{2.7}{m}$.
+
+</Answer>
+
+<Next>
+
+A mass can be spread along a rod. A chance can be spread along a line of numbers in the same way. [Continuous probability densities](/notes/continuous-probability-densities) asks when a lamp will fail.
+
+</Next>

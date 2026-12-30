@@ -1,0 +1,100 @@
+---
+title: Approximation error
+description: Say how wrong a numerical integral can be, without knowing the right answer.
+---
+
+<BuildsOn>Builds on [Midpoint, trapezoidal and Simpson's rules](/notes/midpoint-trapezoidal-and-simpsons-rules).</BuildsOn>
+
+<Label is="question" />
+
+You estimate an integral with ten strips. Is that good to two digits, or to six? If you knew the right answer, you wouldn't be estimating.
+
+<Label is="try" />
+
+## Test on one we know
+
+$\int_0^1e^x\dd{x}=e-1$. So here we can see how far off each rule is, in size:
+
+| Strips | Mid | Trapez. | Simpson |
+| --- | --- | --- | --- |
+| 2 | 0.018 | 0.036 | 0.00058 |
+| 4 | 0.0045 | 0.0089 | 0.000037 |
+| 8 | 0.0011 | 0.0022 | 0.0000023 |
+
+Read down a column. With twice as many strips, the first two errors become 4 times smaller. Simpson's becomes 16 times smaller.
+
+Read across. The midpoint error is about half the trapezoid error, as we used for Simpson's rule.
+
+<Label is="idea" />
+
+## Why four times
+
+A trapezoid is wrong because the curve bends away from the straight line. In a strip half as wide, the curve bends away only a quarter as far, as for a [tangent](/notes/linear-approximation-and-differentials). The strip is half as wide too, so the area it misses is an eighth. There are twice as many strips. Together, a quarter.
+
+<Label is="maths" />
+
+## A bound on the error
+
+How much a curve bends is measured by its second derivative. Let $K$ be a number that $\abs{f''}$ never passes between $a$ and $b$. With $n$ strips:
+
+<Key role="result" says="The most that trapezoids can be wrong. For the midpoint rule, put 24 instead of 12.">
+
+$$
+\text{error}\le\frac{K\,(b-a)^3}{12\,n^2}
+$$
+
+</Key>
+
+Simpson's rule already follows a parabola. It is even exact for a cubic, because what the parabola misses in the first half it gains in the second. So what remains goes with the fourth derivative. If $\abs{f^{(4)}}$ never passes $L$, its error is at most
+
+$$
+\frac{L\,(b-a)^5}{180\,n^4}.
+$$
+
+Both are stated here without proof.
+
+Now take one without a formula, $\int_0^1e^{-x^2}\dd{x}$, and ask for an error below 0.0001. Its second derivative is $(4x^2-2)\,e^{-x^2}$, never larger than 2 in size on this interval. So we need
+
+$$
+\frac2{12\,n^2}\le0.0001,\qquad n\ge40.8.
+$$
+
+41 trapezoids are enough. For Simpson's rule, the fourth derivative is largest at $x=0$, where it is 12. With $L=12$, six strips will do. The bound looks at the worst case. The real errors are smaller still.
+
+<Label is="idea" />
+
+## Without any derivative
+
+Often you have no $f''$ at hand. Then calculate twice, with $n$ strips and with $2n$. If the error falls to a quarter, three quarters of it have just disappeared. So what is left is about **a third of the difference** between the two results. In the table, trapezoids with 4 and 8 strips differ by $0.0089-0.0022=0.0067$. A third of that is 0.0022, just the error that is left. For Simpson's rule it is a fifteenth.
+
+This isn't a guarantee, but it is how one works in practice.
+
+<Label is="limit" />
+
+## Only for smooth curves
+
+Try Simpson's rule on $\int_0^1\sqrt x\dd{x}$. The errors for 4, 8 and 16 strips are 0.010, 0.0036 and 0.0013. Each time they get only about 3 times smaller, not 16. At $x=0$ the root is infinitely steep, so there is no $L$, and the promise doesn't hold.
+
+A corner or a jump also spoils it. Cut the integral there, and treat each piece by itself.
+
+And if the values are readings from an instrument that always shows a little too much, more strips can't remove that.
+
+<Label is="check" />
+
+## How many more?
+
+With 10 strips, a smooth integral is wrong by 0.02 with trapezoids, and you want 0.0002. About how many strips do you need? Suppose Simpson's rule with 10 strips were also wrong by 0.02. How many would it need?
+
+<Answer>
+
+The error must become 100 times smaller. For trapezoids it falls with $n^2$, so take 10 times as many strips: 100.
+
+For Simpson it falls with $n^4$. The fourth root of 100 is about 3.2, so 32 strips are enough.
+
+</Answer>
+
+<Next>
+
+Now we can find integrals with a formula and without one. What are they good for? [Accumulation from rates](/notes/accumulation-from-rates) begins with a bath.
+
+</Next>

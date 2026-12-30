@@ -1,0 +1,98 @@
+---
+title: Accumulation from rates
+description: From how fast something changes to how much there is. A phone can find its way through a tunnel like this, for a while.
+---
+
+<BuildsOn>Builds on [Fundamental theorem of calculus](/notes/fundamental-theorem-of-calculus) and on [Rates of change in motion](/notes/rates-of-change-in-motion).</BuildsOn>
+
+<Label is="question" />
+
+You fill a bath, but the plug leaks. The deeper the water, the faster it leaks. Say that for the first ten minutes the water gains $12-t$ litres per minute, after $t$ minutes.
+
+How much water is in the bath after 10 minutes?
+
+<Label is="maths" />
+
+## Start plus change
+
+You can't say yet. The rate tells you what is added, not what was there. If the bath held 20 litres at the start, then
+
+$$
+\begin{align*}
+V&=20+\int_0^{10}(12-t)\dd{t}\\
+&=20+120-50=\qty{90}{L}.
+\end{align*}
+$$
+
+This is the fundamental theorem, read as bookkeeping:
+
+<Key role="result" says="What there is now is what there was, plus everything the rate has added.">
+
+$$
+Q(b)=Q(a)+\int_a^bQ'(t)\dd{t}
+$$
+
+</Key>
+
+The integral is the **net change**: what came in minus what went out. The amount at the start is an **initial value**, and it fixes the constant of integration.
+
+<Label is="idea" />
+
+## The unit of an integral
+
+An integral adds products, height times width. So its unit is the unit of the function times the unit of the variable:
+
+| Function | Variable | Integral |
+| --- | --- | --- |
+| Flow, L/min | Time, min | Volume, L |
+| Velocity, m/s | Time, s | Change of position, m |
+| Power, W | Time, s | Energy, J |
+| Force, N | Distance, m | Work, J |
+
+If the unit comes out wrong, so did the integral.
+
+<Label is="maths" />
+
+## Twice in a row
+
+A phone in a train usually finds its place from satellites. In a tunnel it can't see them. But it has a sensor that feels its acceleration, say a steady $\qty{0.5}{m/s^2}$. When the tunnel begins, the train runs at $\qty{10}{m/s}$. Count time and distance from there.
+
+Integrate once for the velocity and once more for the position. Each time we need an initial value. The upper bound is the time $t$, so inside we call the time $\tau$:
+
+$$
+\begin{align*}
+v&=10+\int_0^t0.5\dd{\tau}=10+0.5\,t\\
+x&=0+\int_0^t(10+0.5\,\tau)\dd{\tau}\\
+&=10t+0.25\,t^2.
+\end{align*}
+$$
+
+After 20 seconds the train runs at $\qty{20}{m/s}$ and is $\qty{300}{m}$ into the tunnel. So the phone can do it, if it remembers its speed and its place from before the tunnel. Two integrations need two initial values.
+
+<Label is="limit" />
+
+## Small errors pile up
+
+Say the sensor always reads $\qty{0.01}{m/s^2}$ too much. That is a thousandth of the pull of gravity. The first integral turns this into an error of $0.01\,t$ in the speed, and the second into $0.005\,t^2$ in the position.
+
+After one minute that is 18 metres. After ten minutes it is 1800 metres. An integral adds up everything, errors included. So a phone needs to see its satellites again before long.
+
+<Label is="check" />
+
+## A runner
+
+A runner starts from rest, 4 metres behind a line. The acceleration is $3-0.6\,t$ in metres per second squared, for the first 5 seconds. Find the speed after 5 seconds, and how far the runner is past the line then.
+
+<Answer>
+
+The start from rest gives $v=3t-0.3\,t^2$. After 5 seconds it is $15-7.5=\qty{7.5}{m/s}$.
+
+Measured from the line, the start is at $-4$. So $x=-4+1.5\,t^2-0.1\,t^3$. After 5 seconds it is $-4+37.5-12.5=\qty{21}{m}$ past the line.
+
+</Answer>
+
+<Next>
+
+Two cyclists start side by side, each with a speed of their own. The area under each curve is a distance. So what is the area between the curves? See [Areas between curves](/notes/areas-between-curves).
+
+</Next>

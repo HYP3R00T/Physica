@@ -1,0 +1,123 @@
+---
+title: Fundamental theorem of calculus
+description: Why adding up thin bars and undoing a derivative give the same number.
+---
+
+<BuildsOn>Builds on [Antiderivatives and indefinite integrals](/notes/antiderivatives-and-indefinite-integrals) and on [Riemann integration](/notes/riemann-integration). Each of them found the distance of the same car.</BuildsOn>
+
+<Label is="question" />
+
+A car starts from rest with the speed $2t$. We added up thousands of thin bars and closed in on 9 metres after 3 seconds.
+
+An antiderivative of $2t$ is $t^2$. At $t=3$ it is 9 as well, with no adding at all. Is that luck?
+
+<Label is="idea" />
+
+## An area that grows
+
+Fix the left edge at $a$ and let the right edge move. The area so far depends on where the right edge is, so it is a function. Call it $A(x)$:
+
+$$
+A(x)=\int_a^x f(t)\dd{t}.
+$$
+
+Inside stands $t$, because $x$ is already taken by the edge.
+
+How fast does this area grow? Move the edge a little further, by $h$.
+
+<Drawing name="last-strip">A step of the edge adds one narrow strip.</Drawing>
+
+The new strip is $h$ wide and about $f(x)$ high. So the area grows by about $f(x)\cdot h$. Divide by $h$, and the rate is about $f(x)$. The higher the curve at the edge, the faster the area grows.
+
+<Label is="maths" />
+
+## From about to exactly
+
+Let $f$ be continuous. On the strip, call its lowest value $m$ and its highest $M$. The strip holds at least $m\,h$ and at most $M\,h$, so for positive $h$
+
+$$
+m\le\frac{A(x+h)-A(x)}{h}\le M.
+$$
+
+As $h$ shrinks to zero, continuity takes both $m$ and $M$ to $f(x)$. The fraction is squeezed between them. For negative $h$ it works in the same way. The limit of the fraction is the derivative of $A$:
+
+<Key role="result" says="The area under f grows at the rate f. For continuous f.">
+
+$$
+\dv{x}\int_a^x f(t)\dd{t}=f(x)
+$$
+
+</Key>
+
+So every continuous function has an antiderivative: its own area.
+
+Now take any other antiderivative $F$ that you happen to know. It differs from $A$ only by a constant, $F(x)=A(x)+C$. And $A(a)=0$, because an area without width is nothing. So $F(a)=C$ and $F(b)=A(b)+C$, and the difference is $A(b)$:
+
+<Key role="result" says="The integral is the change of any antiderivative. For continuous f.">
+
+$$
+\int_a^b f(x)\dd{x}=F(b)-F(a)
+$$
+
+</Key>
+
+The constant cancels in the difference, so any member of the family will do. These two results together are the **fundamental theorem of calculus**.
+
+<Label is="means" />
+
+## Rates add up to a change
+
+Call $f$ a speed, and the second result says something you already believe: add up speed times time, and you get the change in position. It holds for every rate. The bars were never needed for the car, because we knew a function with the right slope.
+
+The difference is often written with a bracket. For one arch of the sine:
+
+$$
+\begin{align*}
+\int_0^\pi\sin x\dd{x}&=\Big[-\cos x\Big]_0^\pi\\
+&=1-(-1)=2.
+\end{align*}
+$$
+
+<Label is="maths" />
+
+## When a bound moves
+
+Say the edge is at $x^2$ instead of $x$. Then the area is $A(x^2)$, one function inside another, and the chain rule gives
+
+$$
+\dv{x}\int_0^{x^2}\cos(t^3)\dd{t}=\cos(x^6)\cdot2x.
+$$
+
+Put the bound into the function, here $(x^2)^3=x^6$, then multiply by the rate of the bound. For a moving lower bound, turn the bounds round first, which brings a minus.
+
+<Label is="limit" />
+
+## A nonsense answer
+
+An antiderivative of $1/x^2$ is $-1/x$. From −1 to 1 this gives
+
+$$
+\Big[-\frac1x\Big]_{-1}^{1}=-1-1=-2.
+$$
+
+But $1/x^2$ is positive everywhere, so its area can't be negative. At $x=0$ the function runs off to infinity, and $-1/x$ has a gap. We needed a continuous $f$ on the whole interval, ends included. (An integrable $f$ is enough for the second result, if $F$ has the slope $f$ everywhere. We don't prove that here.) So look for gaps before you use the bracket.
+
+<Label is="check" />
+
+## Three to try
+
+Find $\int_1^3(x^2-2)\dd{x}$. Find the derivative of $\int_x^1\sqrt{1+t^4}\dd{t}$. And is $\int_0^\pi\frac1{\cos^2x}\dd{x}=\tan\pi-\tan0=0$ right?
+
+<Answer>
+
+- An antiderivative is $\tfrac13x^3-2x$. The integral is $(9-6)-(\tfrac13-2)=\tfrac{14}3$.
+- Turn the bounds round, which brings a minus. The derivative is $-\sqrt{1+x^4}$. We never needed an antiderivative.
+- It can't be, since $1/\cos^2x$ is positive. At $x=\pi/2$ the cosine is zero and the function has no value. The theorem doesn't apply.
+
+</Answer>
+
+<Next>
+
+A lift speeds up, runs steadily and slows down. No single formula covers the whole ride. [Piecewise integration](/notes/piecewise-integration) deals with that.
+
+</Next>

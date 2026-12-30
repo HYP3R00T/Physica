@@ -1,0 +1,103 @@
+---
+title: Substitution
+description: The chain rule run backwards. Change the variable, and change the widths of the bars with it.
+---
+
+<BuildsOn>Builds on the chain rule from [Differentiation rules](/notes/differentiation-rules) and on [Fundamental theorem of calculus](/notes/fundamental-theorem-of-calculus).</BuildsOn>
+
+<Label is="question" />
+
+A car drives at $\qty{60}{km/h}$ for 30 minutes. Multiply, and you get 1800. Nobody believes that it went 1800 kilometres.
+
+The speed counts hours and the clock counts minutes. If you change the clock to hours, 30 becomes 0.5 and the answer is 30 kilometres. What happens to an integral when you change its variable?
+
+<Label is="idea" />
+
+## The width changes too
+
+An integral adds bars, height times width. If you measure along the axis with a new variable $u$, the bars get new widths. So $\dd{x}$ can't just be renamed $\dd{u}$. If $x$ is a time in hours and $u=60x$ the same time in minutes, each piece is 60 times as wide in $u$ as in $x$, and $\dd{u}=60\dd{x}$.
+
+In general the stretching differs from place to place. It is the rate of $u$:
+
+$$
+\dd{u}=\dv{u}{x}\dd{x}.
+$$
+
+This is a way of writing that keeps track of the widths. That it leads to right answers follows from the chain rule, as you will see now.
+
+<Label is="maths" />
+
+## The chain rule backwards
+
+Take $\int2x\cos(x^2)\dd{x}$. Inside the cosine stands $\blue{x^2}$, and its derivative $\plum{2x}$ stands beside it. That is what the chain rule leaves behind. Name the inside:
+
+$$
+\blue{u=x^2},\qquad\plum{\dd{u}=2x\dd{x}}.
+$$
+
+Then everything can be written with $u$:
+
+$$
+\begin{align*}
+\int\cos(\blue{x^2})\,\plum{2x\dd{x}}&=\int\cos\blue{u}\,\plum{\dd{u}}\\
+&=\sin u+C\\
+&=\sin(x^2)+C.
+\end{align*}
+$$
+
+Differentiate the result, and the chain rule brings back the $2x$. In general:
+
+<Key role="result" says="If the derivative of the inside stands beside, name the inside u. For continuous f and g′.">
+
+$$
+\int f\big(g(x)\big)\,g'(x)\dd{x}=\int f(u)\dd{u}
+$$
+
+</Key>
+
+A constant that is missing can be supplied. In $\int x\,e^{-x^2}\dd{x}$ take $u=x^2$. There is only $x\dd{x}$, which is $\tfrac12\dd{u}$. So the integral is $\tfrac12\int e^{-u}\dd{u}$.
+
+If the inside is just $kx+c$, divide by $k$: an antiderivative of $\cos(3x+1)$ is $\tfrac13\sin(3x+1)$.
+
+<Label is="maths" />
+
+## Bounds move as well
+
+With bounds, translate them too. If $x$ runs from 0 to 2, then $u=x^2$ runs from 0 to 4:
+
+$$
+\begin{align*}
+\int_0^2x\,e^{-x^2}\dd{x}&=\frac12\int_0^4e^{-u}\dd{u}\\
+&=\frac12\left(1-e^{-4}\right)\approx0.49.
+\end{align*}
+$$
+
+Then you never have to go back to $x$. Don't keep the old bounds with the new variable. Here that would give 0.43, which is wrong.
+
+<Label is="limit" />
+
+## What can't be supplied
+
+In $\int e^{-x^2}\dd{x}$ there is no $x$ beside the exponential. An $x$ isn't a constant, so you can't supply it as we supplied the $\tfrac12$. For positive $x$ you can still write it with $u$, since $x=\sqrt u$. But that gives $\tfrac12\int\frac{e^{-u}}{\sqrt u}\dd{u}$, which is no easier. In fact [no formula](/notes/integration-strategy#no-formula-at-all) made of the usual functions exists.
+
+A second trap is quieter. Use $u=x^2$ on $\int_{-1}^1x^2\dd{x}$. Then $u$ runs from 1 to 1, and the answer seems to be 0. The right one is $\tfrac23$. With $\dd{u}=2x\dd{x}$ there is an $x$ left over, and it was replaced by $\sqrt u$. That is wrong for negative $x$. So when you solve for $x$, use an interval on which $u$ only rises or only falls. If the derivative stands beside the inside, nothing is left over and you needn't worry.
+
+<Label is="check" />
+
+## Find the inside
+
+Find $\int\frac{x}{1+x^2}\dd{x}$, then $\int_0^{\pi/2}\sin^2x\cos x\dd{x}$, then $\int\tan x\dd{x}$.
+
+<Answer>
+
+- $u=1+x^2$ and $x\dd{x}=\tfrac12\dd{u}$ give $\tfrac12\ln(1+x^2)+C$. No bars are needed, because $1+x^2$ is always positive.
+- $u=\sin x$ and $\dd{u}=\cos x\dd{x}$. The bounds become 0 and 1: $\int_0^1u^2\dd{u}=\tfrac13$.
+- Write $\frac{\sin x}{\cos x}$ and take $u=\cos x$, so $\dd{u}=-\sin x\dd{x}$. The result is $-\ln\abs{\cos x}+C$, where the cosine isn't zero.
+
+</Answer>
+
+<Next>
+
+$x\cos(x^2)$ was easy. $x\cos x$ looks simpler, but no inside has its derivative beside it. Such products come from another rule, and [Integration by parts](/notes/integration-by-parts) runs that one backwards.
+
+</Next>

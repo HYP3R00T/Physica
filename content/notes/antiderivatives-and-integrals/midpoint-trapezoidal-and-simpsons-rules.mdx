@@ -1,0 +1,107 @@
+---
+title: Midpoint, trapezoidal and Simpson's rules
+description: Five looks at a speedometer are enough to say how far a train went, if you add them well.
+---
+
+<BuildsOn>Builds on [Riemann integration](/notes/riemann-integration), where any height in a piece would do. Now we choose it well.</BuildsOn>
+
+<Label is="question" />
+
+You sit in a train that is leaving a station, and look at the speed on the screen every 10 seconds:
+
+| Time, s | 0 | 10 | 20 | 30 | 40 |
+| --- | --- | --- | --- | --- | --- |
+| Speed, m/s | 0 | 8.75 | 15 | 18.75 | 20 |
+
+How far did it go in these 40 seconds? There is no formula to integrate, only five numbers.
+
+<Label is="try" />
+
+## Three ways to fill a gap
+
+We don't know what the speed did between two looks. So put something simple there.
+
+<Drawing name="three-rules">The curve is the same each time. The red edge is what each rule puts in its place.</Drawing>
+
+**The trapezoidal rule** joins the readings with straight lines. Each strip is $h$ wide, and its area is $h$ times the average of its two sides. Added up, every inner reading counts twice, once for each neighbour:
+
+$$
+T=h\left(\tfrac12v_0+v_1+v_2+v_3+\tfrac12v_4\right).
+$$
+
+With $h=\qty{10}{s}$ this is $10\cdot(0+8.75+15+18.75+10)=\qty{525}{m}$.
+
+**The midpoint rule** makes flat bars, as high as the curve in the middle of each. Take two bars of 20 seconds. Their middles are at 10 and 30 seconds, so $M=20\cdot(8.75+18.75)=\qty{550}{m}$.
+
+<Label is="means" />
+
+## One is too low, one too high
+
+The speed rises less and less, so its graph bends downwards. A straight line between two points of such a curve runs below it, and $T$ is too small.
+
+The flat bar in the middle is too large. To see why, tilt its top about its middle until it touches the curve. That doesn't change the area, and a tangent lies above this curve.
+
+For a curve that bends upwards it is the other way round. Either way, the true value lies between the two, as long as the curve doesn't change its bend.
+
+<Label is="maths" />
+
+## Simpson's rule
+
+The two errors have opposite signs, so a mixture should do better. For equally wide bars, the midpoint rule is usually wrong by about half as much. The next note shows this in numbers. So count it twice:
+
+$$
+S=\frac{2M+T}3.
+$$
+
+Our $T=525$ came from four narrow strips, and $M$ from two wide ones. For a fair mixture, $T$ must use the same two: $T=20\cdot(0+15+10)=\qty{500}{m}$. That gives $S=\frac{1100+500}3\approx\qty{533}{m}$.
+
+Written with the readings, it is
+
+<Key role="approximation" says="Simpson's rule for an even number of strips of width h. The inner weights go 4, 2, 4, and so on.">
+
+$$
+S=\frac h3\left(v_0+4v_1+2v_2+4v_3+v_4\right)
+$$
+
+</Key>
+
+It has a picture of its own. It takes the strips in pairs. Through the three readings of each pair it lays a parabola, and takes the area under that.
+
+I made the readings of this train from a parabola, so here Simpson's rule is exact. For a real train it would only be close.
+
+<Label is="limit" />
+
+## They know only what you tell them
+
+If the train had stopped for five seconds between two looks, none of the rules would know. More readings help. How many are enough is the question of the next note.
+
+Simpson's rule also needs readings at equal distances, and an even number of strips. If that doesn't fit, use trapezoids. They work for strips of any width.
+
+<Label is="check" />
+
+## A number you know
+
+The integral $\int_0^1\frac{4}{1+x^2}\dd{x}$ is $4\arctan1=\pi$. Estimate it from five values, at 0, 0.25, 0.5, 0.75 and 1, with trapezoids and with Simpson's rule.
+
+<Answer>
+
+The values are 4, 3.7647, 3.2, 2.56 and 2, and $h=0.25$.
+
+$$
+\begin{align*}
+T&=0.25\,(2+3.7647+3.2+2.56+1)\\
+&\approx3.131\\
+S&=\tfrac{0.25}3\,(4+15.0588+6.4\\
+&\qquad+10.24+2)\approx3.1416
+\end{align*}
+$$
+
+Five values and a little adding give $\pi$ to four decimals.
+
+</Answer>
+
+<Next>
+
+We could check that only because we knew the answer. When you don't, how can you tell how wrong you are? That is [Approximation error](/notes/approximation-error).
+
+</Next>

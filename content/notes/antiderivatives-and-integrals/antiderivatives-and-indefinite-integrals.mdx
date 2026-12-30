@@ -1,0 +1,98 @@
+---
+title: Antiderivatives and indefinite integrals
+description: From a speed at every moment you can find how far a train went, but not where it is. One constant is missing.
+---
+
+<BuildsOn>Builds on [Rates of change in motion](/notes/rates-of-change-in-motion), which went from a position to a velocity. Here we go back.</BuildsOn>
+
+<Label is="question" />
+
+A train starts moving inside a tunnel. No satellite can see it, but its speedometer works. After $t$ seconds the speed is $v=2t$, in metres per second.
+
+Where is the train after 3 seconds?
+
+<Label is="try" />
+
+## Guess, then differentiate
+
+The velocity is the derivative of the position. So we want a function whose derivative is $2t$. You have met one: $x=t^2$.
+
+But $t^2+3$ has the same derivative, and so does $t^2+6$. A constant doesn't change, so its rate is zero.
+
+<Drawing name="shifted-paths">Three trains with the same speedometer. At any moment their curves are equally steep.</Drawing>
+
+<Label is="idea" />
+
+## A whole family
+
+<Aside kind="concept" name="Antiderivative">A function whose derivative is the given one. People often say "the" antiderivative, but there is always a family of them.</Aside>
+
+A function $F$ with $F'=f$ is an **antiderivative** of $f$. If you have one, adding any constant gives another.
+
+Are there others, of a quite different shape? On an interval, no. The [mean value theorem](/notes/mean-value-theorem#what-the-slope-says-about-the-function) showed that two functions with the same derivative there differ by a constant. So one antiderivative and a constant $C$ describe them all. Together they are called the **indefinite integral**:
+
+<Key role="definition" says="All functions whose derivative is f. Here F is any one of them.">
+
+$$
+\int f(x)\dd{x}=F(x)+C
+$$
+
+</Key>
+
+Read $\int\dots\dd{x}$ as one instruction: find everything whose derivative with respect to $x$ is what stands between. The strange sign is a stretched S. Why it is an S becomes plain in [Riemann integration](/notes/riemann-integration).
+
+For the train, $\int2t\dd{t}=t^2+C$.
+
+<Label is="means" />
+
+## What the constant knows
+
+At $t=0$ the formula $x=t^2+C$ gives $x=C$. So $C$ is the place where the train started. The speedometer can't know that. It says how far the train went, and never where it began.
+
+If the train started $\qty{500}{m}$ inside the tunnel, then $C=500$, and after 3 seconds it is at $3^2+500=\qty{509}{m}$. Without the starting place, the best answer is "9 metres further on".
+
+<Label is="maths" />
+
+## You can always check
+
+Finding an antiderivative can be hard. Checking one is easy: differentiate it, and see if you get back what you started from.
+
+Someone claims that $\int x\cos x\dd{x}=x\sin x+C$. The product rule gives
+
+$$
+(x\sin x)'=x\cos x+\sin x.
+$$
+
+There is a $\sin x$ too many, so the claim is wrong. But now we see how to mend it. The derivative of $\cos x$ is $-\sin x$, so add a $\cos x$:
+
+$$
+\int x\cos x\dd{x}=x\sin x+\cos x+C.
+$$
+
+Guess, differentiate, mend. Many antiderivatives were found this way.
+
+<Label is="limit" />
+
+## One constant for each piece
+
+The function $1/x^2$ has the antiderivative $-1/x$. At $x=0$ there is a gap, and "differ by a constant" holds only on an unbroken interval. Left of the gap you may add 5 and right of it 8, and the derivative is still $1/x^2$ on both sides. One often writes just $-1/x+C$, and means one side at a time.
+
+<Label is="check" />
+
+## From a balcony
+
+You throw a ball straight up from a balcony, $\qty{6}{m}$ above the ground. Its velocity is $v=8-9.8t$, in metres per second. Find its height above the ground after one second.
+
+<Answer>
+
+An antiderivative of $8-9.8t$ is $8t-4.9t^2$. Check: its derivative is $8-9.8t$. So the height is $y=8t-4.9t^2+C$.
+
+At $t=0$ the height is 6, so $C=6$. After one second, $y=8-4.9+6=\qty{9.1}{m}$.
+
+</Answer>
+
+<Next>
+
+Guessing worked because the functions were simple. For the common ones you needn't guess at all. [Elementary antiderivatives](/notes/elementary-antiderivatives) reads the table of derivatives backwards.
+
+</Next>

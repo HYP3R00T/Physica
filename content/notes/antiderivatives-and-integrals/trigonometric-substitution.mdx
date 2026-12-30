@@ -1,0 +1,114 @@
+---
+title: Trigonometric substitution
+description: Find the area of a circle by letting an angle do the work, and get rid of a square root on the way.
+---
+
+<BuildsOn>Builds on [Trigonometric integrals](/notes/trigonometric-integrals) and [Substitution](/notes/substitution).</BuildsOn>
+
+<Label is="question" />
+
+You have known $\pi r^2$ for years. Does an integral give the same?
+
+The upper half of a circle with radius $a$ is the graph of $y=\sqrt{a^2-x^2}$. So half its area is
+
+$$
+\int_{-a}^a\sqrt{a^2-x^2}\dd{x}.
+$$
+
+The inside is $a^2-x^2$, but there is no $x$ beside the root. Ordinary substitution doesn't help.
+
+<Label is="idea" />
+
+## Use the angle
+
+<Aside drawing="root-triangle">The root is a side of the triangle.</Aside>
+
+A root of a difference of squares is what Pythagoras gives for a side. So draw the triangle. Its longest side is $a$ and one other side is $x$. The root is the third side. With the angle $\theta$ in the drawing,
+
+$$
+x=a\sin\theta,\qquad\sqrt{a^2-x^2}=a\cos\theta.
+$$
+
+The root is gone. As $x$ goes from $-a$ to $a$, let $\theta$ go from $-\pi/2$ to $\pi/2$. There the cosine is never negative, and neither is a root. For negative $x$ the triangle is only a help for the memory, but both formulas still hold.
+
+<Label is="maths" />
+
+## The area of a circle
+
+The width changes too: $\dd{x}=a\cos\theta\dd{\theta}$. So
+
+$$
+\begin{align*}
+\int_{-a}^a\sqrt{a^2-x^2}\dd{x}&=a^2\int_{-\pi/2}^{\pi/2}\cos^2\theta\dd{\theta}\\
+&=a^2\Big[\frac\theta2+\frac{\sin2\theta}4\Big]_{-\pi/2}^{\pi/2}\\
+&=\frac{\pi a^2}2.
+\end{align*}
+$$
+
+Twice that is $\pi a^2$. The $\pi$ came in as the range of the angle.
+
+This is a check of the method, and not a new proof. We used the derivative of the sine, and [that one](/notes/limit-laws-and-evaluation) already rested on the area of a circle.
+
+<Label is="maths" />
+
+## Back to x
+
+Without bounds, the answer has to be written with $x$ again. From $\sin\theta=x/a$ we get $\theta=\arcsin(x/a)$. For $\sin2\theta$ use $2\sin\theta\cos\theta$, and read both from the triangle: $\sin\theta=\frac xa$ and $\cos\theta=\frac{\sqrt{a^2-x^2}}a$. Then
+
+$$
+\begin{align*}
+\int\sqrt{a^2-x^2}\dd{x}&=\frac{a^2}2\arcsin\frac xa\\
+&\quad+\frac x2\sqrt{a^2-x^2}+C.
+\end{align*}
+$$
+
+This step is called **back-substitution**. The triangle saves you from remembering formulas for it.
+
+<Label is="idea" />
+
+## Three roots, three triangles
+
+The other two roots need other sides of the triangle. For $\sqrt{a^2+x^2}$ the root itself is the longest side, with $x$ opposite $\theta$ and $a$ beside it. For $\sqrt{x^2-a^2}$ the longest side is $x$, with $a$ beside $\theta$ and the root opposite. In each row $a$ is positive.
+
+| Root | Set | It becomes | Range of the angle |
+| --- | --- | --- | --- |
+| $\sqrt{a^2-x^2}$ | $x=a\sin\theta$ | $a\cos\theta$ | $-\tfrac\pi2$ to $\tfrac\pi2$ |
+| $\sqrt{a^2+x^2}$ | $x=a\tan\theta$ | $a/\cos\theta$ | Between $-\tfrac\pi2$ and $\tfrac\pi2$ |
+| $\sqrt{x^2-a^2}$ | $x=a/\cos\theta$ | $a\tan\theta$ | $0$ to below $\tfrac\pi2$, for $x\ge a$ |
+
+<Label is="limit" />
+
+## A root is never negative
+
+In truth $\sqrt{\cos^2\theta}$ is $\abs{\cos\theta}$. The ranges in the table are chosen so that the bars can go. In the last row that works only for $x\ge a$. For $x\le-a$ first replace $x$ by $-x$.
+
+And look before you start. $\int x\sqrt{a^2-x^2}\dd{x}$ has a root as well, but also an $x$ beside it. There $u=a^2-x^2$ does the job in one line.
+
+<Label is="check" />
+
+## A sum under the root
+
+Find $\int\frac{\dd{x}}{(4+x^2)^{3/2}}$, and its value from 0 to 2.
+
+<Answer>
+
+The second row, with $a=2$: $x=2\tan\theta$, so $\dd{x}=\frac{2}{\cos^2\theta}\dd{\theta}$. The root $\sqrt{4+x^2}$ is $\frac2{\cos\theta}$, and its third power is $\frac8{\cos^3\theta}$. So
+
+$$
+\begin{align*}
+&\int\frac{2}{\cos^2\theta}\cdot\frac{\cos^3\theta}{8}\dd{\theta}\\
+&\quad=\frac14\int\cos\theta\dd{\theta}=\frac14\sin\theta+C.
+\end{align*}
+$$
+
+In the triangle, $x$ is opposite $\theta$, 2 lies beside it, and the longest side is $\sqrt{4+x^2}$. So $\sin\theta=\frac x{\sqrt{4+x^2}}$, and the integral is $\frac{x}{4\sqrt{4+x^2}}+C$.
+
+From 0 to 2 it is $\frac{2}{4\sqrt8}\approx0.18$.
+
+</Answer>
+
+<Next>
+
+Roots are done. What about fractions, such as $\frac{1}{y(1-y)}$? They decide how fast a rumour spreads, and [Rational-function integration](/notes/rational-function-integration) takes them apart.
+
+</Next>

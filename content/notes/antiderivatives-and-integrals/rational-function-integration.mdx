@@ -1,0 +1,139 @@
+---
+title: Rational-function integration
+description: How long does a rumour take to reach half a town? Split one hard fraction into two easy ones.
+---
+
+<BuildsOn>Builds on [Substitution](/notes/substitution), on the logarithm from [Elementary antiderivatives](/notes/elementary-antiderivatives) and on [Inverse-function differentiation](/notes/inverse-function-differentiation).</BuildsOn>
+
+<Label is="question" />
+
+A rumour starts in a town. Let $y$ be the share of people who have heard it. It spreads when someone who knows it meets someone who doesn't. In a simple model, with $t$ in days,
+
+$$
+\dv{y}{t}=y\,(1-y).
+$$
+
+At first 1 % have heard it. How long until half the town has?
+
+<Label is="maths" />
+
+## An integral over y
+
+We know the rate for each $y$, not for each $t$. So turn it over. The time per share is $\dv{t}{y}=\frac{1}{y(1-y)}$, and the time we want is
+
+$$
+\int_{0.01}^{0.5}\frac{\dd{y}}{y\,(1-y)}.
+$$
+
+There is no such row in our table. But try to split the fraction:
+
+$$
+\frac1y+\frac1{1-y}=\frac{(1-y)+y}{y\,(1-y)}=\frac1{y\,(1-y)}.
+$$
+
+So it is a sum of two simple ones. Their antiderivatives are $\ln y$ and $-\ln(1-y)$, for $y$ between 0 and 1:
+
+$$
+\begin{align*}
+\Big[\ln\frac y{1-y}\Big]_{0.01}^{0.5}&=\ln1-\ln\frac1{99}\\
+&=\ln99\approx4.6.
+\end{align*}
+$$
+
+It takes 4.6 days. By the same formula, going from half the town to 99 % takes 4.6 days again. The start is slow because few can tell it. The end is slow because few are left to tell.
+
+<Label is="idea" />
+
+## Partial fractions
+
+A **rational function** is one polynomial divided by another. Every one of them can be split into simple pieces, and each piece can be integrated. The pieces are called **partial fractions**.
+
+1. **Divide first** if the power on top isn't lower than the one below: $\frac{x^2}{x^2+1}=1-\frac1{x^2+1}$.
+2. **Factor the bottom** into factors like $x-r$, and quadratic ones that have no real zeros.
+3. **Write one piece for each factor**, with unknown numbers on top.
+4. **Find the numbers** by multiplying out.
+
+Which pieces does each factor need?
+
+| Factor below | Pieces |
+| --- | --- |
+| $x-r$ | $\frac{A}{x-r}$ |
+| $(x-r)^2$ | $\frac{A}{x-r}+\frac{B}{(x-r)^2}$ |
+| $x^2+bx+c$, without real zeros | $\frac{Ax+B}{x^2+bx+c}$ |
+
+Each factor brings as many unknown numbers as its highest power of $x$. That is just enough to match any top. With only $\frac{B}{(x-r)^2}$, for example, you could never get an $x$ on top. Higher powers go on in the same way, with one piece for each power up to the highest.
+
+<Label is="maths" />
+
+## Finding the numbers
+
+Take $\frac{2}{x^2-1}$. The bottom is $(x-1)(x+1)$, so we look for $A$ and $B$ with
+
+$$
+\frac{2}{(x-1)(x+1)}=\frac A{x-1}+\frac B{x+1}.
+$$
+
+Multiply by the bottom: $2=A(x+1)+B(x-1)$. Now there is no fraction left, and the two sides are equal for every $x$, even for 1 and −1. So choose those, because each makes one term vanish: $x=1$ gives $A=1$, and $x=-1$ gives $B=-1$.
+
+**A repeated factor.** For $\frac{3x+1}{(x+1)^2}$ we need $3x+1=A(x+1)+B$. So $A=3$ and $B=-2$, and
+
+$$
+\begin{align*}
+&\int\frac{3x+1}{(x+1)^2}\dd{x}\\
+&\quad=3\ln\abs{x+1}+\frac2{x+1}+C.
+\end{align*}
+$$
+
+**A quadratic one.** The part with $x$ on top gives a logarithm, and the rest an inverse tangent:
+
+$$
+\begin{align*}
+&\int\frac{2x+3}{x^2+1}\dd{x}\\
+&\quad=\ln(x^2+1)+3\arctan x+C.
+\end{align*}
+$$
+
+If the quadratic has a middle term, complete the square first: $x^2+2x+5=(x+1)^2+4$. Then let $x+1=2u$, so that a 4 comes out below and $\dd{x}=2\dd{u}$:
+
+$$
+\begin{align*}
+\int\frac{\dd{x}}{(x+1)^2+4}&=\int\frac{2\dd{u}}{4u^2+4}\\
+&=\tfrac12\arctan u+C\\
+&=\tfrac12\arctan\frac{x+1}2+C.
+\end{align*}
+$$
+
+<Label is="limit" />
+
+## Factoring can be the hard part
+
+On paper this always works. In practice you must find the zeros of the bottom, and for high powers there may be no neat ones. Then you need numbers from a computer.
+
+Where the bottom is zero, the function has a gap, so stay on one side of it. Our rumour never reaches $y=1$: the time to get there would be infinite. Real rumours end, and people forget. The model leaves that out.
+
+<Label is="check" />
+
+## Split and divide
+
+Find $\int_2^3\frac2{x^2-1}\dd{x}$. Then find $\int\frac{x^3}{x^2+1}\dd{x}$.
+
+<Answer>
+
+The pieces are $\frac1{x-1}-\frac1{x+1}$. So
+
+$$
+\begin{align*}
+\Big[\ln\frac{x-1}{x+1}\Big]_2^3&=\ln\frac12-\ln\frac13\\
+&=\ln\frac32\approx0.41.
+\end{align*}
+$$
+
+In the second the top has the higher power. Divide: $\frac{x^3}{x^2+1}=x-\frac{x}{x^2+1}$. The last piece has the inside $x^2+1$ with half its derivative above. The result is $\tfrac12x^2-\tfrac12\ln(x^2+1)+C$.
+
+</Answer>
+
+<Next>
+
+You now have five or six methods. Nobody tells you which one a new integral needs. [Integration strategy](/notes/integration-strategy) is about choosing, and about integrals that no method can solve.
+
+</Next>

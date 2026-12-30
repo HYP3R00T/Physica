@@ -1,0 +1,112 @@
+---
+title: Trigonometric integrals
+description: The current from a socket averages to zero, and a heater still gets warm. Powers of sines and how to integrate them.
+---
+
+<BuildsOn>Builds on [Substitution](/notes/substitution) and on [Average value and mean value theorem for integrals](/notes/average-value-and-mean-value-theorem-for-integrals).</BuildsOn>
+
+<Label is="question" />
+
+The current from a wall socket swings back and forth like a sine. Over a full swing its average is zero. And yet a heater gets warm.
+
+The heat doesn't care which way the current flows. The power goes with the square of the current: $P=P_0\sin^2x$, where $P_0$ is the highest power and $x$ the angle in the swing. What is the average power?
+
+<Label is="maths" />
+
+## Turn the square into a cosine
+
+<Aside drawing="sine-squared">The square of a sine, and its average.</Aside>
+
+Substitution with $u=\sin x$ needs a $\cos x$ beside it, and there is none. But one of the formulas for twice an angle, $\cos2x=1-2\sin^2x$, can be solved for the square. A second one gives the cosine:
+
+<Key role="result" says="Squares of sine and cosine, without the square.">
+
+$$
+\begin{align*}
+\sin^2x&=\frac{1-\cos2x}2\\
+\cos^2x&=\frac{1+\cos2x}2
+\end{align*}
+$$
+
+</Key>
+
+Now there is nothing left but a constant and a cosine:
+
+$$
+\int\sin^2x\dd{x}=\frac x2-\frac{\sin2x}4+C.
+$$
+
+From 0 to $2\pi$ the second term is zero at both ends. The integral is $\pi$ and the average $\pi/2\pi=\tfrac12$. The average power is half of the highest power. That is less than the average of one arch of the sine itself, $2/\pi\approx0.64$, because squaring makes numbers below 1 smaller.
+
+You can see it in the drawing. The curve swings evenly about the line at $\tfrac12$.
+
+<Label is="maths" />
+
+## An odd power is easier
+
+For $\sin^3x$, split off one sine and turn the rest into cosines:
+
+$$
+\sin^3x=(1-\cos^2x)\,\sin x.
+$$
+
+Now there is an inside, $u=\cos x$, with its derivative beside it, up to a minus:
+
+$$
+\begin{align*}
+\int\sin^3x\dd{x}&=-\int(1-u^2)\dd{u}\\
+&=-\cos x+\tfrac13\cos^3x+C.
+\end{align*}
+$$
+
+So for a product of powers of sine and cosine, look at the powers first:
+
+| Powers | What to do |
+| --- | --- |
+| Sine has an odd power | Split off one $\sin x$, then $u=\cos x$ |
+| Cosine has an odd power | Split off one $\cos x$, then $u=\sin x$ |
+| Both even | Use the two formulas above, more than once if needed |
+
+For $\tan^2x$ use $\tan^2x=\frac1{\cos^2x}-1$. Its antiderivative is $\tan x-x$.
+
+<Label is="idea" />
+
+## Two different swings
+
+What about $\sin3x\,\sin2x$? A product of two sines is a difference of two cosines:
+
+$$
+\sin a\,\sin b=\tfrac12\big[\cos(a-b)-\cos(a+b)\big].
+$$
+
+Here this gives $\tfrac12(\cos x-\cos5x)$. Over a full turn each of them has as much above the axis as below. So the integral from 0 to $2\pi$ is zero. That happens whenever the numbers in front of $x$ are two different positive whole numbers.
+
+This small fact helps to find out how much of each pure tone is in a sound. A later unit on Fourier series does that.
+
+<Label is="limit" />
+
+## Two right answers
+
+Take $\int\sin x\cos x\dd{x}$. With $u=\sin x$ you get $\tfrac12\sin^2x+C$. With $u=\cos x$ you get $-\tfrac12\cos^2x+C$. They look like opposites, and both are right.
+
+Since $\sin^2x+\cos^2x=1$, the first is the second plus $\tfrac12$. The constant takes care of that. With trigonometric functions one result can wear many clothes, so before you call an answer wrong, differentiate it.
+
+<Label is="check" />
+
+## Odd and even
+
+Find $\int\sin^2x\cos^3x\dd{x}$. Then find the average of $\cos^2x$ from 0 to $\pi$, and from 0 to $\pi/4$. Is it $\tfrac12$ both times?
+
+<Answer>
+
+The cosine has an odd power. Split one off and write the rest with sines: $\sin^2x\,(1-\sin^2x)\cos x$. With $u=\sin x$ the result is $\tfrac13\sin^3x-\tfrac15\sin^5x+C$.
+
+An antiderivative of $\cos^2x$ is $\frac x2+\frac{\sin2x}4$. From 0 to $\pi$ this gives $\frac\pi2$, and the average is $\tfrac12$. From 0 to $\pi/4$ it gives $\frac\pi8+\frac14$. Divide by $\pi/4$, and the average is $\frac12+\frac1\pi\approx0.82$. Complete swings of the square always give $\tfrac12$. Other stretches usually don't.
+
+</Answer>
+
+<Next>
+
+Sines and cosines also help where there are none. How do you find the area of a circle, when its edge is a square root? [Trigonometric substitution](/notes/trigonometric-substitution) brings in an angle.
+
+</Next>

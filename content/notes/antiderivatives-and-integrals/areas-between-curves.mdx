@@ -1,0 +1,96 @@
+---
+title: Areas between curves
+description: Two cyclists start together. The area between their speed curves tells who leads, and by how much.
+---
+
+<BuildsOn>Builds on [Accumulation from rates](/notes/accumulation-from-rates) and on [Definite integrals and signed area](/notes/definite-integrals-and-signed-area).</BuildsOn>
+
+<Label is="question" />
+
+Ana rides past a tree at a steady $\qty{8}{m/s}$. At that moment Ben starts from rest beside the tree, and his speed is $0.8\,t$ in metres per second after $t$ seconds.
+
+After 10 seconds Ben is as fast as Ana. Has he caught up with her?
+
+<Label is="happens" />
+
+## The gap is an area
+
+In each short time $\dd{t}$, Ana gains the difference of the speeds times $\dd{t}$. So her lead after 10 seconds is
+
+$$
+\int_0^{10}(8-0.8\,t)\dd{t}=80-40=\qty{40}{m}.
+$$
+
+Ben hasn't caught up. At equal speeds the lead is at its largest, because until then Ana was faster all the time. After that Ben is faster and the lead shrinks. He draws level when his gain has made up for all of it, at $t=20$.
+
+<Label is="maths" />
+
+## Top minus bottom
+
+The same works for any two curves. Cut the area between them into thin upright strips. Each is $\dd{x}$ wide, and its height is the upper curve minus the lower one:
+
+<Key role="result" says="Area between two curves, when f is above g from a to b.">
+
+$$
+\text{area}=\int_a^b\big(f(x)-g(x)\big)\dd{x}
+$$
+
+</Key>
+
+It makes no difference where the horizontal axis is. If both curves move down by 100, the strips stay as high as they were.
+
+<Drawing name="between-curves">Each strip reaches from the parabola up to the line.</Drawing>
+
+Often nobody gives you the bounds. For $y=x+2$ and $y=x^2$, the area is closed where the curves meet. There $x^2=x+2$, so $x=-1$ or $x=2$. In between the line is on top. Try $x=0$ to see it: 2 is more than 0. So
+
+$$
+\begin{align*}
+&\int_{-1}^2(x+2-x^2)\dd{x}\\
+&\quad=\Big[\frac{x^2}2+2x-\frac{x^3}3\Big]_{-1}^2\\
+&\quad=\frac{10}3+\frac76=\frac92.
+\end{align*}
+$$
+
+<Label is="idea" />
+
+## Sideways strips
+
+Some shapes are easier to cut the other way. Between $x=y^2$ and $x=y+2$, an upright strip would run from parabola to parabola for $x$ below 1, and from the line to the parabola after that. A sketch shows it. A level strip always goes from the parabola on the left to the line on the right. So integrate over $y$, right minus left:
+
+$$
+\int_{-1}^2(y+2-y^2)\dd{y}=\frac92.
+$$
+
+It is the shape from before, with $x$ and $y$ exchanged.
+
+<Label is="limit" />
+
+## When the curves cross
+
+The curves $y=x$ and $y=x^3$ meet at −1, 0 and 1. On one side of zero the line is above, on the other the cubic. If you integrate $x-x^3$ from −1 to 1, the two parts cancel and you get 0.
+
+For the cyclists that would be right. A lead won and a lead lost do cancel. For an area it is wrong. Cut where the curves cross, and take top minus bottom in each part. Here both parts are $\tfrac14$, so the area is $\tfrac12$.
+
+<Label is="check" />
+
+## A leaf
+
+Find the area between $y=\sqrt x$ and $y=x^2$. Then find how far Ben and Ana are from the tree when he draws level.
+
+<Answer>
+
+The curves meet where $\sqrt x=x^2$, at 0 and 1. At $x=\tfrac14$ the root is $\tfrac12$ and the square $\tfrac1{16}$, so the root is on top. The area is
+
+$$
+\int_0^1\left(\sqrt x-x^2\right)\dd{x}=\frac23-\frac13=\frac13.
+$$
+
+Ana has gone $8t$ and Ben $0.4\,t^2$. These are equal at $t=20$, when both are $\qty{160}{m}$ from the tree.
+
+</Answer>
+
+<Next>
+
+Thin strips add up to an area. Thin slices should add up to a volume. How full is a bowl when the water reaches half its depth? [Volumes](/notes/volumes) finds out.
+
+</Next>

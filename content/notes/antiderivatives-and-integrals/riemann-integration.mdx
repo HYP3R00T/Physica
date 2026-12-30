@@ -1,0 +1,104 @@
+---
+title: Riemann integration
+description: Find a distance from a speed that never stays the same, by trapping it between two sums.
+---
+
+<BuildsOn>Builds on [Limits of functions](/notes/limits-of-functions), and on the train from [Antiderivatives and indefinite integrals](/notes/antiderivatives-and-indefinite-integrals).</BuildsOn>
+
+<Label is="question" />
+
+At a steady $\qty{2}{m/s}$ you cover 6 metres in 3 seconds: speed times time.
+
+A car speeds up from rest so that $v=2t$, in metres per second. How far does it get in 3 seconds? Which speed should you multiply by, when it is different at every moment?
+
+<Label is="try" />
+
+## Too little and too much
+
+Cut the 3 seconds into three pieces of one second. In each piece, pretend that the car keeps its lowest speed. The lowest speeds are 0, 2 and 4, so it went at least $0+2+4=6$ metres.
+
+Now pretend that it keeps its highest speed: 2, 4 and 6. It went at most 12 metres.
+
+<Drawing name="speed-bars">The filled bars add up to too little, and the bars with the blue outline to too much. The red line is the real speed.</Drawing>
+
+A bar is as wide as a time and as high as a speed. So its area is a distance. With twelve pieces the distance is trapped between 8.25 and 9.75 metres. With $n$ equal pieces it lies between $9-\frac9n$ and $9+\frac9n$. Check it with $n=3$ and $n=12$. Any number other than 9 is shut out once $n$ is large enough. So the car goes exactly 9 metres.
+
+Perhaps you multiplied by the middle speed, $\qty{3}{m/s}$, and had 9 at once. That works because this speed rises steadily. For a car in traffic nobody can say which speed is the right one, and the bars still work.
+
+<Label is="idea" />
+
+## One number between all the sums
+
+<Aside kind="concept" name="Definite integral">A number, built from a function and an interval. The indefinite integral is a family of functions.</Aside>
+
+Do the same with any bounded function $f$ on an interval from $a$ to $b$. Bounded means that its values stay between two fixed numbers.
+
+Cut the interval into pieces. This is a **partition**, and the pieces needn't be equally wide. Call their widths $\Delta x_1,\Delta x_2,\dots$ The **lower sum** uses the lowest value of $f$ on each piece and the **upper sum** the highest. (At a jump there may be no highest value, only one that $f$ comes ever closer to. Then use that.)
+
+Add more cuts, and the lower sum can only rise and the upper sum only fall. If exactly one number lies between all of them, $f$ is **integrable**, and the number is its **definite integral**:
+
+$$
+\int_a^b f(x)\dd{x}.
+$$
+
+For the car, $\int_0^3 2t\dd{t}=9$ metres.
+
+<Label is="maths" />
+
+## The value anywhere in the piece
+
+You needn't look for the lowest or the highest value. Take $f$ at any **sample point** $x_i^*$ in each piece. The result lies between the two sums, so it is squeezed to the same number:
+
+<Key role="result" says="Height times width, added over all pieces, as the widest piece shrinks to zero. For integrable f.">
+
+$$
+\sum_i f(x_i^*)\,\Delta x_i\ \to\ \int_a^b f(x)\dd{x}
+$$
+
+</Key>
+
+Such a sum is a **Riemann sum**. Now you can read the sign. The stretched S stands for "sum", $f(x)$ is the height of a bar and $\dd{x}$ reminds you of its width.
+
+<Label is="idea" />
+
+## Which functions have an integral
+
+- **Every continuous function on an interval from $a$ to $b$, both ends included.** On a narrow piece its values hardly differ, so the two sums meet.
+- **Bounded functions with a few jumps.** At a jump the highest and the lowest value stay apart, however narrow the piece. But the piece with the jump gets narrower, and its share shrinks to nothing.
+
+<Label is="limit" />
+
+## When the sums never meet
+
+Let $f(x)$ be 1 if $x$ is a fraction of whole numbers, and 0 if it isn't, as for $\sqrt2$. Between any two numbers there are some of both kinds. So on every piece the lowest value is 0 and the highest is 1. From 0 to 1 the lower sum is always 0 and the upper sum always 1. Every number between them fits, so this function has no Riemann integral.
+
+You won't meet such a function in a laboratory. But it shows that the definition really asks for something.
+
+<Label is="check" />
+
+## Under a parabola
+
+Take $f(x)=x^2$ from 0 to 1, with four equal pieces. Find the lower and the upper sum. How far apart are they? How many equal pieces bring them within 0.01 of each other?
+
+<Answer>
+
+The pieces are $\tfrac14$ wide, and the values at their ends are $0,\tfrac1{16},\tfrac4{16},\tfrac9{16},1$. The function increases, so the lowest value is always at the start of a piece:
+
+$$
+\begin{align*}
+\text{lower}&=\tfrac14\left(0+\tfrac1{16}+\tfrac4{16}+\tfrac9{16}\right)\approx0.22\\
+\text{upper}&=\tfrac14\left(\tfrac1{16}+\tfrac4{16}+\tfrac9{16}+1\right)\approx0.47.
+\end{align*}
+$$
+
+The upper sum has the last value, 1, where the lower one has the first, 0. All the others are the same. So they differ by $\tfrac14\cdot1$, and with $n$ pieces by $1/n$. A hundred pieces are enough.
+
+The integral itself is $\tfrac13$, which lies between the two. The [fundamental theorem](/notes/fundamental-theorem-of-calculus) will give it in one line.
+
+</Answer>
+
+<Next>
+
+A car can also go backwards, and then its speedometer isn't enough. What does a bar mean when its height is negative? That is the question of [Definite integrals and signed area](/notes/definite-integrals-and-signed-area).
+
+</Next>

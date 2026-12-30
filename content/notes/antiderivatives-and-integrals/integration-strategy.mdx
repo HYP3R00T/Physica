@@ -1,0 +1,99 @@
+---
+title: Integration strategy
+description: Which method does an integral need? A few questions to ask in order, and what to do when no formula exists.
+---
+
+<BuildsOn>Builds on all the methods so far: [Substitution](/notes/substitution), [Integration by parts](/notes/integration-by-parts), [Trigonometric substitution](/notes/trigonometric-substitution) and [Rational-function integration](/notes/rational-function-integration).</BuildsOn>
+
+<Label is="question" />
+
+Differentiating is like following a recipe. Whatever the function, the rules lead you through.
+
+Integrating isn't. These three look like sisters. Which of them can you do?
+
+$$
+\int x\,e^{x^2}\dd{x},\quad\int x\,e^x\dd{x},\quad\int e^{x^2}\dd{x}
+$$
+
+<Label is="try" />
+
+## Small changes, different methods
+
+The first has an inside, $x^2$, with half its derivative beside it. Substitution gives $\tfrac12e^{x^2}+C$.
+
+In the second nothing is inside. It is a product of two different things, so use parts: $(x-1)\,e^x+C$.
+
+The third has an inside, but no $x$ beside it. No method we have will do it. We come back to it below.
+
+So look at how a function is built before you start to calculate.
+
+<Label is="idea" />
+
+## Questions to ask, in this order
+
+1. **Can I make it simpler?** Multiply out, divide, cancel, use an identity. $\frac{(x+1)^2}x$ is just $x+2+\frac1x$.
+2. **Is it in the table?** Perhaps up to a constant factor.
+3. **Is there an inside whose derivative stands beside it?** Then substitute.
+4. **Is it a product of two different kinds**, such as a power and a sine, or is there a logarithm? Then use parts.
+5. **Is it a fraction of polynomials, a power of sines, or a root of $a^2\pm x^2$ or $x^2-a^2$?** Each has its own method.
+6. **Is one awkward piece in the way**, such as $\sqrt x$? Name it $u$ even without its derivative beside it, and write everything with $u$, $\dd{x}$ too. It may get easier.
+
+If a try makes things worse, go back and choose again. That is a normal part of the work. Differentiate at the end.
+
+The same list tells apart three roots that look alike:
+
+| Function | Method | Antiderivative |
+| --- | --- | --- |
+| $\frac{1}{\sqrt{1-x^2}}$ | Table | $\arcsin x$ |
+| $\frac{x}{\sqrt{1-x^2}}$ | Substitution | $-\sqrt{1-x^2}$ |
+| $\sqrt{1-x^2}$ | An angle | $\frac{\arcsin x+x\sqrt{1-x^2}}2$ |
+
+<Label is="maths" />
+
+## Two methods in a row
+
+Some integrals need more than one step. In $\int e^{\sqrt x}\dd{x}$ the root is in the way. This is question 6, so name it: $u=\sqrt x$. Then $x=u^2$ and $\dd{x}=2u\dd{u}$:
+
+$$
+\int e^{\sqrt x}\dd{x}=2\int u\,e^u\dd{u}.
+$$
+
+This is our second sister, so parts finishes it:
+
+$$
+2(u-1)\,e^u+C=2\left(\sqrt x-1\right)e^{\sqrt x}+C.
+$$
+
+<Label is="limit" />
+
+## No formula at all
+
+What about $\int e^{x^2}\dd{x}$? It isn't that nobody has been clever enough. It has been proved that no formula exists, if it may use only powers, roots, exponentials, logarithms, trigonometric functions and their inverses. The same is true for $e^{-x^2}$ and for $\frac{\sin x}x$. Such antiderivatives are called **non-elementary**.
+
+But the antiderivative is there. $e^{x^2}$ is continuous, so by the [fundamental theorem](/notes/fundamental-theorem-of-calculus) its area up to $x$ is one:
+
+$$
+A(x)=\int_0^xe^{t^2}\dd{t}.
+$$
+
+You can calculate it to any number of digits, plot it and give it a name. The one for $e^{-x^2}$, with a factor in front, is called the error function, and calculators for statistics know it. In fact you know such a name already. $\ln x$ has the slope $1/x$ and is zero at 1, so it is just the area under $1/x$ from 1 to $x$.
+
+<Label is="check" />
+
+## Choose, then do it
+
+For positive $x$, say what each one needs, and find it: $\frac{\ln x}x$, then $x^2\ln x$, then $\frac{x-1}{x}$.
+
+<Answer>
+
+- $\ln x$ is an inside with the derivative $\frac1x$ beside it. Substitution gives $\tfrac12(\ln x)^2+C$.
+- A product with a logarithm, so parts with $u=\ln x$: $\tfrac13x^3\ln x-\tfrac19x^3+C$.
+- Divide first: $1-\frac1x$ gives $x-\ln x+C$.
+
+</Answer>
+
+<Next>
+
+Every interval so far had two ends. How much energy does it take to carry a stone away from the Earth for good, infinitely far? [Infinite integration intervals](/notes/infinite-integration-intervals) has an answer, and it is a finite one.
+
+</Next>

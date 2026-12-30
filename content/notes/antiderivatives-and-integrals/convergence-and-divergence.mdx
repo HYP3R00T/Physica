@@ -1,0 +1,104 @@
+---
+title: Convergence and divergence
+description: Tell whether an endless area is finite without working it out, by comparing it with one you know.
+---
+
+<BuildsOn>Builds on [Infinite integration intervals](/notes/infinite-integration-intervals) and [Unbounded integrands](/notes/unbounded-integrands).</BuildsOn>
+
+<Label is="question" />
+
+The curve $e^{-x^2}$ describes errors of measurement, and much else. It goes on for ever. Is the area under it from 1 onwards finite?
+
+We can't take an antiderivative and a limit, because there is no [formula](/notes/integration-strategy#no-formula-at-all) for one.
+
+<Label is="idea" />
+
+## Smaller than something finite
+
+From 1 onwards, $x^2\ge x$. So $e^{-x^2}\le e^{-x}$, and that one we can do:
+
+$$
+\begin{align*}
+\int_1^\infty e^{-x}\dd{x}&=\lim_{b\to\infty}\left(e^{-1}-e^{-b}\right)\\
+&=\frac1e\approx0.37.
+\end{align*}
+$$
+
+Our curve is positive and lies below this one. As $b$ grows, its area can only grow, but it can never pass 0.37. Something that keeps growing below a fixed limit must settle. So the area is finite.
+
+We don't know the area, only that there is one. Often that is all we need before a computer finds the number. It is about 0.14.
+
+<Key role="result" says="Direct comparison: if the larger integral is finite, so is the smaller.">
+
+$$
+0\le f\le g,\quad\int g<\infty\ \ \Rightarrow\ \ \int f<\infty
+$$
+
+</Key>
+
+Read it backwards as well: if the smaller one diverges, so does the larger.
+
+<Label is="maths" />
+
+## What to compare with
+
+The powers $\frac1{x^p}$ are the usual yardstick. Work out both integrals for $p\neq1$, and you find:
+
+| Integral | Converges for | Value |
+| --- | --- | --- |
+| $\int_1^\infty\frac{\dd{x}}{x^p}$ | $p>1$ | $\frac1{p-1}$ |
+| $\int_0^1\frac{\dd{x}}{x^p}$ | $p<1$ | $\frac1{1-p}$ |
+
+Far out the power must be large, so that the tail is thin. Near zero it must be small, so that the spike is. $\frac1x$ fails on both sides.
+
+<Label is="maths" />
+
+## Nearly the same far out
+
+For $\frac{2x+1}{x^3+4}$ it is a nuisance to find a neat bound. But for large $x$ only the highest powers count, and it behaves like $\frac{2x}{x^3}=\frac2{x^2}$. That is enough.
+
+**Limit comparison:** let $f$ and $g$ be positive, and continuous from the start of the interval on, so that there are no spikes. If $\frac fg$ goes to a finite number other than zero, then the two integrals converge together or diverge together. For if the quotient settles at 2, then far out $f$ lies between $g$ and $3g$, and you can compare directly. Here, with $g=\frac1{x^2}$, the quotient goes to 2. So the integral from 1 onwards converges.
+
+<Label is="idea" />
+
+## When signs change
+
+All functions here are continuous on the interval, except at a bad end. The comparisons also need functions that aren't negative. For others, look at $\abs{f}$ first. If $\int\abs{f}$ converges, so does $\int f$. The plus parts and the minus parts are then finite each by itself. This is **absolute convergence**.
+
+Sometimes only the cancelling saves it. $\int_1^\infty\frac{\sin x}x\dd{x}$ converges, because each hump takes back part of the one before, and the humps shrink to nothing. With bars around the sine nothing is taken back. The humps shrink only like $\frac1x$, and we know that such areas add up without end. This is **conditional convergence**.
+
+<Label is="limit" />
+
+## Cancelling two infinities
+
+What is $\int_{-1}^1\frac{\dd{x}}x$? The function is odd, so one would like to say 0. Leave out a gap around zero, from $-\varepsilon$ to $\varepsilon$. The two sides cancel exactly, and the limit is 0.
+
+But leave out the gap from $-\varepsilon$ to $2\varepsilon$ instead. The left side gives $\ln\varepsilon$, the right side $-\ln2\varepsilon$, and together
+
+$$
+\ln\varepsilon-\ln2\varepsilon=-\ln2.
+$$
+
+This gap closes too, and the answer is another one. A sum of $+\infty$ and $-\infty$ depends on how you go there. So by our rule, with a limit for each side, the integral diverges.
+
+The answer from the even gap has a name, the **Cauchy principal value**. It is useful in some parts of physics. But it isn't the ordinary integral, and one has to say so.
+
+<Label is="check" />
+
+## Finite or not?
+
+Decide without finding the values: $\int_1^\infty\frac{\dd{x}}{\sqrt{x^3+1}}$, then $\int_2^\infty\frac{\dd{x}}{\sqrt x-1}$, then $\int_1^\infty\frac{\cos x}{x^2}\dd{x}$.
+
+<Answer>
+
+- $\sqrt{x^3+1}>x^{3/2}$, so the function is smaller than $\frac1{x^{3/2}}$. As $\tfrac32>1$, it converges. By the table it is less than 2.
+- $\sqrt x-1<\sqrt x$, so the function is larger than $\frac1{\sqrt x}$. There $p=\tfrac12$, which diverges far out. So this one diverges too.
+- $\abs{\cos x}\le1$, so the size is at most $\frac1{x^2}$. It converges, and absolutely.
+
+</Answer>
+
+<Next>
+
+Now we know that some areas exist though no formula gives them. How do we get the number? [Midpoint, trapezoidal and Simpson's rules](/notes/midpoint-trapezoidal-and-simpsons-rules) find it from a few values.
+
+</Next>

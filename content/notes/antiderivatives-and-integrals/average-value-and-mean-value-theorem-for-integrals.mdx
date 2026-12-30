@@ -1,0 +1,109 @@
+---
+title: Average value and mean value theorem for integrals
+description: What the average temperature of a cooling cup of tea is, and when the tea really has it.
+---
+
+<BuildsOn>Builds on [Fundamental theorem of calculus](/notes/fundamental-theorem-of-calculus) and on [Continuity](/notes/continuity).</BuildsOn>
+
+<Label is="question" />
+
+A cup of tea cools from $\qty{80}{\degreeCelsius}$ to $\qty{42}{\degreeCelsius}$ in ten minutes. What was its average temperature in that time?
+
+Halfway between 80 and 42 is 61. Is that the average?
+
+<Label is="idea" />
+
+## Average over all the moments
+
+If you had read a thermometer $n$ times, you would add the readings and divide by $n$. Tea has a temperature at every moment, and you can't add infinitely many numbers.
+
+But look at the $n$ readings again. If each stands for a piece of time $\Delta t$, then the whole time is $n\,\Delta t$, and
+
+$$
+\frac{T_1+\dots+T_n}{n}=\frac{T_1\,\Delta t+\dots+T_n\,\Delta t}{n\,\Delta t}.
+$$
+
+Above now stands a Riemann sum. With more and more readings it becomes an integral:
+
+<Key role="definition" says="The average value of f from a to b: the integral, divided by the length of the interval.">
+
+$$
+\bar f=\frac1{b-a}\int_a^b f(x)\dd{x}
+$$
+
+</Key>
+
+<Drawing name="levelled-tea">The filled rectangle is as wide as the curve and has the same area. What the curve has above the red line is just what it lacks below it.</Drawing>
+
+Think of sand heaped up under the curve between two walls. Level it, and its height is the average.
+
+<Label is="maths" />
+
+## The tea
+
+In a room at $\qty{20}{\degreeCelsius}$ our tea follows $T=20+60\,e^{-t/10}$, with $t$ in minutes. An antiderivative of $e^{-t/10}$ is $-10\,e^{-t/10}$, so
+
+$$
+\begin{align*}
+\bar T&=\frac1{10}\Big[20t-600\,e^{-t/10}\Big]_0^{10}\\
+&=20+60\left(1-e^{-1}\right)\approx58.
+\end{align*}
+$$
+
+The average is $\qty{58}{\degreeCelsius}$, less than 61. The tea falls quickly through the high temperatures and spends more of its time at the lower ones.
+
+Halfway between start and end is right for a steady change, but not in general.
+
+<Label is="idea" />
+
+## Does the tea ever have it?
+
+Yes, at least once. The average can't lie above the highest value or below the lowest. A continuous function takes [every value between](/notes/continuity#what-you-get-for-it) those two. So it takes its average too:
+
+<Key role="result" says="At some c between a and b, the value is the average value. For continuous f.">
+
+$$
+f(c)=\frac1{b-a}\int_a^b f(x)\dd{x}
+$$
+
+</Key>
+
+This is the **mean value theorem for integrals**. For the tea, solve $20+60\,e^{-c/10}=57.9$. This gives $c\approx4.6$ minutes.
+
+It is the [mean value theorem](/notes/mean-value-theorem) again in other clothes. Let $f$ be the speed of a car. Then the integral is the distance, and the distance divided by the time is the average speed. At some moment the car has just that speed.
+
+<Label is="limit" />
+
+## A lamp that is on or off
+
+A lamp of 100 watts is on for half an hour and off for the next. Its average power is 50 watts, but it never uses 50 watts. The power jumps, so it isn't continuous, and the theorem says nothing.
+
+The average itself is still useful. It gives the right electricity bill.
+
+<Label is="idea" />
+
+## Average over what?
+
+A car goes $\qty{60}{km}$ at $\qty{60}{km/h}$ and then $\qty{60}{km}$ at $\qty{120}{km/h}$. Is its average speed 90?
+
+Each kilometre counts equally there, and the average over the kilometres is 90. But speed is usually averaged over time. The first 60 kilometres take an hour and the next 60 half an hour. That makes $\qty{120}{km}$ in 1.5 hours, or $\qty{80}{km/h}$. The interval you divide by decides what the average means.
+
+<Label is="check" />
+
+## Two averages
+
+Find the average of $x^2$ from 0 to 3, and the place where the function has that value. Then find the average height of one arch of the sine, from 0 to $\pi$.
+
+<Answer>
+
+$\frac13\int_0^3x^2\dd{x}=\frac13\cdot9=3$. The function is 3 at $x=\sqrt3\approx1.73$, which is past the middle.
+
+One arch has the area 2, so the average is $2/\pi\approx0.64$. It is more than half of the greatest height, because the sine is flat near its top and steep near its ends.
+
+</Answer>
+
+<Next>
+
+For the tea we needed an antiderivative of $e^{-t/10}$, with a factor inside. That was a small case of a general trick. [Substitution](/notes/substitution) is the first of the methods for finding antiderivatives.
+
+</Next>
