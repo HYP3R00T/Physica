@@ -52,6 +52,7 @@ It is fastest in the middle, where $x = 0$. A **turning point** is where it stop
 
 Run `mise run dev` to see it as you write, and `mise run note motion-graphs` to check it. A mistake is named with its line. That is all: the note is on its unit's page of the roadmap, in the list of notes and in search.
 
+- What keeps notes alike, such as their size, their voice and what each colour means, is on one page: [the note skill](.agents/skills/physica-note/SKILL.md). Read it before you write or change a note.
 - The top needs a title and a description, nothing else. Everything after it is ordinary Markdown with LaTeX.
 - A source is a Markdown footnote. Write `[^name]` where you use it and `[^name]: …` at the end. The page numbers them and lists them under "Sources".
 - Every note says on its page that it is a first draft. Once somebody has checked its physics, write `reviewed: true` at the top.
@@ -98,7 +99,7 @@ These components need no import, and a mistake in one stops the build with a rea
 
 A rare note may need one figure that stays in view and changes with the text. It names the figure in `figure` at the top and is divided into `<Step view="graph" mark="try">`, as `oscillations/pendulum-period.mdx` is.
 
-Equations are LaTeX, and become MathML when the site is built. `\live{period}` in one is a number from the figure, kept up to date. `src/markdown/math-macros.mjs` adds the usual physics commands, and `math-units.mjs` beside it those for numbers and units. An equation that can't be read stops the build and names its line. `.agents/skills/physica-lesson/references/files-and-components.md` lists what authors can write.
+Equations are LaTeX, and become MathML when the site is built. `\live{period}` in one is a number from the figure, kept up to date. `src/markdown/math-macros.mjs` adds the usual physics commands, and `math-units.mjs` beside it those for numbers and units. An equation that can't be read stops the build and names its line. `.agents/skills/physica-note/references/components.md` lists what authors can write.
 
 A still drawing is a few lines of SVG in `src/figures/drawings`, with the description that agents and screen readers get. It costs a reader nothing to load, so it is the usual choice. Compute every point that stands for a number.
 

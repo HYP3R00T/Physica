@@ -1,11 +1,11 @@
 # Notation
 
-One symbol means one thing inside a framework. If velocity is dx/dt in the first mechanics lesson, it stays dx/dt until a lesson brings in a new framework and says so. Lessons that come before calculus write Δx/Δt. The rule is settled. The choices below are trial, and follow NIST's guide to printing symbols.
+One symbol means one thing inside a framework. If velocity is dx/dt in the first mechanics note, it stays dx/dt until a note brings in a new framework and says so. Notes that come before calculus write Δx/Δt. The rule is settled. The choices below are trial, and follow NIST's guide to printing symbols.
 
 ## Style
 
 - Quantities italic, units upright with a space: *m* is a mass, 3 m is a length.
-- Vectors upright bold, written `\vb{F}`. The `\mathbf{F}` of existing notes looks the same and may stay, and `\vb*{F}` gives slanted bold. This is trial: NIST sets vectors in bold italic, and the author hasn't confirmed either.
+- Vectors upright bold, written `\vb{F}`. The `\mathbf{F}` of existing notes looks the same and may stay, and `\vb*{F}` gives slanted bold. This is trial: NIST sets vectors in bold italic, and Rajesh hasn't chosen yet.
 - e, π and the d in dx/dt upright.
 - Subscripts upright for words, italic for quantities.
 - Radians in every formula, degrees only for description.
@@ -35,4 +35,4 @@ One symbol means one thing inside a framework. If velocity is dx/dt in the first
 
 Show the old line, the new line, the same physical example in both, and one sentence on what didn't change. The usual places: averages become derivatives, x becomes q and gains dots in Lagrangian mechanics, q̇ gives way to p in Hamiltonian mechanics, d/dt becomes ∂/∂t for fields, and quantities gain hats in quantum mechanics.
 
-Before choosing a symbol, search the published lessons for how they write it.
+Before choosing a symbol, search the other notes for how they write it.

@@ -20,7 +20,7 @@ Physica is an educational project: its content, and a static website that shows 
 - Follow existing conventions. Avoid unsolicited restructuring, dependencies or abstractions.
 - Update references when moving or renaming content. Preserve public identifiers unless changing them is intended.
 - Keep one README at the project root. Do not add documentation, audits or planning logs unless requested.
-- Detailed writing and curriculum workflows belong in task-specific skills, invoked when requested. They live in `.agents/skills`; for any work on a note, start with `.agents/skills/physica-lesson/SKILL.md`.
+- Before writing a note or changing one, however small the edit, read `.agents/skills/physica-note/SKILL.md`. It holds the rules for size, shape, voice and colour. `physica-review-note` beside it checks a finished note, and `physica-humanizer` is for all prose.
 
 ## Verification and delivery
 
