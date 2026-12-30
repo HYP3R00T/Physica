@@ -1,0 +1,85 @@
+---
+title: Vector equations of planes
+description: Say how a flat surface is tilted with one arrow, and find how far a lamp hangs from a hillside.
+---
+
+<BuildsOn>Builds on [Vector equations of lines](/notes/vector-equations-of-lines). There a point and one arrow gave a line. Here a point and one arrow give a whole surface.</BuildsOn>
+
+<Label is="question" />
+
+You want to tell someone exactly how a solar panel is tilted, using arrows. Two arrows along its edges would do.
+
+Is one arrow enough? Which one?
+
+<Label is="idea" />
+
+## One arrow for a whole surface
+
+<Aside kind="concept" name="Normal vector" drawing="tabletop">Every arrow in the surface is at a right angle to it.</Aside>
+
+An arrow along the panel isn't enough, because the panel could still turn about it. So stand a pencil upright on the panel. Whichever way you go on the surface, you move at a right angle to the pencil. Tilt the panel and the pencil tilts with it.
+
+An arrow like this is a **normal vector**, $\vb{n}$. It says how the surface is turned, and one known point $\vb{p}$ says where it is. A point $\vb{r}$ is in the plane when the way to it from $\vb{p}$ has no part along $\vb{n}$:
+
+<Key role="result" says="The equation of a plane.">
+
+$$
+\vb{n}\cdot(\vb{r}-\vb{p})=0
+$$
+
+</Key>
+
+Open the bracket and it says $\vb{n}\cdot\vb{r}=\vb{n}\cdot\vb{p}$, where the right side is just a number. Take $\vb{n}=(1,2,2)$ and $\vb{p}=(1,2,2)$, and write $\vb{r}=(x,y,z)$. Then the plane is
+
+$$
+x+2y+2z=9.
+$$
+
+The numbers in front are the normal, and 9 is $\vb{n}\cdot\vb{p}$.
+
+The two arrows along the edges work as well. Call them $\vb{u}$ and $\vb{v}$ and go any amount of each: $\vb{r}=\vb{p}+s\,\vb{u}+t\,\vb{v}$. That is their [span](/notes/linear-combinations#mixing-vectors), moved to start at $\vb{p}$. From them you get a normal, $\vb{u}\times\vb{v}$.
+
+<Label is="maths" />
+
+## How far from the plane
+
+The distance of a point $\vb{q}$ from the plane is the part of $\vb{q}-\vb{p}$ along the normal:
+
+$$
+\text{distance}=\frac{\abs{\vb{n}\cdot(\vb{q}-\vb{p})}}{\abs{\vb{n}}}.
+$$
+
+<Label is="means" />
+
+## Comparing and meeting
+
+A plane is turned the way its normal is, and a line the way its step $\vb{d}$ is:
+
+| | Parallel when | At a right angle when |
+| --- | --- | --- |
+| Two planes | $\vb{n}_1$ and $\vb{n}_2$ are collinear | $\vb{n}_1\cdot\vb{n}_2=0$ |
+| A line and a plane | $\vb{d}\cdot\vb{n}=0$ | $\vb{d}$ and $\vb{n}$ are collinear |
+
+The second row looks the wrong way round, because the normal stands at a right angle to its own plane. For the same reason, the scalar product of $\vb{d}$ and $\vb{n}$ gives the angle between the line and the normal. The angle between the line and the plane is 90° minus that.
+
+Two planes that aren't parallel always meet, in a line. To find where a line meets a plane, put the line into the equation of the plane. The line $\vb{r}=t\,(1,1,1)$ meets $x+2y+2z=9$ when $5t=9$, at $t=1.8$.
+
+<Label is="check" />
+
+## Above the slope
+
+A hillside is the plane $x+2y+2z=9$, with lengths in metres and $z$ pointing up. A lamp hangs at $(3,3,3)$. How far is it from the hillside? A cable runs along $\vb{r}=(0,0,6)+t\,(2,-1,0)$. Does it ever touch the hill?
+
+<Answer>
+
+The normal is $(1,2,2)$, with length 3. At the lamp $\vb{n}\cdot\vb{q}=3+6+6=15$, and $\vb{n}\cdot\vb{p}=9$. The distance is $(15-9)/3=\qty{2}{m}$.
+
+For the cable, $\vb{d}\cdot\vb{n}=2-2+0=0$, so it runs parallel to the hillside. At its starting point $x+2y+2z=12$, so it stays $(12-9)/3=\qty{1}{m}$ clear of the ground, on the same side as the lamp, and never touches it.
+
+</Answer>
+
+<Next>
+
+A plane is one equation for three unknown numbers. With three such planes, we can ask for the point that lies on all of them. Many problems in physics come down to that question, with more equations than three. Matrices were made for it, and [the next unit](/roadmap/algebra/matrices-and-linear-systems) takes them up.
+
+</Next>

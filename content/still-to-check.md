@@ -127,10 +127,14 @@ What somebody should look at before a note is called reviewed. Readers never see
 
 - The wrong idea this note works on is that positions can be added like displacements.
 
-## [Vector equations of lines and planes](notes/vectors-and-vector-operations/vector-equations-of-lines-and-planes.mdx)
+## [Vector equations of lines](notes/vectors-and-vector-operations/vector-equations-of-lines.mdx)
 
-- The wrong idea this note works on is that a line in space has just one equation.
-- The numbers of the aircraft are made up. It flies at 300 km/h.
+- The wrong idea this note works on is that two aircraft must collide if their paths cross.
+- The numbers of both aircraft are made up. They fly at 300 km/h.
+
+## [Vector equations of planes](notes/vectors-and-vector-operations/vector-equations-of-planes.mdx)
+
+- The wrong idea this note works on is that an arrow lying in a surface is the one that says how it is tilted.
 
 ## Hidden drafts on vectors
 

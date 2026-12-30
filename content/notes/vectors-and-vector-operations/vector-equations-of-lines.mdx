@@ -1,0 +1,109 @@
+---
+title: Vector equations of lines
+description: Follow an aircraft along a straight line, find how close it comes to a tower, and see whether it crosses another path.
+---
+
+<BuildsOn>Builds on [Points and displacements](/notes/points-and-displacements), where we went part of the way from one point to another. It also uses both products, [scalar](/notes/scalar-product) and [vector](/notes/vector-product-in-three-dimensions).</BuildsOn>
+
+<Label is="question" />
+
+An aircraft flies straight and level at a height of $\qty{1}{km}$. At noon it is at $(-10,-5,1)$, counted in kilometres east, north and up from the foot of a tower. Every minute it moves by $(4,3,0)$.
+
+Where is it after $t$ minutes? How close does it come to the foot of the tower?
+
+<Label is="idea" />
+
+## A starting point and a direction
+
+<Drawing name="flight">The path from above. The height can't be seen here.</Drawing>
+
+Start at $\vb{p}$ and go $t$ times the step $\vb{d}$:
+
+<Key role="result" says="Each value of t gives one point of the line.">
+
+$$
+\vb{r}=\vb{p}+t\,\vb{d}
+$$
+
+</Key>
+
+This is the **vector equation of a line**. For the aircraft it is $\vb{r}=(-10,-5,1)+t\,(4,3,0)$. Negative $t$ gives the places it was before noon.
+
+Any point of the line can serve as $\vb{p}$, and any stretched or reversed $\vb{d}$ gives the same line. So two equations that look different may describe one line.
+
+<Label is="maths" />
+
+## Closest approach
+
+At the closest point, the arrow from the tower to the aircraft is at a right angle to the path. If it weren't, a place a little further along or a little further back would be closer. The tower is the origin, so that arrow is $\vb{r}$ itself:
+
+$$
+\begin{align*}
+\vb{r}\cdot\vb{d}&=0\\
+4(-10+4t)+3(-5+3t)&=0\\
+25t&=55
+\end{align*}
+$$
+
+So $t=2.2$ minutes, and the aircraft is then at $(-1.2,\ 1.6,\ 1)$. Its distance is $\sqrt{1.2^2+1.6^2+1^2}=\sqrt5\approx\qty{2.2}{km}$.
+
+There is also a shortcut that skips the time. Let $\vb{q}$ be the point we measure from, here the foot of the tower. The part of $\vb{q}-\vb{p}$ across the line is the distance, and a vector product picks out just that part:
+
+$$
+\text{distance}=\frac{\abs{(\vb{q}-\vb{p})\times\vb{d}}}{\abs{\vb{d}}}.
+$$
+
+For the aircraft, $(10,5,-1)\times(4,3,0)=(3,-4,10)$. Its length is $\sqrt{125}$, and $\sqrt{125}/5=\sqrt5$ again.
+
+<Label is="means" />
+
+## Two lines
+
+The arrows $\vb{d}_1$ and $\vb{d}_2$ tell you how two lines are turned. The lines are parallel when these arrows are collinear, and at a right angle when $\vb{d}_1\cdot\vb{d}_2=0$. For any other angle, take the size of the cosine, because either arrow could be reversed:
+
+$$
+\cos\theta=\frac{\abs{\vb{d}_1\cdot\vb{d}_2}}{\abs{\vb{d}_1}\,\abs{\vb{d}_2}}.
+$$
+
+Whether they meet depends on where they start too. They meet if some number $t$ on the first line and some number $s$ on the second give the same point:
+
+$$
+\vb{p}_1+t\,\vb{d}_1=\vb{p}_2+s\,\vb{d}_2.
+$$
+
+On a flat map this is two equations for two numbers, one for each component. Lines that aren't parallel always meet there.
+
+<Label is="limit" />
+
+## Lines that miss each other
+
+In space there is a third component, so there are three equations and still only two numbers. Usually no pair fits all three. A road and the road on a bridge above it aren't parallel, and they never meet. Such lines are called **skew**.
+
+<Label is="check" />
+
+## Two aircraft
+
+A second aircraft flies at the same height. At noon it is at $(10,-5,1)$, and every minute it moves by $(-3,4,0)$. Do the two paths cross, and at what angle? Do the aircraft collide?
+
+<Answer>
+
+We need $(-10,-5,1)+t\,(4,3,0)=(10,-5,1)+s\,(-3,4,0)$. The heights agree. The other two components give
+
+$$
+\begin{align*}
+4t+3s&=20\\
+3t-4s&=0
+\end{align*}
+$$
+
+so $t=3.2$ and $s=2.4$. The paths cross at $(2.8,\ 4.6,\ 1)$. The scalar product of the steps is $-12+12=0$, so they cross at a right angle.
+
+The aircraft don't collide. The second one is at the crossing 2.4 minutes after noon and the first one 3.2 minutes after noon, 48 seconds later. This is why each line needs a number of its own. With one $t$ for both, we would have found no crossing at all.
+
+</Answer>
+
+<Next>
+
+One arrow was enough to give a line its direction. A flat surface runs in many directions at once. Can one arrow describe that too? [Vector equations of planes](/notes/vector-equations-of-planes) tries it on a solar panel.
+
+</Next>

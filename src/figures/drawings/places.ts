@@ -1,4 +1,4 @@
-// Drawings for "Points and displacements" and "Vector equations of lines and planes".
+// Drawings for "Points and displacements" and the vector equations of lines and planes.
 import { arrow, type Drawing, dot, panel, path, range, through, word } from "./ink.ts"
 import { from, type Place } from "./vectors.ts"
 

@@ -39,7 +39,7 @@ export default defineConfig({
     format: "file",
   },
 
-  // Where pages were before every note had its own place under /notes.
+  // Where pages were before they moved or were split.
   redirects: {
     "/modules": "/notes",
     "/quantities-and-units": "/notes/units-of-measurement",
@@ -47,6 +47,7 @@ export default defineConfig({
     "/dimensions-and-dimensional-analysis": "/notes/dimensions",
     "/notes/dimensions-and-dimensional-analysis": "/notes/dimensions",
     "/physical-quantities-and-measurement": "/roadmap/classical-mechanics/physical-quantities-and-measurement",
+    "/notes/vector-equations-of-lines-and-planes": "/notes/vector-equations-of-lines",
     "/lessons/pendulum-period": "/roadmap/classical-mechanics/oscillations",
   },
 
