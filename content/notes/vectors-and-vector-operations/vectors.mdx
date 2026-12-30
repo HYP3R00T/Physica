@@ -1,120 +1,65 @@
 ---
-title: Vectors
-description: Two walks can add up to less than either of them. This note is about quantities that have a direction, and what it means to add them.
-topics: [scalars-and-vectors, vector-addition]
+title: Scalars and vectors
+description: A temperature is complete as a number and a wind isn't. This note is about what the wind still needs, and how an arrow says it.
+topics: [scalars-and-vectors]
 ---
 
-<BuildsOn>Builds on [Physical quantities](/notes/physical-quantities). There an arrow said where a line ends, which its length alone could not. Here we ask how such arrows work, and what else in physics behaves like them.</BuildsOn>
+<BuildsOn>Builds on [Physical quantities](/notes/physical-quantities). There some quantities needed one number, and some needed an arrow. Here we look at the arrow: what it says, and what it leaves out.</BuildsOn>
 
 <Label is="question" />
 
-You leave home and walk $\qty{3}{km}$ in a straight line. You stop, choose a direction, and walk $\qty{4}{km}$ more. How far from home are you?
+You are going out by bicycle. The forecast says $\qty{12}{\degreeCelsius}$, with a wind of $\qty{30}{km/h}$.
 
-Settle on an answer before you read on.
+One of these numbers tells you all there is to know about the thing it describes. The other leaves out what a cyclist most needs. Which one, and what is missing?
 
 <Label is="happens" />
 
-## Every answer from 1 to 7
+## Thirty, but which way?
 
-If you said $\qty{7}{km}$, you kept straight on. If you turned round, you passed your own door and stopped $\qty{1}{km}$ beyond it. If you turned through a right angle, the two walks are the short sides of a right-angled triangle, and you are $\sqrt{3^2+4^2}=\qty{5}{km}$ from home.
+<Aside>Forecasts name a wind by where it comes from[^wind-direction]. A west wind blows towards the east, so its arrow points east.</Aside>
 
-<Drawing name="second-walk">The first walk is fixed. The second can end anywhere on the circle, 4 km from where the first one stopped.</Drawing>
-
-The distance walked is $3+4=\qty{7}{km}$ whatever you choose, because distance is a scalar and scalars add as numbers do. How far you got from home is another matter, and the numbers 3 and 4 don't settle it. They leave out which way you went.
+The temperature is complete. Nobody asks "twelve degrees which way?" The wind is not. At your back, $\qty{30}{km/h}$ carries you along. In your face, the same $\qty{30}{km/h}$ makes every street hard work. The number is right both times, and it can't tell you which ride you will have.
 
 <Label is="idea" />
 
-## What an arrow says
+## Two kinds of quantity
 
-<Aside kind="concept" name="Vector" drawing="same-arrow">These are three drawings of one vector. The length and the direction are the same, and nothing else counts.</Aside>
+<Aside kind="concept" name="Scalar">Mass, time, energy and distance are scalars. A temperature can be below zero and is still a scalar, because a minus sign is not a direction in space.</Aside>
 
-"Go 4 km north" is a complete instruction. It has a size, called the **magnitude**, and a direction. A quantity like this is a **vector**. We draw it as an arrow and print it in bold, as $\vb{a}$. By hand people write $\vec{a}$. Its magnitude is $\abs{\vb{a}}$, or simply $a$.
+A quantity that one number describes completely, with its unit, is a **scalar**. A quantity that also needs a direction is a **vector**. The size of a vector is its **magnitude**.
 
-Look at what the instruction doesn't say. It never mentions where you start. Two people in two different cities can both follow it, and both have made the same displacement. So two vectors are **equal** when their magnitudes and directions agree, wherever they are drawn. We may slide an arrow across the page as long as we don't turn or stretch it. Everything below depends on this.
+The wind's magnitude is its speed, $\qty{30}{km/h}$. Speed and direction together are its **velocity**. In everyday talk the two words mean the same. In physics speed is a scalar and velocity is a vector.
 
-<Label is="maths" />
-
-## Adding means doing both
-
-Follow $\vb{a}$, and from where you stop follow $\vb{b}$. One arrow would have taken you there directly. We call it the sum.
-
-<Key role="definition" says="Put the tail of the second arrow at the tip of the first. The sum goes from the start to the end.">
-
-$$
-\vb{a}+\vb{b}=\text{one arrow in place of two}
-$$
-
-</Key>
-
-The plus sign is borrowed from numbers, and we have to earn it. With numbers, $3+4$ and $4+3$ are the same. Suppose you make the 4 km walk first. You pass through different streets. Do you still end in the same place?
-
-<Drawing name="either-order">Either order leads to the same corner. A longer row of walks can be replaced by a single arrow too.</Drawing>
-
-Start from the arrow $\vb{b}$, drawn from home. Now slide it along $\vb{a}$. Its tail moves from home to the tip of $\vb{a}$, and its tip moves by $\vb{a}$ as well. That one final point is therefore reached in two ways: as $\vb{a}$ and then $\vb{b}$, and as $\vb{b}$ and then $\vb{a}$. So
-
-$$
-\vb{a}+\vb{b}=\vb{b}+\vb{a}.
-$$
-
-The two routes make a parallelogram, and the sum is its diagonal. That gives a second way to draw a sum, useful when both arrows start at one point.
-
-With more walks, keep going tip to tail. The single arrow from the first tail to the last tip is the **resultant**. It makes no difference which walks we group together, since they end in the same place:
-
-$$
-(\vb{a}+\vb{b})+\vb{c}=\vb{a}+(\vb{b}+\vb{c}).
-$$
-
-If the last tip lands back on the first tail, the resultant is the **zero vector**, $\vb{0}$. Its magnitude is zero, and it is the only vector without a direction.
-
-<Label is="maths" />
-
-## How long is the sum?
-
-We know the answer for three choices of the second walk. Now let it go any way at all. Call $\theta$ the angle you turn through between the two walks, so that $\theta=0$ means straight on.
-
-<Drawing name="split-walk">The second walk, split into a part along the first and a part across it. Here you turn through 50°.</Drawing>
-
-### 1. Split the second walk
-
-Only some of $\vb{b}$ carries you further along your first direction. That part is $b\cos\theta$. The rest, $b\sin\theta$, carries you sideways.
-
-### 2. Use the right-angled triangle
-
-Along the first direction you have gone $a+b\cos\theta$, and across it $b\sin\theta$. The sum is the longest side:
+We print a vector in bold, as $\vb{v}$, and by hand people write $\vec{v}$. Its magnitude is $\abs{\vb{v}}$, or simply $v$. For a west wind,
 
 $$
 \begin{align*}
-\abs{\vb{a}+\vb{b}}^2&=(a+b\cos\theta)^2+(b\sin\theta)^2\\
-&=a^2+2ab\cos\theta\\
-&\quad+b^2\left(\cos^2\theta+\sin^2\theta\right)
+\vb{v}&=\qty{30}{km/h}\ \text{towards the east}\\
+v&=\qty{30}{km/h}
 \end{align*}
 $$
 
-### 3. Tidy up
+The first line needs its last words. Without them it would say that a wind is equal to a number.
 
-<Aside>Geometry books write this rule with a minus sign. They use the angle inside the triangle, which is $180^\circ-\theta$, and its cosine has the opposite sign.</Aside>
+<Label is="idea" />
 
-The last bracket is 1, whatever the angle:
+## An arrow has no address
 
-<Key role="result" says="It follows from the way arrows add.">
+<Aside kind="concept" name="Vector" drawing="same-arrow">These are three drawings of one vector. The length and the direction are the same, and nothing else counts.</Aside>
+
+Draw the wind as an arrow. Its length stands for the magnitude, and it points the way the air moves. Now draw the wind at the station, at the bridge and at your own door. If it blows evenly over the town, you have drawn the same arrow three times.
+
+<Key role="definition" says="Two vectors are equal when both their magnitudes and their directions agree.">
 
 $$
-\abs{\vb{a}+\vb{b}}=\sqrt{a^2+b^2+2ab\cos\theta}
+\vb{a}=\vb{b}
 $$
 
 </Key>
 
-<Label is="means" />
+Where they are drawn doesn't matter. We may slide an arrow across the page, as long as we don't turn or stretch it.
 
-## Reading the result
-
-The term $2ab\cos\theta$ is what plain numbers miss. Straight on, $\cos\theta=1$ and the root is $a+b$, here $\qty{7}{km}$. At a right angle the term is gone and Pythagoras is left. Turned right round, $\cos\theta=-1$ and the root is the difference, here $\qty{1}{km}$. Every other angle falls in between, so
-
-$$
-\abs{a-b}\le\abs{\vb{a}+\vb{b}}\le a+b.
-$$
-
-Adding numbers is the special case in which all the arrows point the same way.
+If an arrow runs from one marked point $A$ to another, $B$, we can name it by its ends, $\overrightarrow{AB}$. This is a **directed line segment**. The arrow back, $\overrightarrow{BA}$, is just as long and points the other way, so it is a different vector.
 
 <Label is="idea" />
 
@@ -122,60 +67,40 @@ Adding numbers is the special case in which all the arrows point the same way.
 
 <Aside drawing="two-origins">Measured from O or from P, the positions are different arrows. The displacement, in red, is the same.</Aside>
 
-An arrow can also say where something is. Choose a fixed point, the **origin**, and draw the arrow from there to the thing. This is its **position vector**, $\vb{r}$. If you go from $A$ to $B$, your displacement $\Delta\vb{r}$ is what must be added to the old position to get the new one:
+An arrow can also say where something is. Choose a fixed point, the **origin**, and draw the arrow from there to the thing. This is its **position vector**, $\vb{r}$. "The bakery is $\qty{2}{km}$ north of the station" is a position, with the station as origin.
 
-$$
-\vb{r}_A+\Delta\vb{r}=\vb{r}_B.
-$$
-
-Someone who chooses another origin will write down different positions. They will agree with you about the displacement. A position is always from somewhere, and a displacement is free of that choice.
-
-<Label is="idea" />
-
-## Pulls add like walks
-
-<Aside kind="law" name="Addition of forces" drawing="three-pulls">Pulls of 3 N and 4 N at a right angle are held still by a single pull of 5 N.</Aside>
-
-For walks, the rule for adding is only geometry. A force also has a size and a direction. Does it follow that forces add tip to tail?
-
-It doesn't. Nobody walks anywhere when two people pull on a ring. Whether two pulls together do the same as one, and which one, is a question for nature. Newton worked out the answer from his laws of motion, and it is the diagonal of the parallelogram[^newton-forces]. You can test it with three spring balances hooked to one ring. If the pulls are $\qty{3}{N}$ and $\qty{4}{N}$ at a right angle, the third must read $\qty{5}{N}$ to hold the ring still, not $\qty{7}{N}$.
-
-This is why vectors are worth learning once and properly. Velocities, forces and electric fields are different things, and one kind of arithmetic serves them all.
+Ride from the bakery to the school, and the arrow from the one to the other is your **displacement**, $\Delta\vb{r}$. A friend who measures everything from the town hall gives both places other positions. You will still agree about the displacement. A position is always from somewhere, and a displacement doesn't depend on that choice.
 
 <Label is="limit" />
 
-## Size and direction are not enough
+## What the arrow leaves out
 
-<Aside>The smaller the turns, the less their order matters. That is what later lets us treat the rate of turning as a vector.</Aside>
-
-A turn has a size, the angle, and a direction, the line it turns about. It looks like a vector. Try to add two of them.
-
-Lay a book on the table, cover up, with its title the right way round for you. Tip it up towards you by a quarter turn, so that it stands and the cover faces you. Then turn it a quarter turn to the left about the vertical, as a door swings. It stands upright, facing sideways.
-
-Start again and do the same two turns in the other order. Now the book lies on its long edge, with its cover facing you. The order mattered, and for arrows it never does. So turns like these are not vectors, though each has a size and a direction. An arrow is a vector only if it also adds as walks do.
+Push a door close to its hinge, then push just as hard, in the same direction, at the handle. The two forces are equal vectors, and the door moves far more easily the second time. An arrow says how much and which way. When it also matters where, we have to say so separately.
 
 <Label is="check" />
 
-## Can you get home?
+## The minute hand
 
-After walks of $\qty{3}{km}$ and $\qty{4}{km}$ you want to get home with one more straight walk. For which lengths of the third walk is this possible? Can you do it with $\qty{5}{km}$, or with $\qty{8}{km}$?
+The minute hand of a clock is $\qty{10}{cm}$ long. Think of it as an arrow from the centre of the clock to the tip of the hand. Between twelve o'clock and half past, what has changed about this arrow, and what hasn't? How far has the tip travelled, and what is its displacement?
 
 <Answer>
 
-The third walk must cover exactly the distance that the first two left you from home. That can be anything from $\qty{1}{km}$ to $\qty{7}{km}$, depending on how you turned. So $\qty{5}{km}$ works, if you turned through a right angle, and $\qty{8}{km}$ never does. When it works, the three arrows close up into a triangle and their sum is $\vb{0}$.
+The magnitude is still $\qty{10}{cm}$, but the direction has reversed. So it is a different vector, though its length never changed.
+
+The tip went half way round a circle, a distance of $\pi\times\qty{10}{cm}\approx\qty{31}{cm}$. Its displacement is $\qty{20}{cm}$ straight down.
 
 </Answer>
 
 <LeftOpen>
 
-Stand on the equator. A thousand kilometres north and then a thousand east takes you to a different place than east first and then north. If walks on a globe don't add like arrows, what does "the same direction" mean in two different places?
+We had to choose an origin before we could say where anything was. If a single stone were alone in empty space, would it still be somewhere?
 
 </LeftOpen>
 
 <Next>
 
-We can now put one arrow after another. We can't yet take one away. If two friends leave the same door on different walks, which arrow leads from one to the other? And what would twice an arrow be, or minus an arrow? The next note takes that up.
+We have looked at arrows one at a time. Walk $\qty{3}{km}$, turn, and walk $\qty{4}{km}$ more. How far from home are you? It isn't always 7. [Vector addition](/notes/vector-addition) starts there.
 
 </Next>
 
-[^newton-forces]: Isaac Newton, [Mathematical Principles of Natural Philosophy, translated by Andrew Motte, Laws of Motion, Corollaries I and II](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1846)/Axioms,_or_Laws_of_Motion). Two forces acting together have the effect of the diagonal of their parallelogram.
+[^wind-direction]: US National Weather Service, [Glossary, Wind Direction](https://forecast.weather.gov/glossary.php?word=wind%20direction). A wind that blows from the north to the south is a north wind.

@@ -1,0 +1,108 @@
+---
+title: Vector addition
+description: Walk 3 km and then 4 km, and you may be only 1 km from home. This note is about what it means to add quantities that have a direction.
+---
+
+<BuildsOn>Builds on [Scalars and vectors](/notes/vectors). There a vector was an arrow that we may slide but not turn or stretch. Here we put two of them together.</BuildsOn>
+
+<Label is="question" />
+
+You leave home and walk $\qty{3}{km}$ in a straight line. You stop, choose a direction, and walk $\qty{4}{km}$ more. How far from home are you?
+
+Settle on an answer before you read on.
+
+<Label is="happens" />
+
+## Every answer from 1 to 7
+
+If you said $\qty{7}{km}$, you kept straight on. If you turned round, you passed your own door and stopped $\qty{1}{km}$ beyond it. If you turned through a right angle, the two walks are the short sides of a right-angled triangle, and you are $\sqrt{3^2+4^2}=\qty{5}{km}$ from home.
+
+<Drawing name="second-walk">The first walk is fixed. The second can end anywhere on the circle, 4 km from where the first one stopped.</Drawing>
+
+The distance walked is $\qty{7}{km}$ whatever you choose, because distances are scalars and add as numbers do. How far you got from home also depends on which way you went, and the numbers 3 and 4 don't say.
+
+<Label is="idea" />
+
+## Adding means doing both
+
+Follow $\vb{a}$, and from where you stop follow $\vb{b}$. One arrow would have taken you there directly. We call it the sum.
+
+<Key role="definition" says="Put the tail of the second arrow at the tip of the first. The sum goes from the start to the end.">
+
+$$
+\vb{a}+\vb{b}=\text{one arrow in place of two}
+$$
+
+</Key>
+
+The two arrows and their sum make a triangle, so this is called the **triangle law**.
+
+<Label is="maths" />
+
+## Does the order matter?
+
+With numbers, $3+4$ and $4+3$ are the same. Suppose you make the $\qty{4}{km}$ walk first. You pass through different streets. Do you still end in the same place?
+
+<Drawing name="either-order">Left: either order leads to the same corner. Right: one arrow replaces a whole row of walks.</Drawing>
+
+Draw both arrows from home. Slide $\vb{b}$ until its tail is at the tip of $\vb{a}$, or slide $\vb{a}$ to the tip of $\vb{b}$. The four arrows make a parallelogram, and both routes end at its far corner:
+
+$$
+\vb{a}+\vb{b}=\vb{b}+\vb{a}.
+$$
+
+The sum is the diagonal from home. This is the **parallelogram law**. It gives the same answer as the triangle, and it is handy when both arrows start at one point.
+
+With more walks, keep going tip to tail. The single arrow from the first tail to the last tip is the **resultant**. It makes no difference which walks we group together, since the last tip stays where it is:
+
+$$
+(\vb{a}+\vb{b})+\vb{c}=\vb{a}+(\vb{b}+\vb{c}).
+$$
+
+If the last tip lands back on the first tail, you are home again. The resultant is then the **zero vector**, $\vb{0}$.
+
+<Label is="means" />
+
+## Pulls add like walks
+
+<Aside kind="law" name="Addition of forces" drawing="three-pulls">Pulls of 3 N and 4 N at a right angle are held still by a single pull of 5 N.</Aside>
+
+For walks, the rule is only geometry. A force has a size and a direction too, but nobody walks anywhere when two people pull on a ring. Whether two pulls do the same as one, and which one, is a question for nature.
+
+Newton found the answer from his laws of motion, and it is the diagonal of the parallelogram[^newton-forces]. You can test it with three spring balances hooked to one ring. If two of them pull with $\qty{3}{N}$ and $\qty{4}{N}$ at a right angle, the third must read $\qty{5}{N}$ to hold the ring still, not $\qty{7}{N}$.
+
+<Label is="limit" />
+
+## Size and direction are not enough
+
+A turn has a size, the angle, and a direction, the line it turns about. It looks like a vector. Take a book and try to add two of them.
+
+Lay the book on the table, cover up, with its title the right way round for you. Tip it up towards you by a quarter turn, so that it stands and the cover faces you. Then turn it a quarter turn to the left about the vertical, as a door swings. It stands upright, facing sideways.
+
+Start again and do the same two turns in the other order. Now the book stands on its long edge, with its cover facing you. The order mattered, and for arrows it never does. So turns like these are not vectors. A vector needs a size, a direction, and one thing more: it has to add as walks do.
+
+<Label is="check" />
+
+## Can you get home?
+
+After walks of $\qty{3}{km}$ and $\qty{4}{km}$ you want to get home with one more straight walk. Can that walk be $\qty{5}{km}$ long? Can it be $\qty{8}{km}$?
+
+<Answer>
+
+The third walk must cover exactly the distance that the first two left you from home. That is anything from $\qty{1}{km}$ to $\qty{7}{km}$, depending on how you turned. So $\qty{5}{km}$ works, if you turned through a right angle, and $\qty{8}{km}$ never does. When it works, the three arrows close up into a triangle and their sum is $\vb{0}$.
+
+</Answer>
+
+<LeftOpen>
+
+Stand on the equator. A thousand kilometres north and then a thousand east takes you to a different place than east first and then north. If walks on a globe don't add like arrows, what does "the same direction" mean in two different places?
+
+</LeftOpen>
+
+<Next>
+
+We can put one arrow after another. We can't yet take one away. If two friends leave the same door on different walks, which arrow leads from one to the other? That is the question of vector subtraction.
+
+</Next>
+
+[^newton-forces]: Isaac Newton, [Mathematical Principles of Natural Philosophy, translated by Andrew Motte, Laws of Motion, Corollaries I and II](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1846)/Axioms,_or_Laws_of_Motion). Two forces acting together have the effect of the diagonal of their parallelogram.

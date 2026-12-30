@@ -60,13 +60,17 @@ What somebody should look at before a note is called reviewed. Readers never see
 - The section on large angles needs a source of its own. Its numbers are our own calculation from the full equation.
 - Where a later note could answer the question left open at the end: suggested for the notes on atoms, through atomic clocks. Special relativity can come back to it.
 
-## [Vectors](notes/vectors-and-vector-operations/vectors.mdx)
+## [Scalars and vectors](notes/vectors-and-vector-operations/vectors.mdx)
+
+- The wrong ideas this note works on are that a number with a unit is always enough, that a minus sign makes a vector, and that moving an arrow changes it.
+- `\vb` prints vectors upright and bold. NIST prints them bold and italic. Rajesh hasn't chosen yet.
+- Where a later note could answer the question left open at the end: a later note on frames of reference or on relativity. Newton and Leibniz disagreed about it.
+
+## [Vector addition](notes/vectors-and-vector-operations/vector-addition.mdx)
 
 - The wrong ideas this note works on are that sizes of vectors add like numbers, and that anything with a size and a direction is a vector.
 - Newton derives the parallelogram of forces from his laws of motion. The note also says that three spring balances would show it. That experiment has no source beside it yet.
-- That small turns nearly add like arrows, and that the rate of turning is a vector, has no source beside it yet.
 - The two turns of the book were worked out, not tried with a real book. Somebody should try them.
-- `\vb` prints vectors upright and bold. NIST prints them bold and italic. Rajesh hasn't chosen yet.
 - Where a later note could answer the question left open at the end: a later note on curved surfaces or on general relativity, through parallel transport.
 
 ## Hidden drafts on vectors
