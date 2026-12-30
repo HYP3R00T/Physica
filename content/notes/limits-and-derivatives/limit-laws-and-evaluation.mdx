@@ -1,0 +1,133 @@
+---
+title: Limit laws and evaluation
+description: Why a small angle and its sine are nearly the same number, and four ways to find a limit without a table.
+---
+
+<BuildsOn>Builds on [Limits of functions](/notes/limits-of-functions). There we read a limit from a table. Here we calculate it.</BuildsOn>
+
+<Label is="question" />
+
+Set a calculator to radians and find the sine of 0.1, then of 0.01. You get 0.09983 and 0.0099998. The smaller the angle, the less the sine differs from it. Physicists use this all the time, for pendulums and for light.
+
+Divide the sine by the angle and you get 0.998, then 0.99998. It looks as if the limit is 1. How can we be sure?
+
+<Label is="maths" />
+
+## Just put the number in
+
+Limits get on with ordinary arithmetic. If $f$ and $g$ have limits at a place, then the limit of a sum is the sum of the limits, and the same goes for differences and products. It goes for quotients too, unless the limit below is zero.
+
+So for a polynomial we can simply put the number in:
+
+$$
+\lim_{x\to2}(x^2+3x)=4+6=10.
+$$
+
+This is **direct substitution**. It also works for a fraction of polynomials, wherever the bottom isn't zero.
+
+<Label is="maths" />
+
+## When it gives zero over zero
+
+Zero over zero isn't an answer. It says that we have to work harder. Often it is enough to rewrite the fraction, in one of two ways.
+
+**Factorise and cancel.** Top and bottom are both zero at 3, so both contain the factor $x-3$:
+
+$$
+\begin{align*}
+\frac{x^2-9}{x-3}&=\frac{\blue{(x-3)}(x+3)}{\blue{x-3}}\\
+&=x+3\ \to\ 6.
+\end{align*}
+$$
+
+We may cancel <Term color="blue">the factor that vanishes</Term>, because a limit never asks about $x=3$ itself. Everywhere else the factor isn't zero.
+
+**Rationalise.** With a root, multiply top and bottom by $\sqrt{4+h}+2$, which is the top with the other sign:
+
+$$
+\begin{align*}
+\frac{\sqrt{4+h}-2}{h}&=\frac{(4+h)-4}{h\,(\sqrt{4+h}+2)}\\
+&=\frac{1}{\sqrt{4+h}+2}\ \to\ \frac14
+\end{align*}
+$$
+
+as $h$ approaches zero.
+
+<Label is="maths" />
+
+## Squeezed between two others
+
+The sine has no factor to cancel. So we compare it with things we know. Take a slice of a circle with radius 1 and a small angle $x$, in radians.
+
+<Drawing name="circle-slice">One triangle fits inside the slice, and a larger one covers it.</Drawing>
+
+Both triangles have a base of 1. The small one has the height $\sin x$ and the large one $\tan x$, so their areas are $\tfrac12\sin x$ and $\tfrac12\tan x$. The whole circle has the area $\pi$ and the angle $2\pi$, so the slice has $\tfrac12x$. Therefore
+
+$$
+\sin x<x<\tan x.
+$$
+
+The first half says that $\sin x/x$ is less than 1. In the second half $\tan x$ is $\sin x/\cos x$. Multiply by $\cos x$ and divide by $x$, and it says that $\cos x$ is less than $\sin x/x$:
+
+$$
+\cos x<\frac{\sin x}{x}<1.
+$$
+
+As $x$ approaches zero, $\cos x$ approaches 1, as you can see on the circle. The fraction is caught between two things that both go to 1, so it has to go there too. This is the **squeeze theorem**. For negative $x$ nothing changes, since $\sin x$ and $x$ both change sign.
+
+<Key role="result" says="For small angles in radians, the sine is nearly the angle.">
+
+$$
+\lim_{x\to0}\frac{\sin x}{x}=1
+$$
+
+</Key>
+
+<Label is="limit" />
+
+## Only in radians
+
+The slice has the area $\tfrac12x$ only if $x$ is in radians. One degree is only $\pi/180$ of a radian, so in degrees the limit is $\pi/180$, about 0.017. This is the reason why formulas in physics use radians.
+
+<Label is="means" />
+
+## A few to know by heart
+
+These come up so often that they are worth remembering, all for $x$ approaching zero:
+
+$$
+\begin{align*}
+\frac{1-\cos x}{x}&\to0\\
+\frac{e^x-1}{x}&\to1\\
+\frac{\ln(1+x)}{x}&\to1
+\end{align*}
+$$
+
+The first follows from the sine, as you can check below. The second can serve as the meaning of $e$. For any other base, such as $2^x$, the limit is another number. The third is the second one turned over: put $x=e^u-1$, and it becomes $u/(e^u-1)$.
+
+<Label is="check" />
+
+## A cosine and a sine
+
+Show that $(1-\cos x)/x$ approaches zero. Multiply top and bottom by $1+\cos x$ first. Then find what $\sin 3x/x$ approaches.
+
+<Answer>
+
+The top becomes $1-\cos^2x=\sin^2x$, so
+
+$$
+\begin{align*}
+\frac{1-\cos x}{x}&=\frac{\sin x}{x}\cdot\frac{\sin x}{1+\cos x}\\
+&\to\ 1\cdot\frac02=0.
+\end{align*}
+$$
+
+For the other, write it as $3\cdot\dfrac{\sin 3x}{3x}$. When $x$ approaches zero, so does $3x$. The fraction approaches 1 and the whole thing 3.
+
+</Answer>
+
+<Next>
+
+For many functions we can just put the number in, and for others we can't. The first kind has a name, and it can prove things you wouldn't expect about a walk in the mountains: [Continuity](/notes/continuity).
+
+</Next>

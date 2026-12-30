@@ -1,0 +1,84 @@
+---
+title: Related rates
+description: Pull the foot of a ladder away at a steady speed, and its top slides down faster and faster. One equation tells how fast.
+---
+
+<BuildsOn>Builds on the chain rule, and on differentiating an equation as it stands, from [Implicit differentiation](/notes/implicit-differentiation).</BuildsOn>
+
+<Label is="question" />
+
+A ladder $\qty{5}{m}$ long leans on a wall. Someone pulls its foot away from the wall at a steady $\qty{0.5}{m/s}$. When the foot is $\qty{3}{m}$ from the wall, how fast does the top slide down? Also $\qty{0.5}{m/s}$?
+
+<Label is="maths" />
+
+## Tie the two together first
+
+<Aside drawing="ladder">The ladder keeps its length. That is what ties x to y.</Aside>
+
+Let $x$ be the distance of the foot from the wall and $y$ the height of the top. They change, and the ladder doesn't. At every moment
+
+$$
+x^2+y^2=25.
+$$
+
+Both sides stay equal, so their rates in time are equal too. By the chain rule,
+
+$$
+\begin{align*}
+2x\,\dv{x}{t}+2y\,\dv{y}{t}&=0\\
+\dv{y}{t}&=-\frac xy\,\dv{x}{t}.
+\end{align*}
+$$
+
+Only now put in the numbers. The foot is at $x=3$, so the top is at $y=4$:
+
+$$
+\dv{y}{t}=-\frac34\times0.5=\qty{-0.375}{m/s}.
+$$
+
+The minus sign says that it goes down. It is slower than the foot, although the ladder is stiff. A stiff ladder keeps its length, not the speed of its ends. While it stands steep, pulling the foot out a little hardly lowers the top.
+
+<Label is="means" />
+
+## It doesn't stay slower
+
+The factor $x/y$ is small while the ladder is steep. When $x=y$ both ends move equally fast. After that the top is the faster one. With the foot at $\qty{4.9}{m}$, the top is about $\qty{1}{m}$ up and comes down at about $\qty{2.5}{m/s}$.
+
+<Label is="idea" />
+
+## The order of steps
+
+1. Name what changes, and write down the rate you know and the one you want.
+2. Find an equation between the quantities that holds at every moment.
+3. Differentiate both sides with respect to time.
+4. Put in the numbers for the moment you were asked about.
+
+The usual mistake is to do step 4 too early. If we had put $x=3$ into the first equation, $x$ would have become a constant, and its rate would be zero.
+
+<Label is="limit" />
+
+## Faster than anything can fall
+
+As $y$ goes to zero, $x/y$ grows without end. Our formula says that the top hits the ground infinitely fast. No ladder does that. The equation assumes that the top always touches the wall. Shortly before the end it would have to speed up more than gravity can make it, so a real one loses contact with the wall.
+
+<Label is="check" />
+
+## Blowing up a balloon
+
+You blow $\qty{100}{cm^3}$ of air per second into a round balloon. The air is hardly squeezed, so the volume grows just as fast. Its volume is $V=\tfrac43\pi r^3$. How fast does the radius grow when it is $\qty{5}{cm}$, and when it is $\qty{10}{cm}$? Explain the difference without a formula.
+
+<Answer>
+
+$\dv{V}{t}=4\pi r^2\,\dv{r}{t}$, so $\dv{r}{t}=\dfrac{100}{4\pi r^2}$.
+
+At $\qty{5}{cm}$ this is $1/\pi\approx\qty{0.32}{cm/s}$. At $\qty{10}{cm}$ it is a quarter of that, $\qty{0.08}{cm/s}$.
+
+The new air makes a thin layer all over the balloon. With twice the radius there is four times the surface to cover, so the layer is four times thinner.
+
+</Answer>
+
+<Next>
+
+A rate also tells us roughly what a small change will do. With that, you can find $\sqrt{4.1}$ in your head: [Linear approximation and differentials](/notes/linear-approximation-and-differentials).
+
+</Next>

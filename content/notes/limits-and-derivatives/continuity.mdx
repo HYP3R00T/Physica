@@ -1,0 +1,83 @@
+---
+title: Continuity
+description: Walk up a mountain on Saturday and down on Sunday. There is a spot you pass at the same time on both days, and this note says why.
+---
+
+<BuildsOn>Builds on [Limits of functions](/notes/limits-of-functions). A limit ignores what happens at the place itself. Here we ask when the two agree.</BuildsOn>
+
+<Label is="question" />
+
+On Saturday at seven you start up a mountain path, and you reach the hut at three. On Sunday at seven you start down the same path, and you are in the valley by noon. You walk as you like, with as many stops as you like.
+
+Is there a spot on the path where you were at exactly the same time of day on both days?
+
+<Label is="happens" />
+
+## Two walkers on one day
+
+There always is. Imagine both walks on the same day, by two people. One starts at the bottom and one at the top, on one path. They must meet, and where they meet is the spot.
+
+<Drawing name="two-days">However you draw the two walks, the curves have to cross.</Drawing>
+
+The argument uses one thing without saying it: nobody jumps. If a walker could vanish at the second kilometre and appear at the third, the two could miss each other.
+
+<Label is="idea" />
+
+## Without jumps
+
+<Aside kind="concept" name="Continuous function">Near a place, its values stay near the value at that place.</Aside>
+
+A function whose graph has no breaks is called **continuous**. With a limit we can say it exactly:
+
+<Key role="definition" says="What the function is heading for is what it really does there.">
+
+$$
+\lim_{x\to a}f(x)=f(a)
+$$
+
+</Key>
+
+This asks for three things: $f(a)$ exists, the limit exists, and they are equal. A function is continuous on an interval if this holds at every point of it. At an end of the interval, only the limit from inside counts.
+
+Polynomials, sines, cosines and exponentials are continuous everywhere. Sums and products of continuous functions are continuous, and so is one put inside another. A quotient is too, except where its bottom is zero.
+
+<Label is="limit" />
+
+## Ways to break
+
+- **A hole.** The limit exists, but the value is missing or wrong. The average speed of the [falling stone](/notes/limits-of-functions#closer-and-closer) had a hole at $\qty{1}{s}$. We can fill it with one number, so it is called a **removable** discontinuity. A discontinuity is any place where a function isn't continuous.
+- **A jump.** The two sides head for different values, like the price of a letter at the weight where it changes.
+- **Infinite.** The values run away without end, as $1/x$ does near zero.
+- **Oscillatory.** The values keep swinging, as $\sin(1/x)$ does near zero.
+
+When a function is put together from pieces, look at the seams. Take $x^2$ up to $x=1$ and $3x+c$ after it. The first piece ends at 1 and the second begins at $3+c$. They join only if $c=-2$.
+
+<Label is="means" />
+
+## What you get for it
+
+The meeting on the mountain is an example of the **intermediate value theorem**. If $f$ is continuous from $a$ to $b$, it takes every value between $f(a)$ and $f(b)$ on the way.
+
+For the two walks, measure how far along the path you are from the valley. Let $f$ be Saturday's distance minus Sunday's at the same time of day. At seven it is negative. At noon you are in the valley on Sunday and, unless you turned back, up the path on Saturday, so it is positive. So it is zero at some moment in between. The theorem promises a moment. It doesn't say when, or that there is only one.
+
+The **extreme value theorem** says that a continuous function on an interval that includes both ends has a highest and a lowest value there. We will need this when we look for the best of something. The ends matter. For $x$ greater than 0 and less than 1, the function $f(x)=x$ comes as close to 1 as you like, and no value is the highest.
+
+<Label is="check" />
+
+## Two places with one temperature
+
+At this moment there are two places on the equator, exactly opposite each other, with the same air temperature. Why? Think of the difference between the temperature here and the temperature on the other side. What happens to it when you go halfway round?
+
+<Answer>
+
+Call the difference $d$. If it is zero here, we have found the places. If it is $d=\qty{5}{\degreeCelsius}$ here, then on the other side it is $\qty{-5}{\degreeCelsius}$, because "here" and "there" have changed places.
+
+Temperature doesn't jump along the equator, so $d$ is continuous. It goes from positive to negative on the way, and must be zero somewhere. There the two temperatures agree.
+
+</Answer>
+
+<Next>
+
+We now have what we need for the question that began with the falling stone: how fast does anything change at one moment? [Average and instantaneous rates of change](/notes/average-and-instantaneous-rates-of-change) answers it for a car.
+
+</Next>

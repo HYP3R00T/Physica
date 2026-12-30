@@ -136,6 +136,109 @@ What somebody should look at before a note is called reviewed. Readers never see
 
 - The wrong idea this note works on is that an arrow lying in a surface is the one that says how it is tilted.
 
+## [Limits of functions](notes/limits-and-derivatives/limits-of-functions.mdx)
+
+- The wrong ideas this note works on are that zero over zero ends the question, and that a function never reaches its limit. Tall and Vinner, 1981, report the second for sequences. Only a search summary of that was seen, so the note doesn't cite it.
+- The stone falls with 9.8 m/s² and no air.
+
+## [Limit laws and evaluation](notes/limits-and-derivatives/limit-laws-and-evaluation.mdx)
+
+- The wrong idea this note works on is that zero over zero is the answer.
+- The limit laws, the limit for e and that the cosine goes to 1 are used without proof.
+
+## [Continuity](notes/limits-and-derivatives/continuity.mdx)
+
+- The wrong idea this note works on is that a function is continuous if you can draw it.
+- Both theorems are stated without proof. The walkers make the first one plausible and don't prove it.
+
+## [Average and instantaneous rates of change](notes/limits-and-derivatives/average-and-instantaneous-rates-of-change.mdx)
+
+- The wrong ideas this note works on are that a speed needs a stretch of time, and that a tangent touches a curve only once.
+- The car speeds up at a steady 2 m/s², which is our choice.
+
+## [Derivative notation and order](notes/limits-and-derivatives/derivative-notation-and-order.mdx)
+
+- The wrong idea this note works on is that something whose growth slows down is shrinking.
+
+## [Differentiability](notes/limits-and-derivatives/differentiability.mdx)
+
+- The wrong idea this note works on is that a ball that turns round at a wall has velocity zero there, in the picture with a sharp corner.
+- That a hit takes a few thousandths of a second has no source beside it. It depends on the ball.
+
+## [Differentiation rules](notes/limits-and-derivatives/differentiation-rules.mdx)
+
+- The wrong ideas this note works on are that the rate of a product is the product of the rates, and that the inner rate can be left out.
+- The chain rule is made plausible with gears and isn't proved.
+
+## [Derivatives of elementary functions](notes/limits-and-derivatives/derivatives-of-elementary-functions.mdx)
+
+- The wrong idea this note works on is that the formulas also hold in degrees.
+- The derivatives of the inverse hyperbolic functions are given without working. That a hanging chain follows a hyperbolic cosine has no source beside it.
+
+## [Implicit differentiation](notes/limits-and-derivatives/implicit-differentiation.mdx)
+
+- The wrong ideas this note works on are that y has to be solved for first, and that a stone let go flies straight outwards.
+
+## [Inverse-function differentiation](notes/limits-and-derivatives/inverse-function-differentiation.mdx)
+
+- The wrong idea this note works on is that both slopes are taken at the same number.
+
+## [Logarithmic differentiation](notes/limits-and-derivatives/logarithmic-differentiation.mdx)
+
+- The wrong idea this note works on is that the larger gain means the faster growth.
+- The village, the city and the warm rod are made up. 0.02 % is about right for steel that gets 17 degrees warmer.
+
+## [Parametric differentiation](notes/limits-and-derivatives/parametric-differentiation.mdx)
+
+- The wrong idea this note works on is that the second derivative is a ratio of two second derivatives.
+- The ball falls with 10 m/s², which the note doesn't say.
+
+## [Rolle's theorem](notes/limits-and-derivatives/rolles-theorem.mdx)
+
+- The wrong idea this note works on is that the theorem also holds at a corner.
+
+## [Mean value theorem](notes/limits-and-derivatives/mean-value-theorem.mdx)
+
+- The wrong idea this note works on is that a car seen twice at a legal speed was never too fast.
+
+## [Cauchy's mean value theorem](notes/limits-and-derivatives/cauchys-mean-value-theorem.mdx)
+
+- The wrong idea this note works on is that dividing two ordinary mean values proves it.
+
+## [Indeterminate forms and L'Hôpital's rule](notes/limits-and-derivatives/indeterminate-forms-and-lhopitals-rule.mdx)
+
+- The wrong ideas this note works on are that a calculator settles a limit, and that the rule can always be used.
+- The rule for infinity over infinity and at infinity is stated without proof.
+- That many calculators give 0 was worked out for the usual number of digits. Somebody should try a few.
+
+## [Function behaviour and curve sketching](notes/limits-and-derivatives/function-behaviour-and-curve-sketching.mdx)
+
+- The wrong idea this note works on is that a zero second derivative always means an inflection point.
+- The curve for the medicine is the simplest model with equal rates of uptake and loss. Real ones differ, and the numbers aren't for any medicine.
+
+## [Optimisation in one variable](notes/limits-and-derivatives/optimisation-in-one-variable.mdx)
+
+- The wrong idea this note works on is that the best value is always where the slope is zero.
+- The width of a real can, 6.6 cm, comes from makers' pages seen in a search. So does its height of about 11.5 cm, which the note leaves for the reader to measure. Why makers choose taller cans is our own reasoning and has no source beside it.
+
+## [Related rates](notes/limits-and-derivatives/related-rates.mdx)
+
+- The wrong ideas this note works on are that both ends of the ladder move equally fast, and that numbers can be put in before differentiating.
+
+## [Linear approximation and differentials](notes/limits-and-derivatives/linear-approximation-and-differentials.mdx)
+
+- The wrong idea this note works on is that a tangent is good at any distance.
+- The bound on the error is stated without proof. A note on Taylor's theorem should prove it.
+
+## [Newton's method](notes/limits-and-derivatives/newtons-method.mdx)
+
+- The wrong idea this note works on is that repeating the step always leads to the answer.
+- That the digits double is made plausible and isn't proved.
+
+## [Rates of change in motion](notes/limits-and-derivatives/rates-of-change-in-motion.mdx)
+
+- The wrong idea this note works on is that the acceleration is zero at the top of a throw. Trowbridge and McDermott, 1981, study how students mix up velocity and acceleration. Nobody has opened the paper for this case, so the note doesn't cite it.
+
 ## Hidden drafts on vectors
 
 - Old short drafts in `notes/vectors-and-vector-operations`, kept as raw material. Every topic of the unit now has a note of its own, so they may go once Rajesh agrees. Their order: coordinate vectors, vector operations, span and coefficients, dot products and norms, angles and projections, lines and planes, real vector spaces, independence and bases, cross and triple products.

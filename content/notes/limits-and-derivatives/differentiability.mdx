@@ -1,0 +1,92 @@
+---
+title: Differentiability
+description: Zoom in on a smooth curve and it turns into a straight line. A corner never does, and there the derivative doesn't exist.
+---
+
+<BuildsOn>Builds on [Continuity](/notes/continuity) and on [the derivative as a limit](/notes/average-and-instantaneous-rates-of-change).</BuildsOn>
+
+<Label is="question" />
+
+A ball rolls towards a wall at $\qty{5}{m/s}$ and comes straight back at $\qty{5}{m/s}$. Just before the wall its velocity is $\qty{-5}{m/s}$, and just after it is $\qty{+5}{m/s}$, if we count away from the wall as positive.
+
+What is its velocity at the moment it turns round? Zero?
+
+<Label is="try" />
+
+## Look closer
+
+<Drawing name="ten-times-closer">Up close, a smooth curve is nearly a straight line. A corner is still a corner.</Drawing>
+
+The distance to the wall makes a corner like the one in the drawing. If time is counted from the hit, it is $5\abs{t}$ metres after $t$ seconds. Work out the average velocity between the hit and a moment $h$ later, or earlier if $h$ is negative:
+
+$$
+\frac{5\abs{h}-0}{h}=
+\begin{cases}
++5&\text{if }h>0\\
+-5&\text{if }h<0
+\end{cases}
+$$
+
+The two sides never agree, however small $h$ is. There is no limit, so this ball has no velocity at that moment. It isn't zero. You may say that the velocity must pass zero on its way from −5 to +5. But here it jumps, and a jump passes nothing.
+
+<Label is="idea" />
+
+## Smooth enough for a slope
+
+<Aside kind="concept" name="Differentiable function">Near the point, a straight line is a good stand-in for it.</Aside>
+
+A function is **differentiable** at a point if its derivative exists there. The limits from the two sides are called the **one-sided derivatives**. The derivative exists when both exist and are the same number.
+
+There are three usual ways to fail on a curve without gaps:
+
+- A **corner**, where the two slopes differ, as in $\abs{x}$ at 0.
+- A **cusp**, where the curve gets steeper without end and comes back the other way. $\sqrt{\abs{x}}$ does this at 0.
+- A **vertical tangent**, where the slope grows without end and keeps its sign, as in $\sqrt[3]{x}$ at 0.
+
+<Label is="maths" />
+
+## Which one is stronger?
+
+All three examples are continuous. So continuous doesn't mean differentiable. The other way round it works. For $h$ that isn't zero,
+
+$$
+f(a+h)-f(a)=\frac{f(a+h)-f(a)}{h}\cdot h.
+$$
+
+If $f$ is differentiable, the fraction approaches the number $f'(a)$, while $h$ approaches zero. Their product approaches zero. So $f(a+h)$ approaches $f(a)$, which is what continuous means.
+
+<Key role="result" says="A function with a derivative at a point has no jump there.">
+
+$$
+\text{differentiable}\ \Rightarrow\ \text{continuous}
+$$
+
+</Key>
+
+<Label is="limit" />
+
+## Real balls have no corners
+
+A real ball is pressed flat a little and springs back. That takes a few thousandths of a second. Look closely enough, and the corner is a tight smooth bend. Its velocity goes through every value from −5 to +5, and for an instant it is zero.
+
+The corner belongs to our description. It is a good one, as long as we don't ask about the moment of the hit.
+
+<Label is="check" />
+
+## Joining two pieces of track
+
+A toy track follows the curve $y=x^2$ up to $x=1$. From there it goes on as a straight piece, $y=mx+c$. Which $m$ and $c$ give a joint without a gap and without a kink? What does the car feel if the pieces meet but $m$ is wrong?
+
+<Answer>
+
+Without a gap the heights agree at $x=1$: $1=m+c$. Without a kink the slopes agree too. The slope of $x^2$ is $2x$, which is 2 there. So $m=2$ and $c=-1$.
+
+If the pieces meet but $m$ isn't 2, the track is continuous and not differentiable at the joint. The car gets a knock.
+
+</Answer>
+
+<Next>
+
+We know what a derivative is and when there is one. Working each one out from its limit is slow. [Differentiation rules](/notes/differentiation-rules) lets us build them from simple pieces.
+
+</Next>

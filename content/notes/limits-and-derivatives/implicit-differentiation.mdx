@@ -1,0 +1,97 @@
+---
+title: Implicit differentiation
+description: A stone on a string flies off when you let go. Find its direction from the equation of the circle, without solving for y.
+---
+
+<BuildsOn>Builds on the chain rule and the product rule from [Differentiation rules](/notes/differentiation-rules).</BuildsOn>
+
+<Label is="question" />
+
+You swing a stone round on a string, level with the ground. Seen from above it runs clockwise on a circle around your hand, $x^2+y^2=25$ in some unit of length. When the stone is at $(3,4)$, you let go.
+
+It leaves along the tangent. What is the slope of that line?
+
+<Drawing name="let-go">Seen from above. The stone leaves along the tangent.</Drawing>
+
+<Label is="maths" />
+
+## Differentiate the equation as it stands
+
+We could solve for $y$ and get $y=\sqrt{25-x^2}$ for the upper half of the circle. For many curves nobody can do that. There is a way without it.
+
+Along the curve, $y$ changes when $x$ does, so $y$ is a function of $x$ even if we can't write it down. The two sides of the equation are always equal, so they change at equal rates. The rate of $x^2$ is $2x$. For $y^2$ the chain rule gives $2y$ times the rate of $y$ itself:
+
+$$
+\begin{align*}
+x^2+y^2&=25\\
+2x+\blue{2y\,\dv{y}{x}}&=0\\
+\dv{y}{x}&=-\frac xy.
+\end{align*}
+$$
+
+<Term color="blue">The term from $y^2$</Term> is the whole trick. Forgetting its $\dv{y}{x}$ is the usual mistake.
+
+At $(3,4)$ the slope is $-\tfrac34$. The stone was going clockwise, so it flies off to the right and down: 3 down for every 4 across.
+
+This is called **implicit differentiation**. The equation holds $y$ without saying outright what it is, which is what implicit means.
+
+<Label is="means" />
+
+## Tangent and normal
+
+The tangent goes through $(3,4)$ with slope $-\tfrac34$:
+
+$$
+y=4-\tfrac34(x-3).
+$$
+
+The line at a right angle to it is the **normal**. Its slope is $-1$ divided by the tangent's slope, so $\tfrac43$. The string runs from $(0,0)$ to $(3,4)$, which has just that slope. The stone leaves at a right angle to the string, whichever point we choose, because the string has the slope $y/x$ and the tangent has $-x/y$. (On the axes one of the two is vertical and the other level.)
+
+<Label is="maths" />
+
+## The second derivative
+
+Write $y'$ for $\dv{y}{x}$, which is shorter. Half of the second line above is $x+y\,y'=0$. Differentiate it once more. The product $y\,y'$ needs the product rule:
+
+$$
+1+(y')^2+y\,y''=0.
+$$
+
+At $(3,4)$, with $y'=-\tfrac34$, this gives $y''=-\tfrac{25}{64}$. It is negative, and the upper half of a circle does bend downwards.
+
+<Label is="limit" />
+
+## Where the slope isn't there
+
+At $(5,0)$ the formula divides by zero. The tangent there is vertical, and near that point the circle has two values of $y$ for one $x$. So $y$ isn't a function of $x$ there.
+
+The method also doesn't ask whether the curve exists. For $x^2+y^2=-1$ it gives $-x/y$ as well, and no point fits that equation. Check that your point lies on the curve.
+
+<Label is="check" />
+
+## A tilted oval
+
+The curve $x^2+xy+y^2=7$ is an ellipse lying at an angle. Show that $(1,2)$ is on it, and find the slope there. At which points is the tangent level?
+
+<Answer>
+
+$1+2+4=7$, so the point is on it. The middle term is a product, so its rate is $y+x\,y'$:
+
+$$
+\begin{align*}
+2x+y+x\,y'+2y\,y'&=0\\
+y'&=-\frac{2x+y}{x+2y}.
+\end{align*}
+$$
+
+At $(1,2)$ the slope is $-\tfrac45$.
+
+The tangent is level where $2x+y=0$. Put $y=-2x$ into the equation: $x^2-2x^2+4x^2=3x^2=7$. So $x=\pm\sqrt{7/3}\approx\pm1.53$, with $y\approx\mp3.06$.
+
+</Answer>
+
+<Next>
+
+The same trick finds the derivative of a function read backwards, such as the logarithm. [Inverse-function differentiation](/notes/inverse-function-differentiation) shows it with a vase.
+
+</Next>

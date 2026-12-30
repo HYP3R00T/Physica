@@ -1,0 +1,104 @@
+---
+title: Rates of change in motion
+description: At the top of its flight a stone stands still for an instant. Its acceleration doesn't stop, and two derivatives show why.
+---
+
+<BuildsOn>Builds on [Derivative notation and order](/notes/derivative-notation-and-order) and on [Differentiation rules](/notes/differentiation-rules).</BuildsOn>
+
+<Label is="question" />
+
+You throw a stone straight up. At the highest point it stands still for an instant, so its velocity is zero.
+
+What is its acceleration at that moment? Is it zero too?
+
+<Label is="maths" />
+
+## Two derivatives
+
+<Aside kind="quantity" name="Velocity">The rate of change of position, in metres per second. Its size is the speed.</Aside>
+
+For motion along a line we need one number for the position. Its derivatives have names:
+
+<Key role="definition" says="Velocity is the rate of change of position. Acceleration is the rate of change of velocity.">
+
+$$
+v=\dv{x}{t},\qquad a=\dv{v}{t}=\dv[2]{x}{t}
+$$
+
+</Key>
+
+Say the stone leaves your hand at $\qty{20}{m/s}$. Count upwards as positive and leave out the air. Here the position is the height $y$. Without gravity it would be $20t$ metres after $t$ seconds, and the stone falls $4.9t^2$ below that:
+
+$$
+\begin{align*}
+y&=20t-4.9t^2\\
+v&=20-9.8t\\
+a&=-9.8.
+\end{align*}
+$$
+
+The velocity is zero at $t=20/9.8\approx\qty{2.0}{s}$, and the stone is then about $\qty{20}{m}$ up. The acceleration is $\qty{-9.8}{m/s^2}$ at that moment, as at every other.
+
+<Drawing name="up-and-down">The dashed line marks the highest point.</Drawing>
+
+<Label is="means" />
+
+## Zero, but not staying zero
+
+The velocity passes through zero on its way from 20 to −20. A moment before it was a little above zero, and a moment later it is a little below. So it is changing even then, and the acceleration says how fast it changes. If the acceleration were zero too, and stayed so, the stone would hang in the air.
+
+On the velocity graph, the line crosses zero there, and its slope is the same as everywhere else.
+
+<Label is="idea" />
+
+## What the signs say
+
+The sign of $v$ gives the direction of the motion. A negative $a$ alone doesn't mean slowing down. Compare the two:
+
+- **Same sign:** the thing speeds up. The falling stone has $v$ and $a$ both negative.
+- **Opposite signs:** it slows down. The rising stone has $v$ positive and $a$ negative.
+
+<Label is="idea" />
+
+## The unit tells you what it is
+
+A derivative is a limit of one change divided by another. So its unit is the unit above divided by the unit below:
+
+| Rate | Unit |
+| --- | --- |
+| Position in time, $\dv{x}{t}$ | m/s |
+| Velocity in time, $\dv{v}{t}$ | m/s², metres per second, per second |
+| Volume in time, $\dv{V}{t}$ | m³/s |
+| Temperature with height, $\dv{T}{h}$ | °C/m |
+
+The last one has no time in it. A rate can be per metre just as well. Checking units also catches mistakes, as in [Dimensions](/notes/dimensions).
+
+<Label is="limit" />
+
+## A stone isn't a point, and air isn't nothing
+
+The formula treats the stone as a point and leaves out the air. With air the acceleration isn't steady. On the way up, air and gravity both pull the stone back, so it slows down faster than here. At the top it doesn't move, so still air doesn't hold it back, and there the acceleration is $\qty{-9.8}{m/s^2}$ again.
+
+The definitions of $v$ and $a$ don't depend on any of this. They hold for every smooth motion along a line.
+
+<Label is="check" />
+
+## A weight on a spring
+
+A weight bobs up and down on a spring. Its height above the middle is $x=0.1\cos 2t$, in metres and seconds. Find $v$ and $a$. Where is the weight when its speed is greatest, and where when its acceleration is greatest in size? How are $a$ and $x$ related?
+
+<Answer>
+
+The chain rule brings out a 2 each time: $v=-0.2\sin2t$ and $a=-0.4\cos2t$.
+
+The speed is greatest, $\qty{0.2}{m/s}$, when $\sin 2t$ is 1 or −1. Then $\cos2t=0$, so the weight is in the middle, and $a$ is zero there. The acceleration is greatest at the two ends, where the weight stands still for an instant.
+
+Compare the formulas: $a=-4x$. The further from the middle, the harder the weight is pushed back.
+
+</Answer>
+
+<Next>
+
+From a position we found the velocity. In a tunnel, a phone in a train can feel only its acceleration. Can it work out how fast the train goes, and how far it has come? That means running this note backwards. It is what integrals are for, the topic of the next unit.
+
+</Next>

@@ -1,0 +1,93 @@
+---
+title: Average and instantaneous rates of change
+description: A car pulls away from a traffic light. This note finds what its speedometer shows at one moment, and turns that into the derivative.
+---
+
+<BuildsOn>Builds on [Limits of functions](/notes/limits-of-functions). There a falling stone had a speed at one exact moment. Here we do the same for any moment, and for anything that changes.</BuildsOn>
+
+<Label is="question" />
+
+A car pulls away from a traffic light. After 1, 2, 3 and 4 seconds it has gone 1, 4, 9 and 16 metres. We take it that this goes on in between too: after $t$ seconds it has gone $x=t^2$ metres.
+
+In the first 3 seconds it averages $9/3=\qty{3}{m/s}$. What does the speedometer show at the end of those 3 seconds? More than 3, or less?
+
+<Label is="try" />
+
+## Shorter and shorter
+
+More, because the car has been getting faster all the time. A shorter piece just before 3 s will be nearer to the truth. From 1 s to 3 s the average is $(9-1)/2=\qty{4}{m/s}$. From 2 s to 3 s it is $\qty{5}{m/s}$.
+
+<Drawing name="chords">The steeper the line, the higher the speed. The blue lines are averages up to 3 s. The red one is what they turn into.</Drawing>
+
+On the graph an average speed is the slope of a straight line through two points of the curve, a **secant**. As the points move together the secant turns, and it settles on a line that has the direction of the curve at that point. This is the **tangent**.
+
+<Label is="maths" />
+
+## The slope it settles on
+
+Take a piece that begins at 3 s and lasts $h$ seconds. The average speed over it is
+
+$$
+\frac{(3+h)^2-3^2}{h}=\frac{6h+h^2}{h}=6+h.
+$$
+
+As $h$ approaches zero, this approaches 6. So the speedometer shows $\qty{6}{m/s}$, about $\qty{22}{km/h}$. A negative $h$, for a piece that ends at 3 s, leads to the same number.
+
+<Aside kind="concept" name="Derivative">Its unit is the unit of f divided by the unit of x. Here that is metres per second.</Aside>
+
+Nothing here is special to cars. Take any function $f(x)$. Now $x$ is what we choose, as the time was before, and $f$ is what follows, as the distance was. The change in $f$ over the change in $x$ is the **difference quotient**, and its limit is the **derivative** of $f$ at $a$:
+
+<Key role="definition" says="The average rate over a piece, as the piece shrinks to nothing.">
+
+$$
+f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}
+$$
+
+</Key>
+
+It is the **instantaneous rate of change** of $f$ at $a$, and the slope of the tangent there.
+
+<Label is="maths" />
+
+## Every moment at once
+
+We needn't start again for each moment. Leave $t$ as a letter:
+
+$$
+\frac{(t+h)^2-t^2}{h}=2t+h\ \to\ 2t.
+$$
+
+So the speed after $t$ seconds is $2t$ metres per second: 2 after one second, 6 after three. Finding a derivative from its definition like this is called working **from first principles**.
+
+<Label is="limit" />
+
+## What a tangent isn't
+
+At school a tangent to a circle touches it at one point only. For other curves that doesn't work. A tangent may meet the curve again further on. It may even cross it where it touches, as the level line does with $x^3$ at 0. What makes it the tangent is that nearby secants settle on it.
+
+We also never put $h=0$ into the quotient, because that would be zero over zero. We simplify first, while $h$ isn't zero, and then take the limit.
+
+<Label is="check" />
+
+## Sharing a pizza
+
+If $x$ people share one pizza, each gets $f(x)=1/x$ of it. Find $f'(x)$ from first principles. What does its sign mean? Use $f'(4)$ to guess what each loses when a fifth person joins, and compare with the true loss.
+
+<Answer>
+
+$$
+\begin{align*}
+\frac1h\left(\frac1{x+h}-\frac1x\right)&=\frac1h\cdot\frac{-h}{x(x+h)}\\
+&=\frac{-1}{x(x+h)}\ \to\ -\frac1{x^2}.
+\end{align*}
+$$
+
+It is negative because more people means less for each. At $x=4$ it is $-1/16$, so we'd guess a loss of about 0.063 of a pizza. In truth each goes from 0.25 to 0.20 and loses 0.05. The guess is too large, because the rate itself shrinks on the way from 4 to 5.
+
+</Answer>
+
+<Next>
+
+From $t^2$ we got $2t$, which is a function too. So we can ask how fast that one changes. [Derivative notation and order](/notes/derivative-notation-and-order) does it, with a bus and the news.
+
+</Next>

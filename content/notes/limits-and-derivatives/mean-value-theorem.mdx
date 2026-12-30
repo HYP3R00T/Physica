@@ -1,0 +1,82 @@
+---
+title: Mean value theorem
+description: Two cameras and a clock can prove that a car was too fast, though neither camera saw it speeding.
+---
+
+<BuildsOn>Builds on [Rolle's theorem](/notes/rolles-theorem). There a trip ended where it began. Here it may end anywhere.</BuildsOn>
+
+<Label is="question" />
+
+Two cameras stand $\qty{20}{km}$ apart on a road where $\qty{100}{km/h}$ is allowed. A car passes the first one at $\qty{90}{km/h}$. Ten minutes later it passes the second one, again at $\qty{90}{km/h}$.
+
+The driver says: "You never saw me go faster than 90." Is that a good defence?
+
+<Label is="happens" />
+
+## The average gives it away
+
+$\qty{20}{km}$ in ten minutes is an average of $\qty{120}{km/h}$. Someone who never goes faster than 100 can't average 120. So the car was too fast at some moment.
+
+We can say more. At some moment the speedometer showed exactly 120. The reason comes below.
+
+<Drawing name="same-slope">The blue line has the average speed. At two moments here, the curve has just that slope. The bends are drawn stronger than this car's would be.</Drawing>
+
+<Key role="result" says="At some c between a and b, the rate equals the average rate. For f continuous from a to b and differentiable in between.">
+
+$$
+f'(c)=\frac{f(b)-f(a)}{b-a}
+$$
+
+</Key>
+
+This is the **mean value theorem**. In the picture, somewhere the tangent is parallel to the secant.
+
+<Label is="maths" />
+
+## Rolle's theorem, tilted
+
+Imagine a second car that starts together with the first and drives at the steady average speed $m$. Both reach the end together. Let $x$ be the time and $g$ the distance between them:
+
+$$
+g(x)=f(x)-f(a)-m(x-a).
+$$
+
+It is zero at the start and zero at the end. So Rolle's theorem says that $g'(c)=0$ at some moment. As $g'=f'-m$, at that moment $f'(c)=m$. The two cars had the same speed.
+
+<Label is="means" />
+
+## What the slope says about the function
+
+The theorem leads from the derivative back to the function. Take any two points of an interval, the second further right.
+
+- **If $f'$ is positive everywhere between them**, the average rate is positive too. So the function is higher at the second one: it is increasing. If $f'$ is negative, it is decreasing.
+- **If $f'$ is never more than $M$**, then $f$ can't rise by more than $M(b-a)$. A car that keeps to 100 can't cover more than $\qty{100}{km}$ in an hour.
+- **If $f'$ is zero everywhere**, no two values differ, so $f$ is constant. Therefore two functions with the same derivative on an interval differ by a constant.
+
+The last point sounds harmless, and it matters a great deal. If you know a velocity at every moment, you know the position, except for where the trip began.
+
+<Label is="limit" />
+
+## No gaps allowed
+
+The function $1/x$ falls everywhere, since its slope is $-1/x^2$. And yet it is −1 at $x=-1$ and 1 at $x=1$, which is higher. There is a gap at 0 between them, so the theorem doesn't apply. "Positive slope means increasing" holds on one unbroken interval at a time.
+
+<Label is="check" />
+
+## Sines stay close
+
+Show that $\sin a$ and $\sin b$ never differ by more than $a$ and $b$ do. Then find the $c$ of the theorem for $f(x)=x^2$ from 1 to 5.
+
+<Answer>
+
+The slope of the sine is a cosine, which is never larger than 1 in size. Between $a$ and $b$ there is a $c$ with $\sin b-\sin a=\cos c\cdot(b-a)$. So the size of the left side is at most $\abs{b-a}$.
+
+For $x^2$ the average rate is $(25-1)/4=6$. The slope is $2c$, so $c=3$. For $x^2$ it is always the middle of the interval.
+
+</Answer>
+
+<Next>
+
+One car had its average speed at some moment. With two cars, is there one moment that does for both? [Cauchy's mean value theorem](/notes/cauchys-mean-value-theorem) takes that up.
+
+</Next>

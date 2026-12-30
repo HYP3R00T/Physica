@@ -1,0 +1,104 @@
+---
+title: Parametric differentiation
+description: The valve of a bicycle wheel draws a curve as the wheel rolls. Find the slope of that curve from two simple motions.
+---
+
+<BuildsOn>Builds on the chain rule from [Differentiation rules](/notes/differentiation-rules) and on [Derivatives of elementary functions](/notes/derivatives-of-elementary-functions).</BuildsOn>
+
+<Label is="question" />
+
+A bicycle rolls along a level road. Follow the valve on one wheel, starting when it is at the very bottom. For someone standing beside the road, what path does it draw? How steep is that path when the wheel has made a quarter of a turn?
+
+<Label is="happens" />
+
+## Two motions at once
+
+<Drawing name="rolling-valve">One full turn, with the valve taken to be right on the rim.</Drawing>
+
+The valve goes forward with the wheel and round with it at the same time. Measure lengths in wheel radii and let $t$ be the angle the wheel has turned, in radians. If it doesn't slip, the piece of rim it has laid on the road is as long as the way it has come. In radians that length is $t$, so the centre is now at $x=t$ and at height 1. The valve started right below the centre. After the angle $t$ it is $\sin t$ behind the centre and $\cos t$ below it:
+
+$$
+\begin{align*}
+x&=t-\sin t\\
+y&=1-\cos t.
+\end{align*}
+$$
+
+This curve is a **cycloid**. Each of its points is given by a third number, $t$, called the **parameter**. Getting rid of $t$ here would only make a mess.
+
+<Label is="maths" />
+
+## Divide the two rates
+
+While $t$ grows a little, $x$ and $y$ each change a little. The slope compares these two changes. By the chain rule, $\dv{y}{t}=\dv{y}{x}\cdot\dv{x}{t}$, and so
+
+<Key role="result" says="How fast it goes up, over how fast it goes across. The bottom must not be zero.">
+
+$$
+\dv{y}{x}=\dv{y}{t}\bigg/\dv{x}{t}
+$$
+
+</Key>
+
+For the valve,
+
+$$
+\dv{y}{x}=\frac{\sin t}{1-\cos t}.
+$$
+
+After a quarter of a turn, $t=\pi/2$, the slope is $1/1=1$. The path climbs at 45°. Seen from the bicycle, the valve goes straight up at that moment. But the bicycle carries it forward just as fast. After half a turn the slope is $0/2=0$, and the valve is at the top of its arch.
+
+<Label is="maths" />
+
+## The second derivative
+
+How does the slope itself change along the path? It is a function of $t$ too, so divide by $\dv{x}{t}$ once more:
+
+$$
+\dv[2]{y}{x}=\dv{t}\left(\dv{y}{x}\right)\bigg/\dv{x}{t}.
+$$
+
+It isn't the second derivative of $y$ over the second derivative of $x$. For the valve, the quotient rule gives for the top
+
+$$
+\begin{align*}
+\frac{\cos t\,(1-\cos t)-\sin^2t}{(1-\cos t)^2}&=\frac{\cos t-1}{(1-\cos t)^2}\\
+&=\frac{-1}{1-\cos t},
+\end{align*}
+$$
+
+because $\cos^2t+\sin^2t=1$. Divide by $1-\cos t$ once more:
+
+$$
+\dv[2]{y}{x}=\frac{-1}{(1-\cos t)^2}.
+$$
+
+This is always negative. The whole arch bends downwards.
+
+<Label is="limit" />
+
+## When the valve touches the road
+
+At $t=0$ both rates are zero, and the formula says zero over zero. For an instant the valve doesn't move at all, even though the bicycle does. The path has a sharp point there, a cusp, with a vertical tangent. For small $t$ the slope is close to $t/(t^2/2)=2/t$, which grows without end.
+
+If only $\dv{x}{t}$ is zero, the tangent is vertical.
+
+<Label is="check" />
+
+## A thrown ball
+
+A ball is thrown so that after $t$ seconds it is at $x=12t$ and $y=16t-5t^2$, in metres. Find the slope of its path at the start, and the place where the path is level. Then find $\dv[2]{y}{x}$, and say what its sign tells you.
+
+<Answer>
+
+The slope is $(16-10t)/12$. At the start it is $\tfrac43$. It is zero at $t=\qty{1.6}{s}$, when the ball is at $x=\qty{19.2}{m}$ and $y=\qty{12.8}{m}$.
+
+The slope changes by $-\tfrac{10}{12}$ per second. Divide by 12 again: $\dv[2]{y}{x}=-\tfrac{10}{144}\approx-0.07$ per metre. It is negative and the same everywhere, so the path is a parabola that opens downwards.
+
+</Answer>
+
+<Next>
+
+A ball that comes back to the height it started from was level somewhere on the way. Must that always happen? [Rolle's theorem](/notes/rolles-theorem) says when.
+
+</Next>

@@ -1,0 +1,82 @@
+---
+title: Cauchy's mean value theorem
+description: One car goes further than another in the same time. At one single moment, their speeds are in the same ratio as their distances.
+---
+
+<BuildsOn>Builds on the [Mean value theorem](/notes/mean-value-theorem), and on slopes of paths from [Parametric differentiation](/notes/parametric-differentiation).</BuildsOn>
+
+<Label is="question" />
+
+Two cars start together and drive for an hour. One covers $\qty{90}{km}$ and the other $\qty{60}{km}$. Neither of them stops, and both speed up and slow down as they like.
+
+The first went 1.5 times as far. Was there one moment when it was going exactly 1.5 times as fast?
+
+<Label is="try" />
+
+## The easy argument fails
+
+By the mean value theorem there is a moment when the first car goes 90 and a moment when the second goes 60. Dividing gives 1.5. But these may be two different moments, and we asked for one.
+
+<Label is="idea" />
+
+## Draw one against the other
+
+<Aside drawing="path-chord">Across is the second car's distance, up is the first car's. Here they are $t^2$ and $t^3$, which keeps the numbers small.</Aside>
+
+Put the second car's distance across and the first car's up. As time runs, the pair draws a path from corner to corner. The straight line between the ends has the slope $90/60=1.5$. The slope of the path at any moment is the first speed over the second.
+
+So we ask for a place where the path is parallel to that straight line, just as before. The answer is yes.
+
+<Label is="maths" />
+
+## The same trick once more
+
+Call the two distances $f$ and $g$, from time $a$ to time $b$. Their gains are $\Delta f=f(b)-f(a)$ and $\Delta g=g(b)-g(a)$. In the last note we looked at how far one car was ahead of a steady one. Here, scale both distances so that they gain equally, and look at the difference. For our cars that is $60f-90g$, since 60 times 90 equals 90 times 60. In general:
+
+$$
+k(t)=\Delta g\cdot f(t)-\Delta f\cdot g(t).
+$$
+
+From $a$ to $b$ it changes by $\Delta g\,\Delta f-\Delta f\,\Delta g=0$. It ends where it began, so [Rolle's theorem](/notes/rolles-theorem) gives a moment $c$ with $k'(c)=0$:
+
+<Key role="result" says="One c for both. Both functions are continuous from a to b and differentiable in between.">
+
+$$
+\Delta g\cdot f'(c)=\Delta f\cdot g'(c)
+$$
+
+</Key>
+
+If $g'$ is never zero in between, we may divide. Then $\Delta g$ isn't zero either. If it were, Rolle's theorem would make $g'$ zero somewhere. So
+
+$$
+\frac{f'(c)}{g'(c)}=\frac{f(b)-f(a)}{g(b)-g(a)}.
+$$
+
+With $g(t)=t$ this is the mean value theorem we had before.
+
+<Label is="limit" />
+
+## If both stand still
+
+Without that condition the first form is still true, but it may say very little. Take $f=t^3$ and $g=t^2$ from $-1$ to 1. Then $\Delta f=2$ and $\Delta g=0$, so the theorem asks for $0=2g'(c)$. That gives $c=0$, where both rates are zero. It is true, and it tells us nothing about a ratio.
+
+<Label is="check" />
+
+## Two moments or one
+
+Take $f=t^3$ and $g=t^2$ from 0 to 1. Find the $c$ of the ordinary mean value theorem for each of them. Then find the one that Cauchy's theorem promises for both.
+
+<Answer>
+
+Both gains are 1. For $f$, $3c^2=1$ gives $c\approx0.58$. For $g$, $2c=1$ gives $c=0.5$. These are different moments.
+
+For both together, $3c^2=2c$. As $c$ lies between 0 and 1, it is $\tfrac23$. This is the path in the drawing, with its parallel place.
+
+</Answer>
+
+<Next>
+
+This theorem is mostly used for one thing. When two quantities both shrink to zero, it tells us what their ratio does: [Indeterminate forms and L'Hôpital's rule](/notes/indeterminate-forms-and-lhopitals-rule).
+
+</Next>

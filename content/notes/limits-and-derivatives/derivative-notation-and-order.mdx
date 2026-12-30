@@ -1,0 +1,92 @@
+---
+title: Derivative notation and order
+description: What a headline about rising prices says and doesn't say, and how to write a rate of a rate.
+---
+
+<BuildsOn>Builds on [Average and instantaneous rates of change](/notes/average-and-instantaneous-rates-of-change), where a derivative was the rate at one moment.</BuildsOn>
+
+<Label is="question" />
+
+"Prices are rising more slowly than last year," says the news. Are things in the shops getting cheaper?
+
+<Label is="happens" />
+
+## Three things at once
+
+No. Prices are still going up. What has come down is how fast they go up. The sentence is about three quantities: the price, its rate of change, and the rate of change of that rate. They can go different ways.
+
+A bus between two stops has the same three.
+
+<Drawing name="bus-ride">One ride from stop to stop. The dashed line marks the middle of it.</Drawing>
+
+In the second half of the ride the bus slows down, and it still moves forward. Its position rises while its velocity falls, just like the prices.
+
+<Label is="idea" />
+
+## A derivative is a function too
+
+At one moment the derivative is a number. Work it out at every moment and you have a new function. For the car with $x=t^2$ it was $2t$. We write $f'(3)$ for the number at 3, and $f'$ for the function.
+
+Several ways of writing it are in use:
+
+| Written | Said | Good for |
+| --- | --- | --- |
+| $f'(x)$ | f prime of x | Short, when the variable needs no name |
+| $\dv{y}{x}$ | d y by d x | Showing what changes with what |
+| $\dot x$ | x dot | Rates in time, in mechanics |
+
+They all mean the same thing. To give the place in the second one, write
+
+$$
+\left.\dv{x}{t}\right|_{t=3}=6.
+$$
+
+$\dv{y}{x}$ looks like a fraction. It is one sign for the limit of the fraction $\Delta y/\Delta x$, the change in $y$ over the change in $x$. It keeps many habits of fractions, and later notes make use of that. But it wasn't made by dividing one number by another.
+
+<Label is="idea" />
+
+## Again, and again
+
+<Aside kind="concept" name="Second derivative">Where it is positive the slope grows, so the graph bends upwards. Where it is negative the graph bends downwards.</Aside>
+
+The derivative of the derivative is the **second derivative**. For the bus it is the acceleration:
+
+<Key role="definition" says="The rate of change of the rate of change.">
+
+$$
+\dv[2]{x}{t}=\dv{t}\left(\dv{x}{t}\right)
+$$
+
+</Key>
+
+The sign on the left is read "d two x by d t squared". It is short for the right side, where $\dv{t}$ means "the rate in time of". It is also written $f''(x)$ or $\ddot x$. The unit is divided by the unit of time twice, so an acceleration comes in metres per second squared.
+
+For the car the velocity was $2t$. Over any $h$ seconds it grows by $2h$, so its derivative is 2. The acceleration is a steady $\qty{2}{m/s^2}$. A steady 2 doesn't change, so the third derivative is 0, and so is every one after it.
+
+From the fourth on, a number in brackets replaces the primes: $f^{(4)}(x)$.
+
+<Label is="means" />
+
+## Read the headline again
+
+Call the price level $P$. Rising prices mean that $P'$ is positive. If we count the rise in money per year, rising more slowly means that $P''$ is negative. (News often counts in percent per year. That is a slightly different rate, and [Logarithmic differentiation](/notes/logarithmic-differentiation) comes to it.) Things would get cheaper only if $P'$ were negative.
+
+<Label is="check" />
+
+## The bath
+
+A bath fills. At first the tap is fully open, and then you slowly close it. While you close it, what are the signs of $V'$ and $V''$, where $V$ is the volume of water? Which of the three, $V$, $V'$ or $V''$, does the position of the tap set?
+
+<Answer>
+
+Water still flows in, so $V'$ is positive. It flows in more and more slowly, so $V''$ is negative.
+
+The tap sets $V'$, the flow, in litres per minute. How fast you turn the tap decides $V''$.
+
+</Answer>
+
+<Next>
+
+We have taken for granted that a derivative exists. A ball that hits a wall has one velocity before and another after. What is its velocity at the moment it turns? [Differentiability](/notes/differentiability) looks at such corners.
+
+</Next>

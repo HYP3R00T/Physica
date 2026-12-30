@@ -1,0 +1,130 @@
+---
+title: Derivatives of elementary functions
+description: Why the slope of a sine is a cosine, what is special about e, and one table with the derivatives you need.
+---
+
+<BuildsOn>Builds on [Differentiation rules](/notes/differentiation-rules), and on two limits from [Limit laws and evaluation](/notes/limit-laws-and-evaluation).</BuildsOn>
+
+<Label is="question" />
+
+A child on a swing moves back and forth. The position follows a sine curve, at least for small swings. Where is the child fastest, and where slowest? And if the position is a sine, what kind of curve is the velocity?
+
+<Label is="try" />
+
+## Read the slopes
+
+<Drawing name="sine-slope">Above, a sine with its slope at five places. Below, those slopes as a graph.</Drawing>
+
+The curve is steepest in the middle of the swing, where it crosses the axis. Going back, the slope is negative there. At the two ends it is zero, because there the child stops and turns. If we plot the slopes, we get the sine curve again, moved a quarter of a wave to the left. That is a cosine.
+
+<Label is="maths" />
+
+## Sine and cosine
+
+A picture isn't a proof. From the addition formula, $\sin(x+h)=\sin x\cos h+\cos x\sin h$. So
+
+$$
+\begin{align*}
+\frac{\sin(x+h)-\sin x}{h}&=\sin x\,\frac{\cos h-1}{h}\\
+&\quad+\cos x\,\frac{\sin h}{h}.
+\end{align*}
+$$
+
+We know both limits: the first fraction approaches 0 and the second 1. What is left is $\cos x$. The cosine works the same way and brings a minus sign.
+
+<Key role="result" says="With x in radians.">
+
+$$
+(\sin x)'=\cos x,\qquad(\cos x)'=-\sin x
+$$
+
+</Key>
+
+In degrees, a factor $\pi/180$ would appear every time.
+
+<Label is="idea" />
+
+## The function that is its own slope
+
+For an exponential, a step $h$ multiplies: $e^{x+h}=e^x\,e^h$. Therefore
+
+$$
+\frac{e^{x+h}-e^x}{h}=e^x\cdot\frac{e^h-1}{h}\ \to\ e^x.
+$$
+
+<Aside>For another base, $a^x=e^{x\ln a}$, and the chain rule gives $a^x\ln a$. With $a=e$ the extra factor is 1.</Aside>
+
+The slope is equal to the height, everywhere. This is why $e$ turns up wherever something grows or shrinks at a rate proportional to how much there is: money, bacteria, heat, radioactive atoms.
+
+With a factor inside, the chain rule gives $(e^{kx})'=k\,e^{kx}$.
+
+<Label is="maths" />
+
+## The table
+
+The rest follows from these with the rules. For the tangent, use the quotient rule on $\sin x/\cos x$, and then $\sin^2x+\cos^2x=1$. The last three run the other way: $\arcsin x$ is the angle whose sine is $x$. They and the logarithm need one more idea, which comes in [Inverse-function differentiation](/notes/inverse-function-differentiation).
+
+| Function | Derivative | Where |
+| --- | --- | --- |
+| $x^n$ | $n\,x^{n-1}$ | Where both make sense |
+| $\sin x$ | $\cos x$ | Everywhere |
+| $\cos x$ | $-\sin x$ | Everywhere |
+| $\tan x$ | $1/\cos^2x$ | $\cos x\neq0$ |
+| $e^x$ | $e^x$ | Everywhere |
+| $\ln x$ | $1/x$ | $x>0$ |
+| $\arcsin x$ | $1/\sqrt{1-x^2}$ | $-1<x<1$ |
+| $\arccos x$ | $-1/\sqrt{1-x^2}$ | $-1<x<1$ |
+| $\arctan x$ | $1/(1+x^2)$ | Everywhere |
+
+A polynomial is a sum of powers, so take it term by term. For a fraction of polynomials add the quotient rule.
+
+<Label is="idea" />
+
+## The shape of a hanging chain
+
+Hold a chain at both ends and let it hang. Its curve is made from two exponentials, and it has a name, the hyperbolic cosine. With its partner, the hyperbolic sine:
+
+$$
+\begin{align*}
+\cosh x&=\frac{e^x+e^{-x}}2\\
+\sinh x&=\frac{e^x-e^{-x}}2
+\end{align*}
+$$
+
+Differentiate term by term, and each becomes the other, with no minus sign:
+
+$$
+\begin{align*}
+(\sinh x)'&=\cosh x\\
+(\cosh x)'&=\sinh x
+\end{align*}
+$$
+
+Their quotient $\sinh x/\cosh x$ is called $\tanh x$. All three have inverses, with "ar" in front of the name. You will meet these less often, so just remember that the table is here:
+
+| Function | Derivative | Where |
+| --- | --- | --- |
+| $\tanh x$ | $1/\cosh^2x$ | Everywhere |
+| $\operatorname{arsinh}x$ | $1/\sqrt{x^2+1}$ | Everywhere |
+| $\operatorname{arcosh}x$ | $1/\sqrt{x^2-1}$ | $x>1$ |
+| $\operatorname{artanh}x$ | $1/(1-x^2)$ | $-1<x<1$ |
+
+<Label is="check" />
+
+## A cup of tea
+
+Tea cools in a room at $\qty{20}{\degreeCelsius}$. After $t$ minutes its temperature is $T=20+60\,e^{-t/10}$. How hot is it at the start, and how fast does it cool then? How fast does it cool when it has reached $\qty{50}{\degreeCelsius}$?
+
+<Answer>
+
+At the start it is $\qty{80}{\degreeCelsius}$. The rate is $T'=-\tfrac1{10}\cdot60\,e^{-t/10}$, which starts at $-6$ degrees per minute.
+
+The part $60\,e^{-t/10}$ is how much warmer the tea is than the room, so the rate is always minus a tenth of that. At $\qty{50}{\degreeCelsius}$ it is 30 degrees warmer, so it cools by 3 degrees per minute. We never needed the time.
+
+</Answer>
+
+<Next>
+
+All of these functions say straight out what $y$ is. A circle doesn't: $x^2+y^2=25$ only ties $x$ and $y$ together. [Implicit differentiation](/notes/implicit-differentiation) finds its slope anyway.
+
+</Next>

@@ -1,0 +1,111 @@
+---
+title: Indeterminate forms and L'Hôpital's rule
+description: A calculator says 0 where the answer is one half. A rule about two rates gets it right, as long as you check its conditions.
+---
+
+<BuildsOn>Builds on [Limit laws and evaluation](/notes/limit-laws-and-evaluation) and on [Cauchy's mean value theorem](/notes/cauchys-mean-value-theorem).</BuildsOn>
+
+<Label is="question" />
+
+What does $(1-\cos x)/x^2$ approach when $x$ goes to zero? A calculator set to radians gives 0.49996 for $x=0.03$. For $x=0.000\,000\,01$ many calculators give 0.
+
+Which one should we believe?
+
+<Label is="happens" />
+
+## The calculator ran out of digits
+
+The cosine of a very small angle is so near 1 that the calculator stores it as 1. Then $1-1=0$, and the rest is lost. The question needs a better method than small numbers.
+
+Put in $x=0$ and you get $0/0$. This is an **indeterminate form**: it could turn out to be any number, or none. It depends on which of the two gets to zero faster. So compare their rates.
+
+<Label is="idea" />
+
+## A race to zero
+
+Two cars roll towards the same line and reach it together. Just before, one is going twice as fast as the other. Then it also has about twice as far to go. Near the line, the ratio of the distances is the ratio of the speeds.
+
+<Key role="result" says="If f and g both go to 0, or both grow without end in size, and the limit on the right exists or is infinite.">
+
+$$
+\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}
+$$
+
+</Key>
+
+This is **L'Hôpital's rule**. Differentiate top and bottom separately. It isn't the quotient rule.
+
+It has conditions:
+
+1. The form is $0/0$ or $\infty/\infty$.
+2. Near $a$, though not necessarily at $a$, both have derivatives, and $g'$ isn't zero.
+3. The limit of $f'/g'$ exists, or is infinite.
+
+For $0/0$ the reason is short. Let $f(a)=g(a)=0$. Then $f(x)$ and $g(x)$ are also the gains from $a$ to $x$. So by Cauchy's theorem $f(x)/g(x)$ is equal to $f'(c)/g'(c)$ for some $c$ between $a$ and $x$. When $x$ goes to $a$, so does $c$. The rule also holds from one side only, and for $x$ going to infinity. We state those cases and $\infty/\infty$ without proof.
+
+<Label is="maths" />
+
+## Back to the calculator
+
+$$
+\lim_{x\to0}\frac{1-\cos x}{x^2}=\lim_{x\to0}\frac{\sin x}{2x}=\frac12.
+$$
+
+After the first step the form is still $0/0$, so we may use the rule once more, or remember that $\sin x/x$ goes to 1. Check the form again before every new step.
+
+With $\infty/\infty$ we can compare how things grow:
+
+$$
+\lim_{x\to\infty}\frac{x}{e^x}=\lim_{x\to\infty}\frac1{e^x}=0.
+$$
+
+The exponential wins. It wins against $x^{100}$ too, after a hundred steps.
+
+<Label is="maths" />
+
+## Other forms
+
+Products, differences and powers can be undecided too. Turn them into a fraction first.
+
+- **Zero times infinity.** Near zero, for positive $x$, write $x\ln x$ as $\dfrac{\ln x}{1/x}$. The rates give $\dfrac{1/x}{-1/x^2}=-x$, so the limit is 0.
+- **Infinity minus infinity.** Use one denominator: $\dfrac1x-\dfrac1{\sin x}=\dfrac{\sin x-x}{x\sin x}$. Two steps of the rule give 0.
+- **Powers** such as $1^\infty$, $0^0$ and $\infty^0$. In $1^\infty$ the base only comes near 1 while the power grows, and the two pull in opposite directions. Take the logarithm, find its limit, and undo the logarithm.
+
+The third kind appears with interest. A bank pays 100 % a year. If it pays in two halves, your money grows by 50 % twice, and 1 becomes $1.5\times1.5=2.25$. In $n$ parts it becomes $(1+1/n)^n$. What if $n$ grows without end? Put $x=1/n$. The logarithm is $\ln(1+x)/x$, which goes to 1. So the money goes to $e\approx2.72$. Even interest paid every second doesn't make it 3.
+
+<Label is="limit" />
+
+## When the rule doesn't help
+
+**It doesn't apply.** At $x=1$, $(x^2+1)/(x+1)$ is simply $2/2=1$. The rule would give $2x/1=2$, which is wrong. The form wasn't undecided.
+
+**It says nothing.** For $x$ going to infinity, look at $(x+\sin x)/x$. The rates give $1+\cos x$, which never settles. That doesn't mean there is no limit. Divide directly and you get $1+\sin x/x$, which goes to 1.
+
+**It goes in a circle.** The rule gives the right limit for $\sin x/x$. But it uses the derivative of the sine, which we found from that very limit. So it can't serve as the proof.
+
+<Label is="check" />
+
+## How good is "sine equals angle"?
+
+For small angles we replace $\sin x$ by $x$. Find the limit of $(x-\sin x)/x^3$ as $x$ goes to zero. What does it say about the error for $x=0.1$?
+
+<Answer>
+
+The form is $0/0$ at the first two steps, and the third limit we know:
+
+$$
+\begin{align*}
+\lim_{x\to0}\frac{x-\sin x}{x^3}&=\lim_{x\to0}\frac{1-\cos x}{3x^2}\\
+&=\lim_{x\to0}\frac{\sin x}{6x}=\frac16.
+\end{align*}
+$$
+
+So the error is about $x^3/6$. For $x=0.1$ that is 0.00017. In truth $\sin0.1=0.09983$, which fits.
+
+</Answer>
+
+<Next>
+
+We can now say what a function does near a hole and far away. Together with its slope, that is enough to draw it without plotting many points: [Function behaviour and curve sketching](/notes/function-behaviour-and-curve-sketching).
+
+</Next>

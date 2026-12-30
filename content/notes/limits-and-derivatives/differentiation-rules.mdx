@@ -1,0 +1,129 @@
+---
+title: Differentiation rules
+description: A picture grows on a screen. How fast its area grows leads to the rules that make derivatives quick to find.
+---
+
+<BuildsOn>Builds on [Average and instantaneous rates of change](/notes/average-and-instantaneous-rates-of-change). There each derivative took its own limit. Here a few limits do the work for all the others.</BuildsOn>
+
+<Label is="question" />
+
+You enlarge a picture on a screen. At this moment it is $\qty{4}{cm}$ wide and $\qty{3}{cm}$ high. The width grows by $\qty{2}{cm}$ per second and the height by $\qty{1}{cm}$ per second.
+
+How fast does the area grow? Is it $2\times1$?
+
+<Label is="happens" />
+
+## Two strips and a corner
+
+<Drawing name="growing-picture">What a short moment adds to a picture with sides *u* and *v*.</Drawing>
+
+In a short moment the picture gains a <Term color="blue">strip at the side</Term>, as high as the picture, and a <Term color="red">strip on top</Term>, as wide as the picture. It also gains a small corner:
+
+$$
+\Delta(uv)=\blue{v\,\Delta u}+\red{u\,\Delta v}+\Delta u\,\Delta v.
+$$
+
+Divide by the short time $\Delta t$ and let it shrink. The strips give rates. The corner is a small length times a small length, so even after dividing one small factor is left, and it vanishes. With a prime for the rate:
+
+<Key role="result" says="The product rule: each side grows while the other one waits.">
+
+$$
+(uv)'=\blue{u'v}+\red{u\,v'}
+$$
+
+</Key>
+
+For the picture that is $2\times3+4\times1=\qty{10}{cm^2}$ per second. The guess, 2, has lost both strips.
+
+Perhaps you worked out the next whole second instead: from $4\times3=12$ to $6\times4=24$, which is 12 more. The extra 2 is the corner. It counts because a second isn't a short moment here. The rate at this moment is 10.
+
+<Label is="maths" />
+
+## Sums and powers
+
+A sum is easier. If you save 3 a day and a friend saves 5, together you save 8. Rates add, and a fixed factor stays in front:
+
+$$
+(f+g)'=f'+g',\qquad(kf)'=k f'.
+$$
+
+A constant doesn't change, so its derivative is zero.
+
+The rules hold for rates per metre or per anything else, not only in time. For powers of $x$, use the product rule again and again. The derivative of $x$ is 1. Then
+
+$$
+\begin{align*}
+(x\cdot x)'&=1\cdot x+x\cdot1=2x\\
+(x^2\cdot x)'&=2x\cdot x+x^2\cdot1=3x^2.
+\end{align*}
+$$
+
+Each step adds one more. This is the **power rule**:
+
+<Key role="result" says="The power comes down in front, and one is taken off it.">
+
+$$
+(x^n)'=n\,x^{n-1}
+$$
+
+</Key>
+
+Our steps show it for whole numbers. It is true for every fixed power $n$, wherever both sides make sense. [Logarithmic differentiation](/notes/logarithmic-differentiation) shows why for positive $x$. With it, $5x^3-2x+7$ has the derivative $15x^2-2$, without any limit.
+
+<Label is="maths" />
+
+## One thing inside another
+
+Three gears run one after the other. When the first turns once, the second turns 3 times. When the second turns once, the third turns twice. So for each turn of the first, the third turns $2\times3=6$ times. Rates along a chain multiply.
+
+Functions work the same way, with the rates taken at the same moment. If $y$ depends on $u$, and $u$ depends on $x$, then
+
+<Key role="result" says="The chain rule: the outer rate times the inner rate.">
+
+$$
+\dv{y}{x}=\dv{y}{u}\cdot\dv{u}{x}
+$$
+
+</Key>
+
+Take $y=(3x^2+1)^5$. Outside is $u^5$ and inside is $u=3x^2+1$, so
+
+$$
+\dv{y}{x}=5u^4\cdot6x=30x\,(3x^2+1)^4.
+$$
+
+Forgetting the inner rate, here $6x$, is the usual mistake.
+
+<Label is="maths" />
+
+## Quotients
+
+A quotient $q=u/v$ is a product in disguise, because $u=qv$. If $q$ has a derivative, the product rule says $u'=q'v+qv'$. Solve for $q'$, put $u/v$ back in for $q$, and multiply top and bottom by $v$:
+
+$$
+\left(\frac uv\right)'=\frac{u'-\frac uv\,v'}{v}=\frac{u'v-u\,v'}{v^2}.
+$$
+
+The minus sign belongs to the bottom: for positive $u$ and $v$, the fraction shrinks when $v$ grows. As always, $v$ must not be zero.
+
+<Label is="check" />
+
+## A spill
+
+Oil spreads in a circle on water. Its radius after $t$ seconds is $2t+1$ metres. How fast does the area grow after 2 seconds? Find it with the chain rule. Then open the bracket first and check.
+
+<Answer>
+
+The area is $A=\pi r^2$ with $r=2t+1$. So $\dv{A}{t}=2\pi r\cdot2=4\pi(2t+1)$. After 2 seconds that is $20\pi\approx\qty{63}{m^2}$ per second.
+
+With the bracket opened, $A=\pi(4t^2+4t+1)$, and its derivative is $\pi(8t+4)$. At $t=2$ this is $20\pi$ again.
+
+The first form has a meaning you can see: $2\pi r$ is the length of the edge, and 2 is how fast the edge moves outwards.
+
+</Answer>
+
+<Next>
+
+The rules take functions apart. In the end we are left with pieces such as $\sin x$ and $e^x$, whose derivatives we have to know: [Derivatives of elementary functions](/notes/derivatives-of-elementary-functions).
+
+</Next>

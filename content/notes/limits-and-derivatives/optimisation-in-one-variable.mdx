@@ -1,0 +1,94 @@
+---
+title: Optimisation in one variable
+description: Which shape of can needs the least metal, and why a slimmer one costs hardly any more.
+---
+
+<BuildsOn>Builds on [Function behaviour and curve sketching](/notes/function-behaviour-and-curve-sketching), where highest and lowest values were at critical points or at the ends.</BuildsOn>
+
+<Label is="question" />
+
+A drinks can holds $\qty{330}{cm^3}$. It could be wide and flat like a tin of fish, or thin and tall like a tube. Both waste metal. Which shape needs the least?
+
+<Label is="maths" />
+
+## Say what should be small
+
+Let the can be a cylinder with radius $r$ and height $h$. We want the least metal, so we write down its area: two round ends, and a side that unrolls into a rectangle.
+
+$$
+S=2\pi r^2+2\pi r h
+$$
+
+This is the **objective function**, the thing to make small. It has two variables. But $r$ and $h$ aren't free, because the volume is fixed. This is the **constraint**:
+
+$$
+\pi r^2h=V,\qquad h=\frac{V}{\pi r^2}.
+$$
+
+Put it in, and one variable is left:
+
+$$
+S(r)=2\pi r^2+\frac{2V}{r},\qquad r>0.
+$$
+
+<Label is="maths" />
+
+## Where the slope is zero
+
+The ends of the can want a small $r$ and the side wants a large one. At the best radius the two balance:
+
+$$
+S'(r)=4\pi r-\frac{2V}{r^2}=0,\qquad r^3=\frac{V}{2\pi}.
+$$
+
+For $\qty{330}{cm^3}$ this gives $r\approx\qty{3.75}{cm}$ and $h\approx\qty{7.5}{cm}$. It is a minimum: for smaller $r$ the slope is negative, and for larger $r$ it is positive. As there is no other critical point, nothing else can be lower.
+
+The height is exactly twice the radius. The equation for $r^3$ says $V=2\pi r^3$, so
+
+$$
+h=\frac{V}{\pi r^2}=\frac{2\pi r^3}{\pi r^2}=2r.
+$$
+
+The best can is as tall as it is wide, whatever its volume.
+
+<Label is="means" />
+
+## Look at a real one
+
+Find a can of this size. The usual one is about $\qty{6.6}{cm}$ wide and clearly taller than that. Did the makers get it wrong?
+
+<Drawing name="can-metal">Near the lowest point the curve is almost level.</Drawing>
+
+Take a plain cylinder of that width, so $r=\qty{3.3}{cm}$. To hold $\qty{330}{cm^3}$ it has to be $\qty{9.6}{cm}$ tall, and it needs $\qty{268}{cm^2}$. The best is $\qty{264}{cm^2}$. The slimmer can costs only 1.5 % more. This is so at every smooth minimum: the slope is zero there, so a small step away changes very little. The makers can choose a can that fits a hand.
+
+<Label is="limit" />
+
+## The model left something out
+
+A real can is even taller than $\qty{9.6}{cm}$, because its top is narrower, its bottom is pushed in and some space is left above the drink. Our cylinder also has the same thin metal everywhere. The real one has a thicker lid and a rim, and round pieces cut from a sheet leave scraps. All of this makes the ends more expensive and favours a taller can. An answer is the best one only for the function we wrote down.
+
+<Label is="idea" />
+
+## Don't forget the ends
+
+Often the variable has a smallest and a largest value it may take. The best result may then be at one of these ends, where the slope needn't be zero. So for a continuous function from $a$ to $b$, find the values at all critical points inside and at both ends, and compare them. The [extreme value theorem](/notes/continuity#what-you-get-for-it) promises that there is a best one.
+
+<Label is="check" />
+
+## A fence and a wall
+
+You have $\qty{40}{m}$ of fence for a rectangular garden. One side is a long wall and needs no fence. Which rectangle has the largest area? And what if the wall is only $\qty{16}{m}$ long, and the garden may not reach past it?
+
+<Answer>
+
+Let $x$ be the length of the two sides that meet the wall. The third side is $40-2x$, so $A=x(40-2x)$ with $x$ from 0 to 20. $A'=40-4x$ is zero at $x=10$. The area there is $10\times20=\qty{200}{m^2}$, and at both ends it is 0. So this is the best.
+
+With the short wall, $40-2x$ may be at most 16, so $x$ is at least 12. The critical point is no longer allowed. From 12 to 20 the slope is negative, so the best is at the end $x=12$, with $12\times16=\qty{192}{m^2}$.
+
+</Answer>
+
+<Next>
+
+Here one quantity was chosen and another followed from it. Often both change in time, and we know how fast only one of them goes: [Related rates](/notes/related-rates).
+
+</Next>

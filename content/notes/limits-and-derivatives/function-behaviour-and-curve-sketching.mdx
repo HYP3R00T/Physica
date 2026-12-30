@@ -1,0 +1,113 @@
+---
+title: Function behaviour and curve sketching
+description: How much of a medicine is in the blood, when is it highest, and when does it fall fastest? Two derivatives draw the whole curve.
+---
+
+<BuildsOn>Builds on the [Mean value theorem](/notes/mean-value-theorem), which ties the sign of a slope to rising and falling, and on the [second derivative](/notes/derivative-notation-and-order#again-and-again).</BuildsOn>
+
+<Label is="question" />
+
+You swallow a tablet. The medicine enters the blood and is then broken down again. In a simple model, the amount in the blood after $t$ hours is
+
+$$
+f(t)=t\,e^{-t}
+$$
+
+in some unit. When is it highest? What happens after that?
+
+<Label is="maths" />
+
+## Rising or falling
+
+With the product rule,
+
+$$
+f'(t)=e^{-t}-t\,e^{-t}=(1-t)\,e^{-t}.
+$$
+
+$e^{-t}$ is always positive, so the sign comes from $1-t$. Before 1 hour the slope is positive and $f$ increases. After it the slope is negative and $f$ decreases. So the amount is highest after 1 hour, at $1/e\approx0.37$.
+
+<Drawing name="dose">The slope is zero at 1 hour. At 2 hours the curve starts to bend the other way.</Drawing>
+
+<Aside kind="concept" name="Critical point">The highest and lowest values are here or at the ends. Where a slope isn't zero, one side is higher still and the other lower.</Aside>
+
+A point where the slope is zero is a **stationary point**. Together with the points where the derivative doesn't exist, such as corners, these are the **critical points**.
+
+A **local maximum** is higher than everything close by. The **absolute maximum** is the highest of all. To see what a critical point is, look at the sign of $f'$ around it. This is the **first derivative test**, for a place where the function is continuous:
+
+- From plus to minus it is a local maximum.
+- From minus to plus it is a local minimum.
+- With the same sign on both sides it is neither. $x^3$ at 0 only pauses.
+
+<Label is="maths" />
+
+## Which way it bends
+
+The second derivative says how the slope changes. The product rule on $(1-t)\,e^{-t}$ gives $-e^{-t}-(1-t)\,e^{-t}$, and so
+
+$$
+f''(t)=(t-2)\,e^{-t}.
+$$
+
+Until 2 hours it is negative. The slope goes down all the time, and the curve is **concave down**, like a hill. After 2 hours it is positive and the curve is **concave up**, like a bowl. The point where this changes is an **inflection point**. For the medicine it is the moment when the amount falls fastest.
+
+<Key role="result" says="The second derivative test, at a point c where the slope is zero.">
+
+$$
+\begin{align*}
+f''(c)<0&:\ \text{local maximum}\\
+f''(c)>0&:\ \text{local minimum}
+\end{align*}
+$$
+
+</Key>
+
+The first line may look the wrong way round. If the slope is zero at $c$ and going down, it was positive before and is negative after, which is a maximum. The medicine at 1 hour is one: $f''(1)=-1/e$.
+
+If $f''(c)=0$, this test doesn't decide. $x^4$ has a minimum at 0, $-x^4$ has a maximum and $x^3$ has neither. Go back to the first test. For the same reason $f''=0$ alone doesn't make an inflection point. The sign must change.
+
+<Label is="maths" />
+
+## Far away, and near trouble
+
+After many hours $t\,e^{-t}$ goes to 0, because [the exponential wins](/notes/indeterminate-forms-and-lhopitals-rule#back-to-the-calculator). The curve gets as close as you like to the line $y=0$, its **horizontal asymptote**.
+
+<Aside drawing="leaning">The graph of $x+1/x$ for positive x. The vertical axis is one asymptote and the dashed line the other.</Aside>
+
+There are two other kinds. $x+1/x$ grows without end near 0, so the line $x=0$ is a **vertical asymptote**. For large $x$ the part $1/x$ fades and the curve follows the slanting line $y=x$, an **oblique asymptote**.
+
+<Label is="means" />
+
+## A sketch in five questions
+
+1. Where does the function exist, and where does it cross the axes?
+2. What does it do at the ends and near gaps?
+3. Where is $f'$ zero or missing, and what is its sign in between?
+4. Where does $f''$ change sign?
+5. How high is the curve at the points you found?
+
+Mark those points and join them. A plotter draws faster. But it may miss a narrow peak, and it won't tell you why the peak is there.
+
+<Label is="check" />
+
+## Sketch it
+
+Answer the five questions for $f(x)=x^3-3x$, and sketch it. Has it an absolute maximum?
+
+<Answer>
+
+1. It exists everywhere. $x(x^2-3)=0$ gives crossings at 0 and $\pm\sqrt3\approx\pm1.73$.
+2. It falls without end on the left and grows without end on the right.
+3. $f'=3x^2-3$ is zero at $-1$ and 1. It is positive, then negative between them, then positive. So there is a local maximum at $-1$ and a local minimum at 1.
+4. $f''=6x$ changes sign at 0, an inflection point.
+5. The heights are $f(-1)=2$, $f(0)=0$ and $f(1)=-2$.
+
+There is no absolute maximum, since it grows without end. On the interval from $-2$ to 2 there would be one. The value 2 is reached at $-1$ and also at the end, $x=2$.
+
+</Answer>
+
+<Next>
+
+The highest point of a curve is often what we are really after: the most area, the least metal, the shortest way. [Optimisation in one variable](/notes/optimisation-in-one-variable) looks for it on purpose.
+
+</Next>

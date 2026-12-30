@@ -1,0 +1,94 @@
+---
+title: Logarithmic differentiation
+description: Which grows faster, a village or a city? A logarithm answers in percent, and makes products and powers easy.
+---
+
+<BuildsOn>Builds on [Inverse-function differentiation](/notes/inverse-function-differentiation), where the logarithm got its derivative, and on the chain rule.</BuildsOn>
+
+<Label is="question" />
+
+A village of $\num{1000}$ people gains 50 a year. A city of $\num{1000000}$ gains $\num{5000}$ a year. Which of them grows faster?
+
+<Label is="happens" />
+
+## Compared with what is there
+
+The city gains more people. But the village grows by 5 % a year and the city by 0.5 %. In the village there is one new person for every twenty, and in the city one for every two hundred. The village will feel it more.
+
+The rate divided by the size is the **relative rate of change**, $f'/f$. The chain rule gives it directly:
+
+<Key role="result" says="The derivative of the logarithm is the relative rate, for positive f.">
+
+$$
+(\ln f)'=\frac{f'}{f}
+$$
+
+</Key>
+
+<Label is="maths" />
+
+## Products become sums
+
+A logarithm turns a product into a sum, a quotient into a difference and a power into a factor. All of these are easier to differentiate. So take the logarithm first, differentiate, and multiply by the function at the end.
+
+For $f=uv$ we have $\ln f=\ln u+\ln v$, and so
+
+$$
+\frac{f'}{f}=\frac{u'}{u}+\frac{v'}{v}.
+$$
+
+Relative rates of a product add. A picture that at this moment grows by 3 % per second in width and 2 % in height grows by 5 % per second in area. Multiply by $uv$ and it is the product rule again.
+
+It pays off when there are many factors:
+
+$$
+\begin{align*}
+y&=\frac{x^2\sqrt{x+1}}{(x+2)^3}\\
+\ln y&=2\ln x+\tfrac12\ln(x+1)-3\ln(x+2)\\
+\frac{y'}{y}&=\frac2x+\frac1{2(x+1)}-\frac3{x+2}
+\end{align*}
+$$
+
+for positive $x$. To get $y'$, multiply by $y$.
+
+<Label is="maths" />
+
+## When x is in the power
+
+For $y=x^n$ with any fixed $n$ and positive $x$, the logarithm is $n\ln x$. So $y'/y=n/x$ and $y'=n\,x^{n-1}$. This is the power rule for powers that aren't whole numbers.
+
+For $x^x$, with positive $x$, neither the power rule nor the rule for $a^x$ fits, because both numbers change. The logarithm copes, with the product rule in the middle:
+
+$$
+\begin{align*}
+\ln y&=x\ln x\\
+\frac{y'}y&=\ln x+1\\
+y'&=x^x(\ln x+1).
+\end{align*}
+$$
+
+<Label is="limit" />
+
+## Only where there is a logarithm
+
+$\ln f$ needs a positive $f$. If $f$ is negative, use $\ln\abs{f}$, which leads to the same $f'/f$. Where $f$ is zero the method fails, even if $f'$ exists there.
+
+<Label is="check" />
+
+## A longer pendulum
+
+A pendulum of length $\ell$ takes $T=2\pi\sqrt{\ell/g}$ for a small swing, where $g$ is the strength of gravity. On a warm day the rod of a clock gets 0.02 % longer. By how many percent does $T$ change? How much does the clock lose in a day?
+
+<Answer>
+
+$\ln T=\ln(2\pi)+\tfrac12\ln\ell-\tfrac12\ln g$. Only $\ell$ changes, so the relative rate of $T$ is half that of $\ell$. For a change as small as this, the rates give the change itself almost exactly: 0.01 %.
+
+Each swing takes 0.01 % longer. A day has $\num{86400}$ seconds, so the clock loses about 9 seconds a day.
+
+</Answer>
+
+<Next>
+
+So far $y$ depended on $x$. A point on a rolling wheel has an $x$ and a $y$ that both depend on time. What is the slope of its path? [Parametric differentiation](/notes/parametric-differentiation) finds it.
+
+</Next>

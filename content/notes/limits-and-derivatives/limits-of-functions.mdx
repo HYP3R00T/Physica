@@ -1,0 +1,115 @@
+---
+title: Limits of functions
+description: How fast is a falling stone at one exact moment? The division gives zero over zero, and still there is a good answer.
+---
+
+<BuildsOn>Builds on functions and their graphs. There we put a number in and got a number out. Here we ask what happens beside a number that we can't put in.</BuildsOn>
+
+<Label is="question" />
+
+Let a stone fall. After $t$ seconds it has gone $4.9t^2$ metres, if the air hardly slows it. A camera takes one picture at $\qty{1}{s}$ and a second one a little later. Distance over time between the pictures gives the stone's average speed.
+
+We want its speed at $\qty{1}{s}$ exactly. Both pictures would have to be taken at the same moment. What does the division give then?
+
+<Label is="try" />
+
+## Closer and closer
+
+With both pictures at $\qty{1}{s}$, the stone falls $\qty{0}{m}$ in $\qty{0}{s}$. Zero over zero could be anything, so it tells us nothing. But we can take the second picture very soon, or even a little before the first. At $\qty{1.1}{s}$ the stone has gone $4.9\times1.1^2=\qty{5.929}{m}$, and at $\qty{1}{s}$ it had gone $\qty{4.9}{m}$. That is $\qty{1.029}{m}$ in $\qty{0.1}{s}$, or $\qty{10.29}{m/s}$. The others go the same way:
+
+| Second picture at | Average speed |
+| --- | --- |
+| 0.9 s | 9.31 m/s |
+| 0.99 s | 9.751 m/s |
+| 0.999 s | 9.7951 m/s |
+| 1.001 s | 9.8049 m/s |
+| 1.01 s | 9.849 m/s |
+| 1.1 s | 10.29 m/s |
+
+From both sides the numbers close in on 9.8. There is no value at $t=1$ itself, and yet there is no doubt about which number belongs there.
+
+<Drawing name="missing-point">The graph has a hole at 1 s. Its two sides agree on where the hole is.</Drawing>
+
+<Label is="idea" />
+
+## The number they close in on
+
+<Aside kind="concept" name="Limit">It is about what happens near a place. What happens at the place doesn't count.</Aside>
+
+That number is the **limit** of the average speed as $t$ approaches 1. It is what we mean by the speed at one moment: at $\qty{1}{s}$ the stone moves at $\qty{9.8}{m/s}$. In general:
+
+<Key role="definition" says="f(x) gets as close to L as we like, once x is close enough to a, without being a.">
+
+$$
+\lim_{x\to a}f(x)=L
+$$
+
+</Key>
+
+There can be only one such number. The speeds can't all end up within 0.01 of 9.8 and also within 0.01 of 9.9.
+
+People often say that a function never reaches its limit. It may. The steady function $f(x)=5$ has the limit 5 everywhere, and equals it all the time.
+
+<Label is="limit" />
+
+## When there is no limit
+
+Coming only from smaller numbers gives the **left-hand limit**, written $x\to a^-$. Coming only from larger ones gives the **right-hand limit**, $x\to a^+$. The limit exists when both exist and agree.
+
+<Drawing name="no-limit">In the first graph the two sides disagree. The second one is $\sin(1/x)$, which never settles near zero.</Drawing>
+
+Think of a lamp that lights up at once. It has brightness 0 on one side of the moment and full brightness on the other. The two sides disagree, so there is no limit. The function $\sin(1/x)$ swings between −1 and 1. As $x$ approaches zero, $1/x$ grows without end, so the swings get ever faster and close in on nothing.
+
+A third way to fail is to grow without end. Near zero, $1/x^2$ passes every number you name. We write $\lim_{x\to0}1/x^2=\infty$. That describes how it fails: infinity isn't a number it gets close to.
+
+<Label is="idea" />
+
+## Far away instead of nearby
+
+A cup of tea in a room at $\qty{20}{\degreeCelsius}$ gets closer to 20 the longer you wait. Here $t$ doesn't approach a moment. It grows without end, and the temperature $T(t)$ settles:
+
+$$
+\lim_{t\to\infty}T(t)=\qty{20}{\degreeCelsius}.
+$$
+
+This is a **limit at infinity**. On a graph the curve levels out along a straight line.
+
+<Label is="maths" />
+
+## What "close enough" means
+
+"As close as we like" can be made exact. Let someone else choose how close the speed must be to 9.8, say within $\varepsilon$ (epsilon). We must answer with a distance $\delta$ (delta), so that every moment within $\delta$ of 1, except 1 itself, does the job.
+
+For any $t$ but 1 the average speed is
+
+$$
+\frac{4.9t^2-4.9}{t-1}=4.9(t+1),
+$$
+
+because $t^2-1=(t-1)(t+1)$. Its distance from 9.8 is $4.9\abs{t-1}$. So the answer $\delta=\varepsilon/4.9$ always works. To be within $\qty{0.049}{m/s}$, take the second picture within $\qty{0.01}{s}$.
+
+This is the formal definition of a limit. For every $\varepsilon>0$ there is a $\delta>0$ such that
+
+$$
+0<\abs{x-a}<\delta\quad\text{gives}\quad\abs{f(x)-L}<\varepsilon.
+$$
+
+<Label is="check" />
+
+## Two seconds after letting go
+
+Find the stone's speed at $\qty{2}{s}$ in the same way. How close to 2 must the second picture be taken for the average to be within $\qty{0.49}{m/s}$ of it?
+
+<Answer>
+
+The average speed between $\qty{2}{s}$ and $t$ is $4.9(t^2-4)/(t-2)=4.9(t+2)$. As $t$ approaches 2, this approaches $\qty{19.6}{m/s}$.
+
+It differs from 19.6 by $4.9\abs{t-2}$. That is less than 0.49 when $t$ is within $\qty{0.1}{s}$ of 2.
+
+</Answer>
+
+<Next>
+
+We first found the stone's speed from a table, and only then from a formula. A table can mislead, and it takes long. [Limit laws and evaluation](/notes/limit-laws-and-evaluation) finds limits by calculation.
+
+</Next>

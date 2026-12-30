@@ -5,12 +5,15 @@ import { components } from "./components.ts"
 import { data } from "./data.ts"
 import { dimensions } from "./dimensions.ts"
 import type { Drawing } from "./ink.ts"
+import { limits } from "./limits.ts"
 import { places } from "./places.ts"
 import { products } from "./products.ts"
 import { quantities } from "./quantities.ts"
 import { scales } from "./scales.ts"
+import { slopes } from "./slopes.ts"
 import { uncertainty } from "./uncertainty.ts"
 import { units } from "./units.ts"
+import { uses } from "./uses.ts"
 import { vectors } from "./vectors.ts"
 
 export const drawings: Record<string, Drawing> = {
@@ -26,6 +29,9 @@ export const drawings: Record<string, Drawing> = {
   ...components,
   ...products,
   ...places,
+  ...limits,
+  ...slopes,
+  ...uses,
 }
 
 /** What each one shows, in words. */

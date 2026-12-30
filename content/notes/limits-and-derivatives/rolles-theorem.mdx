@@ -1,0 +1,85 @@
+---
+title: Rolle's theorem
+description: Throw a ball up and catch it at the same height. At some moment it wasn't rising or falling, and that must be so for any smooth motion.
+---
+
+<BuildsOn>Builds on [Continuity](/notes/continuity), for the extreme value theorem, and on [Differentiability](/notes/differentiability).</BuildsOn>
+
+<Label is="question" />
+
+You throw a ball straight up and catch it at the height where you let go. At one moment on the way its velocity was zero.
+
+Now let a lift go up and down as it likes for a minute, and end on the floor where it began. Did it have to stand still at some moment in between?
+
+<Label is="idea" />
+
+## Back where it started
+
+<Aside drawing="flat-top">Same height at both ends, and one level place in between.</Aside>
+
+It did. Look at the highest point it reached, or the lowest if it only went down. To get higher it had to go up, and to come back it had to go down. A lift can't change from one to the other at once. Between the two there is a moment that is neither.
+
+<Key role="result" says="At some c between a and b. For f continuous from a to b and differentiable in between.">
+
+$$
+f(a)=f(b)\ \Rightarrow\ f'(c)=0
+$$
+
+</Key>
+
+This is **Rolle's theorem**. It says that there is such a $c$. It doesn't say where, and there may be several.
+
+<Label is="maths" />
+
+## Why it must be so
+
+A continuous function has a highest and a lowest value from $a$ to $b$. If both are at the ends, they are the same number, because $f(a)=f(b)$. Then the function is constant and every slope is zero.
+
+Otherwise one of them, say the highest, is at a point $c$ in between. Compare it with its neighbours. None of them is higher, so $f(c+h)-f(c)$ is never positive. Divide by $h$:
+
+- For positive $h$ the quotient is zero or negative, so its limit isn't positive.
+- For negative $h$ it is zero or positive, so its limit isn't negative.
+
+The derivative exists, so both limits are the same number. Only zero fits. For a lowest point the signs are the other way round.
+
+<Label is="limit" />
+
+## It needs a smooth curve
+
+A ball that rolls to a wall and comes back also ends where it started. In the picture with a sharp [corner](/notes/differentiability#look-closer), its velocity is −5 and then +5, and never 0. The theorem isn't broken. It asks for a derivative at every point in between, and at the corner there is none.
+
+A jump at one of the ends spoils it too. Let $f(x)=x$ from 0 up to 1, but set $f(1)=0$. Both ends are at 0, and the slope is 1 all the way.
+
+<Label is="means" />
+
+## Counting solutions
+
+Rolle's theorem can show that an equation has only one solution. Take
+
+$$
+f(x)=x^3+x-1.
+$$
+
+$f(0)=-1$ and $f(1)=1$, so by the intermediate value theorem there is a root between 0 and 1. If there were a second root anywhere, $f$ would be zero at both, and somewhere between them the slope would be zero. But $f'(x)=3x^2+1$ is never less than 1. So there is only one root.
+
+<Label is="check" />
+
+## At most two
+
+Show that $x^4+x-3=0$ has at most two solutions. If it had three, how many times would the slope have to be zero?
+
+<Answer>
+
+With three roots there would be a level place between the first and the second, and another between the second and the third. So the slope would be zero at least twice.
+
+The slope is $4x^3+1$. It is zero only where $x^3=-\tfrac14$, which is one place. So there can't be three roots.
+
+(There are in fact two, because the function is −3 at $x=0$ and positive for large $x$ on both sides.)
+
+</Answer>
+
+<Next>
+
+Rolle's theorem needs equal heights at the ends. Tilt the picture and it says something about any trip, even about speeding fines: the [mean value theorem](/notes/mean-value-theorem).
+
+</Next>

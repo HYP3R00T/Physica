@@ -1,0 +1,88 @@
+---
+title: Newton's method
+description: Solve an equation by sliding down tangents. A few steps give more digits than you need, unless you start in a bad place.
+---
+
+<BuildsOn>Builds on [Linear approximation and differentials](/notes/linear-approximation-and-differentials), where a tangent stood in for a curve.</BuildsOn>
+
+<Label is="question" />
+
+In [Rolle's theorem](/notes/rolles-theorem#counting-solutions) we saw that
+
+$$
+x^3+x-1=0
+$$
+
+has exactly one solution, between 0 and 1. We never found it. There is a formula for such equations, but it is long, and for most equations there is none. How can we get the number?
+
+<Label is="idea" />
+
+## Slide down the tangent
+
+Start with a guess, say $x_1=1$. There the curve is at height 1, so the guess is too large. Near this point the tangent is a good stand-in for the curve, and it is easy to see where a straight line reaches zero. Take that place as the next guess, and do it again.
+
+<Drawing name="newton-steps">From each guess go to the curve, then down its tangent.</Drawing>
+
+The tangent at $x_n$ has the slope $f'(x_n)$. To come down from the height $f(x_n)$ we have to go back by height over slope:
+
+<Key role="result" says="The next guess is where the tangent reaches zero.">
+
+$$
+x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}
+$$
+
+</Key>
+
+This is **Newton's method**. Going round and round with the same rule is called **iteration**.
+
+<Label is="maths" />
+
+## Four steps
+
+For our equation $f'(x)=3x^2+1$. The first step is $1-\tfrac14=0.75$. The rest is work for a calculator:
+
+| Guess | Value |
+| --- | --- |
+| $x_1$ | 1 |
+| $x_2$ | 0.75 |
+| $x_3$ | 0.68605 |
+| $x_4$ | 0.68234 |
+| $x_5$ | 0.68233 |
+
+The last two agree to four decimals. Put 0.68233 back into the equation, and it gives almost zero.
+
+Once it is close, each step roughly doubles the number of correct digits. The reason is the square in [the error of a tangent](/notes/linear-approximation-and-differentials#how-far-can-you-walk): an error of 0.01 becomes one of the order of 0.0001. (That error is in the height. Dividing by the slope makes it an error of the guess.) This holds when the curve crosses the axis at an angle. If it only touches the axis, like $x^2$ at 0, the step gives $x-x^2/2x=x/2$, which just halves the error.
+
+<Label is="limit" />
+
+## Bad places to start
+
+- **A level tangent.** If $f'(x_n)=0$, the tangent never reaches the axis. If the slope is only small, the next guess lands far away.
+- **Going in circles.** For $x^3-2x+2$, start at 0. The next guess is 1, and the one after it is 0 again, for ever.
+- **The wrong root.** If there are several, you may get another one than you wanted.
+
+So look at the curve first, and start near the crossing. At the end, put your answer back into the equation.
+
+<Label is="check" />
+
+## A square root by hand
+
+$\sqrt2$ is the positive solution of $x^2-2=0$. Show that Newton's method takes the average of $x$ and $2/x$. Start at 1.5 and do two steps. Why does taking that average make sense?
+
+<Answer>
+
+$$
+x-\frac{x^2-2}{2x}=\frac x2+\frac1x=\frac12\left(x+\frac2x\right).
+$$
+
+From 1.5: $\tfrac12(1.5+1.3333)=1.41667$, then $\tfrac12(1.41667+1.41176)=1.41422$. The true value is 1.41421.
+
+If $x$ is too large, $2/x$ is too small, because their product is 2. The root lies between them, and their middle is nearer to it than $x$ was.
+
+</Answer>
+
+<Next>
+
+We have used cars, stones and balls all along to understand derivatives. The last note of this unit turns it round, and uses derivatives to understand motion: [Rates of change in motion](/notes/rates-of-change-in-motion).
+
+</Next>
