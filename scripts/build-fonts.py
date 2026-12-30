@@ -27,6 +27,9 @@ from fontTools.ttLib.tables.otData import otData
 from fontTools.varLib.instancer import instantiateVariableFont
 
 FOLDER = Path(__file__).resolve().parent.parent / "src/styles/fonts"
+# One of the mirrors of CTAN, because the address that picks one for you can pick one that turns scripts away.
+XCHARTER = "https://ctan.math.illinois.edu/fonts/xcharter-math/XCharter-Math.otf"
+XCHARTER_VERSION = "Version 0.77"
 STIX = "https://raw.githubusercontent.com/stipub/stixfonts/v2.13b171"
 LITERATA = "https://registry.npmjs.org/@fontsource-variable/literata/-/literata-6.0.2.tgz"
 
@@ -68,31 +71,46 @@ TEXT_FONTS = [
 ]
 
 
-# The width of every root sign, and the measures of fractions and limits, in thousandths of the size of the letters.
-ROOT_WIDTH = 850
-# Heights of root signs to add to those of STIX. Its smallest is too tall for one letter, and its steps are so far apart
-# that a root hangs far below its line.
-SMALLEST_ROOT = 860
-ROOT_HEIGHTS = (950, 1060, 1290, 1400, 1520, 1680, 2010, 2190, 2540, 2710)
-# Where the upright line begins in the pieces of the tallest root.
-PIECE_LINE = 849
+# Characters that XCharter Math lacks and an equation can ask for: small and other script letters, and rare signs.
+# STIX Two Math has them.
+STIX_PART = (
+    "203C,2100-214F,21AF,2217,23E0,23E1,2571,2572,2609,263A,263C-263E,2640,2642,27C0-27FF,2900-2AFF,1D4B6-1D4CF,"
+    "1D4EA-1D503,1D7CA,1D7CB"
+)
+# The heights of brackets that XCharter leaves too far apart, so that one that grows no longer jumps past what it holds.
+BRACKETS = "()[]{}|\u2016\u2308\u2309\u230a\u230b\u27e8\u27e9"
+BRACKET_HEIGHTS = (1230, 1370, 1500, 1900, 2050, 2500, 2650, 3100)
+BRACKET_WIDTHS = {"()": 520, "[]\u2308\u2309\u230a\u230b": 450, "{}": 570, "\u27e8\u27e9": 510}
+# The same for the wide hat and the wide tilde.
+WIDE_ACCENTS = "\u0302\u0303"
+ACCENT_WIDTHS = (680, 920, 1040, 1290, 1410, 1650, 1770, 2050, 2200)
+# The bar of a mean, and the tilde that browsers stretch, which has to be the wide one.
+TWINS = {0x203E: 0x305, 0x2DC: 0x303}
+PRIMES = {"prime", "dprime", "tprime", "qprime"}
+# In thousandths of the size of the letters.
 # Firefox leaves out the space that the stylesheet puts over the letters of a root, so its font has it.
 BLANK_ROOTS = {"Physica Roots": 0, "Physica Roots Firefox": 190}
 MEASURES = {
-    # The bar of a fraction comes out one pixel thick, finer than a minus sign, and stands clear of what is above and below it.
-    "FractionRuleThickness": 46,
-    "FractionNumeratorDisplayStyleShiftUp": 670,
-    "FractionDenominatorDisplayStyleShiftDown": 690,
-    "FractionNumDisplayStyleGapMin": 190,
-    "FractionDenomDisplayStyleGapMin": 190,
-    "FractionNumeratorGapMin": 85,
-    "FractionDenominatorGapMin": 85,
+    # The bar of a fraction comes out one pixel thick, as fine as a minus sign, and stands clear of what is above and below it.
+    "FractionRuleThickness": 47,
+    "FractionNumeratorDisplayStyleShiftUp": 700,
+    "FractionDenominatorDisplayStyleShiftDown": 700,
+    "FractionNumDisplayStyleGapMin": 180,
+    "FractionDenomDisplayStyleGapMin": 180,
+    "FractionNumeratorGapMin": 80,
+    "FractionDenominatorGapMin": 80,
+    # Exponents and indices stay near their letter, so that a line of text with one keeps its height.
+    "SuperscriptShiftUp": 370,
+    "SuperscriptShiftUpCramped": 320,
+    "SuperscriptBaselineDropMax": 300,
+    "SubscriptShiftDown": 240,
     # The line of a root in a sentence or under a bar stays off its letters.
     "RadicalVerticalGap": 120,
     # What stands over and under a sum belongs to it.
     "UpperLimitGapMin": 110,
     "LowerLimitGapMin": 110,
-    "LowerLimitBaselineDropMin": 600,
+    # A sum or an integral on a line of its own is always the tall one.
+    "DisplayOperatorMinHeight": 1800,
 }
 
 
@@ -150,116 +168,164 @@ def with_pieces(font: TTFont, codes: set[int]) -> set[str]:
 def refine(source: bytes) -> bytes:
     """Change what browsers would set less well than a good book does."""
     font = TTFont(io.BytesIO(source))
-    mend_arrows(font)
-    narrow_roots(font)
-    add_roots(font)
+    assert font["name"].getDebugName(5) == XCHARTER_VERSION, "a new version of XCharter Math: look at its equations first"
+    round_v(font)
+    name_twins(font)
+    offer_choices(font)
+    add_sizes(font)
+    even_brackets(font)
     constants = font["MATH"].table.MathConstants
     for name, value in MEASURES.items():
-        getattr(constants, name).Value = value
+        measure = getattr(constants, name)
+        if isinstance(measure, int):
+            setattr(constants, name, value)
+        else:
+            measure.Value = value
     font.flavor = None
     refined = io.BytesIO()
     font.save(refined)
     return refined.getvalue()
 
 
-def mend_arrows(font: TTFont) -> None:
-    """Let → grow. STIX gives its head the join on the wrong side, so browsers can't put a longer line behind it."""
-    for construction in font["MATH"].table.MathVariants.HorizGlyphConstruction:
-        pieces = construction.GlyphAssembly.PartRecords if construction.GlyphAssembly else []
-        if len(pieces) > 1 and pieces[-1].StartConnectorLength == 0:
-            last = pieces[-1]
-            last.StartConnectorLength, last.EndConnectorLength = last.EndConnectorLength, 0
+def lookups_of(font: TTFont, feature: str) -> list[dict]:
+    """The substitutions of a feature, each as the table that says which glyph becomes which."""
+    gsub = font["GSUB"].table
+    at = {index for record in gsub.FeatureList.FeatureRecord if record.FeatureTag == feature for index in record.Feature.LookupListIndex}
+    tables = [getattr(table, "ExtSubTable", table) for index in at for table in gsub.LookupList.Lookup[index].SubTable]
+    return [table.mapping if hasattr(table, "mapping") else table.alternates for table in tables]
 
 
-def narrow_roots(font: TTFont) -> None:
-    """Make every size of root as wide as the smallest. Chrome leaves room for the widest one after each root, and the
-    larger ones of STIX are half as wide again, which leaves a hole after a root."""
+def round_v(font: TTFont) -> None:
+    """Take the round v that the font holds as a choice (cv11). Its usual one looks like the Greek nu."""
+    round_ones = {}
+    for table in lookups_of(font, "cv11"):
+        round_ones |= {glyph: other if isinstance(other, str) else other[0] for glyph, other in table.items()}
+    for table in font["cmap"].tables:
+        if table.isUnicode():
+            table.cmap = {code: round_ones.get(glyph, glyph) for code, glyph in table.cmap.items()}
+
+
+def name_twins(font: TTFont) -> None:
+    """Let a character that the font lacks, or that browsers treat better, use the shape of its twin."""
+    for table in font["cmap"].tables:
+        if table.isUnicode():
+            table.cmap |= {code: table.cmap[twin] for code, twin in TWINS.items() if twin in table.cmap}
+
+
+def offer_choices(font: TTFont) -> None:
+    """Of the forms for exponents, keep only the primes, which sit at the right height. And give every script the choices
+    that the font has for mathematics, because Chrome doesn't call calligraphic letters mathematics."""
+    for table in lookups_of(font, "ssty"):
+        for glyph in [glyph for glyph in table if glyph not in PRIMES]:
+            del table[glyph]
+    scripts = {record.ScriptTag: record.Script for record in font["GSUB"].table.ScriptList.ScriptRecord}
+    for script in scripts.values():
+        script.DefaultLangSys = scripts["math"].DefaultLangSys
+
+
+def redraw(font: TTFont, source: str, name: str, width: int, place) -> None:
+    """Draw a glyph again with its points moved, under its own name or a new one."""
+    top = font["CFF "].cff.topDictIndex[0]
     glyphs = font.getGlyphSet()
-    charstrings = font["CFF "].cff.topDictIndex[0].CharStrings
-    variants = font["MATH"].table.MathVariants
-    root = font.getBestCmap()[0x221A]
-    construction = variants.VertGlyphConstruction[variants.VertGlyphCoverage.glyphs.index(root)]
-    pieces = [part.glyph for part in construction.GlyphAssembly.PartRecords]
-    for name in dict.fromkeys([record.VariantGlyph for record in construction.MathGlyphVariantRecord] + pieces):
-        outline = DecomposingRecordingPen(glyphs)
-        glyphs[name].draw(outline)
-        width = glyphs[name].width
-        # The tallest root is built from pieces. Their upright line keeps its thickness, and only the hook is squeezed.
-        hook = PIECE_LINE if name in pieces else width
-        squeeze = (ROOT_WIDTH - (width - hook)) / hook
-
-        pen = T2CharStringPen(ROOT_WIDTH, None)
-        bounds = BoundsPen(None)
-        for operator, points in outline.value:
-            placed = [(x * squeeze if x <= hook else ROOT_WIDTH - (width - x), y) for x, y in points]
-            getattr(pen, operator)(*placed)
-            getattr(bounds, operator)(*placed)
-        old = charstrings[name]
-        charstrings[name] = pen.getCharString(old.private, old.globalSubrs)
-        font["hmtx"][name] = (ROOT_WIDTH, round(bounds.bounds[0]))
+    outline = DecomposingRecordingPen(glyphs)
+    glyphs[source].draw(outline)
+    pen = T2CharStringPen(width, None)
+    for operator, points in outline.value:
+        getattr(pen, operator)(*(place(x, y) for x, y in points))
+    old = top.CharStrings[source]
+    drawn = pen.getCharString(old.private, old.globalSubrs)
+    if name in top.CharStrings:
+        top.CharStrings[name] = drawn
+    else:
+        top.CharStrings.charStrings[name] = len(top.CharStrings.charStringsIndex)
+        top.CharStrings.charStringsIndex.append(drawn)
+        order = font.getGlyphOrder()
+        if name not in order:
+            font.setGlyphOrder([*order, name])
+        if name not in top.charset:
+            top.charset.append(name)
+    font["hmtx"][name] = (width, 0)
 
 
-def add_roots(font: TTFont) -> None:
-    """Draw roots of the heights that STIX lacks, each from the next smaller one or from the smallest."""
+def ink(font: TTFont, names: list[str]) -> tuple[float, float]:
+    """Where the leftmost and the rightmost point of some glyphs are."""
     glyphs = font.getGlyphSet()
-    top_index = font["CFF "].cff.topDictIndex[0]
-    charstrings = top_index.CharStrings
+    edges = []
+    for name in names:
+        pen = BoundsPen(glyphs)
+        glyphs[name].draw(pen)
+        edges += [pen.bounds[0], pen.bounds[2]]
+    return min(edges), max(edges)
+
+
+def add_sizes(font: TTFont) -> None:
+    """Draw brackets and wide accents of the sizes between those of the font, each from the next smaller one."""
     variants = font["MATH"].table.MathVariants
-    root = font.getBestCmap()[0x221A]
-    construction = variants.VertGlyphConstruction[variants.VertGlyphCoverage.glyphs.index(root)]
-    drawn = {record.AdvanceMeasurement: record.VariantGlyph for record in construction.MathGlyphVariantRecord}
-    old = charstrings[root]
-    first = min(drawn)
-
-    def draw(height: int) -> tuple[object, int]:
-        outline = DecomposingRecordingPen(glyphs)
-        glyphs[drawn[max((one for one in drawn if one <= height), default=first)]].draw(outline)
-        bounds = BoundsPen(None)
-        outline.replay(bounds)
-        left, bottom, _, top = bounds.bounds
-        # The line that runs on over the letters keeps its thickness.
-        line = top - 80
-        more = height - (top - bottom)
-        stretch = (line - bottom + more) / (line - bottom)
-        pen = T2CharStringPen(ROOT_WIDTH, None)
-        for operator, points in outline.value:
-            getattr(pen, operator)(*((x, y + more if y > line else bottom + (y - bottom) * stretch) for x, y in points))
-        return pen.getCharString(old.private, old.globalSubrs), round(left)
-
-    # The sign itself becomes the smallest, because browsers try it before the others. Its old shape gets a new name.
-    shapes = {height: draw(height) for height in (SMALLEST_ROOT, first, *ROOT_HEIGHTS)}
-    order = list(font.getGlyphOrder())
-    names = {**drawn, SMALLEST_ROOT: root}
-    for height, (shape, left) in shapes.items():
-        if height == SMALLEST_ROOT:
-            charstrings[root] = shape
-            font["hmtx"][root] = (ROOT_WIDTH, left)
-            continue
-        name = names[height] = f"{root}.h{height}"
-        charstrings.charStrings[name] = len(charstrings.charStringsIndex)
-        charstrings.charStringsIndex.append(shape)
-        if name not in top_index.charset:
-            top_index.charset.append(name)
-        order.append(name)
-        font["hmtx"][name] = (ROOT_WIDTH, left)
-    font.setGlyphOrder(order)
-
-    kind = type(construction.MathGlyphVariantRecord[0])
-    construction.MathGlyphVariantRecord = []
-    for height in sorted(names):
-        record = kind()
-        record.VariantGlyph, record.AdvanceMeasurement = names[height], height
-        construction.MathGlyphVariantRecord.append(record)
+    names = font.getBestCmap()
+    # Brackets are centred on the line through a minus sign.
+    axis = font["MATH"].table.MathConstants.AxisHeight.Value
+    for characters, sizes, tall in ((BRACKETS, BRACKET_HEIGHTS, True), (WIDE_ACCENTS, ACCENT_WIDTHS, False)):
+        coverage = variants.VertGlyphCoverage if tall else variants.HorizGlyphCoverage
+        constructions = variants.VertGlyphConstruction if tall else variants.HorizGlyphConstruction
+        for character in characters:
+            base = names[ord(character)]
+            records = constructions[coverage.glyphs.index(base)].MathGlyphVariantRecord
+            drawn = {record.AdvanceMeasurement: record.VariantGlyph for record in records}
+            for size in sizes:
+                smaller = max(one for one in drawn if one <= size)
+                k = size / smaller
+                source, name = drawn[smaller], f"{base}.size{size}"
+                width = font["hmtx"][source][0]
+                if tall:
+                    redraw(font, source, name, width, lambda x, y, k=k: (x, axis + (y - axis) * k))
+                else:
+                    redraw(font, source, name, round(width * k), lambda x, y, k=k: (x * k, y))
+                record = otTables.MathGlyphVariantRecord()
+                record.VariantGlyph, record.AdvanceMeasurement = name, size
+                records.append(record)
+            records.sort(key=lambda record: record.AdvanceMeasurement)
 
 
-def split(source: bytes, name: str, face: str, parts: dict[str, str], last: str, features: list[str]) -> list[str]:
-    """Write one file for each part of a font and return the CSS that names them."""
-    left = set(TTFont(io.BytesIO(source)).getBestCmap())
+def even_brackets(font: TTFont) -> None:
+    """Give a bracket one width at every height. Chrome keeps the place of the widest one free around the smallest."""
+    variants = font["MATH"].table.MathVariants
+    names = font.getBestCmap()
+    done = set()
+    for brackets, width in BRACKET_WIDTHS.items():
+        for bracket in brackets:
+            construction = variants.VertGlyphConstruction[variants.VertGlyphCoverage.glyphs.index(names[ord(bracket)])]
+            base = names[ord(bracket)]
+            sets = [[record.VariantGlyph] for record in construction.MathGlyphVariantRecord if record.VariantGlyph != base]
+            if construction.GlyphAssembly:
+                sets.append([part.glyph for part in construction.GlyphAssembly.PartRecords])
+            for pieces in sets:
+                left, right = ink(font, pieces)
+                if len(pieces) > 1 and bracket in "{}":
+                    # The two braces share a piece, which is in the middle of both.
+                    middle = font["hmtx"][pieces[0]][0] / 2
+                    reach = max(middle - left, right - middle)
+                    left, right = middle - reach, middle + reach
+                k = min(1, (width - 120) / (right - left))
+                middle = (left + right) / 2
+                # More of the room goes outside, so that a tall one stays off the letter before it.
+                shift = (width - (right - left) * k) * (0 if bracket in "{}" else 0.12 if bracket in "([\u2308\u230a\u27e8" else -0.12)
+                for piece in set(pieces) - done:
+                    redraw(font, piece, piece, width, lambda x, y, k=k, m=middle, s=shift: (width / 2 + s + (x - m) * k, y))
+                    done.add(piece)
+
+
+def split(
+    source: bytes, name: str, face: str, parts: dict[str, str], last: str | None, features: list[str], without: set[int] = frozenset()
+) -> list[str]:
+    """Write one file for each part of a font and return the CSS that names them. What no part lists goes to the last
+    one, or is left out when there is none."""
+    left = set(TTFont(io.BytesIO(source)).getBestCmap()) - without
     chosen = {}
     for part, ranges in parts.items():
         chosen[part] = characters(ranges) & left
         left -= chosen[part]
-    chosen[last] = left
+    if last:
+        chosen[last] = left
 
     css = []
     for part, codes in chosen.items():
@@ -392,13 +458,23 @@ def main() -> None:
 
 
 def build_math(note: str) -> None:
-    # Script letters (ss01), primes (ss04) and dotless letters under accents (dtls). The font's separate shapes for
-    # small text (ssty) would more than double the first part, so they are left out.
-    math = refine(download(f"{STIX}/fonts/static_otf_woff2/STIXTwoMath-Regular.woff2"))
-    face = 'font-family: "STIX Two Math";'
-    css = split(math, "stix-two-math", face, MATH_PARTS, "symbols", ["dtls", "ss01", "ss04"])
+    # Calligraphic letters (ss01), dotless letters under accents (dtls) and primes (ssty). Old-style digits are left out, so that the
+    # digits of an equation are of full height though the text around it has the others.
+    xcharter = download(XCHARTER)
+    original = TTFont(io.BytesIO(xcharter))
+    face = 'font-family: "XCharter Math";'
+    css = split(refine(xcharter), "xcharter-math", face, MATH_PARTS, "symbols", ["dtls", "ss01", "ssty"])
+
+    # What XCharter lacks. STIX Two draws its letters a little smaller.
+    stix = download(f"{STIX}/fonts/static_otf_woff2/STIXTwoMath-Regular.woff2")
+    face = 'font-family: "STIX Two Math";\n  size-adjust: 102%;'
+    css += split(stix, "stix-two-math", face, {"rest": STIX_PART}, None, ["dtls"], without=set(original.getBestCmap()))
     write_text("math.css", "\n\n".join([note, *css]))
-    write_text("STIX-LICENSE.txt", download(f"{STIX}/OFL.txt").decode())
+    license = download(f"{STIX}/OFL.txt").decode()
+    write_text("STIX-LICENSE.txt", license)
+    # XCharter Math has the same licence, and only names it.
+    _, _, terms = license.partition("\n")
+    write_text("XCharter-LICENSE.txt", f"{original['name'].getDebugName(0)}\n{terms}")
 
 
 def build_text(note: str) -> None:

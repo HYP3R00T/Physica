@@ -16,6 +16,7 @@
   /* Literata's letters for large titles are drawn finer, so they are a typeface of their own. */
   --text: Literata, Georgia, serif;
   --title: "Literata Display", Literata, Georgia, serif;
+  --maths: "XCharter Math", "STIX Two Math", math;
   --code: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   --size-small: 15.5px;

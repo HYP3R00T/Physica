@@ -146,7 +146,7 @@ const nameOf = (word) => {
 }
 
 const upright = (symbol) =>
-  symbol.replace(/\\[a-zA-Z]+|[a-zA-Z]+/g, (part) => (part.startsWith("\\") ? part : `\\mathrm{${part}}`))
+  symbol.replace(/\\[a-zA-Z]+|[a-zA-ZÅ]+/g, (part) => (part.startsWith("\\") ? part : `\\mathrm{${part}}`))
 
 /** \metre\per\second\squared, or the symbols themselves: m/s^2, m.s^-2 and kg m^2. */
 const writeUnit = (source, perSymbol = false) => {

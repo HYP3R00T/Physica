@@ -3,17 +3,17 @@
 @import "./fonts/roots.css";
 @import "temml/dist/Temml-Local.css";
 
-/* STIX Two looks a little smaller than Literata at the same size. */
+/* XCharter looks a little smaller than Literata at the same size. STIX Two has the rare signs that XCharter lacks. */
 math {
-  font-family: "STIX Two Math", math;
-  font-size: 1.08em;
+  font-family: var(--maths);
+  font-size: 1.056em;
 }
 
 /* Words inside an equation are the words of the page, with small letters as high as those of the equation. A size of
    their own would stop them from shrinking in an index. */
 mtext {
   font-family: var(--text);
-  font-size-adjust: 0.475;
+  font-size-adjust: 0.482;
 }
 
 /* An equation in a sentence leaves the lines around it where they are. Temml gives it space above and below in Chrome. */
@@ -164,14 +164,14 @@ mtable.tml-jot > mtr > mtd {
   }
 }
 
-/* Temml has its own small font for these two; STIX Two already holds both shapes. */
+/* Temml has its own small font for these two; XCharter already holds both shapes. */
 math .mathcal {
-  font-feature-settings: normal;
+  font-feature-settings: "ss01";
 }
 
 math .mathscr {
   font-family: inherit;
-  font-feature-settings: "ss01";
+  font-feature-settings: normal;
 }
 
 /* The number of a row stands at the end of the line, and words between rows at its start. */
@@ -248,7 +248,7 @@ math:not([display="block"]) > :is(mfrac, mrow:only-child > mfrac):only-child {
 
   .root,
   .root-index > * {
-    font-family: "STIX Two Math", math;
+    font-family: var(--maths);
     -webkit-text-fill-color: currentColor;
   }
 
@@ -356,7 +356,9 @@ mo[fence="true"] + mtable {
   margin-inline: 0.12em;
 }
 
+/* XCharter has a prime made for this height, which Chrome must be asked for, and needs no room added before it. */
 math mo.tml-prime {
+  padding-left: 0;
   font-family: inherit;
-  font-feature-settings: "ss04";
+  font-feature-settings: "ssty";
 }

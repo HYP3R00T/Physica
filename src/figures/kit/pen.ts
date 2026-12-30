@@ -43,7 +43,7 @@ const css = (rgb: number[], alpha = 1) => `rgba(${rgb.map(Math.round).join(",")}
 export const faint = (hex: string, alpha: number) => css(channels(hex), alpha)
 
 const TEXT = "Literata, Georgia, serif"
-const MATH = '"STIX Two Math", "Cambria Math", serif'
+const MATH = '"XCharter Math", "STIX Two Math", "Cambria Math", serif'
 
 export type Look = {
   /** The name that `<Part>` uses to pick this out. */

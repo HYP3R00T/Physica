@@ -53,6 +53,7 @@ describe("LaTeX that notes need", () => {
   })
 
   test("numbers and units, as siunitx writes them", async () => {
+    expect(await page(String.raw`$\qty{5}{\angstrom}$`)).toContain('<mi mathvariant="normal">A</mi>')
     expect(await seen(String.raw`$\qty{9.81}{\metre\per\second\squared}$`)).toMatch(/^9\.81\s*m\s*s−2$/)
     expect(await seen(String.raw`$\num{6.02e23}$`)).toMatch(/^6\.02\s*×\s*1023$/)
     await expect(page(String.raw`$\qty{5}{\smoots}$`)).rejects.toThrow(/smoots/)
@@ -172,6 +173,13 @@ test("words given to a component hold equations, and stay safe", () => {
   expect(wordsToHtml("It costs $5 and then $6")).toBe("It costs $5 and then $6")
   expect(wordsToText("The $x$ axis")).toBe("The x axis")
   expect(() => wordsToHtml(String.raw`$\nope$`)).toThrow(/there is no command/)
+})
+
+test("a wide hat or tilde is one that the font draws", async () => {
+  const code = await page(String.raw`$\widehat{AB}$, $\widetilde{XYZ}$ and $\hat{x}$`)
+  expect(code).toContain('<mo stretchy="true">\u0302</mo>')
+  expect(code).toContain('<mo stretchy="true">˜</mo>')
+  expect(code).not.toMatch(/tml-(hat|tilde)/)
 })
 
 test("a root holds the box its sign is drawn in, and keeps its index", async () => {

@@ -166,7 +166,12 @@
   scrollbar-color: var(--edge) transparent;
 
   math {
-    font-size: 1.16em;
+    font-size: 1.134em;
+
+    /* So that most equations fit a phone without scrolling. */
+    @media (width < 30rem) {
+      font-size: 1.09em;
+    }
   }
 }
 

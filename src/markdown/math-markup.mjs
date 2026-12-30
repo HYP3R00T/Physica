@@ -180,6 +180,13 @@ export function repairMath(math) {
       }
     }
 
+    // Temml widens a small hat or tilde until its line is out of shape. The font has wide ones, under
+    // the characters that browsers stretch.
+    if (isTag(node, "mover") && isTag(node.children[1], "mo") && node.children[1].properties.stretchy === "true") {
+      const wide = { ˆ: "\u0302", "^": "\u0302", "˜": "˜", "~": "˜" }[textOf(node.children[1])]
+      if (wide) node.children[1] = element("mo", [{ type: "text", value: wide }], { stretchy: "true" })
+    }
+
     if (hasClass(node, "tml-jot")) reasonBelow(node)
     if (isTag(node, "msqrt", "mroot")) drawRoot(node)
 
