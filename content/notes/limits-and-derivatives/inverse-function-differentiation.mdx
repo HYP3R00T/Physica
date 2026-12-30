@@ -23,7 +23,7 @@ A function that answers the question the other way round is the **inverse functi
 
 ## Turn the slope over
 
-Going there and back changes nothing: $f(f^{-1}(x))=x$. Differentiate both sides, with the chain rule on the left, at $x=b$:
+Going there and back changes nothing: $f(f^{-1}(x))=x$. Differentiate both sides, with the chain rule on the left, at $x=b$. (This takes for granted that the inverse has a slope there. The drawing suggests it: a mirror image of a smooth curve is smooth, unless it stands upright.)
 
 $$
 f'(a)\cdot(f^{-1})'(b)=1.
@@ -37,13 +37,13 @@ $$
 
 </Key>
 
-Mind the places. The two slopes belong to one point of the filling, but one function calls it $a$ and the other calls it $b$. In the drawing, $x^2$ has slope 4 at 2, and $\sqrt x$ has slope $\tfrac14$ at 4.
+Mind the places. The two slopes belong to one point of the filling, but one function calls it $a$ and the other calls it $b$. In the drawing, $x^2$ takes 2 to 4. Its slope is $2x$, so it is 4 at the place 2. The root takes 4 back to 2, so its slope at the place 4 must be $\tfrac14$. The power rule agrees: $\dfrac1{2\sqrt4}=\dfrac14$.
 
 <Label is="maths" />
 
 ## The logarithm
 
-$y=\ln x$ is the number for which $e^y=x$. So $f$ is the exponential, and it takes $y$ to $x$. Its slope at $y$ is $e^y$. Turn that over:
+$y=\ln x$ is the number for which $e^y=x$. So $f$ is the exponential, and it takes $y$ to $x$. The exponential is its own slope, so its slope at $y$ is $e^y$. Turn that over. Then use $e^y=x$ once more, because we want the answer in $x$:
 
 $$
 (\ln x)'=\frac1{e^y}=\frac1x.
@@ -53,15 +53,21 @@ $$
 
 ## The angle with a given sine
 
-$y=\arcsin x$ is the angle between $-\pi/2$ and $\pi/2$ whose sine is $x$. The derivative of the sine is $\cos y$, so
+$y=\arcsin x$ is the angle between $-\pi/2$ and $\pi/2$ whose sine is $x$. So here $f$ is the sine. Its slope at $y$ is $\cos y$. Turn it over:
 
 $$
 (\arcsin x)'=\frac1{\cos y}=\frac1{\sqrt{1-x^2}}.
 $$
 
-The last step uses $\sin^2y+\cos^2y=1$. We take the positive root, because the cosine isn't negative for these angles.
+The last step puts $x$ back in. From $\sin^2y+\cos^2y=1$ we get $\cos^2y=1-\sin^2y$, and $\sin y$ is $x$. So $\cos y$ is $\sqrt{1-x^2}$. We take the positive root, because the cosine isn't negative for these angles.
 
-For $y=\arctan x$ the derivative of the tangent is $1/\cos^2y$, which is the same as $1+\tan^2y=1+x^2$. So $(\arctan x)'=1/(1+x^2)$. The other inverse functions in the table go the same way.
+For $y=\arctan x$ the derivative of the tangent is $1/\cos^2y$, and we need it in terms of the tangent. Divide $\cos^2y+\sin^2y=1$ by $\cos^2y$:
+
+$$
+1+\tan^2y=\frac1{\cos^2y}.
+$$
+
+As $\tan y=x$, the slope is $1+x^2$. So $(\arctan x)'=1/(1+x^2)$. The other inverse functions in [the table](/notes/derivatives-of-elementary-functions#the-table) go the same way.
 
 <Label is="limit" />
 
@@ -75,7 +81,7 @@ A function also needs to have an inverse. $x^2$ takes 2 and −2 to the same num
 
 ## An inverse nobody writes down
 
-Let $f(x)=x^3+x$. It always climbs, so it has an inverse, though its formula is long. Find the slope of the inverse at 2 without that formula.
+Let $f(x)=x^3+x$. Its slope $3x^2+1$ is always positive, so it always climbs and has an inverse, though its formula is long. Find the slope of the inverse at 2 without that formula.
 
 <Answer>
 

@@ -7,7 +7,7 @@ description: A lift follows one rule, then another, then a third. Cut the ride w
 
 <Label is="question" />
 
-A lift speeds up for 2 seconds until it rises at $\qty{2}{m/s}$. It keeps that speed until second 7. Then it slows down, and it stops at second 9. How high did it go?
+A lift speeds up steadily for 2 seconds until it rises at $\qty{2}{m/s}$. It keeps that speed until second 7. Then it slows down, steadily again, and it stops at second 9. How high did it go?
 
 <Label is="maths" />
 
@@ -31,13 +31,17 @@ $$
 \end{align*}
 $$
 
+The first part is $\big[\tfrac12t^2\big]_0^2=2$. The second is a speed of 2 for 5 seconds, which is 10. The third is $\big[9t-\tfrac12t^2\big]_7^9=40.5-38.5=2$. You can check the first and the last in the drawing: each is a triangle, 2 wide and 2 high.
+
 At second 2 both formulas give the same speed. Even if they didn't, it wouldn't matter. A single moment has no width, so what happens in it adds nothing.
 
 <Label is="idea" />
 
 ## The height at every moment
 
-To get the height at every moment, each part needs its own constant. The first part gives $\tfrac12t^2$, which is 2 metres at second 2. The second gives $2t+C$. It has to go on from 2 metres, or the lift would jump. So $4+C=2$ and $C=-2$. The third part needs yet another constant, chosen so that it begins at the 12 metres where the second part ends.
+To get the height at every moment, each part needs its own constant. The first part gives $\tfrac12t^2$, which is 2 metres at second 2. The second gives $2t+C$. It has to go on from 2 metres, or the lift would jump. At second 2 it is $4+C$, so $4+C=2$ and $C=-2$.
+
+At second 7 the second part has reached $14-2=12$ metres, and the third has to begin there. It is $9t-\tfrac12t^2+D$, which at second 7 is $38.5+D$. So $D=-26.5$. At second 9 this gives $40.5-26.5=14$ metres, as before.
 
 A speed may jump on paper. A position never does.
 
@@ -47,7 +51,7 @@ A speed may jump on paper. A position never does.
 
 Bars mean two rules in one: $\abs{u}$ is $u$ where $u$ is positive, and $-u$ where it is negative. So find where the inside changes its sign, and cut there.
 
-For $\int_0^2\abs{x^2-1}\dd{x}$ the sign changes at $x=1$. Before it $x^2-1$ is negative, so turn it round:
+For $\int_0^2\abs{x^2-1}\dd{x}$ the sign changes at $x=1$. Before it $x^2-1$ is negative, so turn it round to $1-x^2$. After it $x^2-1$ is positive and stays as it is. The antiderivatives are $x-\tfrac13x^3$ and $\tfrac13x^3-x$:
 
 $$
 \begin{align*}
@@ -73,9 +77,9 @@ A stone leaves your hand upwards, with $v=20-10t$ in metres per second. For the 
 
 <Answer>
 
-The height is $\int_0^3(20-10t)\dd{t}=60-45=\qty{15}{m}$.
+An antiderivative of the velocity is $20t-5t^2$. The height is $\int_0^3(20-10t)\dd{t}=60-45=\qty{15}{m}$.
 
-For the distance, cut where the velocity changes its sign, at $t=2$. Until then the stone rises $40-20=\qty{20}{m}$. From second 2 to 3 it falls $\qty{5}{m}$. It has flown $\qty{25}{m}$.
+For the distance, cut where the velocity changes its sign, at $t=2$. Until then the stone rises $40-20=\qty{20}{m}$. From second 2 to 3 the antiderivative goes from 20 to 15, so it falls $\qty{5}{m}$. It has flown $20+5=\qty{25}{m}$.
 
 $\sqrt{x^2}$ isn't $x$. A root is never negative, so it is $\abs{x}$. Cut at 0: $\tfrac12+2=\tfrac52$.
 

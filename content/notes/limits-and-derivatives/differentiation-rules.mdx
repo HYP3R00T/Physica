@@ -23,7 +23,16 @@ $$
 \Delta(uv)=\blue{v\,\Delta u}+\red{u\,\Delta v}+\Delta u\,\Delta v.
 $$
 
-Divide by the short time $\Delta t$ and let it shrink. The strips give rates. The corner is a small length times a small length, so even after dividing one small factor is left, and it vanishes. With a prime for the rate:
+We want a rate, so divide every term by the short time $\Delta t$:
+
+$$
+\begin{align*}
+\frac{\Delta(uv)}{\Delta t}&=\blue{v\,\frac{\Delta u}{\Delta t}}+\red{u\,\frac{\Delta v}{\Delta t}}\\
+&\quad+\frac{\Delta u}{\Delta t}\,\Delta v.
+\end{align*}
+$$
+
+Now let $\Delta t$ shrink. In the two strips the fractions turn into the rates $u'$ and $v'$. The corner still has a small length $\Delta v$ in it, which goes to zero, so the corner vanishes:
 
 <Key role="result" says="The product rule: each side grows while the other one waits.">
 
@@ -58,7 +67,7 @@ $$
 \end{align*}
 $$
 
-Each step adds one more. This is the **power rule**:
+Each step raises the power by one, and the number in front too. This is the **power rule**:
 
 <Key role="result" says="The power comes down in front, and one is taken off it.">
 
@@ -68,7 +77,9 @@ $$
 
 </Key>
 
-Our steps show it for whole numbers. It is true for every fixed power $n$, wherever both sides make sense. [Logarithmic differentiation](/notes/logarithmic-differentiation) shows why for positive $x$. With it, $5x^3-2x+7$ has the derivative $15x^2-2$, without any limit.
+Our steps show it for whole numbers. It is true for every fixed power $n$, wherever both sides make sense. [Logarithmic differentiation](/notes/logarithmic-differentiation) shows why for positive $x$.
+
+With these rules any polynomial goes term by term. Take $5x^3-2x+7$. The first term gives $5\cdot3x^2=15x^2$, the second gives $-2$, and the constant gives 0. So the derivative is $15x^2-2$, without any limit.
 
 <Label is="maths" />
 
@@ -76,7 +87,13 @@ Our steps show it for whole numbers. It is true for every fixed power $n$, where
 
 Three gears run one after the other. When the first turns once, the second turns 3 times. When the second turns once, the third turns twice. So for each turn of the first, the third turns $2\times3=6$ times. Rates along a chain multiply.
 
-Functions work the same way, with the rates taken at the same moment. If $y$ depends on $u$, and $u$ depends on $x$, then
+The rates of most functions change all the time, but over a very small step they hardly do. Let $y$ depend on $u$, and $u$ on $x$. A small step $\Delta x$ changes $u$ by $\Delta u$, and that changes $y$ by $\Delta y$. As long as $\Delta u$ isn't zero,
+
+$$
+\frac{\Delta y}{\Delta x}=\frac{\Delta y}{\Delta u}\cdot\frac{\Delta u}{\Delta x}.
+$$
+
+Let the step shrink, and each fraction turns into a rate. (A full proof also deals with steps where $\Delta u$ is zero. The rule still holds there.)
 
 <Key role="result" says="The chain rule: the outer rate times the inner rate.">
 
@@ -86,7 +103,7 @@ $$
 
 </Key>
 
-Take $y=(3x^2+1)^5$. Outside is $u^5$ and inside is $u=3x^2+1$, so
+Take $y=(3x^2+1)^5$. First name the inside: $u=3x^2+1$. What is left outside is $u^5$. Differentiate each by itself: the outside gives $5u^4$ and the inside gives $6x$. Multiply the two, and at the end put $3x^2+1$ back in for $u$:
 
 $$
 \dv{y}{x}=5u^4\cdot6x=30x\,(3x^2+1)^4.
@@ -98,13 +115,22 @@ Forgetting the inner rate, here $6x$, is the usual mistake.
 
 ## Quotients
 
-A quotient $q=u/v$ is a product in disguise, because $u=qv$. If $q$ has a derivative, the product rule says $u'=q'v+qv'$. Solve for $q'$, put $u/v$ back in for $q$, and multiply top and bottom by $v$:
+A quotient $q=u/v$ is a product in disguise, because $u=qv$. If $q$ has a derivative, the product rule says $u'=q'v+qv'$. We want $q'$, so take $qv'$ to the other side and divide by $v$. Then put $u/v$ back in for $q$, and multiply top and bottom by $v$:
 
 $$
 \left(\frac uv\right)'=\frac{u'-\frac uv\,v'}{v}=\frac{u'v-u\,v'}{v^2}.
 $$
 
 The minus sign belongs to the bottom: for positive $u$ and $v$, the fraction shrinks when $v$ grows. As always, $v$ must not be zero.
+
+For example, take $\dfrac x{x+1}$. Here $u=x$ and $v=x+1$, and both have the rate 1:
+
+$$
+\begin{align*}
+\left(\frac x{x+1}\right)'&=\frac{1\cdot(x+1)-x\cdot1}{(x+1)^2}\\
+&=\frac1{(x+1)^2}.
+\end{align*}
+$$
 
 <Label is="check" />
 
@@ -114,7 +140,7 @@ Oil spreads in a circle on water. Its radius after $t$ seconds is $2t+1$ metres.
 
 <Answer>
 
-The area is $A=\pi r^2$ with $r=2t+1$. So $\dv{A}{t}=2\pi r\cdot2=4\pi(2t+1)$. After 2 seconds that is $20\pi\approx\qty{63}{m^2}$ per second.
+The area is $A=\pi r^2$ with $r=2t+1$. The outside, $\pi r^2$, has the rate $2\pi r$, and the inside, $2t+1$, has the rate 2. So $\dv{A}{t}=2\pi r\cdot2=4\pi(2t+1)$. After 2 seconds that is $20\pi\approx\qty{63}{m^2}$ per second.
 
 With the bracket opened, $A=\pi(4t^2+4t+1)$, and its derivative is $\pi(8t+4)$. At $t=2$ this is $20\pi$ again.
 

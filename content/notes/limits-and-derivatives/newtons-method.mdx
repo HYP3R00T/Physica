@@ -23,7 +23,7 @@ Start with a guess, say $x_1=1$. There the curve is at height 1, so the guess is
 
 <Drawing name="newton-steps">From each guess go to the curve, then down its tangent.</Drawing>
 
-The tangent at $x_n$ has the slope $f'(x_n)$. To come down from the height $f(x_n)$ we have to go back by height over slope:
+How far back is that? The tangent at $x_n$ has the slope $f'(x_n)$, and a slope is height divided by distance. So the distance is height divided by slope. We come down from the height $f(x_n)$, so we go back by $f(x_n)/f'(x_n)$:
 
 <Key role="result" says="The next guess is where the tangent reaches zero.">
 
@@ -39,7 +39,9 @@ This is **Newton's method**. Going round and round with the same rule is called 
 
 ## Four steps
 
-For our equation $f'(x)=3x^2+1$. The first step is $1-\tfrac14=0.75$. The rest is work for a calculator:
+For our equation $f'(x)=3x^2+1$. At $x_1=1$ the height is $1+1-1=1$ and the slope is $3+1=4$. So the next guess is $1-\tfrac14=0.75$.
+
+At 0.75 the height is $0.4219+0.75-1=0.1719$ and the slope is $3\cdot0.5625+1=2.6875$. Their quotient is 0.064, so the next guess is about 0.686. The rest is the same work for a calculator:
 
 | Guess | Value |
 | --- | --- |
@@ -58,7 +60,7 @@ Once it is close, each step roughly doubles the number of correct digits. The re
 ## Bad places to start
 
 - **A level tangent.** If $f'(x_n)=0$, the tangent never reaches the axis. If the slope is only small, the next guess lands far away.
-- **Going in circles.** For $x^3-2x+2$, start at 0. The next guess is 1, and the one after it is 0 again, for ever.
+- **Going in circles.** For $x^3-2x+2$, start at 0. The height is 2 and the slope $-2$, so the next guess is $0+1=1$. There the height is 1 and the slope 1, so the one after it is $1-1=0$ again, and so on for ever.
 - **The wrong root.** If there are several, you may get another one than you wanted.
 
 So look at the curve first, and start near the crossing. At the end, put your answer back into the equation.
@@ -70,6 +72,8 @@ So look at the curve first, and start near the crossing. At the end, put your an
 $\sqrt2$ is the positive solution of $x^2-2=0$. Show that Newton's method takes the average of $x$ and $2/x$. Start at 1.5 and do two steps. Why does taking that average make sense?
 
 <Answer>
+
+Here $f(x)=x^2-2$ and $f'(x)=2x$. Put them into the rule, and split the fraction: $\frac{x^2}{2x}$ is $\frac x2$, and $\frac2{2x}$ is $\frac1x$.
 
 $$
 x-\frac{x^2-2}{2x}=\frac x2+\frac1x=\frac12\left(x+\frac2x\right).

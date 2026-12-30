@@ -17,7 +17,7 @@ Halfway between 80 and 42 is 61. Is that the average?
 
 If you had read a thermometer $n$ times, you would add the readings and divide by $n$. Tea has a temperature at every moment, and you can't add infinitely many numbers.
 
-But look at the $n$ readings again. If each stands for a piece of time $\Delta t$, then the whole time is $n\,\Delta t$, and
+But look at the $n$ readings again. Let each stand for a piece of time $\Delta t$, so that the whole time is $n\,\Delta t$. Multiply above and below by $\Delta t$, which doesn't change the fraction:
 
 $$
 \frac{T_1+\dots+T_n}{n}=\frac{T_1\,\Delta t+\dots+T_n\,\Delta t}{n\,\Delta t}.
@@ -41,7 +41,7 @@ Think of sand heaped up under the curve between two walls. Level it, and its hei
 
 ## The tea
 
-In a room at $\qty{20}{\degreeCelsius}$ our tea follows $T=20+60\,e^{-t/10}$, with $t$ in minutes. An antiderivative of $e^{-t/10}$ is $-10\,e^{-t/10}$, so
+In a room at $\qty{20}{\degreeCelsius}$ our tea follows $T=20+60\,e^{-t/10}$, with $t$ in minutes. The 20 has the antiderivative $20t$. For $e^{-t/10}$, differentiating brings down a factor $-\tfrac1{10}$, so we need $-10\,e^{-t/10}$ to make up for it. Times 60, that is $-600\,e^{-t/10}$. At $t=10$ the bracket is $200-600\,e^{-1}$, and at $t=0$ it is $-600$:
 
 $$
 \begin{align*}
@@ -68,7 +68,7 @@ $$
 
 </Key>
 
-This is the **mean value theorem for integrals**. For the tea, solve $20+60\,e^{-c/10}=57.9$. This gives $c\approx4.6$ minutes.
+This is the **mean value theorem for integrals**. For the tea, solve $20+60\,e^{-c/10}=57.9$. Take away 20 and divide by 60, and $e^{-c/10}\approx0.632$. The logarithm of both sides says $-c/10\approx-0.459$. So $c\approx4.6$ minutes.
 
 It is the [mean value theorem](/notes/mean-value-theorem) again in other clothes. Let $f$ be the speed of a car. Then the integral is the distance, and the distance divided by the time is the average speed. At some moment the car has just that speed.
 
@@ -96,7 +96,7 @@ Find the average of $x^2$ from 0 to 3, and the place where the function has that
 
 <Answer>
 
-$\frac13\int_0^3x^2\dd{x}=\frac13\cdot9=3$. The function is 3 at $x=\sqrt3\approx1.73$, which is past the middle.
+An antiderivative of $x^2$ is $\tfrac13x^3$, which goes from 0 to 9. The interval is 3 long, so the average is $\frac13\int_0^3x^2\dd{x}=\frac13\cdot9=3$. The function is 3 at $x=\sqrt3\approx1.73$, which is past the middle.
 
 One arch has the area 2, so the average is $2/\pi\approx0.64$. It is more than half of the greatest height, because the sine is flat near its top and steep near its ends.
 

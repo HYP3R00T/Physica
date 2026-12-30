@@ -21,13 +21,13 @@ At $y=0$ the speed is zero. The time per metre is infinite there. How can the st
 
 <Aside drawing="spike">The curve $1/\sqrt x$ from 0 to 1. It goes on above the picture without a top, and still its area is 2.</Aside>
 
-Take the simplest case, $\frac1{\sqrt x}$ from 0 to 1. It isn't bounded, so it has no Riemann integral. Start a little to the right of zero, at $\varepsilon$:
+Take the simplest case, $\frac1{\sqrt x}$ from 0 to 1. It isn't bounded, so it has no Riemann integral. Start a little to the right of zero, at $\varepsilon$. There the function is bounded, and the integral is an ordinary one. Write $\frac1{\sqrt x}$ as $x^{-1/2}$, and the power rule gives $2x^{1/2}$:
 
 $$
 \int_\varepsilon^1\frac{\dd{x}}{\sqrt x}=\Big[2\sqrt x\Big]_\varepsilon^1=2-2\sqrt\varepsilon.
 $$
 
-Now let $\varepsilon$ go to zero from above. The area goes to 2. The spike is infinitely high, but it gets thin so quickly that it holds little.
+Now let $\varepsilon$ go to zero from above. For $\varepsilon=0.01$ the area is 1.8, and for $\varepsilon=0.0001$ it is 1.98. It goes to 2. The spike is infinitely high, but it gets thin so quickly that it holds little.
 
 <Key role="definition" says="If f is unbounded at a, start at a + ε and let ε shrink to zero.">
 
@@ -39,7 +39,7 @@ $$
 
 This is the second kind of **improper integral**. If the bad place is at $b$, stop at $b-\varepsilon$ instead.
 
-For the stone we get $\frac{2\sqrt H}{\sqrt{2g}}=\sqrt{2H/g}$. From 20 metres that is about $\qty{2.0}{s}$. It is the same as from $H=\tfrac12gt^2$. Gravity pulls on the stone even while it is at rest. And measured by the distance fallen, its speed grows fastest at the very start. The first millimetre takes only about 0.014 seconds.
+For the stone, take the constant $\frac1{\sqrt{2g}}$ out in front. What is left is $\int_0^H\frac{\dd{y}}{\sqrt y}$, which is $2\sqrt H$ in the same way. Together that is $\frac{2\sqrt H}{\sqrt{2g}}=\sqrt{2H/g}$. From 20 metres that is about $\qty{2.0}{s}$. It is the same as from $H=\tfrac12gt^2$. Gravity pulls on the stone even while it is at rest. And measured by the distance fallen, its speed grows fastest at the very start. The first millimetre takes only about 0.014 seconds.
 
 <Label is="happens" />
 
@@ -51,7 +51,7 @@ $$
 \int_\varepsilon^1\frac{\dd{x}}x=-\ln\varepsilon.
 $$
 
-As $\varepsilon$ goes to zero, this grows without end. The spike of $\frac1x$ holds an infinite area. If the stone's speed were in proportion to the distance fallen, $v=ky$, it would never leave your hand. It too would be at rest only at one point, but near that point it would be far too slow.
+Here $\ln1=0$, and $\ln\varepsilon$ is negative, so the result is positive. For $\varepsilon=0.01$ it is 4.6, and for $\varepsilon=0.0001$ it is 9.2. As $\varepsilon$ goes to zero, this grows without end. The spike of $\frac1x$ holds an infinite area. If the stone's speed were in proportion to the distance fallen, $v=ky$, it would never leave your hand. It too would be at rest only at one point, but near that point it would be far too slow.
 
 <Label is="idea" />
 
@@ -78,7 +78,7 @@ Decide for each if it converges, and find the value if so: $\int_{-1}^1\frac{\dd
 <Answer>
 
 - The trouble is at 0. An antiderivative of $x^{-2/3}$ is $3x^{1/3}$. The right half gives $3-3\varepsilon^{1/3}$, which goes to 3. The left half is its mirror image, so the integral is 6.
-- The trouble is at 1, inside the interval. From 0 to $1-\varepsilon$ the integral is $\frac1\varepsilon-1$, so it diverges.
+- The trouble is at 1, inside the interval. An antiderivative is $-\frac1{x-1}$. From 0 to $1-\varepsilon$ the integral is $\frac1\varepsilon-1$, which grows without end. One bad side is enough, so the whole diverges.
 - $\big[x\ln x-x\big]_\varepsilon^1=-1-\varepsilon\ln\varepsilon+\varepsilon$ goes to $-1$. The area lies below the axis, so it has to be negative.
 
 </Answer>

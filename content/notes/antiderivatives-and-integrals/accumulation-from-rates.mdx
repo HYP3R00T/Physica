@@ -15,7 +15,7 @@ How much water is in the bath after 10 minutes?
 
 ## Start plus change
 
-You can't say yet. The rate tells you what is added, not what was there. If the bath held 20 litres at the start, then
+You can't say yet. The rate tells you what is added, not what was there. Say the bath held 20 litres at the start. For what is added, an antiderivative of $12-t$ is $12t-\tfrac12t^2$. At 10 it is $120-50$, and at 0 it is 0:
 
 $$
 \begin{align*}
@@ -57,7 +57,7 @@ If the unit comes out wrong, so did the integral.
 
 A phone in a train usually finds its place from satellites. In a tunnel it can't see them. But it has a sensor that feels its acceleration, say a steady $\qty{0.5}{m/s^2}$. When the tunnel begins, the train runs at $\qty{10}{m/s}$. Count time and distance from there.
 
-Integrate once for the velocity and once more for the position. Each time we need an initial value. The upper bound is the time $t$, so inside we call the time $\tau$:
+Integrate once for the velocity and once more for the position. Each time we need an initial value. The velocity starts at 10, and the acceleration adds to it. The position starts at 0, and the velocity adds to that. The upper bound is the time $t$, so inside we call the time $\tau$:
 
 $$
 \begin{align*}
@@ -67,7 +67,7 @@ x&=0+\int_0^t(10+0.5\,\tau)\dd{\tau}\\
 \end{align*}
 $$
 
-After 20 seconds the train runs at $\qty{20}{m/s}$ and is $\qty{300}{m}$ into the tunnel. So the phone can do it, if it remembers its speed and its place from before the tunnel. Two integrations need two initial values.
+After 20 seconds the train runs at $10+0.5\cdot20=\qty{20}{m/s}$. It is $10\cdot20+0.25\cdot400=\qty{300}{m}$ into the tunnel. So the phone can do it, if it remembers its speed and its place from before the tunnel. Two integrations need two initial values.
 
 <Label is="limit" />
 
@@ -85,9 +85,9 @@ A runner starts from rest, 4 metres behind a line. The acceleration is $3-0.6\,t
 
 <Answer>
 
-The start from rest gives $v=3t-0.3\,t^2$. After 5 seconds it is $15-7.5=\qty{7.5}{m/s}$.
+Integrate the acceleration: 3 gives $3t$, and $0.6\,t$ gives $0.3\,t^2$. The runner starts from rest, so nothing is added: $v=3t-0.3\,t^2$. After 5 seconds it is $15-7.5=\qty{7.5}{m/s}$.
 
-Measured from the line, the start is at $-4$. So $x=-4+1.5\,t^2-0.1\,t^3$. After 5 seconds it is $-4+37.5-12.5=\qty{21}{m}$ past the line.
+Integrate once more: $3t$ gives $1.5\,t^2$, and $0.3\,t^2$ gives $0.1\,t^3$. Measured from the line, the start is at $-4$. So $x=-4+1.5\,t^2-0.1\,t^3$. After 5 seconds it is $-4+37.5-12.5=\qty{21}{m}$ past the line.
 
 </Answer>
 

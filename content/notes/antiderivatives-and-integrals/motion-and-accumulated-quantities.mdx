@@ -29,7 +29,7 @@ $$
 
 </Key>
 
-Here that is about $\qty{1760}{N}$, the weight of $\qty{180}{kg}$. The outside air also pushes on the water from above and on the glass from the front, and these two cancel.
+The integral is $\rho gw$, which is constant, times $\int_0^Dh\dd{h}=\tfrac12D^2$. Here that is $\tfrac12\cdot1000\cdot9.8\cdot1.0\cdot0.36\approx\qty{1760}{N}$, the weight of $\qty{180}{kg}$. You can see it as an average too: the pressure grows evenly from 0 to $\rho gD$, so its average is half of that, times the area $wD$. The outside air also pushes on the water from above and on the glass from the front, and these two cancel.
 
 How far the tank reaches back doesn't appear. But a longer tank holds more water. Where does its weight go? The longer floor carries it. The pressure at a point comes from the height of the water above it, not from how much water lies behind.
 
@@ -56,13 +56,19 @@ $$
 W=\int_0^xk\,s\dd{s}=\tfrac12kx^2.
 $$
 
-Twice the stretch takes four times the work. With $k=\qty{200}{N/m}$, the first 10 centimetres take $\qty{1}{J}$, and the next 10 take $\qty{3}{J}$.
+Twice the stretch takes four times the work. With $k=\qty{200}{N/m}$, the first 10 centimetres take $\tfrac12\cdot200\cdot0.1^2=\qty{1}{J}$. All 20 centimetres take $\tfrac12\cdot200\cdot0.2^2=\qty{4}{J}$. So the second 10 take $\qty{3}{J}$.
 
 <Label is="maths" />
 
 ## Where it balances
 
-Put a rod on one finger. On each side of the finger, a piece turns the rod more the heavier it is and the further away it is. Mass times distance is called the **moment** of the piece. The rod balances where the moments of the two sides are equal. That place, $\bar x$, is the **centre of mass**. A piece at $x$ is $x-\bar x$ away from it, with a minus on one side. So all the moments together are zero: $\int(x-\bar x)\,\lambda\dd{x}=0$. Solve this for $\bar x$:
+Put a rod on one finger. On each side of the finger, a piece turns the rod more the heavier it is and the further away it is. Mass times distance is called the **moment** of the piece. The rod balances where the moments of the two sides are equal. That place, $\bar x$, is the **centre of mass**. A piece at $x$ is $x-\bar x$ away from it, with a minus on one side. So all the moments together are zero: $\int(x-\bar x)\,\lambda\dd{x}=0$. Now solve this for $\bar x$. Split the integral into two. The number $\bar x$ is fixed, so it can go in front:
+
+$$
+\int x\,\lambda\dd{x}-\bar x\int\lambda\dd{x}=0.
+$$
+
+Take the second term to the other side and divide:
 
 $$
 \bar x=\frac{\int x\,\lambda\dd{x}}{\int\lambda\dd{x}}.
@@ -70,7 +76,7 @@ $$
 
 It is an average of the positions, in which each counts with its mass.
 
-Say a bat is a metre long and gets heavier towards one end, with $\lambda=2x$ kilograms per metre. Its mass is $\int_0^12x\dd{x}=\qty{1}{kg}$. The integral above is $\int_0^12x^2\dd{x}=\tfrac23$, in kilogram metres. So it balances $\tfrac23$ of a metre from the light end.
+Say a bat is a metre long and gets heavier towards one end, with $\lambda=2x$ kilograms per metre. Its mass is $\int_0^12x\dd{x}=\qty{1}{kg}$. The integral above is $\int_0^1x\cdot2x\dd{x}=\int_0^12x^2\dd{x}=\tfrac23$, in kilogram metres. Divide by the mass, 1. So it balances $\tfrac23$ of a metre from the light end.
 
 <Label is="limit" />
 
@@ -92,7 +98,7 @@ Then take a walk with $v=t^2-4t+3$, in metres per second, for 3 seconds. Find th
 
 The force goes with the square of the depth, so it is 4 times as large, for a dam that is equally wide all the way down.
 
-An antiderivative of $v$ is $\tfrac13t^3-2t^2+3t$, which is 0 at both $t=0$ and $t=3$. So the displacement is zero. The velocity changes its sign at $t=1$. Until then you go $\tfrac43$ of a metre forward, and after that $\tfrac43$ back. The distance is $\tfrac83\approx\qty{2.7}{m}$.
+An antiderivative of $v$ is $\tfrac13t^3-2t^2+3t$, which is 0 at both $t=0$ and $t=3$. So the displacement is zero. For the distance, find where you turn. $t^2-4t+3=(t-1)(t-3)$, so the velocity changes its sign at $t=1$. Until then you go $\tfrac43$ of a metre forward, and after that $\tfrac43$ back. The distance is $\tfrac83\approx\qty{2.7}{m}$.
 
 </Answer>
 

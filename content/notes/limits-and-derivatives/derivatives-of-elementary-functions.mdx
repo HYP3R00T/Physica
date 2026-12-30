@@ -21,7 +21,13 @@ The curve is steepest in the middle of the swing, where it crosses the axis. Goi
 
 ## Sine and cosine
 
-A picture isn't a proof. From the addition formula, $\sin(x+h)=\sin x\cos h+\cos x\sin h$. So
+A picture isn't a proof. Go back to the definition: take a step $h$, find the change, and divide by $h$. The addition formula takes $\sin(x+h)$ apart, so that $x$ and $h$ stand in separate factors:
+
+$$
+\sin(x+h)=\sin x\cos h+\cos x\sin h.
+$$
+
+Subtract $\sin x$, and collect the two terms that contain it. Then divide by $h$:
 
 $$
 \begin{align*}
@@ -30,7 +36,7 @@ $$
 \end{align*}
 $$
 
-We know both limits: the first fraction approaches 0 and the second 1. What is left is $\cos x$. The cosine works the same way and brings a minus sign.
+We know both limits: the first fraction approaches 0 and the second 1. What is left is $\cos x$. The cosine works the same way. Its addition formula is $\cos(x+h)=\cos x\cos h-\sin x\sin h$, and the minus sign in it stays to the end.
 
 <Key role="result" says="With x in radians.">
 
@@ -46,7 +52,7 @@ In degrees, a factor $\pi/180$ would appear every time.
 
 ## The function that is its own slope
 
-For an exponential, a step $h$ multiplies: $e^{x+h}=e^x\,e^h$. Therefore
+For an exponential, a step $h$ multiplies: $e^{x+h}=e^x\,e^h$. So both terms of the change contain $e^x$, and we can take it out. The fraction that is left has no $x$ in it, and we know that it goes to 1:
 
 $$
 \frac{e^{x+h}-e^x}{h}=e^x\cdot\frac{e^h-1}{h}\ \to\ e^x.
@@ -62,7 +68,16 @@ With a factor inside, the chain rule gives $(e^{kx})'=k\,e^{kx}$.
 
 ## The table
 
-The rest follows from these with the rules. For the tangent, use the quotient rule on $\sin x/\cos x$, and then $\sin^2x+\cos^2x=1$. The last three run the other way: $\arcsin x$ is the angle whose sine is $x$. They and the logarithm need one more idea, which comes in [Inverse-function differentiation](/notes/inverse-function-differentiation).
+The rest follows from these with the rules. For the tangent, use the quotient rule on $\sin x/\cos x$, and then $\sin^2x+\cos^2x=1$:
+
+$$
+\begin{align*}
+(\tan x)'&=\frac{\cos x\cos x-\sin x\,(-\sin x)}{\cos^2x}\\
+&=\frac{\cos^2x+\sin^2x}{\cos^2x}=\frac1{\cos^2x}.
+\end{align*}
+$$
+
+The last three run the other way: $\arcsin x$ is the angle whose sine is $x$. They and the logarithm need one more idea, which comes in [Inverse-function differentiation](/notes/inverse-function-differentiation).
 
 | Function | Derivative | Where |
 | --- | --- | --- |
@@ -91,7 +106,7 @@ $$
 \end{align*}
 $$
 
-Differentiate term by term, and each becomes the other, with no minus sign:
+By the chain rule the derivative of $e^{-x}$ is $-e^{-x}$. So differentiating turns the sign between the two terms round. Each function becomes the other, with no minus sign in front:
 
 $$
 \begin{align*}
@@ -100,7 +115,7 @@ $$
 \end{align*}
 $$
 
-Their quotient $\sinh x/\cosh x$ is called $\tanh x$. All three have inverses, with "ar" in front of the name. You will meet these less often, so just remember that the table is here:
+Their quotient $\sinh x/\cosh x$ is called $\tanh x$. They have inverses, with "ar" in front of the name. For the cosh we must keep to $x\ge0$, because it has the same value at $x$ and $-x$. You will meet these less often, so just remember that the table is here:
 
 | Function | Derivative | Where |
 | --- | --- | --- |
@@ -117,7 +132,7 @@ Tea cools in a room at $\qty{20}{\degreeCelsius}$. After $t$ minutes its tempera
 
 <Answer>
 
-At the start it is $\qty{80}{\degreeCelsius}$. The rate is $T'=-\tfrac1{10}\cdot60\,e^{-t/10}$, which starts at $-6$ degrees per minute.
+At the start $t=0$ and $e^0=1$, so it is $20+60=\qty{80}{\degreeCelsius}$. The 20 is a constant and has no rate. In the other term the factor $-\tfrac1{10}$ comes down from the power. So the rate is $T'=-\tfrac1{10}\cdot60\,e^{-t/10}$, which starts at $-6$ degrees per minute.
 
 The part $60\,e^{-t/10}$ is how much warmer the tea is than the room, so the rate is always minus a tenth of that. At $\qty{50}{\degreeCelsius}$ it is 30 degrees warmer, so it cools by 3 degrees per minute. We never needed the time.
 

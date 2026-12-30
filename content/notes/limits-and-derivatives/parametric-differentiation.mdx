@@ -30,7 +30,7 @@ This curve is a **cycloid**. Each of its points is given by a third number, $t$,
 
 ## Divide the two rates
 
-While $t$ grows a little, $x$ and $y$ each change a little. The slope compares these two changes. By the chain rule, $\dv{y}{t}=\dv{y}{x}\cdot\dv{x}{t}$, and so
+While $t$ grows a little, $x$ and $y$ each change a little. The slope compares these two changes. By the chain rule, $\dv{y}{t}=\dv{y}{x}\cdot\dv{x}{t}$. We want $\dv{y}{x}$, so divide by $\dv{x}{t}$:
 
 <Key role="result" says="How fast it goes up, over how fast it goes across. The bottom must not be zero.">
 
@@ -40,19 +40,19 @@ $$
 
 </Key>
 
-For the valve,
+For the valve, find the two rates first. From $x=t-\sin t$ we get $\dv{x}{t}=1-\cos t$. From $y=1-\cos t$ we get $\dv{y}{t}=\sin t$, because the derivative of the cosine brings a second minus. So
 
 $$
 \dv{y}{x}=\frac{\sin t}{1-\cos t}.
 $$
 
-After a quarter of a turn, $t=\pi/2$, the slope is $1/1=1$. The path climbs at 45°. Seen from the bicycle, the valve goes straight up at that moment. But the bicycle carries it forward just as fast. After half a turn the slope is $0/2=0$, and the valve is at the top of its arch.
+After a quarter of a turn, $t=\pi/2$. There the sine is 1 and the cosine is 0, so the slope is $1/1=1$. The path climbs at 45°. Seen from the bicycle, the valve goes straight up at that moment. But the bicycle carries it forward just as fast. After half a turn the slope is $0/2=0$, and the valve is at the top of its arch.
 
 <Label is="maths" />
 
 ## The second derivative
 
-How does the slope itself change along the path? It is a function of $t$ too, so divide by $\dv{x}{t}$ once more:
+How does the slope itself change along the path? The slope is itself a quantity that changes with $t$, just as $y$ was. So the same rule applies with the slope in the place of $y$: find its rate in $t$, and divide by $\dv{x}{t}$ once more:
 
 $$
 \dv[2]{y}{x}=\dv{t}\left(\dv{y}{x}\right)\bigg/\dv{x}{t}.
@@ -79,7 +79,7 @@ This is always negative. The whole arch bends downwards.
 
 ## When the valve touches the road
 
-At $t=0$ both rates are zero, and the formula says zero over zero. For an instant the valve doesn't move at all, even though the bicycle does. The path has a sharp point there, a cusp, with a vertical tangent. For small $t$ the slope is close to $t/(t^2/2)=2/t$, which grows without end.
+At $t=0$ both rates are zero, and the formula says zero over zero. For an instant the valve doesn't move at all, even though the bicycle does. The path has a sharp point there, a cusp, with a vertical tangent. For small $t$ the sine is close to $t$. And $1-\cos t$ is close to $t^2/2$, since it is equal to $\sin^2t/(1+\cos t)$. So the slope is close to $t/(t^2/2)=2/t$, which grows without end.
 
 If only $\dv{x}{t}$ is zero, the tangent is vertical.
 
@@ -91,7 +91,7 @@ A ball is thrown so that after $t$ seconds it is at $x=12t$ and $y=16t-5t^2$, in
 
 <Answer>
 
-The slope is $(16-10t)/12$. At the start it is $\tfrac43$. It is zero at $t=\qty{1.6}{s}$, when the ball is at $x=\qty{19.2}{m}$ and $y=\qty{12.8}{m}$.
+The rates are $\dv{x}{t}=12$ and $\dv{y}{t}=16-10t$, so the slope is $(16-10t)/12$. At the start it is $\tfrac43$. It is zero at $t=\qty{1.6}{s}$, when the ball is at $x=\qty{19.2}{m}$ and $y=\qty{12.8}{m}$.
 
 The slope changes by $-\tfrac{10}{12}$ per second. Divide by 12 again: $\dv[2]{y}{x}=-\tfrac{10}{144}\approx-0.07$ per metre. It is negative and the same everywhere, so the path is a parabola that opens downwards.
 

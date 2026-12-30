@@ -21,7 +21,18 @@ Now pretend that it keeps its highest speed: 2, 4 and 6. It went at most 12 metr
 
 <Drawing name="speed-bars">The filled bars add up to too little, and the bars with the blue outline to too much. The red line is the real speed.</Drawing>
 
-A bar is as wide as a time and as high as a speed. So its area is a distance. With twelve pieces the distance is trapped between 8.25 and 9.75 metres. With $n$ equal pieces it lies between $9-\frac9n$ and $9+\frac9n$. Check it with $n=3$ and $n=12$. Any number other than 9 is shut out once $n$ is large enough. So the car goes exactly 9 metres.
+A bar is as wide as a time and as high as a speed. So its area is a distance. With twelve pieces the distance is trapped between 8.25 and 9.75 metres.
+
+What if we go on? Take $n$ equal pieces. Each is $\frac3n$ seconds wide, and in each the speed grows by $2\cdot\frac3n=\frac6n$. So the lowest speeds are $0,\frac6n,2\cdot\frac6n$ and so on, up to $(n-1)\cdot\frac6n$. Take out what they share, and add. The numbers from 1 to $n-1$ add up to $\frac{n(n-1)}2$, because there are $n-1$ of them and their average is $\frac n2$:
+
+$$
+\begin{align*}
+\text{lower}&=\frac3n\cdot\frac6n\,\big(1+2+\dots+(n-1)\big)\\
+&=\frac{18}{n^2}\cdot\frac{n(n-1)}2=9-\frac9n.
+\end{align*}
+$$
+
+The highest speeds are the same list moved on by one place, and in the same way they give $9+\frac9n$. Check both with $n=3$ and $n=12$. Any number other than 9 is shut out once $n$ is large enough. So the car goes exactly 9 metres.
 
 Perhaps you multiplied by the middle speed, $\qty{3}{m/s}$, and had 9 at once. That works because this speed rises steadily. For a car in traffic nobody can say which speed is the right one, and the bars still work.
 
@@ -29,7 +40,7 @@ Perhaps you multiplied by the middle speed, $\qty{3}{m/s}$, and had 9 at once. T
 
 ## One number between all the sums
 
-<Aside kind="concept" name="Definite integral">A number, built from a function and an interval. The indefinite integral is a family of functions.</Aside>
+<Aside kind="concept" name="Definite integral">It is a number, built from a function and an interval. Don't mix it up with the indefinite integral, which is a family of functions.</Aside>
 
 Do the same with any bounded function $f$ on an interval from $a$ to $b$. Bounded means that its values stay between two fixed numbers.
 
@@ -47,7 +58,7 @@ For the car, $\int_0^3 2t\dd{t}=9$ metres.
 
 ## The value anywhere in the piece
 
-You needn't look for the lowest or the highest value. Take $f$ at any **sample point** $x_i^*$ in each piece. The result lies between the two sums, so it is squeezed to the same number:
+You needn't look for the lowest or the highest value. Take $f$ at any **sample point** $x_i^*$ in each piece. The result lies between the lower and the upper sum. If $f$ is integrable, those two close in on the integral whenever the widest piece shrinks to zero, wherever the cuts are. (We use this without proof.) So the result is squeezed to the same number:
 
 <Key role="result" says="Height times width, added over all pieces, as the widest piece shrinks to zero. For integrable f.">
 
@@ -82,7 +93,7 @@ Take $f(x)=x^2$ from 0 to 1, with four equal pieces. Find the lower and the uppe
 
 <Answer>
 
-The pieces are $\tfrac14$ wide, and the values at their ends are $0,\tfrac1{16},\tfrac4{16},\tfrac9{16},1$. The function increases, so the lowest value is always at the start of a piece:
+The pieces are $\tfrac14$ wide, and the values at their ends are $0,\tfrac1{16},\tfrac4{16},\tfrac9{16},1$. The function increases, so in each piece the lowest value is at its start and the highest at its end. Add four heights each time, and multiply by the width:
 
 $$
 \begin{align*}

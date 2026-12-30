@@ -17,7 +17,7 @@ The heat doesn't care which way the current flows. The power goes with the squar
 
 <Aside drawing="sine-squared">The square of a sine, and its average.</Aside>
 
-Substitution with $u=\sin x$ needs a $\cos x$ beside it, and there is none. But one of the formulas for twice an angle, $\cos2x=1-2\sin^2x$, can be solved for the square. A second one gives the cosine:
+Substitution with $u=\sin x$ needs a $\cos x$ beside it, and there is none. But one of the formulas for twice an angle is $\cos2x=1-2\sin^2x$. Solve it for the square: $2\sin^2x=1-\cos2x$, and divide by 2. A second one, $\cos2x=2\cos^2x-1$, gives the square of the cosine in the same way:
 
 <Key role="result" says="Squares of sine and cosine, without the square.">
 
@@ -30,13 +30,13 @@ $$
 
 </Key>
 
-Now there is nothing left but a constant and a cosine:
+Now there is nothing left but a constant and a cosine. The constant $\tfrac12$ gives $\tfrac x2$. An antiderivative of $\cos2x$ is $\tfrac12\sin2x$, and half of that is $\tfrac14\sin2x$:
 
 $$
 \int\sin^2x\dd{x}=\frac x2-\frac{\sin2x}4+C.
 $$
 
-From 0 to $2\pi$ the second term is zero at both ends. The integral is $\pi$ and the average $\pi/2\pi=\tfrac12$. The average power is half of the highest power. That is less than the average of one arch of the sine itself, $2/\pi\approx0.64$, because squaring makes numbers below 1 smaller.
+From 0 to $2\pi$ the second term is zero at both ends. The first term goes from 0 to $\pi$. So the integral is $\pi$. The interval is $2\pi$ long, and the average is $\pi/2\pi=\tfrac12$. The average power is half of the highest power. That is less than the average of one arch of the sine itself, $2/\pi\approx0.64$, because squaring makes numbers below 1 smaller.
 
 You can see it in the drawing. The curve swings evenly about the line at $\tfrac12$.
 
@@ -50,7 +50,7 @@ $$
 \sin^3x=(1-\cos^2x)\,\sin x.
 $$
 
-Now there is an inside, $u=\cos x$, with its derivative beside it, up to a minus:
+Now there is an inside, $u=\cos x$. Its derivative is $-\sin x$, so $\sin x\dd{x}=-\dd{u}$. That is why we split off one sine: it becomes part of $\dd{u}$. The rest is a polynomial in $u$, and its antiderivative is $u-\tfrac13u^3$:
 
 $$
 \begin{align*}
@@ -67,7 +67,7 @@ So for a product of powers of sine and cosine, look at the powers first:
 | Cosine has an odd power | Split off one $\cos x$, then $u=\sin x$ |
 | Both even | Use the two formulas above, more than once if needed |
 
-For $\tan^2x$ use $\tan^2x=\frac1{\cos^2x}-1$. Its antiderivative is $\tan x-x$.
+For $\tan^2x$ use $\tan^2x=\frac1{\cos^2x}-1$. By the table, $\frac1{\cos^2x}$ comes from $\tan x$, and the 1 comes from $x$. So its antiderivative is $\tan x-x$.
 
 <Label is="idea" />
 
@@ -76,7 +76,10 @@ For $\tan^2x$ use $\tan^2x=\frac1{\cos^2x}-1$. Its antiderivative is $\tan x-x$.
 What about $\sin3x\,\sin2x$? A product of two sines is a difference of two cosines:
 
 $$
-\sin a\,\sin b=\tfrac12\big[\cos(a-b)-\cos(a+b)\big].
+\begin{align*}
+\sin a\,\sin b&=\tfrac12\cos(a-b)\\
+&\quad-\tfrac12\cos(a+b).
+\end{align*}
 $$
 
 Here this gives $\tfrac12(\cos x-\cos5x)$. Over a full turn each of them has as much above the axis as below. So the integral from 0 to $2\pi$ is zero. That happens whenever the numbers in front of $x$ are two different positive whole numbers.
@@ -99,7 +102,7 @@ Find $\int\sin^2x\cos^3x\dd{x}$. Then find the average of $\cos^2x$ from 0 to $\
 
 <Answer>
 
-The cosine has an odd power. Split one off and write the rest with sines: $\sin^2x\,(1-\sin^2x)\cos x$. With $u=\sin x$ the result is $\tfrac13\sin^3x-\tfrac15\sin^5x+C$.
+The cosine has an odd power. Split one off and write the rest with sines: $\sin^2x\,(1-\sin^2x)\cos x$. With $u=\sin x$ and $\dd{u}=\cos x\dd{x}$ this is $\int(u^2-u^4)\dd{u}$, and the result is $\tfrac13\sin^3x-\tfrac15\sin^5x+C$.
 
 An antiderivative of $\cos^2x$ is $\frac x2+\frac{\sin2x}4$. From 0 to $\pi$ this gives $\frac\pi2$, and the average is $\tfrac12$. From 0 to $\pi/4$ it gives $\frac\pi8+\frac14$. Divide by $\pi/4$, and the average is $\frac12+\frac1\pi\approx0.82$. Complete swings of the square always give $\tfrac12$. Other stretches usually don't.
 

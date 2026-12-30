@@ -15,7 +15,7 @@ How far did you walk? And how far are you from where you started? A single graph
 
 ## Below the axis counts as minus
 
-On the way back your velocity is $\qty{-1}{m/s}$. A bar of height $-1$ and width 3 adds $-3$ to the sum. So the integral of your velocity is $5-3=2$ metres. That is where you end up: 2 metres from the start.
+On the way back your velocity is $\qty{-1}{m/s}$. A bar of height $-1$ and width 3 adds $-3$ to the sum. On the way out the bar has height 1 and width 5, which adds $+5$. So the integral of your velocity is $5-3=2$ metres. That is where you end up: 2 metres from the start.
 
 You walked $5+3=8$ metres. For that, count both areas as positive.
 
@@ -58,7 +58,7 @@ $$
 m(b-a)\le\int_a^b f\dd{x}\le M(b-a).
 $$
 
-This gives a rough answer before you calculate anything.
+This gives a rough answer before you calculate anything. From 1 to 2, for example, $x^2$ stays between 1 and 4, and the interval has the length 1. So its integral lies between 1 and 4. If you ever get 5, look for a mistake.
 
 <Label is="idea" />
 
@@ -78,7 +78,7 @@ The letter inside makes no difference. $\int_0^3 2t\dd{t}$ and $\int_0^3 2u\dd{u
 
 ## Half the work
 
-Some graphs are symmetric about the vertical axis. An **even** function, like $x^2$ or $\cos x$, has $f(-x)=f(x)$. The two halves are equal, so from $-a$ to $a$ you can take twice the integral from 0 to $a$.
+Some graphs are symmetric about the vertical axis. An **even** function, like $x^2$ or $\cos x$, has $f(-x)=f(x)$. The two halves are equal, so from $-a$ to $a$ you can take twice the integral from 0 to $a$. For $x^2$ from 0 to 1 it is $\tfrac13$, so from −1 to 1 it is $\tfrac23$.
 
 An **odd** function, like $x^3$ or $\sin x$, has $f(-x)=-f(x)$. What lies above on one side lies below on the other, and the integral from $-a$ to $a$ is zero. You needn't find an antiderivative at all.
 
@@ -96,9 +96,9 @@ You know that $\int_0^2 f\dd{x}=5$ and $\int_0^6 f\dd{x}=1$. Find $\int_2^6 f\dd
 
 <Answer>
 
-From 0 to 2 and on to 6 gives 1, so from 2 to 6 it is $1-5=-4$. Backwards it is 4.
+From 0 to 2 and then from 2 to 6 is the whole way from 0 to 6. So 5 plus the part we want is 1, and that part is $1-5=-4$. Backwards the sign changes, so it is 4.
 
-$3f$ gives $-12$. The constant 2 on a width of 4 gives 8. Together, $-4$.
+Take $3f+2$ term by term. $3f$ gives $3\cdot(-4)=-12$. The constant 2 is a bar of height 2 and width $6-2=4$, which gives 8. Together, $-4$.
 
 $x^3$ changes its sign with $x$ and $\cos x$ doesn't, so the product is odd. The integral is 0.
 

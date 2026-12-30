@@ -23,9 +23,9 @@ Put in $x=0$ and you get $0/0$. This is an **indeterminate form**: it could turn
 
 ## A race to zero
 
-Two cars roll towards the same line and reach it together. Just before, one is going twice as fast as the other. Then it also has about twice as far to go. Near the line, the ratio of the distances is the ratio of the speeds.
+Two cars roll towards the same line and reach it together. Just before, one is going twice as fast as the other. Then it also has about twice as far to go. Say they run at 10 and 5 metres per second. One second before the line they have about 10 and 5 metres left, and half a second before it 5 and 2.5. The distances shrink to zero, and their ratio stays near 2. Near the line, the ratio of the distances is the ratio of the speeds.
 
-<Key role="result" says="If f and g both go to 0, or both grow without end in size, and the limit on the right exists or is infinite.">
+<Key role="result" says="True if f and g both go to 0, or both grow without end in size, and if the limit on the right exists or is infinite.">
 
 $$
 \lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}
@@ -47,6 +47,8 @@ For $0/0$ the reason is short. Let $f(a)=g(a)=0$. Then $f(x)$ and $g(x)$ are als
 
 ## Back to the calculator
 
+Check the form first. At $x=0$ the top is $1-1=0$ and the bottom is 0, so the rule may be used. The rate of $1-\cos x$ is $\sin x$, and the rate of $x^2$ is $2x$:
+
 $$
 \lim_{x\to0}\frac{1-\cos x}{x^2}=\lim_{x\to0}\frac{\sin x}{2x}=\frac12.
 $$
@@ -67,11 +69,23 @@ The exponential wins. It wins against $x^{100}$ too, after a hundred steps.
 
 Products, differences and powers can be undecided too. Turn them into a fraction first.
 
-- **Zero times infinity.** Near zero, for positive $x$, write $x\ln x$ as $\dfrac{\ln x}{1/x}$. The rates give $\dfrac{1/x}{-1/x^2}=-x$, so the limit is 0.
-- **Infinity minus infinity.** Use one denominator: $\dfrac1x-\dfrac1{\sin x}=\dfrac{\sin x-x}{x\sin x}$. Two steps of the rule give 0.
+- **Zero times infinity.** Near zero, for positive $x$, write $x\ln x$ as $\dfrac{\ln x}{1/x}$. The top goes to $-\infty$ and the bottom to $\infty$, so the rule applies. The rates give $\dfrac{1/x}{-1/x^2}=-x$, so the limit is 0.
+- **Infinity minus infinity.** Use one denominator. An example follows below.
 - **Powers** such as $1^\infty$, $0^0$ and $\infty^0$. In $1^\infty$ the base only comes near 1 while the power grows, and the two pull in opposite directions. Take the logarithm, find its limit, and undo the logarithm.
 
-The third kind appears with interest. A bank pays 100 % a year. If it pays in two halves, your money grows by 50 % twice, and 1 becomes $1.5\times1.5=2.25$. In $n$ parts it becomes $(1+1/n)^n$. What if $n$ grows without end? Put $x=1/n$. The logarithm is $\ln(1+x)/x$, which goes to 1. So the money goes to $e\approx2.72$. Even interest paid every second doesn't make it 3.
+Here is the second kind, as $x$ goes to zero. The first fraction is $0/0$, and after one step of the rule it is $0/0$ again. So take a second step:
+
+$$
+\begin{align*}
+\frac1x-\frac1{\sin x}&=\frac{\sin x-x}{x\sin x}\\
+\text{first step}&:\ \frac{\cos x-1}{\sin x+x\cos x}\\
+\text{second step}&:\ \frac{-\sin x}{2\cos x-x\sin x}.
+\end{align*}
+$$
+
+Now the top goes to 0 and the bottom to 2, so the limit is 0.
+
+The third kind appears with interest. A bank pays 100 % a year. If it pays in two halves, your money grows by 50 % twice, and 1 becomes $1.5\times1.5=2.25$. In $n$ parts it becomes $(1+1/n)^n$. What if $n$ grows without end? Take the logarithm, which brings the power down: $n\ln(1+1/n)$. Put $x=1/n$, which goes to zero. The logarithm is then $\ln(1+x)/x$, and we know that this goes to 1. If the logarithm of the money goes to 1, the money goes to $e^1\approx2.72$. However often the bank pays, you never get more than that.
 
 <Label is="limit" />
 

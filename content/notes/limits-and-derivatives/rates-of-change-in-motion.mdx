@@ -27,7 +27,7 @@ $$
 
 </Key>
 
-Say the stone leaves your hand at $\qty{20}{m/s}$. Count upwards as positive and leave out the air. Here the position is the height $y$. Without gravity it would be $20t$ metres after $t$ seconds, and the stone falls $4.9t^2$ below that:
+Say the stone leaves your hand at $\qty{20}{m/s}$. Count upwards as positive and leave out the air. Here the position is the height $y$. Without gravity it would be $20t$ metres after $t$ seconds, and the stone falls $4.9t^2$ below that. Differentiate once for the velocity: $20t$ gives 20, and $4.9t^2$ gives $9.8t$. Differentiate again for the acceleration: the 20 is steady and gives nothing, and $9.8t$ gives 9.8.
 
 $$
 \begin{align*}
@@ -37,7 +37,7 @@ a&=-9.8.
 \end{align*}
 $$
 
-The velocity is zero at $t=20/9.8\approx\qty{2.0}{s}$, and the stone is then about $\qty{20}{m}$ up. The acceleration is $\qty{-9.8}{m/s^2}$ at that moment, as at every other.
+At the highest point the velocity is zero: $20-9.8t=0$, so $t=20/9.8\approx\qty{2.0}{s}$. Put that time into $y$, and the stone is about $\qty{20}{m}$ up. The acceleration is $\qty{-9.8}{m/s^2}$ at that moment, as at every other.
 
 <Drawing name="up-and-down">The dashed line marks the highest point.</Drawing>
 
@@ -45,7 +45,7 @@ The velocity is zero at $t=20/9.8\approx\qty{2.0}{s}$, and the stone is then abo
 
 ## Zero, but not staying zero
 
-The velocity passes through zero on its way from 20 to −20. A moment before it was a little above zero, and a moment later it is a little below. So it is changing even then, and the acceleration says how fast it changes. If the acceleration were zero too, and stayed so, the stone would hang in the air.
+The velocity passes through zero on its way from 20 to −20. A moment before it was a little above zero, and a moment later it is a little below. After $\qty{1.9}{s}$ it is $20-9.8\cdot1.9\approx\qty{+1.4}{m/s}$, and after $\qty{2.2}{s}$ about $\qty{-1.6}{m/s}$. So it is changing even then, and the acceleration says how fast it changes. If the acceleration were zero too, and stayed so, the stone would hang in the air.
 
 On the velocity graph, the line crosses zero there, and its slope is the same as everywhere else.
 
@@ -89,7 +89,7 @@ A weight bobs up and down on a spring. Its height above the middle is $x=0.1\cos
 
 <Answer>
 
-The chain rule brings out a 2 each time: $v=-0.2\sin2t$ and $a=-0.4\cos2t$.
+The inside is $2t$, so the chain rule brings out a 2 each time. The cosine gives minus a sine, so $v=-0.1\cdot2\sin2t=-0.2\sin2t$. The sine gives a cosine, so $a=-0.2\cdot2\cos2t=-0.4\cos2t$.
 
 The speed is greatest, $\qty{0.2}{m/s}$, when $\sin 2t$ is 1 or −1. Then $\cos2t=0$, so the weight is in the middle, and $a$ is zero there. The acceleration is greatest at the two ends, where the weight stands still for an instant.
 
@@ -99,6 +99,6 @@ Compare the formulas: $a=-4x$. The further from the middle, the harder the weigh
 
 <Next>
 
-From a position we found the velocity. In a tunnel, a phone in a train can feel only its acceleration. Can it work out how fast the train goes, and how far it has come? That means running this note backwards. It is what integrals are for, the topic of the next unit.
+From a position we found the velocity. In a tunnel, a phone in a train can feel only its acceleration, once it has allowed for gravity. Can it work out how fast the train goes, and how far it has come? That means running this note backwards. It is what integrals are for, the topic of the next unit.
 
 </Next>

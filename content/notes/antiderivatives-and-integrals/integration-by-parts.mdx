@@ -29,7 +29,7 @@ $$
 uv=\int u\,v'\dd{x}+\int u'\,v\dd{x}.
 $$
 
-With $\dd{u}=u'\dd{x}$ and $\dd{v}=v'\dd{x}$ this is
+On the left, integrating undoes the derivative, so $uv$ is back. Now take the last integral to the other side. With the short forms $\dd{u}=u'\dd{x}$ and $\dd{v}=v'\dd{x}$ this is
 
 <Key role="result" says="Differentiate one factor and integrate the other. For u and v with continuous derivatives.">
 
@@ -55,9 +55,11 @@ $$
 \end{align*}
 $$
 
+Read it line by line. The product $uv$ is $x\sin x$. In the new integral $x$ has become 1, and only $\sin x$ is left. Its antiderivative is $-\cos x$, and the minus in front makes it $+\cos x$.
+
 The other choice, $u=\cos x$ and $v=\tfrac12x^2$, leads to $\int x^2\sin x\dd{x}$. That is worse than what we had. So **let $u$ be what gets simpler when you differentiate it**, and $\dd{v}$ something you can integrate.
 
-A logarithm gets much simpler, so make it $u$ even if nothing stands beside it. For $\int\ln x\dd{x}$ take $u=\ln x$ and $\dd{v}=\dd{x}$, so $v=x$:
+A logarithm gets much simpler, so make it $u$ even if nothing stands beside it. For $\int\ln x\dd{x}$ take $u=\ln x$ and $\dd{v}=\dd{x}$. Then $\dd{u}=\frac1x\dd{x}$ and $v=x$. In the new integral the $x$ and the $\frac1x$ cancel:
 
 $$
 \begin{align*}
@@ -70,13 +72,13 @@ $$
 
 ## Again and again
 
-For $x^2e^x$, one round leaves $x\,e^x$, and a second round leaves $e^x$. For $x^5e^x$ it would take five. Do it once for a general power, with $u=x^n$ and $\dd{v}=e^x\dd{x}$, and call the integral $I_n$:
+For $x^2e^x$, one round leaves $x\,e^x$, and a second round leaves $e^x$. For $x^5e^x$ it would take five. Do it once for a general power, with $u=x^n$ and $\dd{v}=e^x\dd{x}$. Then $\dd{u}=n\,x^{n-1}\dd{x}$ and $v=e^x$. The new integral is $n\int x^{n-1}e^x\dd{x}$, the same kind with a power one lower. So call the integral $I_n$:
 
 $$
 I_n=\int x^n e^x\dd{x}=x^n e^x-n\,I_{n-1}.
 $$
 
-This is a **reduction formula**. It steps down the powers until $I_0=e^x+C$. So
+This is a **reduction formula**. It steps down the powers until $I_0=e^x+C$. One step up from there is $I_1=x\,e^x-I_0$, and the next is $I_2$:
 
 $$
 \begin{align*}
@@ -109,7 +111,7 @@ Find $\int_0^\pi x\sin x\dd{x}$. Then find $\int x\ln x\dd{x}$ for positive $x$.
 
 <Answer>
 
-$u=x$ and $v=-\cos x$. The product needs its bounds too:
+Take $u=x$ and $\dd{v}=\sin x\dd{x}$, so $v=-\cos x$. The minus of the rule and the minus of $v$ make a plus. The product needs its bounds too. At $\pi$ it is $-\pi\cdot(-1)=\pi$, and at 0 it is 0:
 
 $$
 \begin{align*}

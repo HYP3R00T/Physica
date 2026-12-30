@@ -27,7 +27,17 @@ $$
 
 </Key>
 
-How large is the slice at height $y$? The triangle in the drawing has the longest side 10 and the upright side $10-y$. So the square of the slice's radius is $10^2-(10-y)^2=20y-y^2$, and
+How large is the slice at height $y$? The triangle in the drawing has the longest side 10 and the upright side $10-y$. Pythagoras gives the square of the slice's radius:
+
+$$
+\begin{align*}
+&10^2-(10-y)^2\\
+&\quad=100-(100-20y+y^2)\\
+&\quad=20y-y^2.
+\end{align*}
+$$
+
+The slice is a disc, so its area is $\pi$ times that. The water reaches from $y=0$ to $y=5$:
 
 $$
 \begin{align*}
@@ -42,7 +52,7 @@ The whole bowl, up to $y=10$, holds $\frac{2000\pi}3\approx\qty{2094}{cm^3}$. So
 
 ## The slices needn't be round
 
-The formula asks only for the area of each slice. A pyramid has square ones. If its base has the side $s$ and its height is $h$, then at the distance $y$ below the tip the side is $s\,\frac yh$. So
+The formula asks only for the area of each slice. A pyramid has square ones. If its base has the side $s$ and its height is $h$, then the side grows evenly from 0 at the tip to $s$ at the base. At the distance $y$ below the tip it is $s\,\frac yh$, and the area of the slice is the square of that. An antiderivative of $y^2$ is $\tfrac13y^3$, so
 
 $$
 V=\int_0^h\frac{s^2y^2}{h^2}\dd{y}=\frac{s^2h}3.
@@ -54,7 +64,7 @@ That is where the third in the formula for a pyramid comes from.
 
 ## Turning a curve
 
-Turn the graph of $f$ about the x axis, like clay on a wheel. The slices are **discs** with the radius $f(x)$ and the area $\pi f(x)^2$.
+Turn the graph of $f$ about the x axis, like clay on a wheel. The slices are **discs** with the radius $f(x)$ and the area $\pi f(x)^2$. For $y=\sqrt x$ from 0 to 4 the area is $\pi x$, and the volume is $\int_0^4\pi x\dd{x}=8\pi$.
 
 If the shape is hollow, each slice is a **washer**, a disc with a hole. From the outer disc take the inner one away: $\pi\,(R^2-r^2)$. This isn't $\pi\,(R-r)^2$. Take a ring with $R=3$ and $r=2$. Its area is $5\pi$ and not $\pi$.
 
@@ -62,7 +72,7 @@ If the shape is hollow, each slice is a **washer**, a disc with a hole. From the
 
 ## Peel it like an onion
 
-Take the hill under $y=4-x^2$, from $x=0$ to 2, and turn it about the y axis. Instead of slicing it, peel it into thin **shells**. Each is an upright tube around the axis. Cut one open and unroll it, like the label of a tin. It is $2\pi x$ long, $4-x^2$ high and $\dd{x}$ thick:
+Take the hill under $y=4-x^2$, from $x=0$ to 2, and turn it about the y axis. Instead of slicing it, peel it into thin **shells**. Each is an upright tube around the axis. Cut one open and unroll it, like the label of a tin. (The inside is a little shorter than the outside, but for a very thin shell that makes no difference.) It is as long as the circle it came from, $2\pi x$. It is as high as the curve, $4-x^2$, and $\dd{x}$ thick. Multiply the three for its volume. Then $x\,(4-x^2)=4x-x^3$, with the antiderivative $2x^2-\tfrac14x^4$:
 
 $$
 \begin{align*}
@@ -91,7 +101,7 @@ Find the volume of a cone with the radius $r$ at its base and the height $h$. Th
 
 At the distance $x$ from the tip the radius is $r\,\frac xh$. So $V=\int_0^h\pi\frac{r^2x^2}{h^2}\dd{x}=\tfrac13\pi r^2h$. It is a third again.
 
-The second has washers. The outer radius is $\sqrt x$ and the inner one $x$:
+The second has washers. Between 0 and 1 the root is the larger one, so the outer radius is $\sqrt x$ and the inner one $x$. Square each before you subtract: $(\sqrt x)^2-x^2=x-x^2$.
 
 $$
 \int_0^1\pi\,(x-x^2)\dd{x}=\pi\left(\frac12-\frac13\right)=\frac\pi6.

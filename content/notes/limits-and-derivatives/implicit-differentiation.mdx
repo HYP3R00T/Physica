@@ -19,7 +19,7 @@ It leaves along the tangent. What is the slope of that line?
 
 We could solve for $y$ and get $y=\sqrt{25-x^2}$ for the upper half of the circle. For many curves nobody can do that. There is a way without it.
 
-Along the curve, $y$ changes when $x$ does, so $y$ is a function of $x$ even if we can't write it down. The two sides of the equation are always equal, so they change at equal rates. The rate of $x^2$ is $2x$. For $y^2$ the chain rule gives $2y$ times the rate of $y$ itself:
+Along the curve, $y$ changes when $x$ does, so $y$ is a function of $x$ even if we can't write it down. The two sides of the equation are always equal, so they change at equal rates. So differentiate each side with respect to $x$, term by term. The rate of $x^2$ is $2x$. In $y^2$ the outside is a square and the inside is $y$, so the chain rule gives $2y$ times the rate of $y$ itself. The 25 is a constant and gives 0. Then solve for the slope: take $2x$ to the other side and divide by $2y$.
 
 $$
 \begin{align*}
@@ -30,6 +30,8 @@ x^2+y^2&=25\\
 $$
 
 <Term color="blue">The term from $y^2$</Term> is the whole trick. Forgetting its $\dv{y}{x}$ is the usual mistake.
+
+Here we can check it, because the upper half has a formula. The chain rule on $\sqrt{25-x^2}$ gives $\frac{-2x}{2\sqrt{25-x^2}}$. The 2 cancels and the root is $y$, so it is $-\frac xy$ again.
 
 At $(3,4)$ the slope is $-\tfrac34$. The stone was going clockwise, so it flies off to the right and down: 3 down for every 4 across.
 
@@ -51,13 +53,13 @@ The line at a right angle to it is the **normal**. Its slope is $-1$ divided by 
 
 ## The second derivative
 
-Write $y'$ for $\dv{y}{x}$, which is shorter. Half of the second line above is $x+y\,y'=0$. Differentiate it once more. The product $y\,y'$ needs the product rule:
+The [second derivative](/notes/derivative-notation-and-order#again-and-again) $y''$ is the rate of the slope. It says which way the curve bends. Write $y'$ for $\dv{y}{x}$, which is shorter. Halve the second line above, and it is $x+y\,y'=0$. This too holds all along the curve, so we may differentiate it once more. The $x$ gives 1. The product $y\,y'$ needs the product rule, and gives $y'\cdot y'+y\cdot y''$:
 
 $$
 1+(y')^2+y\,y''=0.
 $$
 
-At $(3,4)$, with $y'=-\tfrac34$, this gives $y''=-\tfrac{25}{64}$. It is negative, and the upper half of a circle does bend downwards.
+At $(3,4)$ we know that $y'=-\tfrac34$, so this says $1+\tfrac9{16}+4y''=0$. The first two make $\tfrac{25}{16}$, and so $y''=-\tfrac{25}{64}$. It is negative, so the slope goes down as we move right. The upper half of a circle does bend downwards.
 
 <Label is="limit" />
 
@@ -75,7 +77,7 @@ The curve $x^2+xy+y^2=7$ is an ellipse lying at an angle. Show that $(1,2)$ is o
 
 <Answer>
 
-$1+2+4=7$, so the point is on it. The middle term is a product, so its rate is $y+x\,y'$:
+$1+2+4=7$, so the point is on it. The middle term is a product, so its rate is $y+x\,y'$. Collect the terms with $y'$ on one side, $(x+2y)\,y'$, and divide:
 
 $$
 \begin{align*}

@@ -33,13 +33,13 @@ The new strip is $h$ wide and about $f(x)$ high. So the area grows by about $f(x
 
 ## From about to exactly
 
-Let $f$ be continuous. On the strip, call its lowest value $m$ and its highest $M$. The strip holds at least $m\,h$ and at most $M\,h$, so for positive $h$
+Let $f$ be continuous. The strip is what the area gains, $A(x+h)-A(x)$. We want to divide it by $h$, but we only know its height roughly. So trap it, as we did with the bars. On the strip, let $m$ be the lowest value of $f$, and $M$ the highest. The strip holds at least $m\,h$ and at most $M\,h$, so dividing by a positive $h$ gives
 
 $$
 m\le\frac{A(x+h)-A(x)}{h}\le M.
 $$
 
-As $h$ shrinks to zero, continuity takes both $m$ and $M$ to $f(x)$. The fraction is squeezed between them. For negative $h$ it works in the same way. The limit of the fraction is the derivative of $A$:
+As $h$ shrinks to zero, continuity takes both $m$ and $M$ to $f(x)$. The fraction is squeezed between them. For negative $h$ the edge moves back and the strip is taken away. Both the change and $h$ are then negative, and their quotient lies between $m$ and $M$ as before. The limit of the fraction is the derivative of $A$:
 
 <Key role="result" says="The area under f grows at the rate f. For continuous f.">
 
@@ -51,7 +51,16 @@ $$
 
 So every continuous function has an antiderivative: its own area.
 
-Now take any other antiderivative $F$ that you happen to know. It differs from $A$ only by a constant, $F(x)=A(x)+C$. And $A(a)=0$, because an area without width is nothing. So $F(a)=C$ and $F(b)=A(b)+C$, and the difference is $A(b)$:
+Now take any other antiderivative $F$ that you happen to know. It differs from $A$ only by a constant, $F(x)=A(x)+C$. Put in the two ends. At $a$ the area has no width yet, so $A(a)=0$. Then
+
+$$
+\begin{align*}
+F(a)&=0+C\\
+F(b)&=A(b)+C.
+\end{align*}
+$$
+
+Subtract the first from the second. The constant goes away, and $A(b)$ is left. That is the whole area from $a$ to $b$:
 
 <Key role="result" says="The integral is the change of any antiderivative. For continuous f.">
 
@@ -61,15 +70,17 @@ $$
 
 </Key>
 
-The constant cancels in the difference, so any member of the family will do. These two results together are the **fundamental theorem of calculus**.
+So any member of the family will do. To find an integral, find an antiderivative, put in the upper bound, put in the lower bound, and subtract. For the car, $t^2$ gives $3^2-0^2=9$.
+
+These two results together are the **fundamental theorem of calculus**.
 
 <Label is="means" />
 
 ## Rates add up to a change
 
-Call $f$ a speed, and the second result says something you already believe: add up speed times time, and you get the change in position. It holds for every rate. The bars were never needed for the car, because we knew a function with the right slope.
+Call $f$ a velocity, and the second result says something you already believe: add up velocity times time, and you get the change in position. It holds for every rate. The bars were never needed for the car, because we knew a function with the right slope.
 
-The difference is often written with a bracket. For one arch of the sine:
+The difference is often written with a bracket. For one arch of the sine, use that $\cos\pi=-1$ and $\cos0=1$. Mind the two minus signs, one from the antiderivative and one from the difference:
 
 $$
 \begin{align*}
@@ -82,13 +93,13 @@ $$
 
 ## When a bound moves
 
-Say the edge is at $x^2$ instead of $x$. Then the area is $A(x^2)$, one function inside another, and the chain rule gives
+Say the edge is at $x^2$ instead of $x$. Then the area is $A(x^2)$, one function inside another. The outside, $A$, has the rate $f$, taken at the edge. The inside, $x^2$, has the rate $2x$. The chain rule multiplies them. For $f(t)=\cos(t^3)$ that gives
 
 $$
 \dv{x}\int_0^{x^2}\cos(t^3)\dd{t}=\cos(x^6)\cdot2x.
 $$
 
-Put the bound into the function, here $(x^2)^3=x^6$, then multiply by the rate of the bound. For a moving lower bound, turn the bounds round first, which brings a minus.
+Put the bound into the function, here $(x^2)^3=x^6$, then multiply by the rate of the bound. For a moving lower bound, [turn the bounds round](/notes/definite-integrals-and-signed-area#backwards-and-the-name-of-the-variable) first, which brings a minus. Going the other way, every step is negative.
 
 <Label is="limit" />
 
@@ -110,7 +121,7 @@ Find $\int_1^3(x^2-2)\dd{x}$. Find the derivative of $\int_x^1\sqrt{1+t^4}\dd{t}
 
 <Answer>
 
-- An antiderivative is $\tfrac13x^3-2x$. The integral is $(9-6)-(\tfrac13-2)=\tfrac{14}3$.
+- An antiderivative is $\tfrac13x^3-2x$. At 3 it is $9-6=3$, and at 1 it is $\tfrac13-2=-\tfrac53$. The integral is $3+\tfrac53=\tfrac{14}3$.
 - Turn the bounds round, which brings a minus. The derivative is $-\sqrt{1+x^4}$. We never needed an antiderivative.
 - It can't be, since $1/\cos^2x$ is positive. At $x=\pi/2$ the cosine is zero and the function has no value. The theorem doesn't apply.
 

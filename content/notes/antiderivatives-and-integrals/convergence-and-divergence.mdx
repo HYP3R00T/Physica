@@ -15,7 +15,7 @@ We can't take an antiderivative and a limit, because there is no [formula](/note
 
 ## Smaller than something finite
 
-From 1 onwards, $x^2\ge x$. So $e^{-x^2}\le e^{-x}$, and that one we can do:
+We can't do this one, so look for a larger function that we can do. From 1 onwards, $x^2\ge x$. With a minus the order turns round, $-x^2\le-x$, and the exponential keeps it. So $e^{-x^2}\le e^{-x}$, and that one we can do:
 
 $$
 \begin{align*}
@@ -42,14 +42,20 @@ Read it backwards as well: if the smaller one diverges, so does the larger.
 
 ## What to compare with
 
-The powers $\frac1{x^p}$ are the usual yardstick. Work out both integrals for $p\neq1$, and you find:
+The powers $\frac1{x^p}$ are the usual yardstick. For $p\neq1$ the power rule gives
+
+$$
+\int_1^b\frac{\dd{x}}{x^p}=\frac{b^{1-p}-1}{1-p}.
+$$
+
+If $p$ is more than 1, the power $1-p$ is negative. Then $b^{1-p}$ goes to zero as $b$ grows, and $\frac{-1}{1-p}=\frac1{p-1}$ is left. If $p$ is less than 1, $b^{1-p}$ grows without end. Near zero it is the other way round, because there $\varepsilon^{1-p}$ goes to zero only for $p$ below 1:
 
 | Integral | Converges for | Value |
 | --- | --- | --- |
 | $\int_1^\infty\frac{\dd{x}}{x^p}$ | $p>1$ | $\frac1{p-1}$ |
 | $\int_0^1\frac{\dd{x}}{x^p}$ | $p<1$ | $\frac1{1-p}$ |
 
-Far out the power must be large, so that the tail is thin. Near zero it must be small, so that the spike is. $\frac1x$ fails on both sides.
+Far out the power must be large, so that the tail is thin. Near zero it must be small, so that the spike is thin. For $p=1$ the integral is a logarithm, which grows without end on both sides. So $\frac1x$ fails far out and near zero.
 
 <Label is="maths" />
 
@@ -57,7 +63,13 @@ Far out the power must be large, so that the tail is thin. Near zero it must be 
 
 For $\frac{2x+1}{x^3+4}$ it is a nuisance to find a neat bound. But for large $x$ only the highest powers count, and it behaves like $\frac{2x}{x^3}=\frac2{x^2}$. That is enough.
 
-**Limit comparison:** let $f$ and $g$ be positive, and continuous from the start of the interval on, so that there are no spikes. If $\frac fg$ goes to a finite number other than zero, then the two integrals converge together or diverge together. For if the quotient settles at 2, then far out $f$ lies between $g$ and $3g$, and you can compare directly. Here, with $g=\frac1{x^2}$, the quotient goes to 2. So the integral from 1 onwards converges.
+**Limit comparison:** let $f$ and $g$ be positive, and continuous from the start of the interval on, so that there are no spikes. If $\frac fg$ goes to a finite number other than zero, then the two integrals converge together or diverge together. For if the quotient settles at 2, then far out $f$ lies between $g$ and $3g$, and you can compare directly. Here take $g=\frac1{x^2}$. Dividing by it is multiplying by $x^2$. Then divide top and bottom by $x^3$, the highest power:
+
+$$
+\frac fg=\frac{2x^3+x^2}{x^3+4}=\frac{2+\frac1x}{1+\frac4{x^3}}\ \to\ 2.
+$$
+
+So the integral from 1 onwards converges.
 
 <Label is="idea" />
 

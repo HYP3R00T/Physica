@@ -37,7 +37,13 @@ $$
 
 </Key>
 
-This asks for three things: $f(a)$ exists, the limit exists, and they are equal. A function is continuous on an interval if this holds at every point of it. At an end of the interval, only the limit from inside counts.
+This asks for three things, and you can check them one by one:
+
+1. $f(a)$ exists. The function has a value there.
+2. The limit exists. Both sides head for the same number.
+3. The two are equal.
+
+A function is continuous on an interval if this holds at every point of it. At an end of the interval, only the limit from inside counts.
 
 Polynomials, sines, cosines and exponentials are continuous everywhere. Sums and products of continuous functions are continuous, and so is one put inside another. A quotient is too, except where its bottom is zero.
 
@@ -50,7 +56,7 @@ Polynomials, sines, cosines and exponentials are continuous everywhere. Sums and
 - **Infinite.** The values run away without end, as $1/x$ does near zero.
 - **Oscillatory.** The values keep swinging, as $\sin(1/x)$ does near zero.
 
-When a function is put together from pieces, look at the seams. Take $x^2$ up to $x=1$ and $3x+c$ after it. The first piece ends at 1 and the second begins at $3+c$. They join only if $c=-2$.
+When a function is put together from pieces, look at the seams. Take $x^2$ up to $x=1$ and $3x+c$ after it. Coming from the left, $x^2$ goes to $1^2=1$. Coming from the right, $3x+c$ goes to $3+c$. For the graph to join, these must be the same number: $3+c=1$, so $c=-2$. With any other $c$ there is a jump.
 
 <Label is="means" />
 
@@ -58,7 +64,11 @@ When a function is put together from pieces, look at the seams. Take $x^2$ up to
 
 The meeting on the mountain is an example of the **intermediate value theorem**. If $f$ is continuous from $a$ to $b$, it takes every value between $f(a)$ and $f(b)$ on the way.
 
-For the two walks, measure how far along the path you are from the valley. Let $f$ be Saturday's distance minus Sunday's at the same time of day. At seven it is negative. At noon you are in the valley on Sunday and, unless you turned back, up the path on Saturday, so it is positive. So it is zero at some moment in between. The theorem promises a moment. It doesn't say when, or that there is only one.
+For the two walks, measure how far along the path you are from the valley. Let $f$ be Saturday's distance minus Sunday's at the same time of day. At seven it is negative. At noon you are in the valley on Sunday and, unless you turned back, up the path on Saturday, so it is positive. So it is zero at some moment in between.
+
+With numbers: say the hut is $\qty{6}{km}$ up the path, as in the drawing. At seven you are at 0 on Saturday and at 6 on Sunday, so $f=0-6=-6$. At noon you are at about 4 on Saturday and at 0 on Sunday, so $f=4$. On its way from −6 to 4 without a jump, $f$ has to pass 0. There both days have you at the same place.
+
+The theorem promises a moment. It doesn't say when, or that there is only one.
 
 The **extreme value theorem** says that a continuous function on an interval that includes both ends has a highest and a lowest value there. We will need this when we look for the best of something. The ends matter. For $x$ greater than 0 and less than 1, the function $f(x)=x$ comes as close to 1 as you like, and no value is the highest.
 

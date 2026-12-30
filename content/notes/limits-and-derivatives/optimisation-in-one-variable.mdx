@@ -13,7 +13,7 @@ A drinks can holds $\qty{330}{cm^3}$. It could be wide and flat like a tin of fi
 
 ## Say what should be small
 
-Let the can be a cylinder with radius $r$ and height $h$. We want the least metal, so we write down its area: two round ends, and a side that unrolls into a rectangle.
+Let the can be a cylinder with radius $r$ and height $h$. We want the least metal, so we write down its area. The two round ends have $\pi r^2$ each. The side unrolls into a rectangle, which is as long as the edge of the end, $2\pi r$, and as high as the can, $h$.
 
 $$
 S=2\pi r^2+2\pi r h
@@ -25,7 +25,7 @@ $$
 \pi r^2h=V,\qquad h=\frac{V}{\pi r^2}.
 $$
 
-Put it in, and one variable is left:
+Put this $h$ into the area. In the side, $2\pi r\cdot\frac V{\pi r^2}$, the $\pi$ and one $r$ cancel. One variable is left:
 
 $$
 S(r)=2\pi r^2+\frac{2V}{r},\qquad r>0.
@@ -35,13 +35,13 @@ $$
 
 ## Where the slope is zero
 
-The ends of the can want a small $r$ and the side wants a large one. At the best radius the two balance:
+The ends of the can want a small $r$ and the side wants a large one. At the best radius the two balance, and the slope is zero. To differentiate the second term, write it as $2V r^{-1}$. The power rule turns it into $-2Vr^{-2}$. Then multiply the equation by $r^2$ and solve for $r^3$:
 
 $$
 S'(r)=4\pi r-\frac{2V}{r^2}=0,\qquad r^3=\frac{V}{2\pi}.
 $$
 
-For $\qty{330}{cm^3}$ this gives $r\approx\qty{3.75}{cm}$ and $h\approx\qty{7.5}{cm}$. It is a minimum: for smaller $r$ the slope is negative, and for larger $r$ it is positive. As there is no other critical point, nothing else can be lower.
+For $\qty{330}{cm^3}$ we get $r^3=330/6.28\approx52.5$. The cube root is $r\approx\qty{3.74}{cm}$, and then $h=V/\pi r^2\approx\qty{7.5}{cm}$. It is a minimum: for smaller $r$ the slope is negative, and for larger $r$ it is positive. As there is no other critical point, nothing else can be lower.
 
 The height is exactly twice the radius. The equation for $r^3$ says $V=2\pi r^3$, so
 
@@ -81,7 +81,7 @@ You have $\qty{40}{m}$ of fence for a rectangular garden. One side is a long wal
 
 <Answer>
 
-Let $x$ be the length of the two sides that meet the wall. The third side is $40-2x$, so $A=x(40-2x)$ with $x$ from 0 to 20. $A'=40-4x$ is zero at $x=10$. The area there is $10\times20=\qty{200}{m^2}$, and at both ends it is 0. So this is the best.
+Let $x$ be the length of the two sides that meet the wall. The third side is what is left of the fence, $40-2x$. So $A=x(40-2x)=40x-2x^2$, with $x$ from 0 to 20. $A'=40-4x$ is zero at $x=10$. The area there is $10\times20=\qty{200}{m^2}$, and at both ends it is 0. So this is the best.
 
 With the short wall, $40-2x$ may be at most 16, so $x$ is at least 12. The critical point is no longer allowed. From 12 to 20 the slope is negative, so the best is at the end $x=12$, with $12\times16=\qty{192}{m^2}$.
 

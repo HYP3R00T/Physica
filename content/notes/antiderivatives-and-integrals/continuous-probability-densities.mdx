@@ -3,7 +3,7 @@ title: Continuous probability densities
 description: The chance that a lamp fails at one exact moment is zero, and still it fails. Chances live in areas.
 ---
 
-<BuildsOn>Builds on [Motion and accumulated quantities](/notes/motion-and-accumulated-quantities) and on [Infinite integration intervals](/notes/infinite-integration-intervals).</BuildsOn>
+<BuildsOn>Builds on [Motion and accumulated quantities](/notes/motion-and-accumulated-quantities), [Infinite integration intervals](/notes/infinite-integration-intervals) and [Integration by parts](/notes/integration-by-parts).</BuildsOn>
 
 <Label is="question" />
 
@@ -35,7 +35,7 @@ Two things must hold. A chance is never negative, so $f\ge0$. And the lamp fails
 
 ## A lamp that doesn't age
 
-Suppose an old lamp that still works is as good as a new one. Then in each short time the same fraction of the lamps still working fails. So their number falls at a rate proportional to itself, like $e^{-kt}$. The density is the rate at which they fail, $k\,e^{-kt}$. With $k=1$ per year the average turns out to be one year, so $f(t)=e^{-t}$, with $t$ in years. Its whole area is $\int_0^\infty e^{-t}\dd{t}=1$, as it must be.
+Suppose an old lamp that still works is as good as a new one. Then in each short time the same fraction of the lamps still working fails. So their number falls at a rate proportional to itself, like $e^{-kt}$. The density is the rate at which they fail, $k\,e^{-kt}$. With $k=1$ per year the average turns out to be one year, so $f(t)=e^{-t}$, with $t$ in years. Check the whole area. Up to a time $b$ it is $1-e^{-b}$, and as $b$ grows this goes to 1, as it must.
 
 <Drawing name="chances">The filled area is the chance that the lamp fails in its second year.</Drawing>
 
@@ -58,7 +58,13 @@ $$
 \mu=\int x\,f(x)\dd{x}.
 $$
 
-For the lamp, integration by parts gives $\int_0^\infty t\,e^{-t}\dd{t}=1$. It is one year, as we said.
+For the lamp, use integration by parts with $u=t$ and $v=-e^{-t}$:
+
+$$
+\int_0^\infty t\,e^{-t}\dd{t}=\Big[-t\,e^{-t}\Big]_0^\infty+\int_0^\infty e^{-t}\dd{t}.
+$$
+
+The bracket is 0 at the start. Far out it goes to 0 too, because the exponential shrinks faster than $t$ grows. The last integral is 1. So the average is one year, as we said.
 
 How far do the values spread around $\mu$? Take the average of the squared distance. This is the **variance**:
 
@@ -69,7 +75,7 @@ $$
 \end{align*}
 $$
 
-The second line comes from multiplying out the square. For the lamp, parts twice gives $\int_0^\infty t^2e^{-t}\dd{t}=2$, so the variance is $2-1=1$. Its root $\sigma$, the **standard deviation**, is one year too.
+The second line comes from multiplying out the square, $x^2-2\mu x+\mu^2$, and integrating term by term. The middle term gives $-2\mu\cdot\mu$, because $\int xf\dd{x}=\mu$. The last gives $\mu^2$, because the whole area is 1. Together they make $-\mu^2$. For the lamp, parts twice gives $\int_0^\infty t^2e^{-t}\dd{t}=2$, so the variance is $2-1=1$. Its root $\sigma$, the **standard deviation**, is one year too.
 
 <Label is="means" />
 
@@ -83,7 +89,7 @@ How many lamps fail before the average is reached? $\int_0^1e^{-t}\dd{t}\approx0
 
 Real lamps do age, so our density is only a model. It fits better for things that don't wear out, such as radioactive atoms.
 
-And not every density has an average. Take $f(x)=\frac1{x^2}$ from 1 onwards. Its area is 1, so it is a proper density. But $\int_1^\infty x\cdot\frac1{x^2}\dd{x}=\int_1^\infty\frac{\dd{x}}x$ diverges. If you averaged more and more values, the result would never settle.
+And not every density has an average. Take $f(x)=\frac1{x^2}$ from 1 onwards. Its area is 1, so it is a proper density. But $\int_1^\infty x\cdot\frac1{x^2}\dd{x}=\int_1^\infty\frac{\dd{x}}x$ diverges. Very large values are rare here, but not rare enough. If you averaged more and more values, a huge one would push the result up again and again, and it would never settle.
 
 <Label is="check" />
 
@@ -93,9 +99,9 @@ A bus comes every 10 minutes, and you turn up at a random time. Every waiting ti
 
 <Answer>
 
-The density is a constant $c$ with $10c=1$, so $f=\tfrac1{10}$ per minute. The chance is $3\cdot\tfrac1{10}=0.3$.
+The density is a constant $c$ with $10c=1$, so $f=\tfrac1{10}$ per minute. The chance to wait less than 3 minutes is a rectangle, 3 wide and $\tfrac1{10}$ high, so it is 0.3.
 
-The expectation is $\int_0^{10}\frac x{10}\dd{x}=5$ minutes. For the variance, $\int_0^{10}\frac{x^2}{10}\dd{x}-25=\frac{100}3-25\approx8.3$. Its root is about 2.9 minutes.
+The expectation is $\int_0^{10}\frac x{10}\dd{x}=\frac{100}{20}=5$ minutes. For the variance, $\int_0^{10}\frac{x^2}{10}\dd{x}-25=\frac{100}3-25\approx8.3$. Its root is about 2.9 minutes.
 
 </Answer>
 

@@ -29,13 +29,15 @@ $$
 
 This is **Rolle's theorem**. It says that there is such a $c$. It doesn't say where, and there may be several.
 
+Try it on $f(x)=x^2-4x$ from 0 to 4. At the ends, $f(0)=0$ and $f(4)=16-16=0$, so they agree. The slope is $2x-4$, which is zero at $x=2$. That is the $c$ of the theorem, and it does lie between 0 and 4.
+
 <Label is="maths" />
 
 ## Why it must be so
 
 A continuous function has a highest and a lowest value from $a$ to $b$. If both are at the ends, they are the same number, because $f(a)=f(b)$. Then the function is constant and every slope is zero.
 
-Otherwise one of them, say the highest, is at a point $c$ in between. Compare it with its neighbours. None of them is higher, so $f(c+h)-f(c)$ is never positive. Divide by $h$:
+Otherwise one of them, say the highest, is at a point $c$ in between. Compare it with its neighbours. None of them is higher, so $f(c+h)-f(c)$ is never positive. To get a slope we divide by $h$, and then the sign of $h$ matters:
 
 - For positive $h$ the quotient is zero or negative, so its limit isn't positive.
 - For negative $h$ it is zero or positive, so its limit isn't negative.
@@ -60,7 +62,9 @@ $$
 f(x)=x^3+x-1.
 $$
 
-$f(0)=-1$ and $f(1)=1$, so by the intermediate value theorem there is a root between 0 and 1. If there were a second root anywhere, $f$ would be zero at both, and somewhere between them the slope would be zero. But $f'(x)=3x^2+1$ is never less than 1. So there is only one root.
+**There is at least one.** $f(0)=-1$ and $f(1)=1$. The function is continuous, so by the intermediate value theorem it passes zero between 0 and 1.
+
+**There is no second one.** Suppose there were. Then $f$ would be zero at both roots, so it would have the same height at two places. By Rolle's theorem the slope would be zero somewhere between them. But $f'(x)=3x^2+1$ is never less than 1, because a square is never negative. So there can't be a second root.
 
 <Label is="check" />
 

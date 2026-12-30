@@ -15,7 +15,7 @@ The pull gets weaker as you go. At the distance $r$ from the centre of the Earth
 
 ## Stop somewhere, then move the stop
 
-We can't put infinity into an antiderivative, because it isn't a number. So first go only as far as $r=b$:
+We can't put infinity into an antiderivative, because it isn't a number. So first go only as far as $r=b$, which is an ordinary integral. The numbers $m$, $g$ and $R$ are constants and go in front, and an antiderivative of $\frac1{r^2}$ is $-\frac1r$:
 
 $$
 \begin{align*}
@@ -24,7 +24,7 @@ $$
 \end{align*}
 $$
 
-Then let $b$ grow without end. The term $\frac1b$ goes to zero, and $mgR$ is left:
+Then let $b$ grow without end. The term $\frac1b$ goes to zero. What is left is $mgR^2\cdot\frac1R=mgR$:
 
 $$
 \qty{1}{kg}\cdot\qty{9.8}{m/s^2}\cdot\qty{6.37e6}{m}\approx\qty{62}{MJ}.
@@ -43,6 +43,8 @@ $$
 </Key>
 
 This is an **improper integral**. If the limit is a finite number, the integral **converges**. If not, it **diverges**, and has no value.
+
+So there are always two steps, in this order. Integrate up to $b$, with $b$ a plain number. Then ask what the result does when $b$ grows.
 
 <Label is="happens" />
 
@@ -69,6 +71,8 @@ If the Earth's pull fell only as $\frac1r$, no amount of energy would be enough 
 
 For an integral from $-\infty$ to $\infty$, cut somewhere, for example at 0, and take each half by itself. Both must converge. Then the place of the cut makes no difference, because moving it only takes a finite piece from one half and gives it to the other.
 
+Take $\frac1{1+x^2}$. An antiderivative is $\arctan x$. The right half is $\arctan b-\arctan0$. When $b$ grows, the angle whose tangent is $b$ goes to $\frac\pi2$. The left half is the mirror image and gives $\frac\pi2$ too. Both converge, so the whole integral is $\pi$.
+
 <Label is="limit" />
 
 ## It can also just swing
@@ -85,7 +89,7 @@ Then find how fast you must throw the stone so that it never comes back, if ther
 
 <Answer>
 
-$\int_0^b3\,e^{-t/2}\dd{t}=6\left(1-e^{-b/2}\right)$, which goes to $\qty{6}{L}$.
+An antiderivative of $3\,e^{-t/2}$ is $-6\,e^{-t/2}$. Up to the time $b$ that gives $6\left(1-e^{-b/2}\right)$. When $b$ grows, the exponential goes to zero, and $\qty{6}{L}$ is left.
 
 For the stone, $\tfrac12mv^2=mgR$. The mass cancels, so $v=\sqrt{2gR}\approx\qty{11200}{m/s}$, about 11 kilometres per second. This is the escape velocity of the Earth.
 

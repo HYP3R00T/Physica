@@ -21,7 +21,7 @@ $$
 x^2+y^2=25.
 $$
 
-Both sides stay equal, so their rates in time are equal too. By the chain rule,
+Both sides stay equal, so their rates in time are equal too. Differentiate each term with respect to $t$. In $x^2$ the inside is $x$, which itself changes in time. So the chain rule gives $2x\,\dv{x}{t}$, and the same goes for $y$. The 25 doesn't change. Then solve for the rate we want:
 
 $$
 \begin{align*}
@@ -30,7 +30,7 @@ $$
 \end{align*}
 $$
 
-Only now put in the numbers. The foot is at $x=3$, so the top is at $y=4$:
+Only now put in the numbers. The foot is at $x=3$. The first equation gives the height: $y^2=25-9=16$, so $y=4$. The foot moves at $\dv{x}{t}=0.5$:
 
 $$
 \dv{y}{t}=-\frac34\times0.5=\qty{-0.375}{m/s}.
@@ -42,7 +42,7 @@ The minus sign says that it goes down. It is slower than the foot, although the 
 
 ## It doesn't stay slower
 
-The factor $x/y$ is small while the ladder is steep. When $x=y$ both ends move equally fast. After that the top is the faster one. With the foot at $\qty{4.9}{m}$, the top is about $\qty{1}{m}$ up and comes down at about $\qty{2.5}{m/s}$.
+The factor $x/y$ is small while the ladder is steep. When $x=y$ both ends move equally fast. After that the top is the faster one. With the foot at $\qty{4.9}{m}$, the height is $y=\sqrt{25-24.01}\approx\qty{1}{m}$. Then $x/y$ is about 4.9, and the top comes down at about $4.9\cdot0.5\approx\qty{2.5}{m/s}$.
 
 <Label is="idea" />
 
@@ -69,7 +69,13 @@ You blow $\qty{100}{cm^3}$ of air per second into a round balloon. The air is ha
 
 <Answer>
 
-$\dv{V}{t}=4\pi r^2\,\dv{r}{t}$, so $\dv{r}{t}=\dfrac{100}{4\pi r^2}$.
+The equation between the quantities is $V=\tfrac43\pi r^3$. Differentiate it in time. The rate of $r^3$ is $3r^2\,\dv{r}{t}$, and the 3 cancels:
+
+$$
+\dv{V}{t}=4\pi r^2\,\dv{r}{t}.
+$$
+
+We know that $\dv{V}{t}=100$, so $\dv{r}{t}=\dfrac{100}{4\pi r^2}$.
 
 At $\qty{5}{cm}$ this is $1/\pi\approx\qty{0.32}{cm/s}$. At $\qty{10}{cm}$ it is a quarter of that, $\qty{0.08}{cm/s}$.
 

@@ -19,9 +19,9 @@ $$
 
 ## Small changes, different methods
 
-The first has an inside, $x^2$, with half its derivative beside it. Substitution gives $\tfrac12e^{x^2}+C$.
+The first has an inside, $x^2$, with half its derivative beside it. With $u=x^2$, $x\dd{x}$ is $\tfrac12\dd{u}$, and substitution gives $\tfrac12e^{x^2}+C$.
 
-In the second nothing is inside. It is a product of two different things, so use parts: $(x-1)\,e^x+C$.
+In the second nothing is inside. It is a product of two different things, so use parts. With $u=x$ and $\dd{v}=e^x\dd{x}$ it is $x\,e^x-\int e^x\dd{x}$, which is $(x-1)\,e^x+C$.
 
 The third has an inside, but no $x$ beside it. No method we have will do it. We come back to it below.
 
@@ -52,13 +52,13 @@ The same list tells apart three roots that look alike:
 
 ## Two methods in a row
 
-Some integrals need more than one step. In $\int e^{\sqrt x}\dd{x}$ the root is in the way. This is question 6, so name it: $u=\sqrt x$. Then $x=u^2$ and $\dd{x}=2u\dd{u}$:
+Some integrals need more than one step. In $\int e^{\sqrt x}\dd{x}$ the root is in the way. This is question 6, so name it: $u=\sqrt x$. To replace $\dd{x}$ as well, solve for $x$: it is $u^2$, so $\dd{x}=2u\dd{u}$:
 
 $$
 \int e^{\sqrt x}\dd{x}=2\int u\,e^u\dd{u}.
 $$
 
-This is our second sister, so parts finishes it:
+The root has gone, and a factor $u$ has come in. This is our second sister, so parts finishes it. At the end, put $\sqrt x$ back in for $u$:
 
 $$
 2(u-1)\,e^u+C=2\left(\sqrt x-1\right)e^{\sqrt x}+C.
@@ -86,8 +86,8 @@ For positive $x$, say what each one needs, and find it: $\frac{\ln x}x$, then $x
 
 <Answer>
 
-- $\ln x$ is an inside with the derivative $\frac1x$ beside it. Substitution gives $\tfrac12(\ln x)^2+C$.
-- A product with a logarithm, so parts with $u=\ln x$: $\tfrac13x^3\ln x-\tfrac19x^3+C$.
+- $\ln x$ is an inside with the derivative $\frac1x$ beside it. With $u=\ln x$ it is $\int u\dd{u}$, so substitution gives $\tfrac12(\ln x)^2+C$.
+- A product with a logarithm, so parts with $u=\ln x$ and $v=\tfrac13x^3$. The new integral is $\int\tfrac13x^3\cdot\frac1x\dd{x}=\int\tfrac13x^2\dd{x}$. The result is $\tfrac13x^3\ln x-\tfrac19x^3+C$.
 - Divide first: $1-\frac1x$ gives $x-\ln x+C$.
 
 </Answer>

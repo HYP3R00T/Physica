@@ -19,13 +19,13 @@ in some unit. When is it highest? What happens after that?
 
 ## Rising or falling
 
-With the product rule,
+A function rises where its slope is positive and falls where it is negative. So find the slope, and ask where its sign changes. With the product rule,
 
 $$
 f'(t)=e^{-t}-t\,e^{-t}=(1-t)\,e^{-t}.
 $$
 
-$e^{-t}$ is always positive, so the sign comes from $1-t$. Before 1 hour the slope is positive and $f$ increases. After it the slope is negative and $f$ decreases. So the amount is highest after 1 hour, at $1/e\approx0.37$.
+$e^{-t}$ is always positive, so the sign comes from $1-t$. Before 1 hour the slope is positive and $f$ increases. After it the slope is negative and $f$ decreases. You can test one time on each side: at half an hour $1-t$ is 0.5, and at 2 hours it is −1. So the amount is highest after 1 hour, at $1/e\approx0.37$.
 
 <Drawing name="dose">The slope is zero at 1 hour. At 2 hours the curve starts to bend the other way.</Drawing>
 
@@ -43,7 +43,7 @@ A **local maximum** is higher than everything close by. The **absolute maximum**
 
 ## Which way it bends
 
-The second derivative says how the slope changes. The product rule on $(1-t)\,e^{-t}$ gives $-e^{-t}-(1-t)\,e^{-t}$, and so
+The second derivative says how the slope changes. Use the product rule on $(1-t)\,e^{-t}$. The first factor has the rate $-1$ and the second $-e^{-t}$, which gives $-e^{-t}-(1-t)\,e^{-t}$. Take out $e^{-t}$. What is left is $-1-1+t$, and so
 
 $$
 f''(t)=(t-2)\,e^{-t}.
@@ -96,9 +96,9 @@ Answer the five questions for $f(x)=x^3-3x$, and sketch it. Has it an absolute m
 
 <Answer>
 
-1. It exists everywhere. $x(x^2-3)=0$ gives crossings at 0 and $\pm\sqrt3\approx\pm1.73$.
+1. It exists everywhere. It crosses the axis where $x^3-3x=0$. Take out an $x$: $x(x^2-3)=0$ gives crossings at 0 and $\pm\sqrt3\approx\pm1.73$.
 2. It falls without end on the left and grows without end on the right.
-3. $f'=3x^2-3$ is zero at $-1$ and 1. It is positive, then negative between them, then positive. So there is a local maximum at $-1$ and a local minimum at 1.
+3. $f'=3x^2-3$ is zero at $-1$ and 1. Test one place in each part: $f'(-2)=9$, $f'(0)=-3$ and $f'(2)=9$. So it is positive, then negative between them, then positive. So there is a local maximum at $-1$ and a local minimum at 1.
 4. $f''=6x$ changes sign at 0, an inflection point.
 5. The heights are $f(-1)=2$, $f(0)=0$ and $f(1)=-2$.
 

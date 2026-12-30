@@ -13,9 +13,9 @@ A village of $\num{1000}$ people gains 50 a year. A city of $\num{1000000}$ gain
 
 ## Compared with what is there
 
-The city gains more people. But the village grows by 5 % a year and the city by 0.5 %. In the village there is one new person for every twenty, and in the city one for every two hundred. The village will feel it more.
+The city gains more people. But compare the gain with what is there. For the village that is $50/1000=0.05$, or 5 % a year. For the city it is $\num{5000}/\num{1000000}=0.005$, or 0.5 %. In the village there is one new person for every twenty, and in the city one for every two hundred. The village will feel it more.
 
-The rate divided by the size is the **relative rate of change**, $f'/f$. The chain rule gives it directly:
+The rate divided by the size is the **relative rate of change**, $f'/f$. The chain rule gives it directly. In $\ln f$ the outside is the logarithm, whose slope is 1 over what stands inside. Multiply by the rate of the inside, $f'$:
 
 <Key role="result" says="The derivative of the logarithm is the relative rate, for positive f.">
 
@@ -29,7 +29,17 @@ $$
 
 ## Products become sums
 
-A logarithm turns a product into a sum, a quotient into a difference and a power into a factor. All of these are easier to differentiate. So take the logarithm first, differentiate, and multiply by the function at the end.
+A logarithm turns a product into a sum, a quotient into a difference and a power into a factor:
+
+$$
+\begin{align*}
+\ln(uv)&=\ln u+\ln v\\
+\ln\frac uv&=\ln u-\ln v\\
+\ln(u^n)&=n\ln u.
+\end{align*}
+$$
+
+All of these are easier to differentiate. So take the logarithm first, differentiate, and multiply by the function at the end.
 
 For $f=uv$ we have $\ln f=\ln u+\ln v$, and so
 
@@ -37,9 +47,9 @@ $$
 \frac{f'}{f}=\frac{u'}{u}+\frac{v'}{v}.
 $$
 
-Relative rates of a product add. A picture that at this moment grows by 3 % per second in width and 2 % in height grows by 5 % per second in area. Multiply by $uv$ and it is the product rule again.
+Relative rates of a product add. A picture that at this moment grows by 3 % per second in width and 2 % in height grows by 5 % per second in area. Multiply by $uv$, and you get $u'v+uv'$, the product rule again.
 
-It pays off when there are many factors:
+It pays off when there are many factors. In the next example, take the logarithm of each factor first. The square brings a 2 in front, the root a $\tfrac12$, and the bottom a minus. Then differentiate term by term:
 
 $$
 \begin{align*}
@@ -57,7 +67,7 @@ for positive $x$. To get $y'$, multiply by $y$.
 
 For $y=x^n$ with any fixed $n$ and positive $x$, the logarithm is $n\ln x$. So $y'/y=n/x$ and $y'=n\,x^{n-1}$. This is the power rule for powers that aren't whole numbers.
 
-For $x^x$, with positive $x$, neither the power rule nor the rule for $a^x$ fits, because both numbers change. The logarithm copes, with the product rule in the middle:
+For $x^x$, with positive $x$, neither the power rule nor the rule for $a^x$ fits, because both numbers change. The logarithm copes. It brings the power down, and $x\ln x$ is an ordinary product. Its rate is $1\cdot\ln x+x\cdot\frac1x$, which is $\ln x+1$:
 
 $$
 \begin{align*}
@@ -83,7 +93,7 @@ A pendulum of length $\ell$ takes $T=2\pi\sqrt{\ell/g}$ for a small swing, where
 
 $\ln T=\ln(2\pi)+\tfrac12\ln\ell-\tfrac12\ln g$. Only $\ell$ changes, so the relative rate of $T$ is half that of $\ell$. For a change as small as this, the rates give the change itself almost exactly: 0.01 %.
 
-Each swing takes 0.01 % longer. A day has $\num{86400}$ seconds, so the clock loses about 9 seconds a day.
+Each swing takes 0.01 % longer. A day has $\num{86400}$ seconds, and 0.01 % of that is 8.6. So the clock loses about 9 seconds a day.
 
 </Answer>
 

@@ -15,7 +15,7 @@ In the first 3 seconds it averages $9/3=\qty{3}{m/s}$. What does the speedometer
 
 ## Shorter and shorter
 
-More, because the car has been getting faster all the time. A shorter piece just before 3 s will be nearer to the truth. From 1 s to 3 s the average is $(9-1)/2=\qty{4}{m/s}$. From 2 s to 3 s it is $\qty{5}{m/s}$.
+More, because the car has been getting faster all the time. A shorter piece just before 3 s will be nearer to the truth. From 1 s to 3 s the average is $(9-1)/2=\qty{4}{m/s}$. From 2 s to 3 s it is $(9-4)/1=\qty{5}{m/s}$. From 2.9 s to 3 s it is $(9-8.41)/0.1=\qty{5.9}{m/s}$. Shorter pieces give the car less time to change its speed, so their averages come closer to what the speedometer shows.
 
 <Drawing name="chords">The steeper the line, the higher the speed. The blue lines are averages up to 3 s. The red one is what they turn into.</Drawing>
 
@@ -25,7 +25,13 @@ On the graph an average speed is the slope of a straight line through two points
 
 ## The slope it settles on
 
-Take a piece that begins at 3 s and lasts $h$ seconds. The average speed over it is
+We could go on with ever shorter pieces. It is quicker to do them all at once, with a letter for the length. Take a piece that begins at 3 s and lasts $h$ seconds. At its end the car has gone
+
+$$
+(3+h)^2=9+6h+h^2
+$$
+
+metres, and at its start $3^2=9$. The 9 cancels in the difference, and every term that is left contains an $h$. So we can divide by $h$. The average speed is
 
 $$
 \frac{(3+h)^2-3^2}{h}=\frac{6h+h^2}{h}=6+h.
@@ -51,7 +57,7 @@ It is the **instantaneous rate of change** of $f$ at $a$, and the slope of the t
 
 ## Every moment at once
 
-We needn't start again for each moment. Leave $t$ as a letter:
+We needn't start again for each moment. Do the same steps with $t$ in the place of 3. Now $(t+h)^2=t^2+2th+h^2$, and the $t^2$ cancels:
 
 $$
 \frac{(t+h)^2-t^2}{h}=2t+h\ \to\ 2t.
@@ -74,6 +80,14 @@ We also never put $h=0$ into the quotient, because that would be zero over zero.
 If $x$ people share one pizza, each gets $f(x)=1/x$ of it. Find $f'(x)$ from first principles. What does its sign mean? Use $f'(4)$ to guess what each loses when a fifth person joins, and compare with the true loss.
 
 <Answer>
+
+Write down the change in $f$ first. To subtract the two fractions, give them the same bottom:
+
+$$
+\frac1{x+h}-\frac1x=\frac{x-(x+h)}{x(x+h)}=\frac{-h}{x(x+h)}.
+$$
+
+Then divide by $h$, which cancels, and let $h$ go to zero:
 
 $$
 \begin{align*}

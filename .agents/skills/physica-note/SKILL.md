@@ -2,7 +2,7 @@
 name: physica-note
 description: The rules for every Physica note, such as its size, its shape, its voice and what each colour means. Use whenever writing a new note or changing an existing one in content/notes, including small edits, drawings, equations and figures.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Physica note
@@ -21,6 +21,7 @@ Rules marked **trial** are proposals. Follow them, and say so when one makes a n
 
 - **One topic, one note.** Every topic of the roadmap gets its own, and never one for a whole unit. What belongs to another topic waits for that topic's note.
 - **Small and easy to read.** A reader opens the page, reads about one thing and understands it. Leave out most of what could be said. If it needs two questions at the top, it is doing two jobs.
+- **Long enough to follow.** Small means one topic, not skipped steps. Say what each step is for, then show it, and put in the numbers where they are used. A reader shouldn't need paper to get from one line to the next. The two calculus units show the measure, at about 600 to 1000 words. If a note grows beyond that, look for a second topic in it before you cut steps.
 - **Practical first.** Early topics start from things a reader can do, see or hold. Advanced ones lean on the mathematics, because there is often nothing physical to show.
 - **For a capable reader who is new to this.** Think of the higher school classes. Explain or link each idea at its first use, and use an idea only after the reader has met it.
 - **Words carry it.** It is an ordinary page, read downward. It makes sense without its pictures, its margin or any AI.
@@ -47,7 +48,7 @@ Rules marked **trial** are proposals. Follow them, and say so when one makes a n
 
 1. **The question.** A real situation in a few lines, and what we'd like to know. No list of aims and no history.
 2. **The idea**, once the reader wants it. Let them try or guess first where they can, and don't show anything that gives the answer away.
-3. **The mathematics.** Say what a step is for, then do it.
+3. **The mathematics.** Say what a step is for, then do it. Don't jump over the algebra between two lines, and say which rule you used.
 4. **What it means.** Read the result back in words and send it back to the real thing.
 5. **Where it stops.** A case the reader can see where the idea fails.
 6. **Check yourself.** One thing to work out somewhere new, with the working folded away.
@@ -113,7 +114,7 @@ Open with what the note truly builds on. Beyond that, link where it helps: the s
 | Imagine gravity is a friend who pulls everybody down the same way! | The equation of motion is mass-independent owing to the equivalence of inertial and gravitational mass. | Double the mass and you double the pull, but you also double how hard it is to accelerate. The two effects cancel. |
 
 - Simplify the wording, not the physics. If you leave something out, say so.
-- Give the reason once, clearly, then move on. Leave some thinking to the reader.
+- Give the reason once, clearly, then move on. Leave some thinking to the reader, in the question and the check, but not in the steps of a calculation.
 - Use the proper term as soon as the idea is clear, and keep using it.
 - Say an equation in words the first time it appears, and name an assumption when you make it.
 - Test an explanation on a nearby case. If the same reasoning would also "prove" something false, it is missing a condition.

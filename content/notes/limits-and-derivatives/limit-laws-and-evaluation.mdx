@@ -17,7 +17,9 @@ Divide the sine by the angle and you get 0.998, then 0.99998. It looks as if the
 
 Limits get on with ordinary arithmetic. If $f$ and $g$ have limits at a place, then the limit of a sum is the sum of the limits, and the same goes for differences and products. It goes for quotients too, unless the limit below is zero.
 
-So for a polynomial we can simply put the number in:
+Take $x^2+3x$ near $x=2$. There $x$ itself approaches 2. So $x^2$, which is $x$ times $x$, approaches $2\cdot2=4$, and $3x$ approaches 6. The sum approaches 10.
+
+That is just what you get by putting 2 in, and it works for every polynomial:
 
 $$
 \lim_{x\to2}(x^2+3x)=4+6=10.
@@ -31,7 +33,7 @@ This is **direct substitution**. It also works for a fraction of polynomials, wh
 
 Zero over zero isn't an answer. It says that we have to work harder. Often it is enough to rewrite the fraction, in one of two ways.
 
-**Factorise and cancel.** Top and bottom are both zero at 3, so both contain the factor $x-3$:
+**Factorise and cancel.** Top and bottom are both zero at 3. A polynomial that is zero at 3 always contains the factor $x-3$, so both do:
 
 $$
 \begin{align*}
@@ -42,7 +44,7 @@ $$
 
 We may cancel <Term color="blue">the factor that vanishes</Term>, because a limit never asks about $x=3$ itself. Everywhere else the factor isn't zero.
 
-**Rationalise.** With a root, multiply top and bottom by $\sqrt{4+h}+2$, which is the top with the other sign:
+**Rationalise.** With a root there is no factor to see. But $(p-q)(p+q)=p^2-q^2$, and squaring removes a root. So multiply top and bottom by $\sqrt{4+h}+2$, which is the top with the other sign. That changes nothing, because it is the same as multiplying by 1:
 
 $$
 \begin{align*}
@@ -51,7 +53,7 @@ $$
 \end{align*}
 $$
 
-as $h$ approaches zero.
+as $h$ approaches zero. In the first line the top is just $h$, and it cancels the $h$ below. After that the bottom goes to $2+2=4$, and nothing is zero any more.
 
 <Label is="maths" />
 
@@ -67,7 +69,17 @@ $$
 \sin x<x<\tan x.
 $$
 
-The first half says that $\sin x/x$ is less than 1. In the second half $\tan x$ is $\sin x/\cos x$. Multiply by $\cos x$ and divide by $x$, and it says that $\cos x$ is less than $\sin x/x$:
+We want to know about $\sin x/x$, so bring each half into that form. Divide the first half by $x$, and it says that $\sin x/x$ is less than 1. In the second half $\tan x$ is $\sin x/\cos x$. Multiply by $\cos x$, then divide by $x$:
+
+$$
+\begin{align*}
+x&<\frac{\sin x}{\cos x}\\
+x\cos x&<\sin x\\
+\cos x&<\frac{\sin x}x.
+\end{align*}
+$$
+
+Both $\cos x$ and $x$ are positive here, so "less than" stays "less than". Put the two halves together:
 
 $$
 \cos x<\frac{\sin x}{x}<1.
@@ -87,7 +99,7 @@ $$
 
 ## Only in radians
 
-The slice has the area $\tfrac12x$ only if $x$ is in radians. One degree is only $\pi/180$ of a radian, so in degrees the limit is $\pi/180$, about 0.017. This is the reason why formulas in physics use radians.
+The slice has the area $\tfrac12x$ only if $x$ is in radians. One degree is only $\pi/180$ of a radian, so the sine of a small angle of $x$ degrees is nearly $\pi x/180$. Divide by $x$, and in degrees the limit is $\pi/180$, about 0.017. This is the reason why formulas in physics use radians.
 
 <Label is="means" />
 
@@ -103,7 +115,9 @@ $$
 \end{align*}
 $$
 
-The first follows from the sine, as you can check below. The second can serve as the meaning of $e$. For any other base, such as $2^x$, the limit is another number. The third is the second one turned over: put $x=e^u-1$, and it becomes $u/(e^u-1)$.
+The first follows from the sine, as you can check below. The second is one way to define $e$: it is the base for which this limit is 1. For any other base, such as $2^x$, the limit is another number.
+
+The third is the second one turned over. Put $x=e^u-1$. Then $1+x=e^u$, so $\ln(1+x)=u$, and the fraction becomes $u/(e^u-1)$. When $x$ goes to zero, so does $u$. So this is 1 over the second fraction, and it goes to 1 too.
 
 <Label is="check" />
 
@@ -122,7 +136,7 @@ $$
 \end{align*}
 $$
 
-For the other, write it as $3\cdot\dfrac{\sin 3x}{3x}$. When $x$ approaches zero, so does $3x$. The fraction approaches 1 and the whole thing 3.
+For the other, we know the limit of a sine over its own angle. The angle here is $3x$, so we want $3x$ below. Multiply top and bottom by 3, and write it as $3\cdot\dfrac{\sin 3x}{3x}$. When $x$ approaches zero, so does $3x$. The fraction approaches 1 and the whole thing 3.
 
 </Answer>
 

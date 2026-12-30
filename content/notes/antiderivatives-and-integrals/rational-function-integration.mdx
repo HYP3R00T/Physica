@@ -28,10 +28,13 @@ $$
 There is no such row in our table. But try to split the fraction:
 
 $$
-\frac1y+\frac1{1-y}=\frac{(1-y)+y}{y\,(1-y)}=\frac1{y\,(1-y)}.
+\begin{align*}
+\frac1y+\frac1{1-y}&=\frac{(1-y)+y}{y\,(1-y)}\\
+&=\frac1{y\,(1-y)}.
+\end{align*}
 $$
 
-So it is a sum of two simple ones. Their antiderivatives are $\ln y$ and $-\ln(1-y)$, for $y$ between 0 and 1:
+So it is a sum of two simple ones. For $y$ between 0 and 1, the first has the antiderivative $\ln y$. For the second take $-\ln(1-y)$, where the minus makes up for the $-y$ inside. A difference of logarithms is the logarithm of a quotient, so together they are $\ln\frac y{1-y}$. At $y=0.5$ the quotient is 1, and at $y=0.01$ it is $\frac{0.01}{0.99}=\frac1{99}$:
 
 $$
 \begin{align*}
@@ -40,7 +43,7 @@ $$
 \end{align*}
 $$
 
-It takes 4.6 days. By the same formula, going from half the town to 99 % takes 4.6 days again. The start is slow because few can tell it. The end is slow because few are left to tell.
+It takes 4.6 days. By the same formula, going from half the town to 99 % takes 4.6 days again, because there the quotient goes from 1 to 99. The start is slow because few can tell it. The end is slow because few are left to tell.
 
 <Label is="idea" />
 
@@ -73,9 +76,14 @@ $$
 \frac{2}{(x-1)(x+1)}=\frac A{x-1}+\frac B{x+1}.
 $$
 
-Multiply by the bottom: $2=A(x+1)+B(x-1)$. Now there is no fraction left, and the two sides are equal for every $x$, even for 1 and −1. So choose those, because each makes one term vanish: $x=1$ gives $A=1$, and $x=-1$ gives $B=-1$.
+Multiply by the bottom: $2=A(x+1)+B(x-1)$. Now there is no fraction left. On both sides stands a polynomial, and they are equal for every $x$ except perhaps 1 and −1. Polynomials have no jumps, so they are equal there too. So choose those, because each makes one term vanish:
 
-**A repeated factor.** For $\frac{3x+1}{(x+1)^2}$ we need $3x+1=A(x+1)+B$. So $A=3$ and $B=-2$, and
+- At $x=1$ it says $2=2A$, so $A=1$.
+- At $x=-1$ it says $2=-2B$, so $B=-1$.
+
+The fraction is $\frac1{x-1}-\frac1{x+1}$, and each piece gives a logarithm.
+
+**A repeated factor.** For $\frac{3x+1}{(x+1)^2}$ we need $3x+1=A(x+1)+B$. Compare the two sides. The terms with $x$ say $3=A$. The constants say $1=A+B$, so $B=-2$. The first piece gives a logarithm. The second is $-2\,(x+1)^{-2}$, a plain power, which gives $+2\,(x+1)^{-1}$:
 
 $$
 \begin{align*}
@@ -84,7 +92,7 @@ $$
 \end{align*}
 $$
 
-**A quadratic one.** The part with $x$ on top gives a logarithm, and the rest an inverse tangent:
+**A quadratic one.** Split the top into $2x$ and 3. The $2x$ is just the derivative of $x^2+1$, so that part gives a logarithm. The rest, $\frac3{x^2+1}$, is a row of the table and gives an inverse tangent:
 
 $$
 \begin{align*}
@@ -128,12 +136,12 @@ $$
 \end{align*}
 $$
 
-In the second the top has the higher power. Divide: $\frac{x^3}{x^2+1}=x-\frac{x}{x^2+1}$. The last piece has the inside $x^2+1$ with half its derivative above. The result is $\tfrac12x^2-\tfrac12\ln(x^2+1)+C$.
+In the second the top has the higher power, so divide first. Write $x^3$ as $x(x^2+1)-x$. Then $\frac{x^3}{x^2+1}=x-\frac{x}{x^2+1}$. The last piece has the inside $x^2+1$ with half its derivative above. The result is $\tfrac12x^2-\tfrac12\ln(x^2+1)+C$.
 
 </Answer>
 
 <Next>
 
-You now have five or six methods. Nobody tells you which one a new integral needs. [Integration strategy](/notes/integration-strategy) is about choosing, and about integrals that no method can solve.
+You now have several methods. Nobody tells you which one a new integral needs. [Integration strategy](/notes/integration-strategy) is about choosing, and about integrals that no method can solve.
 
 </Next>

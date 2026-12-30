@@ -29,13 +29,19 @@ $$
 x=a\sin\theta,\qquad\sqrt{a^2-x^2}=a\cos\theta.
 $$
 
-The root is gone. As $x$ goes from $-a$ to $a$, let $\theta$ go from $-\pi/2$ to $\pi/2$. There the cosine is never negative, and neither is a root. For negative $x$ the triangle is only a help for the memory, but both formulas still hold.
+You can check the second one without the triangle. Put $x=a\sin\theta$ under the root:
+
+$$
+a^2-a^2\sin^2\theta=a^2\cos^2\theta,
+$$
+
+because $1-\sin^2\theta=\cos^2\theta$. The square root of that is $a\cos\theta$, and the root sign is gone. As $x$ goes from $-a$ to $a$, let $\theta$ go from $-\pi/2$ to $\pi/2$. There the cosine is never negative, and neither is a root. For negative $x$ the triangle is only a help for the memory, but both formulas still hold.
 
 <Label is="maths" />
 
 ## The area of a circle
 
-The width changes too: $\dd{x}=a\cos\theta\dd{\theta}$. So
+The width changes too. The derivative of $a\sin\theta$ is $a\cos\theta$, so $\dd{x}=a\cos\theta\dd{\theta}$. The root gives $a\cos\theta$ and the width gives another, and together they make $a^2\cos^2\theta$. For the square of the cosine, use the antiderivative from the last note:
 
 $$
 \begin{align*}
@@ -45,7 +51,7 @@ $$
 \end{align*}
 $$
 
-Twice that is $\pi a^2$. The $\pi$ came in as the range of the angle.
+In the bracket, $\sin2\theta$ is $\sin\pi=0$ at the top and $\sin(-\pi)=0$ at the bottom. Only $\tfrac\theta2$ counts. It goes from $-\tfrac\pi4$ to $\tfrac\pi4$, which is $\tfrac\pi2$ in all. That is half the circle, so the whole one has $\pi a^2$. The $\pi$ came in as the range of the angle.
 
 This is a check of the method, and not a new proof. We used the derivative of the sine, and [that one](/notes/limit-laws-and-evaluation) already rested on the area of a circle.
 

@@ -15,7 +15,7 @@ Where is the train after 3 seconds?
 
 ## Guess, then differentiate
 
-The velocity is the derivative of the position. So we want a function whose derivative is $2t$. You have met one: $x=t^2$.
+The velocity is the derivative of the position. So we want a function whose derivative is $2t$. Think back to the derivatives you know. Differentiating a power lowers it by one, so to end with $t$ we should start from $t^2$. Its derivative is just $2t$. So $x=t^2$ is one.
 
 But $t^2+3$ has the same derivative, and so does $t^2+6$. A constant doesn't change, so its rate is zero.
 
@@ -63,11 +63,13 @@ $$
 (x\sin x)'=x\cos x+\sin x.
 $$
 
-There is a $\sin x$ too many, so the claim is wrong. But now we see how to mend it. The derivative of $\cos x$ is $-\sin x$, so add a $\cos x$:
+There is a $\sin x$ too many, so the claim is wrong. But now we see how to mend it. We need something whose derivative is $-\sin x$, to take the extra term away. That is $\cos x$, so add it:
 
 $$
 \int x\cos x\dd{x}=x\sin x+\cos x+C.
 $$
+
+Check again. The derivative is now $x\cos x+\sin x-\sin x$, which is $x\cos x$. It fits.
 
 Guess, differentiate, mend. Many antiderivatives were found this way.
 
@@ -85,7 +87,7 @@ You throw a ball straight up from a balcony, $\qty{6}{m}$ above the ground. Its 
 
 <Answer>
 
-An antiderivative of $8-9.8t$ is $8t-4.9t^2$. Check: its derivative is $8-9.8t$. So the height is $y=8t-4.9t^2+C$.
+Go term by term. The 8 comes from $8t$. For $-9.8t$, start from $t^2$, whose derivative is $2t$. We need $-4.9$ times as much, so take $-4.9t^2$. Check: the derivative of $8t-4.9t^2$ is $8-9.8t$. So the height is $y=8t-4.9t^2+C$.
 
 At $t=0$ the height is 6, so $C=6$. After one second, $y=8-4.9+6=\qty{9.1}{m}$.
 

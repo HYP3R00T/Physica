@@ -21,7 +21,7 @@ $$
 \int_0^{10}(8-0.8\,t)\dd{t}=80-40=\qty{40}{m}.
 $$
 
-Ben hasn't caught up. At equal speeds the lead is at its largest, because until then Ana was faster all the time. After that Ben is faster and the lead shrinks. He draws level when his gain has made up for all of it, at $t=20$.
+Ben hasn't caught up. At equal speeds the lead is at its largest, because until then Ana was faster all the time. After that Ben is faster and the lead shrinks. He draws level when his gain has made up for all of it. After $t$ seconds the lead is $8t-0.4\,t^2=t\,(8-0.4\,t)$. That is zero at the start, and again when $0.4\,t=8$, at $t=20$.
 
 <Label is="maths" />
 
@@ -41,7 +41,7 @@ It makes no difference where the horizontal axis is. If both curves move down by
 
 <Drawing name="between-curves">Each strip reaches from the parabola up to the line.</Drawing>
 
-Often nobody gives you the bounds. For $y=x+2$ and $y=x^2$, the area is closed where the curves meet. There $x^2=x+2$, so $x=-1$ or $x=2$. In between the line is on top. Try $x=0$ to see it: 2 is more than 0. So
+Often nobody gives you the bounds. For $y=x+2$ and $y=x^2$, the area is closed where the curves meet. There both have the same height, so $x^2=x+2$. Bring everything to one side and factorise: $x^2-x-2=(x+1)(x-2)=0$. So $x=-1$ or $x=2$. In between the line is on top. Try $x=0$ to see it: 2 is more than 0. So
 
 $$
 \begin{align*}
@@ -50,6 +50,8 @@ $$
 &\quad=\frac{10}3+\frac76=\frac92.
 \end{align*}
 $$
+
+At 2 the bracket is $2+4-\tfrac83=\tfrac{10}3$. At −1 it is $\tfrac12-2+\tfrac13=-\tfrac76$, and taking away a negative number adds it.
 
 <Label is="idea" />
 
@@ -69,7 +71,7 @@ It is the shape from before, with $x$ and $y$ exchanged.
 
 The curves $y=x$ and $y=x^3$ meet at −1, 0 and 1. On one side of zero the line is above, on the other the cubic. If you integrate $x-x^3$ from −1 to 1, the two parts cancel and you get 0.
 
-For the cyclists that would be right. A lead won and a lead lost do cancel. For an area it is wrong. Cut where the curves cross, and take top minus bottom in each part. Here both parts are $\tfrac14$, so the area is $\tfrac12$.
+For the cyclists that would be right. A lead won and a lead lost do cancel. For an area it is wrong. Cut where the curves cross, and take top minus bottom in each part. From 0 to 1 that is $\int_0^1(x-x^3)\dd{x}=\tfrac12-\tfrac14=\tfrac14$. The part from −1 to 0 has the same size, so the area is $\tfrac12$.
 
 <Label is="check" />
 
@@ -79,7 +81,7 @@ Find the area between $y=\sqrt x$ and $y=x^2$. Then find how far Ben and Ana are
 
 <Answer>
 
-The curves meet where $\sqrt x=x^2$, at 0 and 1. At $x=\tfrac14$ the root is $\tfrac12$ and the square $\tfrac1{16}$, so the root is on top. The area is
+The curves meet where $\sqrt x=x^2$. Square both sides: $x=x^4$. So $x=0$ or $x^3=1$, which gives 0 and 1. At $x=\tfrac14$ the root is $\tfrac12$ and the square $\tfrac1{16}$, so the root is on top. The area is
 
 $$
 \int_0^1\left(\sqrt x-x^2\right)\dd{x}=\frac23-\frac13=\frac13.

@@ -27,7 +27,13 @@ Upright strips would be awkward now. The jet itself shows how to cut: into thin 
 
 ## The area of a wedge
 
-A wedge with the small angle $\dd{\theta}$ is a piece of a circle with radius $r$. It is the fraction $\dd{\theta}/2\pi$ of the area $\pi r^2$, so its area is $\tfrac12r^2\dd{\theta}$. Add the wedges:
+A wedge with the small angle $\dd{\theta}$ is a piece of a circle with radius $r$. The whole circle has the angle $2\pi$ and the area $\pi r^2$. The wedge is the fraction $\dd{\theta}/2\pi$ of it:
+
+$$
+\frac{\dd{\theta}}{2\pi}\cdot\pi r^2=\tfrac12r^2\dd{\theta}.
+$$
+
+The distance $r$ changes a little within the wedge, but the thinner it is, the less that matters. Add the wedges:
 
 <Key role="result" says="Area swept between two directions, from the middle out to the curve.">
 
@@ -37,7 +43,7 @@ $$
 
 </Key>
 
-For the sprinkler, $\theta$ goes once round. The square is $16+16\cos\theta+4\cos^2\theta$. Over a full turn the average of $\cos\theta$ is 0 and that of [$\cos^2\theta$](/notes/trigonometric-integrals) is $\tfrac12$. So the average of $r^2$ is $16+0+2=18$, and
+For the sprinkler, $\theta$ goes once round, from 0 to $2\pi$. The square is $(4+2\cos\theta)^2=16+16\cos\theta+4\cos^2\theta$. Instead of three antiderivatives we can use averages, because an integral is the average times the length of the interval. Over a full turn the average of $\cos\theta$ is 0 and that of [$\cos^2\theta$](/notes/trigonometric-integrals) is $\tfrac12$. So the average of $r^2$ is $16+16\cdot0+4\cdot\tfrac12=18$, and the interval is $2\pi$ long:
 
 $$
 A=\tfrac12\cdot18\cdot2\pi=18\pi\approx\qty{57}{m^2}.
@@ -47,13 +53,15 @@ $$
 
 ## More than the average circle
 
-The average reach is 4 metres. A circle of that radius has only $16\pi\approx\qty{50}{m^2}$. The wind makes the wet area larger, although it takes as much from one side as it adds to the other. The radius counts squared, so a metre more on the long side adds more than a metre less on the short side takes away.
+The average reach is 4 metres. A circle of that radius has only $16\pi\approx\qty{50}{m^2}$. Our curve encloses more, although its reach is as much below 4 on one side as it is above on the other. The radius counts squared, so a metre more on the long side adds more than a metre less on the short side takes away.
+
+This says something about the curve, and not about wind. We chose the rule only because it fits three numbers. Real drops in a wind follow a more complicated rule, and the wet area may even get smaller.
 
 <Label is="maths" />
 
 ## The length of the edge
 
-A small step along the edge has two parts at a right angle. One goes outwards, $\dd{r}$. The other goes round, $r\dd{\theta}$. Pythagoras again:
+A small step along the edge has two parts at a right angle. One goes outwards, $\dd{r}$. The other goes round, $r\dd{\theta}$, which is the length of an arc with radius $r$ and angle $\dd{\theta}$. Pythagoras gives the step, $\sqrt{\dd{r}^2+r^2\dd{\theta}^2}$. Take $\dd{\theta}$ out of the root, as in the last note:
 
 $$
 L=\int_\alpha^\beta\sqrt{r^2+\left(\dv{r}{\theta}\right)^2}\dd{\theta}.

@@ -27,7 +27,7 @@ $$
 \end{cases}
 $$
 
-The two sides never agree, however small $h$ is. There is no limit, so this ball has no velocity at that moment. It isn't zero. You may say that the velocity must pass zero on its way from −5 to +5. But here it jumps, and a jump passes nothing.
+Why two answers? The bars make a number positive. For positive $h$, $\abs{h}$ is $h$ itself, and $5h/h=5$. For negative $h$, $\abs{h}$ is $-h$, and $-5h/h=-5$. The two sides never agree, however small $h$ is. There is no limit, so this ball has no velocity at that moment. It isn't zero. You may say that the velocity must pass zero on its way from −5 to +5. But here it jumps, and a jump passes nothing.
 
 <Label is="idea" />
 
@@ -40,14 +40,14 @@ A function is **differentiable** at a point if its derivative exists there. The 
 There are three usual ways to fail on a curve without gaps:
 
 - A **corner**, where the two slopes differ, as in $\abs{x}$ at 0.
-- A **cusp**, where the curve gets steeper without end and comes back the other way. $\sqrt{\abs{x}}$ does this at 0.
+- A **cusp**, where the curve gets steeper without end and comes back the other way. $\sqrt{\abs{x}}$ does this at 0. From 0 to a small positive $h$ its average slope is $\sqrt h/h=1/\sqrt h$. That is 10 for $h=0.01$ and 100 for $h=0.0001$, and it never settles.
 - A **vertical tangent**, where the slope grows without end and keeps its sign, as in $\sqrt[3]{x}$ at 0.
 
 <Label is="maths" />
 
 ## Which one is stronger?
 
-All three examples are continuous. So continuous doesn't mean differentiable. The other way round it works. For $h$ that isn't zero,
+All three examples are continuous. So continuous doesn't mean differentiable. The other way round it works. To see it, ask how much $f$ changes over a small step $h$. Divide that change by $h$ and multiply by $h$ again, which alters nothing as long as $h$ isn't zero:
 
 $$
 f(a+h)-f(a)=\frac{f(a+h)-f(a)}{h}\cdot h.
@@ -62,6 +62,8 @@ $$
 $$
 
 </Key>
+
+You can use it backwards too. Where a function jumps, you needn't look for a derivative, because there can't be one.
 
 <Label is="limit" />
 
@@ -79,7 +81,7 @@ A toy track follows the curve $y=x^2$ up to $x=1$. From there it goes on as a st
 
 <Answer>
 
-Without a gap the heights agree at $x=1$: $1=m+c$. Without a kink the slopes agree too. The slope of $x^2$ is $2x$, which is 2 there. So $m=2$ and $c=-1$.
+Without a gap the heights agree at $x=1$: $1=m+c$. Without a kink the slopes agree too. The slope of $x^2$ is $2x$, which is 2 there. So $m=2$. Put that into $1=m+c$, and $c=-1$.
 
 If the pieces meet but $m$ isn't 2, the track is continuous and not differentiable at the joint. The car gets a knock.
 

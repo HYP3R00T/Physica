@@ -35,7 +35,7 @@ Several ways of writing it are in use:
 | $\dv{y}{x}$ | d y by d x | Showing what changes with what |
 | $\dot x$ | x dot | Rates in time, in mechanics |
 
-They all mean the same thing. To give the place in the second one, write
+They all mean the same thing. To give the place in the second one, put a bar after it. The bar says: find the rate first, then put in this value. For the car, whose rate is $2t$,
 
 $$
 \left.\dv{x}{t}\right|_{t=3}=6.
@@ -59,9 +59,9 @@ $$
 
 </Key>
 
-The sign on the left is read "d two x by d t squared". It is short for the right side, where $\dv{t}$ means "the rate in time of". It is also written $f''(x)$ or $\ddot x$. The unit is divided by the unit of time twice, so an acceleration comes in metres per second squared.
+The sign on the left is read "d two x by d t squared". It is short for the right side, where $\dv{t}$ means "the rate in time of". It is also written $f''(x)$ or $\ddot x$. A velocity is in metres per second. Its rate says how many metres per second it gains in each second. So the unit is divided by the unit of time twice, and an acceleration comes in metres per second squared.
 
-For the car the velocity was $2t$. Over any $h$ seconds it grows by $2h$, so its derivative is 2. The acceleration is a steady $\qty{2}{m/s^2}$. A steady 2 doesn't change, so the third derivative is 0, and so is every one after it.
+For the car the velocity was $2t$. Work out its rate as before. In $h$ seconds it grows from $2t$ to $2(t+h)$, which is $2h$ more. Divide by $h$, and you get 2, whatever $h$ is. So its derivative is 2. The acceleration is a steady $\qty{2}{m/s^2}$. A steady 2 doesn't change, so the third derivative is 0, and so is every one after it.
 
 From the fourth on, a number in brackets replaces the primes: $f^{(4)}(x)$.
 
@@ -69,7 +69,9 @@ From the fourth on, a number in brackets replaces the primes: $f^{(4)}(x)$.
 
 ## Read the headline again
 
-Call the price level $P$. Rising prices mean that $P'$ is positive. If we count the rise in money per year, rising more slowly means that $P''$ is negative. (News often counts in percent per year. That is a slightly different rate, and [Logarithmic differentiation](/notes/logarithmic-differentiation) comes to it.) Things would get cheaper only if $P'$ were negative.
+Take some numbers. A basket of shopping costs 100, a year later 110, and after another year 115. It got dearer both times. But the first rise was 10 and the second only 5. The price went up, and its rate went down.
+
+Now in signs. Call the price level $P$. Rising prices mean that $P'$ is positive. If we count the rise in money per year, rising more slowly means that $P''$ is negative. (News often counts in percent per year. That is a slightly different rate, and [Logarithmic differentiation](/notes/logarithmic-differentiation) comes to it.) Things would get cheaper only if $P'$ were negative.
 
 <Label is="check" />
 

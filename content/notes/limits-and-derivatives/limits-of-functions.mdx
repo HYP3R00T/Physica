@@ -15,7 +15,9 @@ We want its speed at $\qty{1}{s}$ exactly. Both pictures would have to be taken 
 
 ## Closer and closer
 
-With both pictures at $\qty{1}{s}$, the stone falls $\qty{0}{m}$ in $\qty{0}{s}$. Zero over zero could be anything, so it tells us nothing. But we can take the second picture very soon, or even a little before the first. At $\qty{1.1}{s}$ the stone has gone $4.9\times1.1^2=\qty{5.929}{m}$, and at $\qty{1}{s}$ it had gone $\qty{4.9}{m}$. That is $\qty{1.029}{m}$ in $\qty{0.1}{s}$, or $\qty{10.29}{m/s}$. The others go the same way:
+With both pictures at $\qty{1}{s}$, the stone falls $\qty{0}{m}$ in $\qty{0}{s}$. A division asks a question: which number, times the one below, gives the one above? Here that is "which number times 0 gives 0?", and every number does. So zero over zero tells us nothing.
+
+But we can take the second picture very soon, or even a little before the first. At $\qty{1.1}{s}$ the stone has gone $4.9\times1.1^2=\qty{5.929}{m}$, and at $\qty{1}{s}$ it had gone $\qty{4.9}{m}$. That is $\qty{1.029}{m}$ in $\qty{0.1}{s}$, or $\qty{10.29}{m/s}$. The others go the same way:
 
 | Second picture at | Average speed |
 | --- | --- |
@@ -58,9 +60,9 @@ Coming only from smaller numbers gives the **left-hand limit**, written $x\to a^
 
 <Drawing name="no-limit">In the first graph the two sides disagree. The second one is $\sin(1/x)$, which never settles near zero.</Drawing>
 
-Think of a lamp that lights up at once. It has brightness 0 on one side of the moment and full brightness on the other. The two sides disagree, so there is no limit. The function $\sin(1/x)$ swings between −1 and 1. As $x$ approaches zero, $1/x$ grows without end, so the swings get ever faster and close in on nothing.
+Think of a lamp that lights up at once. It has brightness 0 on one side of the moment and full brightness on the other. The two sides disagree, so there is no limit. The function $\sin(1/x)$ swings between −1 and 1. As $x$ approaches zero, $1/x$ grows without end. A sine goes through one full swing each time its angle grows by $2\pi$, so there are endlessly many swings on the way to zero. They close in on nothing.
 
-A third way to fail is to grow without end. Near zero, $1/x^2$ passes every number you name. We write $\lim_{x\to0}1/x^2=\infty$. That describes how it fails: infinity isn't a number it gets close to.
+A third way to fail is to grow without end. Near zero, $1/x^2$ passes every number you name: at 0.1 it is 100, and at 0.01 it is already $\num{10000}$. We write $\lim_{x\to0}1/x^2=\infty$. That describes how it fails: infinity isn't a number it gets close to.
 
 <Label is="idea" />
 
@@ -86,7 +88,13 @@ $$
 \frac{4.9t^2-4.9}{t-1}=4.9(t+1),
 $$
 
-because $t^2-1=(t-1)(t+1)$. Its distance from 9.8 is $4.9\abs{t-1}$. So the answer $\delta=\varepsilon/4.9$ always works. To be within $\qty{0.049}{m/s}$, take the second picture within $\qty{0.01}{s}$.
+because $t^2-1=(t-1)(t+1)$, and the factor $t-1$ cancels. Next we need its distance from 9.8. Write 9.8 as $4.9\cdot2$ and take the 4.9 out:
+
+$$
+4.9(t+1)-4.9\cdot2=4.9(t-1).
+$$
+
+The distance has no sign, so it is $4.9\abs{t-1}$. We want this to be less than $\varepsilon$. Divide by 4.9, and it says that $\abs{t-1}$ must be less than $\varepsilon/4.9$. So the answer $\delta=\varepsilon/4.9$ always works. To be within $\qty{0.049}{m/s}$, take the second picture within $\qty{0.01}{s}$.
 
 This is the formal definition of a limit. For every $\varepsilon>0$ there is a $\delta>0$ such that
 
@@ -102,7 +110,16 @@ Find the stone's speed at $\qty{2}{s}$ in the same way. How close to 2 must the 
 
 <Answer>
 
-The average speed between $\qty{2}{s}$ and $t$ is $4.9(t^2-4)/(t-2)=4.9(t+2)$. As $t$ approaches 2, this approaches $\qty{19.6}{m/s}$.
+After $\qty{2}{s}$ the stone has gone $4.9\cdot4$ metres, and after $t$ seconds $4.9t^2$. So the average speed between them is
+
+$$
+\begin{align*}
+\frac{4.9(t^2-4)}{t-2}&=\frac{4.9(t-2)(t+2)}{t-2}\\
+&=4.9(t+2).
+\end{align*}
+$$
+
+As $t$ approaches 2, this approaches $4.9\cdot4=\qty{19.6}{m/s}$.
 
 It differs from 19.6 by $4.9\abs{t-2}$. That is less than 0.49 when $t$ is within $\qty{0.1}{s}$ of 2.
 
@@ -110,6 +127,6 @@ It differs from 19.6 by $4.9\abs{t-2}$. That is less than 0.49 when $t$ is withi
 
 <Next>
 
-We first found the stone's speed from a table, and only then from a formula. A table can mislead, and it takes long. [Limit laws and evaluation](/notes/limit-laws-and-evaluation) finds limits by calculation.
+We first found the stone's speed from a table, and only then from a formula. A table shows only a few values, so it can miss what happens between them, and it takes long. [Limit laws and evaluation](/notes/limit-laws-and-evaluation) finds limits by calculation.
 
 </Next>

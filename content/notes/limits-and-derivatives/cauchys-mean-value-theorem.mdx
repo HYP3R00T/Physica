@@ -31,13 +31,13 @@ So we ask for a place where the path is parallel to that straight line, just as 
 
 ## The same trick once more
 
-Call the two distances $f$ and $g$, from time $a$ to time $b$. Their gains are $\Delta f=f(b)-f(a)$ and $\Delta g=g(b)-g(a)$. In the last note we looked at how far one car was ahead of a steady one. Here, scale both distances so that they gain equally, and look at the difference. For our cars that is $60f-90g$, since 60 times 90 equals 90 times 60. In general:
+Call the two distances $f$ and $g$, from time $a$ to time $b$. Their gains are $\Delta f=f(b)-f(a)$ and $\Delta g=g(b)-g(a)$. In the last note we looked at how far one car was ahead of a steady one. Here, scale both distances so that they gain equally, and look at the difference. For our cars, multiply the first distance by 60 and the second by 90. After the hour both have reached $60\cdot90=90\cdot60=5400$. So the difference $60f-90g$ is zero at the start and zero at the end. In general, multiply each distance by the gain of the other:
 
 $$
 k(t)=\Delta g\cdot f(t)-\Delta f\cdot g(t).
 $$
 
-From $a$ to $b$ it changes by $\Delta g\,\Delta f-\Delta f\,\Delta g=0$. It ends where it began, so [Rolle's theorem](/notes/rolles-theorem) gives a moment $c$ with $k'(c)=0$:
+From $a$ to $b$ the first term grows by $\Delta g\,\Delta f$ and the second by $\Delta f\,\Delta g$. These are equal, so $k$ ends where it began. [Rolle's theorem](/notes/rolles-theorem) then gives a moment $c$ with $k'(c)=0$. The gains are fixed numbers, so $k'=\Delta g\cdot f'-\Delta f\cdot g'$, and at $c$ the two terms are equal:
 
 <Key role="result" says="One c for both. Both functions are continuous from a to b and differentiable in between.">
 
@@ -53,7 +53,7 @@ $$
 \frac{f'(c)}{g'(c)}=\frac{f(b)-f(a)}{g(b)-g(a)}.
 $$
 
-With $g(t)=t$ this is the mean value theorem we had before.
+In words: at one moment the ratio of the speeds is the ratio of the distances. With $g(t)=t$ we have $g'=1$ and $g(b)-g(a)=b-a$, and this is the mean value theorem we had before.
 
 <Label is="limit" />
 
@@ -71,7 +71,7 @@ Take $f=t^3$ and $g=t^2$ from 0 to 1. Find the $c$ of the ordinary mean value th
 
 Both gains are 1. For $f$, $3c^2=1$ gives $c\approx0.58$. For $g$, $2c=1$ gives $c=0.5$. These are different moments.
 
-For both together, $3c^2=2c$. As $c$ lies between 0 and 1, it is $\tfrac23$. This is the path in the drawing, with its parallel place.
+For both together, the theorem says $1\cdot3c^2=1\cdot2c$. As $c$ lies between 0 and 1 it isn't zero, so we may divide by it: $3c=2$, and $c=\tfrac23$. This is the path in the drawing, with its parallel place.
 
 </Answer>
 

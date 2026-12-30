@@ -17,7 +17,7 @@ The amount of water is a function whose derivative is the flow. So which functio
 
 Differentiating lowers a power by one. So try $t^3$. Its derivative is $3t^2$, which has a factor 3 too many. Divide by it: $\tfrac13t^3$ has the derivative $t^2$.
 
-The bucket was empty at the start, so the constant is zero. It holds $0.01\,t^3$ litres, which is $\qty{0.27}{L}$ after 3 seconds.
+For the bucket, keep the factor 0.03 in front: $0.03\cdot\tfrac13t^3=0.01\,t^3$, plus a constant. The bucket was empty at $t=0$, so the constant is zero. After 3 seconds it holds $0.01\cdot27=\qty{0.27}{L}$.
 
 The same works for almost every power:
 
@@ -29,7 +29,7 @@ $$
 
 </Key>
 
-It holds for roots and negative powers as well. For $\sqrt x=x^{1/2}$ the new power is $\tfrac32$, and dividing by $\tfrac32$ gives $\tfrac23x^{3/2}$.
+It holds for roots and negative powers as well. For $\sqrt x=x^{1/2}$ the new power is $\tfrac12+1=\tfrac32$. Dividing by $\tfrac32$ is the same as multiplying by $\tfrac23$, so the result is $\tfrac23x^{3/2}$. Check it: the power $\tfrac32$ comes down and meets the $\tfrac23$, which makes 1, and $x^{1/2}$ is left.
 
 <Label is="maths" />
 
@@ -49,7 +49,7 @@ Use it on one side of zero at a time.
 
 ## The table, backwards
 
-Every row can be checked by differentiating the second column. Add a constant to each. How one finds the row for $\ln x$ comes in [Integration by parts](/notes/integration-by-parts).
+Every row can be checked by differentiating the second column. Add a constant to each. For $a^x$, say, the derivative is $a^x\ln a$. That has a factor $\ln a$ too many, so the table divides by it. For $\ln x$, the product rule on $x\ln x$ gives $\ln x+1$, and the $-x$ takes the 1 away. How one finds the row for $\ln x$ comes in [Integration by parts](/notes/integration-by-parts).
 
 | Function | One antiderivative | Where |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ The hyperbolic ones are rarer. Look them up when you need them:
 
 ## Sums and factors
 
-Derivatives of sums go term by term, and a constant factor stays in front. So the same is true backwards:
+Derivatives of sums go term by term, and a constant factor stays in front. So the same is true backwards. In the next example $6x^2$ and $\frac4x$ are integrated each by itself, with the 6 and the 4 kept in front:
 
 $$
 \begin{align*}

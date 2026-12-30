@@ -23,13 +23,13 @@ We don't know what the speed did between two looks. So put something simple ther
 
 <Drawing name="three-rules">The curve is the same each time. The red edge is what each rule puts in its place.</Drawing>
 
-**The trapezoidal rule** joins the readings with straight lines. Each strip is $h$ wide, and its area is $h$ times the average of its two sides. Added up, every inner reading counts twice, once for each neighbour:
+**The trapezoidal rule** joins the readings with straight lines. Each strip is $h$ wide, and its area is $h$ times the average of its two sides. The first strip has the sides 0 and 8.75. Their average is 4.375, and times 10 seconds that is about 44 metres. The other strips go the same way. Added up, every inner reading counts twice, once for each neighbour:
 
 $$
 T=h\left(\tfrac12v_0+v_1+v_2+v_3+\tfrac12v_4\right).
 $$
 
-With $h=\qty{10}{s}$ this is $10\cdot(0+8.75+15+18.75+10)=\qty{525}{m}$.
+With $h=\qty{10}{s}$ the bracket is $0+8.75+15+18.75+10=52.5$, so $T=\qty{525}{m}$.
 
 **The midpoint rule** makes flat bars, as high as the curve in the middle of each. Take two bars of 20 seconds. Their middles are at 10 and 30 seconds, so $M=20\cdot(8.75+18.75)=\qty{550}{m}$.
 
@@ -55,7 +55,7 @@ $$
 
 Our $T=525$ came from four narrow strips, and $M$ from two wide ones. For a fair mixture, $T$ must use the same two: $T=20\cdot(0+15+10)=\qty{500}{m}$. That gives $S=\frac{1100+500}3\approx\qty{533}{m}$.
 
-Written with the readings, it is
+It helps to write this with the readings. The narrow strips are $h$ wide, so the two wide bars are $2h$ wide. Then $M=2h\,(v_1+v_3)$ and $T=2h\left(\tfrac12v_0+v_2+\tfrac12v_4\right)$. Put both into the formula. $2M$ brings 4 of each middle reading, and $T$ brings 1, 2 and 1 of the others:
 
 <Key role="approximation" says="Simpson's rule for an even number of strips of width h. The inner weights go 4, 2, 4, and so on.">
 
@@ -64,6 +64,8 @@ S=\frac h3\left(v_0+4v_1+2v_2+4v_3+v_4\right)
 $$
 
 </Key>
+
+With our readings the bracket is $0+35+30+75+20=160$. Times $\frac{10}3$ that is about $\qty{533}{m}$, as before.
 
 It has a picture of its own. It takes the strips in pairs. Through the three readings of each pair it lays a parabola, and takes the area under that.
 
@@ -85,7 +87,7 @@ The integral $\int_0^1\frac{4}{1+x^2}\dd{x}$ is $4\arctan1=\pi$. Estimate it fro
 
 <Answer>
 
-The values are 4, 3.7647, 3.2, 2.56 and 2, and $h=0.25$.
+Put the five places into $\frac4{1+x^2}$. The values are 4, 3.7647, 3.2, 2.56 and 2, and $h=0.25$. For trapezoids the first and the last count half. For Simpson's rule the weights are 1, 4, 2, 4, 1:
 
 $$
 \begin{align*}

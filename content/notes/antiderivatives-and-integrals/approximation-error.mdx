@@ -53,19 +53,23 @@ $$
 
 Both are stated here without proof.
 
-Now take one without a formula, $\int_0^1e^{-x^2}\dd{x}$, and ask for an error below 0.0001. Its second derivative is $(4x^2-2)\,e^{-x^2}$, never larger than 2 in size on this interval. So we need
+Now take one without a formula, $\int_0^1e^{-x^2}\dd{x}$, and ask for an error below 0.0001. Its second derivative is $(4x^2-2)\,e^{-x^2}$, never larger than 2 in size on this interval. So $K=2$ will do, and $b-a=1$. The bound has to be at most 0.0001. Multiply by $n^2$, divide by 0.0001, and take the root:
 
 $$
-\frac2{12\,n^2}\le0.0001,\qquad n\ge40.8.
+\begin{align*}
+\frac2{12\,n^2}&\le0.0001\\
+n^2&\ge\frac2{0.0012}\approx1667\\
+n&\ge40.8.
+\end{align*}
 $$
 
-41 trapezoids are enough. For Simpson's rule, the fourth derivative is largest at $x=0$, where it is 12. With $L=12$, six strips will do. The bound looks at the worst case. The real errors are smaller still.
+41 trapezoids are enough. For Simpson's rule, the fourth derivative is largest at $x=0$, where it is 12. With $L=12$ the bound is $\frac{12}{180\,n^4}$. For that to be at most 0.0001, $n^4$ must be at least 667, so $n$ at least 5.1. The number of strips has to be even, so take six. The bound looks at the worst case. The real errors are smaller still.
 
 <Label is="idea" />
 
 ## Without any derivative
 
-Often you have no $f''$ at hand. Then calculate twice, with $n$ strips and with $2n$. If the error falls to a quarter, three quarters of it have just disappeared. So what is left is about **a third of the difference** between the two results. In the table, trapezoids with 4 and 8 strips differ by $0.0089-0.0022=0.0067$. A third of that is 0.0022, just the error that is left. For Simpson's rule it is a fifteenth.
+Often you have no $f''$ at hand. Then calculate twice, with $n$ strips and with $2n$. If the error falls to a quarter, three quarters of it have just disappeared. Those three quarters are the difference between your two results, and you can see that. The quarter that is left is a third of three quarters. So what is left is about **a third of the difference** between the two results. In the table, trapezoids with 4 and 8 strips differ by $0.0089-0.0022=0.0067$. A third of that is 0.0022, just the error that is left. For Simpson's rule it is a fifteenth.
 
 This isn't a guarantee, but it is how one works in practice.
 
@@ -87,9 +91,9 @@ With 10 strips, a smooth integral is wrong by 0.02 with trapezoids, and you want
 
 <Answer>
 
-The error must become 100 times smaller. For trapezoids it falls with $n^2$, so take 10 times as many strips: 100.
+The error must become 100 times smaller. For trapezoids it falls with $n^2$. Ten times as many strips make it $10^2=100$ times smaller, so take 100.
 
-For Simpson it falls with $n^4$. The fourth root of 100 is about 3.2, so 32 strips are enough.
+For Simpson it falls with $n^4$. We need a factor whose fourth power is 100. That is about 3.2, so 32 strips are enough.
 
 </Answer>
 

@@ -45,7 +45,17 @@ $$
 \end{align*}
 $$
 
-Differentiate the result, and the chain rule brings back the $2x$. In general:
+Differentiate the result, and the chain rule brings back the $2x$.
+
+The steps are the same each time:
+
+1. Choose the inside and call it $u$.
+2. Differentiate it to get $\dd{u}$.
+3. Write everything with $u$. No $x$ may be left.
+4. Integrate.
+5. Put the inside back in for $u$.
+
+In general:
 
 <Key role="result" says="If the derivative of the inside stands beside, name the inside u. For continuous f and g′.">
 
@@ -55,7 +65,7 @@ $$
 
 </Key>
 
-A constant that is missing can be supplied. In $\int x\,e^{-x^2}\dd{x}$ take $u=x^2$. There is only $x\dd{x}$, which is $\tfrac12\dd{u}$. So the integral is $\tfrac12\int e^{-u}\dd{u}$.
+A constant that is missing can be supplied. In $\int x\,e^{-x^2}\dd{x}$ take $u=x^2$. Then $\dd{u}=2x\dd{x}$, but there is only $x\dd{x}$, which is $\tfrac12\dd{u}$. The $\tfrac12$ is a constant and can go in front. So the integral is $\tfrac12\int e^{-u}\dd{u}=-\tfrac12e^{-u}+C$, which is $-\tfrac12e^{-x^2}+C$.
 
 If the inside is just $kx+c$, divide by $k$: an antiderivative of $\cos(3x+1)$ is $\tfrac13\sin(3x+1)$.
 
@@ -63,7 +73,7 @@ If the inside is just $kx+c$, divide by $k$: an antiderivative of $\cos(3x+1)$ i
 
 ## Bounds move as well
 
-With bounds, translate them too. If $x$ runs from 0 to 2, then $u=x^2$ runs from 0 to 4:
+With bounds, translate them too. The bounds say where $x$ starts and stops. Once we integrate over $u$, we need to know where $u$ starts and stops. Take $u=x^2$, with $x$ from 0 to 2. At $x=0$, $u$ is 0, and at $x=2$ it is 4:
 
 $$
 \begin{align*}
@@ -80,7 +90,13 @@ Then you never have to go back to $x$. Don't keep the old bounds with the new va
 
 In $\int e^{-x^2}\dd{x}$ there is no $x$ beside the exponential. An $x$ isn't a constant, so you can't supply it as we supplied the $\tfrac12$. For positive $x$ you can still write it with $u$, since $x=\sqrt u$. But that gives $\tfrac12\int\frac{e^{-u}}{\sqrt u}\dd{u}$, which is no easier. In fact [no formula](/notes/integration-strategy#no-formula-at-all) made of the usual functions exists.
 
-A second trap is quieter. Use $u=x^2$ on $\int_{-1}^1x^2\dd{x}$. Then $u$ runs from 1 to 1, and the answer seems to be 0. The right one is $\tfrac23$. With $\dd{u}=2x\dd{x}$ there is an $x$ left over, and it was replaced by $\sqrt u$. That is wrong for negative $x$. So when you solve for $x$, use an interval on which $u$ only rises or only falls. If the derivative stands beside the inside, nothing is left over and you needn't worry.
+A second trap is quieter. Use $u=x^2$ on $\int_{-1}^1x^2\dd{x}$. Then $u$ runs from 1 to 1, and the answer seems to be 0. The right one is $\tfrac23$. See what happened. From $\dd{u}=2x\dd{x}$ we get $\dd{x}=\frac{\dd{u}}{2x}$, so
+
+$$
+x^2\dd{x}=\frac{x^2}{2x}\dd{u}=\frac x2\dd{u}=\frac{\sqrt u}2\dd{u}.
+$$
+
+The last step puts $\sqrt u$ in the place of $x$. That is wrong for negative $x$, where $x=-\sqrt u$. So when you solve for $x$, use an interval on which $u$ only rises or only falls. If the derivative stands beside the inside, nothing is left over and you needn't worry.
 
 <Label is="check" />
 
@@ -90,9 +106,9 @@ Find $\int\frac{x}{1+x^2}\dd{x}$, then $\int_0^{\pi/2}\sin^2x\cos x\dd{x}$, then
 
 <Answer>
 
-- $u=1+x^2$ and $x\dd{x}=\tfrac12\dd{u}$ give $\tfrac12\ln(1+x^2)+C$. No bars are needed, because $1+x^2$ is always positive.
+- Take $u=1+x^2$, so $\dd{u}=2x\dd{x}$ and $x\dd{x}=\tfrac12\dd{u}$. The integral is $\tfrac12\int\frac{\dd{u}}u$, which gives $\tfrac12\ln(1+x^2)+C$. No absolute value is needed, because $1+x^2$ is always positive.
 - $u=\sin x$ and $\dd{u}=\cos x\dd{x}$. The bounds become 0 and 1: $\int_0^1u^2\dd{u}=\tfrac13$.
-- Write $\frac{\sin x}{\cos x}$ and take $u=\cos x$, so $\dd{u}=-\sin x\dd{x}$. The result is $-\ln\abs{\cos x}+C$, where the cosine isn't zero.
+- Write $\frac{\sin x}{\cos x}$ and take $u=\cos x$, so $\dd{u}=-\sin x\dd{x}$. That is $-\int\frac{\dd{u}}u$, so the result is $-\ln\abs{\cos x}+C$, where the cosine isn't zero.
 
 </Answer>
 

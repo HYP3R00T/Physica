@@ -15,7 +15,7 @@ The driver says: "You never saw me go faster than 90." Is that a good defence?
 
 ## The average gives it away
 
-$\qty{20}{km}$ in ten minutes is an average of $\qty{120}{km/h}$. Someone who never goes faster than 100 can't average 120. So the car was too fast at some moment.
+Ten minutes is a sixth of an hour. $\qty{20}{km}$ in a sixth of an hour would be $6\cdot20=\qty{120}{km}$ in a whole one, so the average is $\qty{120}{km/h}$. Someone who never goes faster than 100 can't average 120. So the car was too fast at some moment.
 
 We can say more. At some moment the speedometer showed exactly 120. The reason comes below.
 
@@ -29,29 +29,37 @@ $$
 
 </Key>
 
-This is the **mean value theorem**. In the picture, somewhere the tangent is parallel to the secant.
+This is the **mean value theorem**. In the picture, somewhere the tangent is parallel to the secant, the straight line between the two ends.
 
 <Label is="maths" />
 
 ## Rolle's theorem, tilted
 
-Imagine a second car that starts together with the first and drives at the steady average speed $m$. Both reach the end together. Let $x$ be the time and $g$ the distance between them:
+Imagine a second car that starts together with the first and drives at the steady average speed $m$. Both reach the end together. Let $x$ be the time, and let $g$ say how far the first car is ahead. If it is behind, $g$ is negative:
 
 $$
 g(x)=f(x)-f(a)-m(x-a).
 $$
 
-It is zero at the start and zero at the end. So Rolle's theorem says that $g'(c)=0$ at some moment. As $g'=f'-m$, at that moment $f'(c)=m$. The two cars had the same speed.
+Here $f(x)-f(a)$ is what the first car has covered, and $m(x-a)$ is what the steady one has.
+
+At the start both are zero, so $g(a)=0$. At the end the steady car has covered $m(b-a)$. As $m$ is the whole way divided by the whole time, that is just $f(b)-f(a)$. So $g(b)=0$ too. The heights at the two ends agree, and that is what Rolle's theorem asks for. So Rolle's theorem says that $g'(c)=0$ at some moment. As $g'=f'-m$, at that moment $f'(c)=m$. The two cars had the same speed.
 
 <Label is="means" />
 
 ## What the slope says about the function
 
-The theorem leads from the derivative back to the function. Take any two points of an interval, the second further right.
+The theorem leads from the derivative back to the function. Multiply it by $b-a$, and it says how much a function changes:
 
-- **If $f'$ is positive everywhere between them**, the average rate is positive too. So the function is higher at the second one: it is increasing. If $f'$ is negative, it is decreasing.
+$$
+f(b)-f(a)=f'(c)\,(b-a).
+$$
+
+Take any two points $a$ and $b$ of an interval, with $b$ further right, so that $b-a$ is positive. Then the sign of the slope decides the sign of the change.
+
+- **If $f'$ is positive everywhere between them**, then $f'(c)$ is positive, and so is the change. The function is higher at the second point: it is increasing. If $f'$ is negative, it is decreasing.
 - **If $f'$ is never more than $M$**, then $f$ can't rise by more than $M(b-a)$. A car that keeps to 100 can't cover more than $\qty{100}{km}$ in an hour.
-- **If $f'$ is zero everywhere**, no two values differ, so $f$ is constant. Therefore two functions with the same derivative on an interval differ by a constant.
+- **If $f'$ is zero everywhere**, the change is zero for any two points, so $f$ is constant. Now take two functions with the same derivative on an interval. Their difference has the derivative zero, so it is constant. The two functions differ by a constant.
 
 The last point sounds harmless, and it matters a great deal. If you know a velocity at every moment, you know the position, except for where the trip began.
 
