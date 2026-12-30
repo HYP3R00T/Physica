@@ -19,6 +19,8 @@ mtext {
 /* An equation in a sentence leaves the lines around it where they are. Temml gives it space above and below in Chrome. */
 math:not([display="block"]) {
   margin-block: -0.2em -0.06em;
+  /* Where Chrome breaks a long one, its lines stand as far apart as those of the text. */
+  row-gap: 0.45em;
 
   > mrow {
     padding-block: 0;
@@ -195,10 +197,30 @@ math .mathscr {
   text-align: -webkit-left;
 }
 
-/* The font draws these lines itself. */
+/* A line over or under letters. The font builds it from pieces, whose joins show in Chrome, so the letters carry it. */
 :is(.tml-overline, .tml-underline) {
   padding: 0;
   border: 0;
+
+  > mo {
+    color: transparent;
+  }
+}
+
+.tml-overline > :first-child {
+  padding-top: 0.06em;
+  border-top: max(1px, 0.05em) solid;
+}
+
+.tml-underline > :first-child {
+  padding-bottom: 0.06em;
+  border-bottom: max(1px, 0.05em) solid;
+}
+
+/* Chrome takes a brace or an arrow that has grown to be as wide as the small one, and can leave part of it out. A shadow
+   nobody sees makes it paint all of the place around. */
+:is(mover, munder, munderover) > mo[stretchy="true"] {
+  box-shadow: 0 0 0 20em transparent;
 }
 
 /* A fraction stands clear of a minus sign or a bracket beside it. Alone in a sentence it needs no more than a word does. */
@@ -281,7 +303,7 @@ math:not([display="block"]) > :is(mfrac, mrow:only-child > mfrac):only-child {
 /* Chrome leaves room for the lean of an integral a second time when it has a lower limit only. */
 @supports (not (-webkit-backdrop-filter: blur(1px))) and (not (-moz-appearance: none)) {
   .integral-low {
-    margin-right: -0.17em;
+    margin-right: -0.06em;
   }
 
   math[display="block"] .integral-low {
@@ -293,6 +315,15 @@ math:not([display="block"]) > :is(mfrac, mrow:only-child > mfrac):only-child {
 @supports (-moz-appearance: none) {
   .integral-foot {
     margin-left: -0.55em;
+  }
+
+  math:not([display="block"]) .integral-foot {
+    margin-left: -0.2em;
+  }
+
+  /* It also makes such an equation a little too narrow for what is in it, which would cut its end. */
+  math[display="block"]:has(.integral-foot) {
+    padding-right: 0.4em;
   }
 
   .function-space {

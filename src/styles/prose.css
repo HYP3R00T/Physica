@@ -160,7 +160,8 @@
 .equation-scroll {
   min-width: 0;
   overflow: auto hidden;
-  padding: 14px 0;
+  /* A letter at the end leans out of its box, and must not be cut. */
+  padding: 14px 4px;
   scrollbar-width: thin;
   scrollbar-color: var(--edge) transparent;
 
