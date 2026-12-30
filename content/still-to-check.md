@@ -62,6 +62,15 @@ What somebody should look at before a note is called reviewed. Readers never see
 
 ## [Vectors](notes/vectors-and-vector-operations/vectors.mdx)
 
-- Reading order of the drafts in this folder: vectors, vector operations, linear combinations, dot products and norms, angles and projections, lines and planes, real vector spaces, independence and bases, cross and triple products.
+- The wrong ideas this note works on are that sizes of vectors add like numbers, and that anything with a size and a direction is a vector.
+- Newton derives the parallelogram of forces from his laws of motion. The note also says that three spring balances would show it. That experiment has no source beside it yet.
+- That small turns nearly add like arrows, and that the rate of turning is a vector, has no source beside it yet.
+- The two turns of the book were worked out, not tried with a real book. Somebody should try them.
+- `\vb` prints vectors upright and bold. NIST prints them bold and italic. Rajesh hasn't chosen yet.
+- Where a later note could answer the question left open at the end: a later note on curved surfaces or on general relativity, through parallel transport.
+
+## Hidden drafts on vectors
+
+- Old short drafts in `notes/vectors-and-vector-operations`, kept as raw material for the notes still to write. Their order: Cartesian components, vector operations, linear combinations, dot products and norms, angles and projections, lines and planes, real vector spaces, independence and bases, cross and triple products.
 - Main reading: Serge Lang, Introduction to Linear Algebra, second edition, Chapter I. Chapter III follows from the definition of a real vector space.
 - More examples: https://textbooks.math.gatech.edu/ila/vectors.html and https://ximera.osu.edu/linearalgebra/textbook/vectorSpaces/definition

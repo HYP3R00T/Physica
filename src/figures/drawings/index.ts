@@ -7,6 +7,7 @@ import { quantities } from "./quantities.ts"
 import { scales } from "./scales.ts"
 import { uncertainty } from "./uncertainty.ts"
 import { units } from "./units.ts"
+import { vectors } from "./vectors.ts"
 
 export const drawings: Record<string, Drawing> = {
   ...anatomy,
@@ -16,6 +17,7 @@ export const drawings: Record<string, Drawing> = {
   ...uncertainty,
   ...scales,
   ...data,
+  ...vectors,
 }
 
 /** What each one shows, in words. */
