@@ -68,7 +68,7 @@ A few notes need one more line at the top:
 | `authors: [prashant]` | Someone other than Rajesh wrote it |
 | `figure: pendulum` | One figure stays in view while the text goes by |
 
-On the page of a unit, a topic with a note has "Read" beside it. A topic has one note at most. To lead a single point of the roadmap to a section, make it a link in the unit's file: `[Base dimensions](/notes/dimensions#what-a-dimension-is)`. When a page moves, add its old address to `redirects` in `astro.config.mjs`.
+On the page of a unit, a topic with a note has "Read" beside it. A topic has one note at most. To lead a single point of the roadmap to a section, make it a link in the unit's file: `[Base dimensions](/notes/dimensions#what-a-dimension-is)`. When a page moves, add its old address to `redirects` in `astro.config.ts`.
 
 ## What a note can use
 
