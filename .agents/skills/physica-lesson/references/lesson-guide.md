@@ -4,6 +4,10 @@
 
 **A curated path, not a wiki.** Physica teaches systematically. A page exists because a lesson on the path needs it, never because a word deserves a page. Prefer fewer, better lessons.
 
+**One topic, one note, and easy to read.** Every topic of the roadmap gets a note of its own, never one note for a whole unit. A reader opens the page, reads about one thing and understands it. Don't put in everything there is to say, because people get overwhelmed. A small topic gets a short note, and what belongs to another topic waits for that topic's note.
+
+**Practical first, mathematical later.** Keep early topics as practical as possible: things a reader can do, see or hold. Advanced topics will lean on the mathematics instead, because there is often nothing physical to show.
+
 **One continuous order.** There are no levels, stages or labels for who a lesson suits. A lesson has a place in the recommended order and a short list of what it needs. Big topics return later with stronger mathematics. The website doesn't work out where a reader should start.
 
 **The reader is capable and new to this.** Early lessons are for people in the higher school classes. Use simple words and clean reasoning. Don't spoon-feed, and don't write as if to a small child.
