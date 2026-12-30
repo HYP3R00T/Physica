@@ -1,0 +1,135 @@
+---
+title: Integrals in kinematics
+description: A gust pushes a boat sideways for four seconds. From the push to the boat's velocity, and from there to its place.
+---
+
+<BuildsOn>Builds on [Derivatives in kinematics](/notes/derivatives-in-kinematics) and on [Accumulation from rates](/notes/accumulation-from-rates), where a phone found its way through a tunnel.</BuildsOn>
+
+<Label is="question" />
+
+A boat glides north at $\qty{3}{m/s}$. A gust from the west gives it a sideways acceleration that starts at $\qty{1.2}{m/s^2}$ and dies away evenly, until after 4 seconds it is gone.
+
+The gust is over. Which way is the boat going now, and where is it?
+
+<Label is="idea" />
+
+## You need to know the start
+
+Let $x$ point east and $y$ north. The acceleration falls from 1.2 to 0 in 4 seconds, so by 0.3 each second:
+
+$$
+\vb{a}(t)=(1.2-0.3\,t,\ 0).
+$$
+
+A second boat, floating at rest when the same gust hits it, would have the same acceleration. It would end up somewhere else, with another velocity. So the acceleration alone can't tell us the answer. It says how the velocity changes, not what it was.
+
+We need two more facts, the **initial conditions**: the velocity at the start and the position at the start. Say our boat begins 5 metres east of a buoy, which is our origin:
+
+$$
+\vb{v}_0=(0,\ 3),\qquad \vb{r}_0=(5,\ 0).
+$$
+
+<Label is="maths" />
+
+## From acceleration to position
+
+Integration undoes differentiation, and it also works one component at a time:
+
+<Key role="result" says="What it was at the start, plus everything that was added since.">
+
+$$
+\begin{align*}
+\vb{v}(t)&=\vb{v}_0+\int_0^t\vb{a}(\tau)\dd{\tau}\\
+\vb{r}(t)&=\vb{r}_0+\int_0^t\vb{v}(\tau)\dd{\tau}
+\end{align*}
+$$
+
+</Key>
+
+**Velocity.** East: $1.2$ gives $1.2\,t$, and $0.3\,t$ gives $0.15\,t^2$. It starts at 0. North: nothing is added, so it stays 3.
+
+$$
+\vb{v}(t)=(1.2\,t-0.15\,t^2,\ 3)
+$$
+
+**Position.** East: $1.2\,t$ gives $0.6\,t^2$, and $0.15\,t^2$ gives $0.05\,t^3$. It starts at 5. North: 3 gives $3t$, starting at 0.
+
+$$
+\vb{r}(t)=(5+0.6\,t^2-0.05\,t^3,\ 3t)
+$$
+
+Now put in 4 seconds. The velocity is $(4.8-2.4,\ 3)=(2.4,\ 3)$ in metres per second. The position is $(5+9.6-3.2,\ 12)=(11.4,\ 12)$ in metres.
+
+<Drawing name="gust">Seen from above, north is up. The blue arrow is the velocity at the start, and the red one the velocity after the gust.</Drawing>
+
+The gust is gone, but the boat keeps the velocity it was given, for as long as the water doesn't slow it. It now goes $\qty{3.8}{m/s}$, since $\sqrt{2.4^2+3^2}\approx3.8$, in a direction between north and east.
+
+<Label is="means" />
+
+## Constants with a meaning
+
+If you work with indefinite integrals, a constant appears each time. For the eastward part, $v_x=1.2\,t-0.15\,t^2+C$. Put in $t=0$, and everything but $C$ is gone. So $C$ is the velocity at the start. The constant of the second integral is the position at the start in the same way. (This needs a formula that gives 0 at $t=0$ without its constant. $\cos t$ gives 1 there, for example. When in doubt, put in the time you know and solve for $C$.)
+
+Two integrations, and in a plane two components: four numbers have to be known. In space it is six.
+
+<Label is="maths" />
+
+## Distance needs the speed
+
+How far did the boat travel? The displacement is $(11.4-5,\ 12)=(6.4,\ 12)$, with a size of $\sqrt{6.4^2+12^2}=\qty{13.6}{m}$. The path is bent, so it must be longer. The distance is the integral of the speed:
+
+$$
+s=\int_0^t\abs{\vb{v}}\dd{\tau}=\int_0^4\sqrt{v_x^2+3^2}\dd{\tau}.
+$$
+
+Here we can't take one component at a time, because the root mixes them. It also has no simple antiderivative. [Simpson's rule](/notes/midpoint-trapezoidal-and-simpsons-rules) does it with three speeds: the total time divided by 6, times the sum of the first, four times the middle and the last. In the middle, at 2 seconds, $v_x=2.4-0.6=1.8$.
+
+| Time | $v_x$ | Speed |
+| --- | --- | --- |
+| 0 s | 0 | 3.00 |
+| 2 s | 1.8 | 3.50 |
+| 4 s | 2.4 | 3.84 |
+
+$$
+\begin{align*}
+s&\approx\tfrac46\,(3.00+4\cdot3.50+3.84)\\
+&\approx\qty{13.9}{m}.
+\end{align*}
+$$
+
+It is a little more than 13.6, as it should be.
+
+<Label is="limit" />
+
+## The acceleration has to be known as a function of time
+
+We could integrate because we knew $\vb{a}$ at every moment in advance. Often we don't. The drag of the water depends on how fast the boat goes, and the pull of a planet depends on where you are. Then the acceleration depends on the answer we are looking for, and it takes a differential equation to find it.
+
+<Label is="check" />
+
+## A skater
+
+A skater is at $(2,0)$ and moves with $\vb{v}_0=(0,4)$, in metres and seconds. For a few seconds the acceleration is $\vb{a}=(2,\ -0.6\,t)$. Find the velocity and the position after 2 seconds. When does the skater move exactly parallel to the x axis?
+
+<Answer>
+
+Integrate each component and add what was there at the start:
+
+$$
+\begin{align*}
+\vb{v}&=(2t,\ 4-0.3\,t^2)\\
+\vb{r}&=(2+t^2,\ 4t-0.1\,t^3).
+\end{align*}
+$$
+
+After 2 seconds, $\vb{v}=(4,\ 2.8)$ and $\vb{r}=(6,\ 7.2)$.
+
+The motion is parallel to the x axis when $4-0.3\,t^2=0$. So $t=\sqrt{4/0.3}\approx\qty{3.7}{s}$, if the acceleration lasts that long.
+
+</Answer>
+
+<Next>
+
+Everything went one component at a time, along axes that stay put. Machines do it like that too. [Cartesian coordinates](/notes/cartesian-coordinates-in-motion) looks at one with two motors and a pen.
+
+</Next>

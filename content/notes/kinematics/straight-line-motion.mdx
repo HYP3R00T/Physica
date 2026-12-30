@@ -1,0 +1,126 @@
+---
+title: Straight-line motion
+description: A trolley rolls up a ramp, turns and comes back. What the signs of position, velocity and acceleration say, and how to find the distance.
+---
+
+<BuildsOn>Builds on [Constant-acceleration motion](/notes/constant-acceleration-motion) and [Rates of change in motion](/notes/rates-of-change-in-motion#what-the-signs-say).</BuildsOn>
+
+<Label is="question" />
+
+You give a trolley a push up a ramp. It leaves your hand at $\qty{3}{m/s}$, gets slower, turns round and rolls back, past the place where you let it go. All the way its velocity changes by $\qty{2}{m/s}$ every second, down the ramp.
+
+After 4 seconds, how far has it rolled in total?
+
+<Label is="idea" />
+
+## One axis, two directions
+
+Along a line there are only two directions, so a plus or a minus can say which. Let $x$ be zero where you let go, and count up the ramp as positive. Then the trolley starts with $v_0=+3$. Its velocity changes down the ramp, so $a=-2$. In metres and seconds:
+
+$$
+\begin{align*}
+x&=3t-t^2\\
+v&=3-2t\\
+a&=-2.
+\end{align*}
+$$
+
+Each sign answers a different question:
+
+- $x$ says on which **side** of the origin the trolley is.
+- $v$ says which **way** it goes.
+- $a$ says which way the velocity is **changing**.
+
+They are independent of each other. After 1 second $x=2$, $v=1$ and $a=-2$: above the start, going up, being pulled down.
+
+<Label is="maths" />
+
+## Faster or slower?
+
+A negative $a$ doesn't mean "slowing down". After 4 seconds $v=-5$ and $a=-2$. The trolley gets faster, in the negative direction. What counts is whether $v$ and $a$ have the same sign:
+
+| $v$ | $a$ | What happens |
+| --- | --- | --- |
+| + | + | Forward, getting faster |
+| + | − | Forward, getting slower |
+| − | − | Backwards, getting faster |
+| − | + | Backwards, getting slower |
+
+In short, the speed grows when $v\,a$ is positive, and falls when $v\,a$ is negative. This is the test with $\vb{v}\cdot\vb{a}$ from [Derivatives in kinematics](/notes/derivatives-in-kinematics#how-to-see-whether-the-speed-changes), along one line.
+
+If you count down the ramp as positive instead, all three signs turn round. Then $v\,a$ stays as it was, because two signs change in the product. Whether something speeds up can't depend on which way you count.
+
+<Label is="maths" />
+
+## Where it turns
+
+To turn round, the velocity has to change its sign, and on the way it passes through zero, unless it jumps, as in a bounce. Here $3-2t=0$ at $t=\qty{1.5}{s}$. The trolley is then at $x=4.5-2.25=\qty{2.25}{m}$, its highest point.
+
+The acceleration is still −2 at that moment. It doesn't pause.
+
+<Aside>Zero alone isn't enough. With $v=(t-2)^2$ the velocity is zero at 2 seconds and positive on both sides. That thing stops for an instant and then goes on the same way.</Aside>
+
+So to find a **turning point**, first solve $v=0$. Then check that $v$ really has different signs before and after.
+
+<Label is="maths" />
+
+## Distance across a turning point
+
+After 4 seconds, $x=12-16=\qty{-4}{m}$. That is the displacement: 4 metres down the ramp from where it started. It isn't the distance, because the trolley went up first.
+
+<Drawing name="up-the-ramp">The way up in blue and the way back in red. They are drawn one above the other so that both can be seen.</Drawing>
+
+Cut the motion at the turning point. In each part the trolley goes only one way, so distance and displacement have the same size:
+
+$$
+\begin{align*}
+\text{up, 0 to 1.5 s:}\quad&2.25-0=2.25\\
+\text{back, 1.5 to 4 s:}\quad&\abs{-4-2.25}=6.25
+\end{align*}
+$$
+
+The total distance is $\qty{8.5}{m}$. If you forget the turning point, you'd say 4 metres, less than half.
+
+If you take the size of the velocity before you integrate, every part counts as positive. That is the same recipe in one line:
+
+<Key role="result" says="Cut where v changes its sign, and add the sizes.">
+
+$$
+s=\int_{t_1}^{t_2}\abs{v}\dd{t}
+$$
+
+</Key>
+
+<Label is="means" />
+
+## The same place twice
+
+When is the trolley back at your hand? $3t-t^2=t\,(3-t)=0$ gives $t=0$ and $t=\qty{3}{s}$. At 3 seconds $v=3-6=-3$. It comes back with the speed it left with. For constant acceleration this holds at every place it passes twice. $v^2=v_0^2+2a\,\Delta x$ gives only one value of $v^2$ for each place. So the speed is the same on the way up and on the way back, and only the sign differs.
+
+<Label is="limit" />
+
+## A real ramp
+
+A real trolley comes back a little slower. Friction acts against the motion, so on the way up it helps gravity to slow the trolley, and on the way down it works against gravity. The acceleration is larger on the way up than on the way down. Then you need one set of equations for each part, and the turning point is where you change from one to the other.
+
+<Label is="check" />
+
+## Two turning points
+
+A bead slides along a wire with $x=t^3-6t^2+9t$, in metres and seconds. Where does it turn? How far does it travel in the first 4 seconds, and what is its displacement? During which times does its speed grow?
+
+<Answer>
+
+The velocity is $v=3t^2-12t+9=3(t-1)(t-3)$. It changes its sign at $t=1$ and at $t=3$. So the bead turns at $x(1)=1-6+9=4$ and at $x(3)=27-54+27=0$.
+
+At 4 seconds it is at $64-96+36=4$. It goes from 0 to 4, back to 0, and to 4 again: 12 metres in all. The displacement is 4 metres.
+
+The acceleration is $a=6t-12$, which is negative before $t=2$ and positive after it. The velocity is positive, then negative from 1 to 3, then positive. Both are negative from 1 to 2 seconds, and both are positive after 3 seconds. In these times the speed grows.
+
+</Answer>
+
+<Next>
+
+There is one straight line that everyone knows, straight up and down, and one acceleration that everything shares there. [Vertical free fall](/notes/vertical-free-fall) begins with a ruler and your fingers.
+
+</Next>

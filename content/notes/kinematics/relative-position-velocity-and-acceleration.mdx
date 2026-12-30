@@ -1,0 +1,118 @@
+---
+title: Relative position, velocity and acceleration
+description: Two ships in fog. Subtract their motions, and you can see from one deck how close the other will come.
+---
+
+<BuildsOn>Builds on [Vector subtraction](/notes/vector-subtraction#where-is-it-seen-from-here) and [Derivatives in kinematics](/notes/derivatives-in-kinematics).</BuildsOn>
+
+<Label is="question" />
+
+Ship $A$ sails north at $\qty{20}{km/h}$. In the fog there is another ship, $B$, exactly $\qty{10}{km}$ to the east. It sails west at $\qty{15}{km/h}$, towards the course of $A$.
+
+How close will they come? And in which direction does $B$ seem to move, for someone on the deck of $A$?
+
+<Label is="idea" />
+
+## Seen from the deck
+
+On a radar screen your own ship is always in the middle. The screen shows where the other ship is, counted from you. That is the **relative position**, the difference of the two positions:
+
+<Key role="definition" says="B as seen from A is B minus A. The velocities and accelerations follow the same rule.">
+
+$$
+\begin{align*}
+\vb{r}_{BA}&=\vb{r}_B-\vb{r}_A\\
+\vb{v}_{BA}&=\vb{v}_B-\vb{v}_A\\
+\vb{a}_{BA}&=\vb{a}_B-\vb{a}_A
+\end{align*}
+$$
+
+</Key>
+
+Read $\vb{v}_{BA}$ as "the velocity of $B$ relative to $A$". The second line follows from the first by differentiating, because the derivative of a difference is the difference of the derivatives. Once more gives the third.
+
+In components, subtract each one by itself. With $x$ east and $y$ north:
+
+$$
+\begin{align*}
+\vb{v}_{BA}&=(-15,\ 0)-(0,\ 20)\\
+&=(-15,\ -20).
+\end{align*}
+$$
+
+So from the deck of $A$, ship $B$ moves south-west, although no one on $B$ is steering south. The size is $\sqrt{15^2+20^2}=\qty{25}{km/h}$.
+
+<Drawing name="two-ships">Both ships at four equal steps of time. The thin lines join their places at the same moment.</Drawing>
+
+<Label is="maths" />
+
+## How close they come
+
+As long as both keep their course and speed, the relative velocity is constant. So on the radar $B$ follows a straight line. It starts at $(10,0)$, and after $t$ hours it is at
+
+$$
+\vb{r}_{BA}=(10-15\,t,\ -20\,t).
+$$
+
+Now it is the old question of how close a [straight line](/notes/vector-equations-of-lines#closest-approach) comes to the origin. At the closest point, the line from us to the other ship is at a right angle to its motion, so the scalar product is zero:
+
+$$
+\begin{align*}
+\vb{r}_{BA}\cdot\vb{v}_{BA}&=0\\
+-15(10-15\,t)+400\,t&=0\\
+-150+225\,t+400\,t&=0\\
+625\,t&=150.
+\end{align*}
+$$
+
+So $t=\qty{0.24}{h}$, a little over 14 minutes. Then $B$ is at $(10-3.6,\ -4.8)=(6.4,\ -4.8)$ relative to us, and the distance is $\sqrt{6.4^2+4.8^2}=\qty{8}{km}$. That is far enough.
+
+On the map we would have had two moving points, and a distance between them that is hard to see. On the radar there is one point that moves and one that doesn't.
+
+<Label is="means" />
+
+## The other deck
+
+What does $B$ see? Swap the two in every difference, and each sign turns round:
+
+$$
+\vb{v}_{AB}=\vb{v}_A-\vb{v}_B=-\vb{v}_{BA}.
+$$
+
+From $B$, ship $A$ seems to go north-east at $\qty{25}{km/h}$. The two crews disagree about who moves which way. They agree about the distance at each moment and about the relative speed.
+
+When you add relative velocities, the inner letters have to match: $\vb{v}_{CA}=\vb{v}_{CB}+\vb{v}_{BA}$. A passenger $C$ who walks on ship $B$ has a velocity relative to $B$. Add that of $B$ relative to $A$, and you know how $A$ sees the passenger.
+
+<Label is="idea" />
+
+## Two falling stones
+
+You drop a stone from a bridge, and one second later another. Does the gap between them stay the same while they fall?
+
+If the air doesn't matter, both have the same acceleration, $\qty{9.8}{m/s^2}$ downwards. So their relative acceleration is $9.8-9.8=0$, and the relative velocity is constant. When you let go of the second stone, the first already falls at $\qty{9.8}{m/s}$. It keeps that lead. Seen from the second stone, the first moves away at a steady $\qty{9.8}{m/s}$, and the gap grows by 9.8 metres each second.
+
+<Label is="limit" />
+
+## A deck that turns
+
+All this holds if $A$ is only an origin that moves, while east stays east. If ship $A$ turns, a person who looks over the bow sees $B$ swing round, though $B$ does nothing. To use the rule then, take directions from a compass, not from the ship. Frames that turn need more than a subtraction, and get a unit of their own later.
+
+<Label is="check" />
+
+## The bearing that doesn't change
+
+Ship $A$ sails north at $\qty{12}{km/h}$. Ship $B$ is at $(6,8)$, in kilometres east and north of $A$, and sails west at $\qty{9}{km/h}$. Find $\vb{v}_{BA}$. What happens, and when? What would a sailor on $A$ notice about the direction in which they see $B$?
+
+<Answer>
+
+$\vb{v}_{BA}=(-9,0)-(0,12)=(-9,-12)$. The relative position after $t$ hours is $(6-9t,\ 8-12t)$. Both components become zero at $t=\tfrac23$. So the ships collide after 40 minutes.
+
+Until then the relative position is $(1-\tfrac32t)$ times $(6,8)$. It gets shorter and never changes its direction. The sailor sees $B$ always in the same direction, only larger and larger. Sailors use this as a warning: if the bearing stays the same and the distance shrinks, you are going to meet, unless somebody turns or changes speed.
+
+</Answer>
+
+<Next>
+
+Here one ship looked at another. Now give the deck a set of axes and a clock, and let it describe everything that happens. [Translating reference frames](/notes/translating-reference-frames) drops a ball in a moving train.
+
+</Next>

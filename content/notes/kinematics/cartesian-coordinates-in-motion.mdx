@@ -1,0 +1,116 @@
+---
+title: Cartesian coordinates
+description: A plotter draws with two motors that know nothing of each other. How they make a slanting line, a circle and a curve.
+topics: [cartesian-coordinates]
+---
+
+<BuildsOn>Builds on [Cartesian components](/notes/cartesian-components) and on [Derivatives in kinematics](/notes/derivatives-in-kinematics).</BuildsOn>
+
+<Label is="question" />
+
+A plotter has a pen and two motors. One moves the pen to the right or left, the other up or down the sheet. Neither can do anything else.
+
+How do they draw a slanting line? And could they draw a circle?
+
+<Label is="happens" />
+
+## Both at once
+
+Say the line goes from the corner $(0,0)$ to $(30,40)$, in millimetres, and the pen should move at $\qty{50}{mm/s}$. The line is $\sqrt{30^2+40^2}=\qty{50}{mm}$ long, so it takes 1 second. In that second the first motor has to cover 30 mm and the second 40 mm. If both run steadily, the pen is always on the line.
+
+<Drawing name="plotter">Each motor gives one component of the pen's velocity.</Drawing>
+
+What the plotter does is written in two lines, one for each motor:
+
+$$
+x=30\,t,\qquad y=40\,t.
+$$
+
+These are the **component equations** of the motion. To see which line the pen draws, get rid of the time. The first says $t=x/30$. Put that into the second, and $y=\tfrac{40}{30}x=\tfrac43x$. This is the equation of the **trajectory**. It has lost the time, so it no longer says how fast the pen went.
+
+<Label is="maths" />
+
+## Why each motor can work alone
+
+Write the position with the unit vectors along the axes:
+
+$$
+\vb{r}=x\,\vu{x}+y\,\vu{y}.
+$$
+
+To find the velocity, differentiate. Each term is a product, so the product rule gives two parts:
+
+$$
+\dv{t}(x\,\vu{x})=\dv{x}{t}\,\vu{x}+x\,\dv{\vu{x}}{t}.
+$$
+
+The arrow $\vu{x}$ always has length 1 and always points to the right. It never changes, so its derivative is zero, and the second part is gone. The same holds for $\vu{y}$, and for a third direction $\vu{z}$ if the pen can also be lifted. What is left is simple:
+
+<Key role="result" says="In Cartesian coordinates the basis vectors stay fixed, so each direction has equations of its own.">
+
+$$
+\begin{align*}
+\vb{v}&=\dv{x}{t}\,\vu{x}+\dv{y}{t}\,\vu{y}+\dv{z}{t}\,\vu{z}\\
+\vb{a}&=\dv[2]{x}{t}\,\vu{x}+\dv[2]{y}{t}\,\vu{y}+\dv[2]{z}{t}\,\vu{z}
+\end{align*}
+$$
+
+</Key>
+
+Unit vectors like these, one along each axis, are called the **basis vectors** of the coordinates. That they stay fixed is what makes Cartesian coordinates easy. In the next note they won't.
+
+<Label is="maths" />
+
+## Two motors make a circle
+
+Now the pen should go round a circle of radius $\qty{20}{mm}$ around the origin. Let $\omega$ say how fast its angle grows, in radians per second. After the time $t$ the angle is $\omega t$, so let the motors do
+
+$$
+x=20\cos\omega t,\qquad y=20\sin\omega t.
+$$
+
+Is it a circle? Square both and add: $x^2+y^2=400$ at every moment, so the pen stays 20 mm from the middle. If it should go round once in 4 seconds, $\omega t$ has to grow by $2\pi$ in 4 seconds, so $\omega=2\pi/4\approx\qty{1.57}{rad/s}$.
+
+Each motor only goes back and forth, and slows down before it turns. When one of them stands still for an instant, the other is at its fastest. Differentiate each: $v_x=-20\,\omega\sin\omega t$ and $v_y=20\,\omega\cos\omega t$. Squared and added they give $(20\,\omega)^2$, so the pen keeps a steady $20\,\omega\approx\qty{31}{mm/s}$.
+
+<Label is="idea" />
+
+## You choose the axes
+
+Nobody forces the axes to follow the edges of the sheet. Lay the first axis along the slanting line instead, and call the new coordinates $x'$ and $y'$. Then the same motion is
+
+$$
+x'=50\,t,\qquad y'=0.
+$$
+
+A plotter built along these axes would need only one motor for this line. The pen, its speed and its path are the same as before. Only the description got shorter. For a car on a slope, take one axis along the slope. For a thrown ball, take one axis straight up, because gravity acts only along that one.
+
+<Label is="limit" />
+
+## Corners and circles
+
+At a sharp corner, a motor would have to change its velocity at once. No motor can, so plotters slow down before a corner, or round it off a little.
+
+And for the circle, both equations were needed all the time, with a sine and a cosine, to say something very simple: the pen stays at one distance and turns evenly. Cartesian coordinates can describe that. They don't make it look simple.
+
+<Label is="check" />
+
+## A curve and a lift
+
+The motors do $x=20\,t$ and $y=5\,t^2$, in millimetres and seconds. Find the trajectory, and the speed after 2 seconds. Then a third motor lifts the pen at $\qty{15}{mm/s}$ at the same moment. What is the speed now?
+
+<Answer>
+
+From the first equation, $t=x/20$. Then $y=5\,(x/20)^2=x^2/80$, a parabola.
+
+The components of the velocity are $20$ and $10\,t$. After 2 seconds they are both 20, so the speed is $\sqrt{20^2+20^2}\approx\qty{28}{mm/s}$.
+
+With the lift there is one more component: $\sqrt{20^2+20^2+15^2}=\sqrt{1025}\approx\qty{32}{mm/s}$. The other two motors don't notice.
+
+</Answer>
+
+<Next>
+
+A distance and an angle would describe the circle in a single line. But then the directions "outwards" and "round" turn along with the pen. [Plane polar coordinates](/notes/plane-polar-coordinates) finds out what that costs.
+
+</Next>

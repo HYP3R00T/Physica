@@ -1,0 +1,108 @@
+---
+title: Translating reference frames
+description: Drop a ball in a moving train. In the train it falls straight down, from the platform it follows a curve, and both are right.
+---
+
+<BuildsOn>Builds on [Reference frames and coordinates](/notes/reference-frames-and-coordinates) and [Relative position, velocity and acceleration](/notes/relative-position-velocity-and-acceleration).</BuildsOn>
+
+<Label is="question" />
+
+A train runs smoothly at $\qty{30}{m/s}$ on a straight track. You hold a ball $\qty{1.2}{m}$ above the floor and let go.
+
+It falls for about half a second. In that time the train moves on by some 15 metres. Where does the ball land?
+
+<Label is="try" />
+
+## Right below your hand
+
+Try it in a train, or think of a glass you put down on a table there. The ball lands below your hand, as it would at home. It doesn't stay behind.
+
+When you let go, the ball was already moving at $\qty{30}{m/s}$, together with you and the train. Letting go doesn't take that away. While it falls, it keeps moving forward with the train.
+
+<Drawing name="carriage">One fall, in two frames, at equal steps of time. The way forward on the right is drawn at a tenth of the scale of the height.</Drawing>
+
+<Label is="maths" />
+
+## From one frame to the other
+
+Call the frame of the platform $S$ and that of the train $S'$. Their axes are parallel and stay parallel, so the train doesn't turn. Such a frame is called **translating**. Both clocks start when the two origins are at the same place, and the train's origin moves with the velocity $\vb{V}$. After the time $t$ it is at $\vb{V}t$.
+
+To get from the origin of the platform to the ball, go first to the origin of the train, and then on to the ball:
+
+$$
+\vb{r}=\vb{V}t+\vb{r}'.
+$$
+
+Solve for $\vb{r}'$ and then differentiate twice. $\vb{V}$ is constant, so $\vb{V}t$ gives $\vb{V}$ the first time and nothing the second time:
+
+<Key role="result" says="The Galilean transformation, for a frame that moves steadily without turning.">
+
+$$
+\begin{align*}
+\vb{r}'&=\vb{r}-\vb{V}t\\
+\vb{v}'&=\vb{v}-\vb{V}\\
+\vb{a}'&=\vb{a}
+\end{align*}
+$$
+
+</Key>
+
+One more line belongs to it, so ordinary that it is easy to miss: $t'=t$. A second in the train is a second on the platform.
+
+<Label is="maths" />
+
+## The ball again
+
+Let $x$ point forward and $y$ up. On the train, the ball starts at rest at a height of 1.2 metres and falls $\tfrac12g\,t^2=4.9\,t^2$. ([Vertical free fall](/notes/vertical-free-fall) shows where this comes from.)
+
+$$
+x'=0,\qquad y'=1.2-4.9\,t^2.
+$$
+
+To describe it from the platform, add $\vb{V}t$, which is $30\,t$ along $x$ and nothing along $y$:
+
+$$
+x=30\,t,\qquad y=1.2-4.9\,t^2.
+$$
+
+The height is the same in both. So the ball reaches the floor at the same moment, when $4.9\,t^2=1.2$, which gives $t\approx\qty{0.49}{s}$. By then it has gone $30\cdot0.49\approx\qty{15}{m}$ forward along the platform, just as far as the train.
+
+The path isn't the same. For you it is a straight line down. For your friend outside, put $t=x/30$ into the second equation, and it is a parabola. Asking which path the ball *really* follows makes no sense until you name a frame.
+
+<Label is="means" />
+
+## What everyone agrees on
+
+The two frames disagree about position, velocity and even the shape of the path. They agree about the acceleration. In both it is $\qty{9.8}{m/s^2}$ downwards.
+
+This is why a smooth train feels like a room. Pour water, play ball, walk about: nothing gives away how fast you go, as long as the train neither speeds up, slows down nor turns. The laws of motion speak about acceleration, and that is the same for all such frames. Galileo made this point with a ship.
+
+<Label is="limit" />
+
+## When it stops being true
+
+**The train brakes.** Then its velocity isn't constant, and $\vb{V}t$ is wrong. If the train has the acceleration $\vb{A}$, the second derivative no longer vanishes, and $\vb{a}'=\vb{a}-\vb{A}$. In a braking train $\vb{A}$ points backwards, so $-\vb{A}$ points forward. Things that you let go of drift towards the front.
+
+**The speeds are huge.** That $t'=t$ is an assumption, and so is adding velocities. For light it fails: its speed is the same measured from the train and from the platform. For clocks and balls in a train at $\qty{30}{m/s}$ the error is tiny, about $V^2/c^2=(10^{-7})^2$, one part in $10^{14}$. Near the speed of light, relativity puts another transformation in the place of this one.
+
+<Label is="check" />
+
+## In the aisle, and in a braking train
+
+You throw a ball along the aisle at $\qty{5}{m/s}$, in a train that runs at $\qty{30}{m/s}$. How fast is it for the platform if you throw it forward, and how fast if you throw it backwards?
+
+Then the train brakes at a steady $\qty{2}{m/s^2}$, and at that moment you drop the ball from $\qty{1.2}{m}$ again. How far from the point below your hand does it land?
+
+<Answer>
+
+Forward, $v=v'+V=5+30=\qty{35}{m/s}$. Backwards, $-5+30=\qty{25}{m/s}$, still in the direction of the train.
+
+While it falls, nothing brakes the ball. Relative to the train it has a forward acceleration of $\qty{2}{m/s^2}$, starting from rest. Integrate twice: the velocity is $2t$, and the distance is $\tfrac12\cdot2\cdot t^2$. With $t=\qty{0.49}{s}$ that is about $\qty{0.24}{m}$. It lands 24 centimetres towards the front.
+
+</Answer>
+
+<Next>
+
+We can now describe any motion from any steady frame. It is time for the motions themselves, from the simplest upwards. The simplest is no motion at all, and it has more to do with the second simplest than you might think: [Rest and constant-velocity motion](/notes/rest-and-constant-velocity-motion).
+
+</Next>

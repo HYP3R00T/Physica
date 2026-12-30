@@ -1,0 +1,117 @@
+---
+title: Position and displacement
+description: Follow an ant across squared paper. Where it is, how far it got and how far it walked are three different things.
+---
+
+<BuildsOn>Builds on [Reference frames and coordinates](/notes/reference-frames-and-coordinates) and [Vector subtraction](/notes/vector-subtraction).</BuildsOn>
+
+<Label is="question" />
+
+An ant walks over a sheet of squared paper at a steady $\qty{1}{cm/s}$. It starts 1 cm to the right of the corner of the sheet and 1 cm above it. For 3 seconds it walks to the right, and then for 4 seconds straight up.
+
+How far has it walked, and how far is it from where it began?
+
+<Label is="happens" />
+
+## Two answers
+
+<Drawing name="ant-walk">The ant's path in black. The thin arrows are its first and last position, and the red one is its displacement.</Drawing>
+
+It walked $3+4=\qty{7}{cm}$. But it ended up 3 cm further right and 4 cm further up, and the straight way between the two points is $\sqrt{3^2+4^2}=\qty{5}{cm}$. A longer walk needn't get you further.
+
+<Label is="maths" />
+
+## Position at every moment
+
+Put the origin at the corner of the sheet. The arrow from there to the ant is its **position vector** $\vb{r}$. The ant moves, so this arrow changes with time. We write $\vb{r}(t)$ and mean: give me a time, and I'll give you a position.
+
+For the first 3 seconds, $x$ grows by 1 cm each second and $y$ stays at 1. After that $x$ stays at 4, and $y$ grows from 1. The time since the turn is $t-3$. In centimetres and seconds:
+
+$$
+\vb{r}(t)=\begin{cases}(1+t,\ 1)&\text{from 0 to 3}\\(4,\ 1+(t-3))&\text{from 3 to 7}\end{cases}
+$$
+
+At 5 seconds the second rule holds, and the ant is at $(4,\ 1+2)=(4,3)$. At 3 seconds both rules give $(4,1)$. They have to agree there, because the ant can't jump.
+
+This one function holds everything about the motion. The path is all the places it passes through, and the function also says when.
+
+<Label is="maths" />
+
+## From one moment to another
+
+The **displacement** is the change of position between two times, the end minus the start:
+
+<Key role="definition" says="Displacement: where it is at the end, minus where it was at the start.">
+
+$$
+\Delta\vb{r}=\vb{r}(t_2)-\vb{r}(t_1)
+$$
+
+</Key>
+
+For the whole walk it is
+
+$$
+\begin{align*}
+\Delta\vb{r}&=\vb{r}(7)-\vb{r}(0)\\
+&=(4,5)-(1,1)=(3,4),
+\end{align*}
+$$
+
+in centimetres, and its size is $\abs{\Delta\vb{r}}=\qty{5}{cm}$. If you had put the origin in another corner, both positions would be different, and the difference would be the same.
+
+The **distance travelled**, or **path length**, is the length of the line it followed. We call it $s$. It is a number and never negative, and it never shrinks.
+
+<Aside kind="quantity" name="Path length">In metres. An odometer in a car measures it. A map and a ruler, held against the start and the end, measure the size of the displacement.</Aside>
+
+A straight line is the shortest way between two points, so
+
+<Key role="result" says="The two are equal only on a straight way without turning back.">
+
+$$
+\abs{\Delta\vb{r}}\le s
+$$
+
+</Key>
+
+<Label is="limit" />
+
+## What a few dots don't tell you
+
+A phone records its position every few seconds and joins the dots with straight lines. Every shortcut between two dots is at most as long as the real path. So with exact dots the total would come out too short, or just right.
+
+Say it had noted the ant only at 0 and 7 seconds. It would report 5 cm. With one more dot at the corner, at 3 seconds, it reports 7. More dots help, as in [Physical quantities](/notes/physical-quantities), where smaller steps gave the length of a bent line. Real dots also have errors, and these make the path zigzag. If you stand still for an hour, the phone may say that you have walked.
+
+<Label is="limit" />
+
+## A trap with bars
+
+There are two things you can do with bars, and they look alike. $\abs{\Delta\vb{r}}$ is the size of the displacement. $\Delta\abs{\vb{r}}$ is how much further the ant is from the origin than before.
+
+Let the ant go from $(3,4)$ to $(5,0)$. At both places it is 5 cm from the corner, since $\sqrt{3^2+4^2}=5$. So $\Delta\abs{\vb{r}}=0$. But the displacement is $(2,-4)$, with a size of $\sqrt{4+16}\approx\qty{4.5}{cm}$. Something can keep its distance from you and still move all the time. Think of a dog that runs in a circle on its lead.
+
+<Label is="check" />
+
+## The tip of the second hand
+
+The second hand of a clock is $\qty{10}{cm}$ long. How far does its tip travel in 15, 30 and 60 seconds? How large is its displacement each time?
+
+<Answer>
+
+In 60 seconds the tip goes once round, $2\pi\cdot10\approx\qty{62.8}{cm}$. In 15 seconds it goes a quarter of that and in 30 seconds half.
+
+After a quarter of a turn, the old and the new position make a right angle, so the displacement is $\sqrt{10^2+10^2}\approx\qty{14.1}{cm}$. After half a turn it is the whole width of the clock. After a full turn the tip is back.
+
+| Time | Distance | Size of displacement |
+| --- | --- | --- |
+| 15 s | 15.7 cm | 14.1 cm |
+| 30 s | 31.4 cm | 20 cm |
+| 60 s | 62.8 cm | 0 |
+
+</Answer>
+
+<Next>
+
+We know where the ant is and when. Divide how far by how long, and we get how fast. But we have two kinds of "how far". [Speed and velocity](/notes/speed-and-velocity) shows that they give two kinds of "how fast".
+
+</Next>

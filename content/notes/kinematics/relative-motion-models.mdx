@@ -1,0 +1,94 @@
+---
+title: Relative-motion models
+description: How to hold an umbrella, how much road it takes to overtake a lorry, and where to point a boat in a river.
+---
+
+<BuildsOn>Builds on [Relative position, velocity and acceleration](/notes/relative-position-velocity-and-acceleration) and [Rest and constant-velocity motion](/notes/rest-and-constant-velocity-motion).</BuildsOn>
+
+<Label is="question" />
+
+It rains straight down, with no wind. You stand, and hold your umbrella straight up. Then you start to walk, and your knees get wet.
+
+Which way should you tilt the umbrella, and how far? And if you cycle?
+
+<Label is="maths" />
+
+## Rain with a slant
+
+What matters is the velocity of the rain relative to you: that of the rain minus your own. Say the drops fall at $\qty{8}{m/s}$ and you walk at $\qty{2}{m/s}$. With $x$ ahead and $y$ up:
+
+$$
+\vb{v}_\text{rel}=(0,-8)-(2,0)=(-2,-8).
+$$
+
+For you the rain comes down and also towards you, from ahead. So tilt the umbrella forward, to meet it. The angle from the vertical has the tangent $2/8$, which makes it 14°. On a bicycle at $\qty{6}{m/s}$ the tangent is $6/8$, and the angle 37°. The faster you go, the more the rain comes from the front.
+
+<Label is="maths" />
+
+## Overtaking
+
+Two people who are 100 metres apart walk towards each other at 1.5 and $\qty{1.0}{m/s}$. When do they meet? The gap shrinks at $1.5+1.0=\qty{2.5}{m/s}$, so after $100/2.5=\qty{40}{s}$. If a faster one follows a slower one, the gap shrinks only by the difference of the speeds.
+
+<Key role="result" says="Along a line, with constant velocities: time to close a gap.">
+
+$$
+t=\frac{\text{gap}}{\text{relative speed}}
+$$
+
+</Key>
+
+Now you are in a car at $\qty{25}{m/s}$, behind a lorry that does $\qty{20}{m/s}$. You want to overtake. You pull out 20 metres behind it. The lorry is 16 metres long and your car is 4. You go back in 20 metres ahead of it. How much road do you need?
+
+Take the frame of the lorry. There the lorry stands still, and you pass it at $25-20=\qty{5}{m/s}$. How far does your front have to move? 20 metres to reach the lorry, 16 to pass it, 20 for the gap in front, and 4 more because that gap is measured from the back of your car. Together that is $\qty{60}{m}$. That takes $60/5=\qty{12}{s}$.
+
+In the frame of the road you do $\qty{25}{m/s}$ for 12 seconds, which is $\qty{300}{m}$. And if a car comes towards you at $\qty{25}{m/s}$, it uses up another 300 metres in that time. You have to see at least 600 metres of free road before you start. From the driver's seat it seems like 60.
+
+<Label is="maths" />
+
+## Across a river
+
+A river is $\qty{60}{m}$ wide and flows at $\qty{3}{m/s}$. Your boat does $\qty{4}{m/s}$ through the water. You want to get across. The current carries everything in the water along, so
+
+$$
+\vb{v}_\text{boat, ground}=\vb{v}_\text{boat, water}+\vb{v}_\text{water, ground}.
+$$
+
+<Drawing name="river">Two ways across, seen from above. The water flows to the right. Speeds in metres per second.</Drawing>
+
+**Point straight across.** The two velocities are at a right angle, and you move at $\sqrt{4^2+3^2}=\qty{5}{m/s}$ over the ground. How long does it take? Only the 4 brings you to the other side: $60/4=\qty{15}{s}$. The current moves you $3\cdot15=\qty{45}{m}$ downstream meanwhile. It neither helps nor hinders the crossing.
+
+**Land right opposite.** Then you have to point upstream, so that your own velocity along the river cancels the current. If $\varphi$ is the angle from straight across, $4\sin\varphi=3$, and $\varphi\approx49^\circ$. What is left for the crossing is $\sqrt{4^2-3^2}=\sqrt7\approx\qty{2.65}{m/s}$. It takes $60/2.65\approx\qty{23}{s}$.
+
+So the shortest way isn't the quickest. To cross in the least time, put all of your speed into crossing and accept where you land.
+
+<Label is="limit" />
+
+## When it can't be done
+
+If the river flows at $\qty{5}{m/s}$, then $4\sin\varphi=5$ has no solution. No angle cancels the current, and you'll land downstream whatever you do. You still get across in 15 seconds if you point straight over.
+
+The model has the same current everywhere. Real rivers flow faster in the middle than near the banks, so a boat with a fixed heading follows a bent path.
+
+<Label is="check" />
+
+## The slant of the rain
+
+You walk east at $\qty{3}{m/s}$, and the rain seems to fall straight down. You start running at $\qty{6}{m/s}$, still east. Now it seems to come from ahead, at 45° to the vertical. What is the velocity of the rain over the ground?
+
+<Answer>
+
+Let the rain have the velocity $(u,-w)$, with $x$ east.
+
+Walking, you see $(u-3,\ -w)$. It is straight down, so $u-3=0$ and $u=3$. The wind blows the rain east at $\qty{3}{m/s}$, just as fast as you walk.
+
+Running, you see $(3-6,\ -w)=(-3,\ -w)$. At 45° both parts are equally large, so $w=3$.
+
+The rain's velocity is $(3,-3)$. Its speed is $\sqrt{18}\approx\qty{4.2}{m/s}$, and it slants 45° towards the east. Small drops do fall about that slowly.
+
+</Answer>
+
+<Next>
+
+This was the last note on kinematics. We can now describe how things move, from any frame. We haven't asked once *why* they do. What makes a car slow down, a ball fall or a drop fly off a wheel? The next unit is [Momentum, forces and Newton's laws](/roadmap/classical-mechanics/momentum-forces-and-newtons-laws).
+
+</Next>

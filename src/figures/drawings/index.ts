@@ -2,10 +2,13 @@
 import { anatomy } from "./anatomy.ts"
 import { arrows } from "./arrows.ts"
 import { components } from "./components.ts"
+import { coordinates } from "./coordinates.ts"
 import { data } from "./data.ts"
 import { dimensions } from "./dimensions.ts"
 import type { Drawing } from "./ink.ts"
 import { limits } from "./limits.ts"
+import { motion } from "./motion.ts"
+import { movers } from "./movers.ts"
 import { places } from "./places.ts"
 import { products } from "./products.ts"
 import { quantities } from "./quantities.ts"
@@ -36,6 +39,9 @@ export const drawings: Record<string, Drawing> = {
   ...uses,
   ...sums,
   ...spaces,
+  ...motion,
+  ...coordinates,
+  ...movers,
 }
 
 /** What each one shows, in words. */

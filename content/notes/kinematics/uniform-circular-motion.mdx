@@ -1,0 +1,134 @@
+---
+title: Uniform circular motion
+description: Clothes in a spinning washing machine accelerate at 400 times g, at a steady speed. Where that number comes from, and which way it points.
+---
+
+<BuildsOn>Builds on [Acceleration](/notes/acceleration) and [Derivatives in kinematics](/notes/derivatives-in-kinematics).</BuildsOn>
+
+<Label is="question" />
+
+A washing machine spins at 1200 turns per minute. Its drum has a radius of $\qty{25}{cm}$. The clothes are pressed against the wall and go round with it.
+
+How fast do they move? And how large is their acceleration, compared with $g$?
+
+<Label is="idea" />
+
+## Turns, angles and time
+
+In **uniform circular motion** a thing goes round a circle at a steady speed. Several numbers say how quick that is, and each follows from the others.
+
+<Aside kind="quantity" name="Angular speed">Symbol ω, in radians per second. Every point of a turning drum has the same one.</Aside>
+
+The **frequency** $f$ is the number of turns per second. Here it is $1200/60=\qty{20}{Hz}$. The **period** $T$ is the time for one turn, $1/f=\qty{0.05}{s}$.
+
+The **angular position** $\theta$ is the angle it has reached, in radians. The **angular speed** $\omega$ is how fast this angle grows. One turn is $2\pi$ radians and takes the time $T$, so
+
+$$
+\omega=\dv{\theta}{t}=\frac{2\pi}{T}=2\pi f.
+$$
+
+For the drum that is $2\pi\cdot20\approx\qty{126}{rad/s}$.
+
+<Label is="maths" />
+
+## The speed
+
+In one turn a sock at the wall goes once round the circle, $2\pi r$, in the time $T$. So
+
+$$
+v=\frac{2\pi r}{T}=\omega\,r.
+$$
+
+Here $126\cdot0.25\approx\qty{31}{m/s}$. That is about $\qty{110}{km/h}$, inside a machine in the bathroom. A sock halfway to the middle would have the same $\omega$ and half the speed.
+
+<Label is="maths" />
+
+## The acceleration
+
+Put the origin at the centre. A point on a circle with the angle $\omega t$ is at
+
+$$
+\vb{r}=(r\cos\omega t,\ r\sin\omega t).
+$$
+
+Differentiate each component. The chain rule brings out an $\omega$ each time:
+
+$$
+\begin{align*}
+\vb{v}&=(-\omega r\sin\omega t,\ \omega r\cos\omega t)\\
+\vb{a}&=(-\omega^2r\cos\omega t,\ -\omega^2r\sin\omega t)\\
+&=-\omega^2\,\vb{r}.
+\end{align*}
+$$
+
+Look at the last line. The acceleration is a negative number times the position. The position points from the centre outwards, so the acceleration points from the thing straight to the centre. It is also called the **centripetal** acceleration, which means seeking the centre. Its size is $\omega^2r$. With $\omega=v/r$ we can write it in another way:
+
+<Key role="result" says="The acceleration in uniform circular motion points to the centre.">
+
+$$
+a=\omega^2r=\frac{v^2}{r}
+$$
+
+</Key>
+
+It is the normal component $v^2/R$ from the note on acceleration. There is no tangential one, because the speed doesn't change.
+
+For the sock, $a=125.7^2\cdot0.25\approx\qty{3900}{m/s^2}$. Divide by 9.8: about 400 times $g$.
+
+<Label is="means" />
+
+## Which way things point
+
+<Drawing name="round-and-round">Three moments of the same motion.</Drawing>
+
+The velocity lies along the circle. Check it with the scalar product of $\vb{r}$ and $\vb{v}$: the two terms are $-\omega r^2\cos\omega t\sin\omega t$ and $+\omega r^2\sin\omega t\cos\omega t$, and they cancel. So the two are at a right angle.
+
+The wall of the drum pushes the sock inwards and keeps bending its path. At the holes there is no wall. A drop of water there isn't pushed, so it stops going round. It flies off **along the tangent**, not straight outwards, just as a [stone on a string](/notes/implicit-differentiation) does when you let go.
+
+If you sat in the drum, you'd feel pressed outwards. That is what it is like when a wall keeps pushing you inwards. A later unit describes it from inside the turning frame.
+
+<Label is="idea" />
+
+## Which formula, if both are right?
+
+Does the acceleration grow with the radius, as $\omega^2r$ says, or get smaller, as $v^2/r$ says? It depends on what stays the same.
+
+- On one turning wheel all points share $\omega$. Further out means more acceleration.
+- For cars at the same speed $v$, a wider bend means less.
+
+Before you say "if $r$ is doubled", say what you keep.
+
+<Label is="limit" />
+
+## Uniform doesn't mean constant
+
+The speed is constant. The velocity and the acceleration aren't, because both keep turning. So the equations for constant acceleration don't work here. If you used them for the sock, it would fly off in a parabola.
+
+When the machine starts or stops, the speed changes too. Since $v=\omega r$ with a fixed $r$, it changes at the rate $r\dv{\omega}{t}$. That is a tangential part of the acceleration, and with it the acceleration no longer points exactly to the centre.
+
+<Label is="check" />
+
+## The Moon
+
+The Moon goes round the Earth in 27.3 days, on nearly a circle with a radius of $\qty{3.84e8}{m}$. Find its acceleration. Compare it with $g$ at the ground. The Moon is about 60 times as far from the Earth's centre as we are. Do you notice anything?
+
+<Answer>
+
+The period is $27.3\cdot86400\approx\qty{2.36e6}{s}$, so $\omega=2\pi/T\approx\qty{2.66e-6}{rad/s}$. Then
+
+$$
+\begin{align*}
+a&=\omega^2r=(\num{2.66e-6})^2\cdot\num{3.84e8}\\
+&\approx\qty{0.0027}{m/s^2}.
+\end{align*}
+$$
+
+Now $9.8/0.0027\approx3600$, and that is $60^2$. At 60 times the distance, the acceleration is $60^2$ times smaller. Newton made this comparison, and it suggests that what makes an apple fall also keeps the Moon on its path. The unit on gravitation takes it from there.
+
+</Answer>
+
+<Next>
+
+You now have all the models: rest, steady motion, steady acceleration, circles. The last note of this unit puts some of them together, seen from things that move themselves. [Relative-motion models](/notes/relative-motion-models) starts with an umbrella.
+
+</Next>

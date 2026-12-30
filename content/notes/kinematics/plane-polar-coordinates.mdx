@@ -1,0 +1,139 @@
+---
+title: Plane polar coordinates
+description: A child walks outwards on a turning roundabout. Describe the motion with a distance and an angle, and find two accelerations nobody expects.
+---
+
+<BuildsOn>Builds on [Cartesian coordinates](/notes/cartesian-coordinates-in-motion) and on [Acceleration](/notes/acceleration). Polar coordinates appeared before in [Polar-coordinate integration](/notes/polar-coordinate-integration).</BuildsOn>
+
+<Label is="question" />
+
+A roundabout in a playground turns steadily, by half a radian every second. A child starts in the middle and walks straight outwards along a painted line, at $\qty{1}{m/s}$.
+
+You watch from above, standing on the ground. How fast does the child move when they are $\qty{2}{m}$ from the middle?
+
+<Label is="happens" />
+
+## Outwards and round
+
+<Drawing name="roundabout">Seen from the ground. The child walks along a straight line, but the line turns, so the path is a spiral.</Drawing>
+
+The child does two things at once. They go outwards at $\qty{1}{m/s}$, and the floor carries them round. In one second the floor turns by half a radian, and an arc has the length radius times angle. So at 2 metres they are carried round at $2\cdot0.5=\qty{1}{m/s}$. The two motions are at a right angle, and the speed is $\sqrt{1^2+1^2}\approx\qty{1.4}{m/s}$.
+
+Close to the middle the second part is small, and further out it grows. Let's write this down for any motion in a plane.
+
+<Label is="idea" />
+
+## A distance and an angle
+
+Two numbers fix a place: the distance $r$ from the origin, and the angle $\theta$ from a fixed direction, counted counterclockwise. These are **plane polar coordinates**. For the child, $r=t$ and $\theta=0.5\,t$.
+
+We also need two directions to go with them. The unit vector $\vu{r}$ points **radially** outwards, away from the origin. The unit vector $\vu{\theta}$ is at a right angle to it and points round, the way $\theta$ grows. This is the **transverse** direction. The position itself needs only the first one:
+
+$$
+\vb{r}=r\,\vu{r}.
+$$
+
+Where is the angle? It hides in $\vu{r}$, because that arrow points in a different direction for every $\theta$.
+
+<Label is="maths" />
+
+## Arrows that turn
+
+<Aside drawing="turning-directions">Blue before, red after. Both unit arrows turn by the same angle as the line from the origin.</Aside>
+
+Here is the price. When the child moves round by a small angle $\dd{\theta}$, both unit vectors turn by the same angle. An arrow of length 1 that turns by $\dd{\theta}$ moves its tip by $\dd{\theta}$, at a right angle to itself. For $\vu{r}$ that is the direction of $\vu{\theta}$. For $\vu{\theta}$ it is a quarter turn further, which is back towards the origin, $-\vu{r}$. Divide by $\dd{t}$, and write $\omega=\dv{\theta}{t}$ for how fast the angle grows:
+
+$$
+\dv{\vu{r}}{t}=\omega\,\vu{\theta},\qquad \dv{\vu{\theta}}{t}=-\omega\,\vu{r}.
+$$
+
+Now the velocity follows from the product rule. In Cartesian coordinates the second part vanished. Here it stays:
+
+$$
+\vb{v}=\dv{t}(r\,\vu{r})=\dv{r}{t}\,\vu{r}+r\,\dv{\vu{r}}{t}.
+$$
+
+<Key role="result" says="Outwards at the rate the distance grows, and round at distance times angular rate.">
+
+$$
+\vb{v}=\dv{r}{t}\,\vu{r}+r\,\omega\,\vu{\theta}
+$$
+
+</Key>
+
+For the child that is $1$ outwards and $0.5\,r$ round, as we found.
+
+<Label is="maths" />
+
+## Once more for the acceleration
+
+Differentiate each of the two terms again. The first is a product of two things and gives two parts. The second is a product of three, $r$, $\omega$ and $\vu{\theta}$, and gives three. The last one comes from the arrow that turns, $\dv{\vu{\theta}}{t}=-\omega\,\vu{r}$:
+
+$$
+\begin{align*}
+\dv{t}\left(\dv{r}{t}\,\vu{r}\right)&=\dv[2]{r}{t}\,\vu{r}+\blue{\dv{r}{t}\,\omega\,\vu{\theta}}\\
+\dv{t}(r\,\omega\,\vu{\theta})&=\blue{\dv{r}{t}\,\omega\,\vu{\theta}}+r\,\dv{\omega}{t}\,\vu{\theta}\\
+&\quad-r\,\omega^2\,\vu{r}.
+\end{align*}
+$$
+
+Collect what points outwards and what points round:
+
+<Key role="result" says="Radial and transverse components of the acceleration.">
+
+$$
+\begin{align*}
+a_r&=\dv[2]{r}{t}-r\,\omega^2\\
+a_\theta&=r\,\dv{\omega}{t}+\blue{2\,\dv{r}{t}\,\omega}
+\end{align*}
+$$
+
+</Key>
+
+<Label is="means" />
+
+## What each part does
+
+The term $-r\omega^2$ points inwards. It is the acceleration of anything that goes round, even at a fixed distance.
+
+<Term color="blue">The term with the 2</Term> appears only when something moves outwards or inwards while it goes round. It came twice, for two reasons. The outward velocity gets turned. And the further out the child is, the faster the floor carries them round, so they have to gain speed in that direction. Each reason gives the same amount.
+
+For the child, $\dv{r}{t}=1$ and $\omega=0.5$ are both constant. At 2 metres, $a_r=-2\cdot0.25=\qty{-0.5}{m/s^2}$ and $a_\theta=2\cdot1\cdot0.5=\qty{1}{m/s^2}$. The child feels the second as a push from the floor, sideways on their shoes. They walk steadily along a straight painted line, and still have to brace themselves against being left behind.
+
+<Label is="limit" />
+
+## The second derivative isn't enough
+
+It is tempting to think that the radial acceleration is just $\dv[2]{r}{t}$. On a circle $r$ never changes, so that would be zero, and we know that it isn't. As long as something goes round the origin, $r\omega^2$ has to be there.
+
+At the origin itself the angle has no value, and the two directions aren't defined. If a path goes right through it, use Cartesian coordinates there.
+
+<Label is="check" />
+
+## Someone walks past
+
+Someone walks past you in a straight line at a steady $\qty{2}{m/s}$. At the closest point they are $\qty{3}{m}$ away. You are the origin. Their acceleration is zero. Check that the radial formula says so at the closest point.
+
+The distance is $r=\sqrt{9+4t^2}$, with $t=0$ at the closest point.
+
+<Answer>
+
+First the angle. At the closest point all of the velocity is transverse, so $r\,\omega=2$ and $\omega=\tfrac23$, or $-\tfrac23$ if they walk the other way round. The square is the same. So $r\,\omega^2=3\cdot\tfrac49=\tfrac43$.
+
+Now the distance. The chain rule gives $\dv{r}{t}=\frac{4t}{\sqrt{9+4t^2}}=\frac{4t}{r}$, which is 0 at $t=0$. For the second derivative use the quotient rule:
+
+$$
+\dv[2]{r}{t}=\frac{4r-4t\,\dv{r}{t}}{r^2}.
+$$
+
+At $t=0$ this is $4/r=\tfrac43$. So $a_r=\tfrac43-\tfrac43=0$.
+
+The distance has a second derivative although nothing accelerates. The person comes nearer and then goes away, so the distance alone looks like a motion that turns back.
+
+</Answer>
+
+<Next>
+
+A plane isn't enough for a drone, or for a place on the Earth. Add a third number, a height or another angle, and you get [Cylindrical and spherical coordinates](/notes/cylindrical-and-spherical-coordinates).
+
+</Next>

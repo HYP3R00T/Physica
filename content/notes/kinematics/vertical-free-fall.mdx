@@ -1,0 +1,106 @@
+---
+title: Vertical free fall
+description: Measure your reaction time with a ruler, and find out why a jump seems to hang in the air.
+---
+
+<BuildsOn>Builds on [Constant-acceleration motion](/notes/constant-acceleration-motion) and [Straight-line motion](/notes/straight-line-motion).</BuildsOn>
+
+<Label is="question" />
+
+Ask a friend to hold a ruler upright, with the zero at the bottom. Hold your thumb and finger open beside the zero. Your friend lets go without warning, and you catch it as fast as you can.
+
+You caught it at the 20 centimetre mark. How long did you take to react?
+
+<Label is="idea" />
+
+## The same for everything
+
+<Aside kind="model" name="Free fall">Only gravity acts. The air is left out, and the acceleration is the same at every height.</Aside>
+
+You need to know how a ruler falls. Near the ground, and without air, all things fall with the same acceleration, heavy or light. Its size is called $g$:
+
+$$
+g\approx\qty{9.8}{m/s^2}.
+$$
+
+It isn't exactly the same everywhere. It goes from about 9.78 at the equator to 9.83 at the poles[^esa]. For us 9.8 will do. That mass makes no difference is a fact about gravity. Here we just take it as given, and a later unit asks why.
+
+<Label is="maths" />
+
+## Your reaction time
+
+Let $y$ point upwards. The acceleration points down, so it is $-g$, and constant. So we can use the equations we have:
+
+<Key role="result" says="Free fall, with y counted upwards. Up or down makes no difference to the acceleration.">
+
+$$
+v=v_0-g\,t,\qquad y=y_0+v_0\,t-\tfrac12\,g\,t^2
+$$
+
+</Key>
+
+The ruler starts from rest, so $v_0=0$. In the time $t$ it falls the distance $d=\tfrac12g\,t^2$. Solve for the time: multiply by 2, divide by $g$ and take the root.
+
+$$
+t=\sqrt{\frac{2d}{g}}=\sqrt{\frac{2\cdot0.20}{9.8}}\approx\qty{0.20}{s}
+$$
+
+Your reaction took a fifth of a second. Try it a few times. Ten centimetres would mean $\qty{0.14}{s}$, and hardly anybody is that fast without guessing.
+
+<Label is="maths" />
+
+## Up and down again
+
+A thing that you throw upwards is in free fall too, from the moment it leaves your hand. Falling, here, doesn't mean going down. It means that only gravity acts.
+
+Jump with your legs straight, so that your feet get $\qty{40}{cm}$ off the ground and you land as you left. How long are you in the air? The way down is a fall of 0.40 metres from rest:
+
+$$
+t_\text{down}=\sqrt{\frac{2\cdot0.40}{9.8}}\approx\qty{0.29}{s}.
+$$
+
+The way up takes just as long. At each height you have the same speed going up as coming down, so the second half is the first half played backwards. Together that is $\qty{0.57}{s}$. You leave the ground at $v_0=g\cdot0.29\approx\qty{2.8}{m/s}$ and come back at the same speed.
+
+At the highest point your velocity is zero. Your acceleration is still $g$, downwards. If it were zero as well, you would stay up there.
+
+<Label is="means" />
+
+## Why a jump seems to hang
+
+<Drawing name="jump">Height against time for a jump of 40 cm. The red part is above half the height.</Drawing>
+
+How much of the time do you spend in the upper half, more than 20 centimetres up? Look at the way down. The upper half is the first half of the fall, and it takes $\sqrt{\tfrac12}\approx0.71$ of the time for the whole height, because the time goes with the root of the distance. The way up is the same. So you spend 71 % of your jump in the upper half of it.
+
+You are slow near the top and fast near the ground. This is why good jumpers seem to hang in the air. Nothing holds them up. We just see them longest where they are slowest.
+
+<Label is="limit" />
+
+## Air, and great heights
+
+Drop a sheet of paper and a coin. The coin wins easily. Now crumple the paper into a tight ball, and they land almost together. The paper has the same weight as before, but the air doesn't get in its way as much. For a coin, a ruler or a person, over a metre or two, leaving out the air is fine. A skydiver who falls for a minute reaches a speed where the air holds back just as strongly as gravity pulls, and stops getting faster.
+
+Gravity also gets weaker with height, but slowly. You'd have to go up about 32 kilometres for $g$ to fall by one per cent.
+
+<Label is="check" />
+
+## A stone in a well
+
+You drop a stone into a well and hear the splash after $\qty{2.0}{s}$. How deep is the well, down to the water? First leave out the time that the sound takes. Then decide whether that was fair, with sound at $\qty{340}{m/s}$.
+
+<Answer>
+
+Without the sound: $d=\tfrac12\cdot9.8\cdot2.0^2\approx\qty{19.6}{m}$.
+
+The sound needs about $19.6/340\approx\qty{0.06}{s}$ to come up. So the stone fell for only about $\qty{1.94}{s}$, and the depth is nearer to $4.9\cdot1.94^2\approx\qty{18.5}{m}$. For that depth the sound takes $18.5/340\approx\qty{0.05}{s}$, which hardly changes anything.
+
+The first answer was a metre too deep. Whether that is fair depends on you: if you measured the 2.0 seconds by hand, your reaction time alone matters more.
+
+</Answer>
+
+<Next>
+
+You drop a ball, and at the same moment someone else throws one straight ahead from the same height. Which one lands first? [Projectile motion](/notes/projectile-motion) adds a second direction.
+
+</Next>
+
+[^esa]: European Space Agency, [A force that shapes our planet](https://www.esa.int/Applications/Observing_the_Earth/FutureEO/GOCE/A_force_that_shapes_our_planet). The range of the acceleration due to gravity from the equator to the poles.

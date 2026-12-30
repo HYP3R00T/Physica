@@ -1,0 +1,126 @@
+---
+title: Speed and velocity
+description: Uphill at 10 and downhill at 30 doesn't average 20. From that ride to the arrow that says how fast and which way at one moment.
+---
+
+<BuildsOn>Builds on [Position and displacement](/notes/position-and-displacement) and on [Average and instantaneous rates of change](/notes/average-and-instantaneous-rates-of-change).</BuildsOn>
+
+<Label is="question" />
+
+A road goes $\qty{6}{km}$ up a hill. You cycle up at $\qty{10}{km/h}$, turn round at the top and ride down the same road at $\qty{30}{km/h}$.
+
+What is your average speed for the whole ride? Guess before you calculate.
+
+<Label is="try" />
+
+## Not twenty
+
+Average speed is the whole distance divided by the whole time. So find the time of each part. Uphill you need $6/10=\qty{0.6}{h}$. Downhill you need $6/30=\qty{0.2}{h}$. Then
+
+$$
+\frac{6+6}{0.6+0.2}=\frac{12}{0.8}=\qty{15}{km/h}.
+$$
+
+It is less than 20, because you spend three times as long at the lower speed. An average over time counts each speed for as long as it lasts.
+
+<Label is="idea" />
+
+## Two kinds of how fast
+
+There were two kinds of "how far", so there are two averages:
+
+<Key role="definition" says="Average speed uses the distance travelled. Average velocity uses the displacement, and is a vector.">
+
+$$
+\text{average speed}=\frac{s}{\Delta t},\qquad \vb{v}_\text{av}=\frac{\Delta\vb{r}}{\Delta t}
+$$
+
+</Key>
+
+On the hill the displacement of the whole ride is zero, because you end where you began. So your average velocity is zero, after 48 minutes of cycling. That isn't a mistake. Average velocity answers one question only: which steady motion in a straight line would have taken you from the start to the end in the same time? Here that is standing still.
+
+A path is never shorter than its displacement. So the average speed is never less than the size of the average velocity.
+
+<Label is="maths" />
+
+## At one moment
+
+To find the velocity at one moment, let the time interval shrink. Say a boat's position is $\vb{r}(t)=(2t,\ t^2)$, in metres and seconds. We want its velocity at 1 second, when it is at $(2,1)$.
+
+At a time $h$ later, put $1+h$ in the place of $t$:
+
+$$
+\begin{align*}
+\vb{r}(1+h)&=(2(1+h),\ (1+h)^2)\\
+&=(2+2h,\ 1+2h+h^2).
+\end{align*}
+$$
+
+Subtract the position at 1 second and divide by $h$, one component at a time:
+
+$$
+\frac{\Delta\vb{r}}{h}=\frac{(2h,\ 2h+h^2)}{h}=(2,\ 2+h).
+$$
+
+As $h$ goes to zero this becomes $(2,2)$. In general,
+
+<Key role="definition" says="Velocity is the limit of the average velocity over a shorter and shorter time.">
+
+$$
+\vb{v}=\lim_{\Delta t\to0}\frac{\Delta\vb{r}}{\Delta t}=\dv{\vb{r}}{t}
+$$
+
+</Key>
+
+The components of $\vb{v}$ say how fast the boat moves along each axis. Both are at a right angle to each other, so Pythagoras gives the size, and this is the **speed**:
+
+$$
+\begin{align*}
+v&=\abs{\vb{v}}=\sqrt{v_x^2+v_y^2}\\
+&=\sqrt{2^2+2^2}\approx\qty{2.8}{m/s}.
+\end{align*}
+$$
+
+A speedometer shows this number. It never shows a direction, and never a minus.
+
+<Label is="means" />
+
+## Along the path
+
+<Drawing name="chords-turn">The displacements in blue belong to shorter and shorter times. The red arrow has the direction they turn to.</Drawing>
+
+Each displacement cuts across the bend. The shorter the time, the closer it lies to the path, and its direction turns to that of the [tangent](/notes/average-and-instantaneous-rates-of-change#shorter-and-shorter). So **the velocity always points along the path**, the way the thing is going. For the boat it is $(2,2)$, halfway between across and up.
+
+The shorter the piece, the straighter it is, and the less the path and its shortcut differ in length. In the limit nothing of the difference is left. That is why the size of the velocity is the same as the speed you get from the distance: $v=\dv{s}{t}$. For long times the two averages can differ a lot. At one moment they agree.
+
+<Label is="limit" />
+
+## Zero velocity isn't the same as rest
+
+At the highest point of a swing you stop for an instant. Your velocity is zero there. Are you at rest?
+
+Look at a short time around that moment. A tenth of a second before, you were still going up, and a tenth of a second after, you are going down. There is no interval, however short, in which you stay in one place. To **rest** is to have zero velocity for a whole stretch of time. A velocity of zero at a single moment only says that the motion has paused on its way to something else, often on its way back.
+
+If the velocity is zero during an interval, the position doesn't change in it. If it is zero at one instant, the position may well change right before and right after.
+
+<Label is="check" />
+
+## Round the track
+
+A runner does one lap of a circular track, $\qty{400}{m}$ round, in $\qty{80}{s}$ at a steady speed. Find the average speed and the size of the average velocity, first for the whole lap and then for half of it. What is the size of the velocity at each moment?
+
+<Answer>
+
+For the whole lap the average speed is $400/80=\qty{5}{m/s}$. The runner is back at the start, so the average velocity is zero.
+
+For half the lap the distance is 200 m and the time 40 s, so the average speed is $\qty{5}{m/s}$ again. The displacement is the width of the circle, $400/\pi\approx\qty{127}{m}$. The average velocity has the size $127/40\approx\qty{3.2}{m/s}$.
+
+At each moment the size of the velocity is the speed, $\qty{5}{m/s}$. Only its direction changes.
+
+</Answer>
+
+<Next>
+
+The runner's speed is steady, and yet the velocity changes at every step. Is that an acceleration? [Acceleration](/notes/acceleration) takes the question to a car on a bend.
+
+</Next>

@@ -1,0 +1,111 @@
+---
+title: Reference frames and coordinates
+description: You sit still in a train and move at 30 metres per second. Both are true, and this note shows how to say so without a contradiction.
+---
+
+<BuildsOn>Builds on [Particle model](/notes/particle-model) and [Cartesian components](/notes/cartesian-components).</BuildsOn>
+
+<Label is="question" />
+
+You sit in a train that passes a station at $\qty{30}{m/s}$. Your phone lies on the table in front of you. A friend stands on the platform.
+
+Is the phone moving?
+
+<Label is="happens" />
+
+## Two rulers, two answers
+
+Each of you can measure. You lay a ruler along the table, and your friend lays one along the platform. When the phone passes the zero of the platform, you both start a stopwatch, and then you both write down where the phone is.
+
+<Drawing name="two-frames">One phone, measured from the platform and from the train.</Drawing>
+
+For your friend it moves on by 30 metres every second. For you it stays at zero. Neither of you has made a mistake. You measured from different things.
+
+<Label is="idea" />
+
+## What you measure from
+
+<Aside kind="concept" name="Reference frame">Something that keeps its shape, taken to be at rest, with clocks to say when. The platform is one, and the train is another.</Aside>
+
+So "Is it moving?" isn't a complete question. We have to add "compared with what?" The thing we compare with is a **reference frame**. To be at rest in a frame means that the position in that frame doesn't change. To move means that it does.
+
+People often say **observer** for someone who measures in a certain frame. An observer needn't sit in one spot and look. Think of the whole frame as full of rulers and clocks, and the observer reads the ones next to the thing.
+
+A frame isn't a place. Your friend, the platform and the station clock are in different places and at rest in the same frame.
+
+<Label is="maths" />
+
+## Turn a place into numbers
+
+A frame says what is at rest. To write down positions we also need **coordinates**, and those take three choices:
+
+1. an **origin**, the point where we start counting
+2. **axes**, the directions along which we count
+3. an **orientation**, which says which way along each axis is positive.
+
+These choices don't change the frame. Say a lift hangs $\qty{12}{m}$ above the ground in a building that is $\qty{40}{m}$ high, and rises by $\qty{3}{m}$. One person counts upwards from the ground. Another counts downwards from the roof:
+
+| | Before | After | Change |
+| --- | --- | --- | --- |
+| Up from the ground | 12 m | 15 m | +3 m |
+| Down from the roof | 28 m | 25 m | −3 m |
+
+The numbers differ, and even the sign of the change. But both are at rest in the building, and both say that the lift moved 3 metres towards the roof. A minus sign means nothing until you say which way is positive.
+
+How many numbers a position needs depends on how free the thing is:
+
+| Description | Example | Coordinates |
+| --- | --- | --- |
+| One-dimensional | A lift in its shaft | $x$ |
+| Two-dimensional | A ship on a small piece of sea | $x,\ y$ |
+| Three-dimensional | A drone | $x,\ y,\ z$ |
+
+A train on a winding track needs only one: the distance along the track.
+
+<Label is="idea" />
+
+## The time needs a zero too
+
+A clock reading is a coordinate as well. Your stopwatch says $t=\qty{3}{s}$ when the station clock says 14:20:08. The two started at different moments, so their readings differ. How long something lasts is the difference of two readings, the **time interval**:
+
+$$
+\Delta t=t_2-t_1.
+$$
+
+If something begins at 14:20:08 and ends at 14:20:13, then it lasted $\qty{5}{s}$. On the stopwatch it went from 3 to 8, which is $\qty{5}{s}$ again. The zero of the clock cancels, just as the origin does in a [displacement](/notes/vectors#where-you-are-and-how-far-you-moved).
+
+<Label is="limit" />
+
+## Nothing is at rest for everyone
+
+Isn't the platform *really* at rest? It is at rest on the ground. But the Earth turns. A platform at the equator goes round a circle of $\qty{40000}{km}$ once a day, about $\qty{460}{m/s}$, in a frame that has the Earth's centre at rest and doesn't turn with the Earth. And the Earth goes round the Sun. No measurement has ever picked out one frame as the one that stands still.
+
+We also took it for granted that both stopwatches keep agreeing after they start together. For trains they do, as well as any stopwatch can tell. At speeds close to that of light they don't, and that is where relativity begins.
+
+<Label is="check" />
+
+## Towards the back of the train
+
+The train still runs at $\qty{30}{m/s}$. You get up and walk towards the back at $\qty{1.5}{m/s}$, for 4 seconds. Count forward as positive. By how much does your position change in the frame of the train, and by how much in the frame of the platform? You are moving in both. Is there a frame in which you are at rest?
+
+<Answer>
+
+In the train you go $1.5\cdot4=\qty{6}{m}$ backwards, so the change is $\qty{-6}{m}$.
+
+In the same 4 seconds the train goes $30\cdot4=\qty{120}{m}$ forward along the platform. You lose 6 of them, so your change is $120-6=\qty{+114}{m}$. You walk backwards and still move forward.
+
+Anyone in a seat is at rest in the frame of the train, and your friend is at rest in the frame of the platform. You are at rest in neither. But there is a third frame, one that moves along with you, and in that one you are at rest.
+
+</Answer>
+
+<LeftOpen>
+
+If moving only means something compared with something else, why can you feel a bus brake with your eyes shut?
+
+</LeftOpen>
+
+<Next>
+
+With a frame, an origin and a clock, we can say where something is at every moment. [Position and displacement](/notes/position-and-displacement) follows an ant across a sheet of paper.
+
+</Next>

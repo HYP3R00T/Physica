@@ -1,0 +1,131 @@
+---
+title: Cylindrical and spherical coordinates
+description: Two ways to say where something is in space, one made for spiral staircases and one for the Earth, and how to choose.
+---
+
+<BuildsOn>Builds on [Plane polar coordinates](/notes/plane-polar-coordinates).</BuildsOn>
+
+<Label is="question" />
+
+A passenger aircraft flies due west at $\qty{900}{km/h}$ over the ground, along the circle of latitude at 60° north. The Sun also moves westwards across the sky.
+
+Can the aircraft keep up with the Sun?
+
+<Label is="idea" />
+
+## Three numbers for a place
+
+With $x$, $y$ and $z$ this question is a mess. The Earth is round, so let's use coordinates that are round as well. There are two common kinds.
+
+<Drawing name="two-systems">The same kind of point, given in cylindrical coordinates on the left and in spherical ones on the right.</Drawing>
+
+**Cylindrical coordinates** are plane polar coordinates with a height. The distance from the upright axis is $\rho$, the angle round the axis is $\varphi$, and the height is $z$. Think of a step on a spiral staircase: how far from the pillar, how far round, how high.
+
+**Spherical coordinates** use one distance and two angles. The distance from the origin is $r$. The angle down from the upright axis is $\theta$, and the angle round the axis is $\varphi$.
+
+On a globe, $\varphi$ is the longitude, and $\theta$ is counted from the North Pole. The latitude is counted from the equator, so $\theta$ is 90° minus the latitude.
+
+<Aside>Books don't agree on these letters. Some swap θ and φ, and mathematicians often do. Look at the drawing in a book before you use its formulas.</Aside>
+
+The letters have shifted a little since the last note. In the plane, the angle round the origin was $\theta$ and the distance was $r$. In space, the angle round the axis is called $\varphi$, and $r$ is only used for the distance from the origin.
+
+<Label is="maths" />
+
+## Back to x, y and z
+
+For the cylinder, look at the floor from above. It is a right-angled triangle with the long side $\rho$:
+
+$$
+x=\rho\cos\varphi,\qquad y=\rho\sin\varphi,\qquad z=z.
+$$
+
+For the sphere, look at the upright triangle. Its long side is $r$, and $\theta$ is the angle between $r$ and the upright axis. The side next to $\theta$ is the height, $r\cos\theta$. The side opposite is the distance from the axis, $r\sin\theta$, and it plays the part of $\rho$. So
+
+<Key role="definition" says="Spherical coordinates: θ from the upright axis, φ around it.">
+
+$$
+\begin{align*}
+x&=r\sin\theta\cos\varphi\\
+y&=r\sin\theta\sin\varphi\\
+z&=r\cos\theta
+\end{align*}
+$$
+
+</Key>
+
+A quick test: at the North Pole $\theta=0$, so $x=y=0$ and $z=r$. At the equator $\theta=90^\circ$ and $z=0$.
+
+<Label is="maths" />
+
+## Directions and velocities
+
+Each coordinate has a direction of its own: the way you move when only that coordinate grows. The three are at right angles to each other at every point. All of them turn as you move about, except the upright one, $\vu{z}$.
+
+To get the velocity, ask how far you move when each coordinate grows a little. A change of a distance is a length already. A change of an angle, in radians, has to be multiplied by the radius of the circle you move on. In cylindrical coordinates that radius is $\rho$:
+
+$$
+\vb{v}=\dv{\rho}{t}\,\vu{\rho}+\rho\,\dv{\varphi}{t}\,\vu{\varphi}+\dv{z}{t}\,\vu{z}.
+$$
+
+In spherical coordinates, changing $\theta$ moves you along a circle of radius $r$, through the poles. Changing $\varphi$ moves you along a circle of latitude, with the smaller radius $r\sin\theta$:
+
+$$
+\vb{v}=\dv{r}{t}\,\vu{r}+r\,\dv{\theta}{t}\,\vu{\theta}+r\sin\theta\,\dv{\varphi}{t}\,\vu{\varphi}.
+$$
+
+The drone from [Derivatives in kinematics](/notes/derivatives-in-kinematics) shows what this is good for. It climbs in a spiral round a tower, at $(8\cos\tfrac12t,\ 8\sin\tfrac12t,\ 0.6\,t)$. In cylindrical coordinates that is $\rho=8$, $\varphi=\tfrac12t$ and $z=0.6\,t$. Its velocity is $0$ outwards, $8\cdot\tfrac12=4$ round and 0.6 up. That is the whole calculation.
+
+<Label is="means" />
+
+## The aircraft and the Sun
+
+The aircraft keeps its height and its latitude, so only $\varphi$ changes. At 60° north, $\theta=30^\circ$, and the circle has the radius $6371\cdot\sin30^\circ\approx\qty{3186}{km}$, half the radius of the Earth. We leave out the height of the aircraft, which is small. How fast does its longitude change?
+
+$$
+\begin{align*}
+\dv{\varphi}{t}&=\frac{v}{r\sin\theta}=\frac{900}{3186}\approx\qty{0.28}{rad/h}\\
+&\approx16^\circ\ \text{per hour}.
+\end{align*}
+$$
+
+This is the size. The longitude $\varphi$ is counted towards the east, so for a flight to the west it gets a minus.
+
+The Sun goes round the sky once in 24 hours, which is 15° per hour. So the aircraft keeps up, and even gains a little. For its passengers the Sun moves slowly back towards the east. At the equator the circle is twice as large, and the same aircraft manages only 8° per hour.
+
+<Label is="idea" />
+
+## Choose by the shape
+
+| What stays the same or repeats | Coordinates |
+| --- | --- |
+| Straight lines, boxes, a fixed direction such as gravity | Cartesian |
+| Motion round an axis: a drill, a staircase, water in a round pipe | Cylindrical |
+| Motion about a point: a planet, a place on a globe | Spherical |
+
+A good choice makes one or two of the coordinates constant. It doesn't change the motion, only the work.
+
+<Label is="limit" />
+
+## Where they break down
+
+Stand at the North Pole. What is your longitude? Any answer will do, and one step in any direction gives you a different one. On the whole upright axis, $\varphi$ has no value. That isn't a strange property of the pole. The ice there is like the ice around it. It is a fault of the coordinates, and other coordinates don't have it there.
+
+<Label is="check" />
+
+## A lamp and a flight north
+
+A lamp hangs at $x=\qty{3}{m}$, $y=\qty{4}{m}$, $z=\qty{12}{m}$. Find $\rho$, $r$ and $\theta$. Then: an aircraft flies due north at $\qty{900}{km/h}$. By how many degrees does its latitude change in an hour? Does it matter where it starts?
+
+<Answer>
+
+From above, $\rho=\sqrt{3^2+4^2}=\qty{5}{m}$. With the height, $r=\sqrt{5^2+12^2}=\qty{13}{m}$. And $\cos\theta=12/13$, so $\theta\approx23^\circ$.
+
+Flying north changes only $\theta$. The circle through the poles has the full radius of the Earth, so $900/6371\approx\qty{0.14}{rad}$ in an hour, about 8°. It is the same wherever it starts, as long as it doesn't pass the pole.
+
+</Answer>
+
+<Next>
+
+So far everything was measured from a fixed origin. But a sailor in fog cares about one thing only: where is the other ship, as seen from mine? [Relative position, velocity and acceleration](/notes/relative-position-velocity-and-acceleration) puts the origin on deck.
+
+</Next>

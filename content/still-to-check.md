@@ -352,6 +352,110 @@ What somebody should look at before a note is called reviewed. Readers never see
 - The wrong idea this note works on is that chance zero means impossible, or that a density is a chance.
 - Real lamps wear out. The note says so.
 
+## [Particle model](notes/kinematics/particle-model.mdx)
+
+- The wrong idea this note works on is that a particle has to be something small.
+- The sizes of the Earth and its orbit, and the 10 m/s of a sprinter, are rounded and have no source beside them.
+- That the centre of mass moves like a small stone is stated here and left for a later unit.
+
+## [Reference frames and coordinates](notes/kinematics/reference-frames-and-coordinates.mdx)
+
+- The wrong idea this note works on is that a thing is really moving or really at rest.
+- Where a later note could answer the question left open at the end: the unit Non-inertial reference frames.
+
+## [Position and displacement](notes/kinematics/position-and-displacement.mdx)
+
+- The wrong ideas this note works on are that the size of the displacement is how far something walked, and that it is the change of the distance from the origin.
+
+## [Speed and velocity](notes/kinematics/speed-and-velocity.mdx)
+
+- The wrong ideas this note works on are that the average speed is the average of the speeds, and that zero velocity means rest.
+- The speeds on the hill and the path of the boat are made up.
+
+## [Acceleration](notes/kinematics/acceleration.mdx)
+
+- The wrong idea this note works on is that a steady speed means no acceleration.
+- The normal component is found with a short piece of a circle, not with a full proof for any curve.
+
+## [Motion graphs](notes/kinematics/graphs-of-motion.mdx)
+
+- The wrong idea this note works on is that a motion graph is a picture of the path.
+- An agent read only the abstract of McDermott, Rosenquist and van Zee. It names trouble with connecting graphs to the real world. That students read a graph as a hill was seen only in summaries, so the note doesn't say that the paper reports it.
+
+## [Derivatives in kinematics](notes/kinematics/derivatives-in-kinematics.mdx)
+
+- The wrong idea this note works on is that the speed is the rate at which the distance from the origin grows.
+- That positions from satellites are good to about a metre is a rough figure without a source.
+
+## [Integrals in kinematics](notes/kinematics/integrals-in-kinematics.mdx)
+
+- The wrong idea this note works on is that the acceleration alone tells where something goes.
+- The gust is made up, and the water doesn't slow the boat.
+
+## [Cartesian coordinates](notes/kinematics/cartesian-coordinates-in-motion.mdx)
+
+- The wrong idea this note works on is that a motor for each direction can only draw straight lines.
+- The file isn't named after its topic, because two units of mathematics have a topic with the same name.
+
+## [Plane polar coordinates](notes/kinematics/plane-polar-coordinates.mdx)
+
+- The wrong idea this note works on is that the radial acceleration is the second derivative of the distance.
+- The derivatives of the unit vectors are found from a drawing.
+
+## [Cylindrical and spherical coordinates](notes/kinematics/cylindrical-and-spherical-coordinates.mdx)
+
+- The wrong idea this note works on is that the letters mean the same in every book.
+- The angles follow the custom of physics: θ from the upright axis, φ round it. In the plane the angle is θ, and the note says that the letter changes. Rajesh hasn't chosen.
+- The Earth is a ball with a radius of 6371 km here, and the height of the aircraft is left out.
+
+## [Relative position, velocity and acceleration](notes/kinematics/relative-position-velocity-and-acceleration.mdx)
+
+- The wrong idea this note works on is that a ship seen moving south must be steering south.
+- That sailors use a steady bearing as a warning has no source beside it.
+- The two stones fall without air.
+
+## [Translating reference frames](notes/kinematics/translating-reference-frames.mdx)
+
+- The wrong idea this note works on is that a ball dropped in a train stays behind.
+- That Galileo made the point with a ship has no source beside it. It is in his Dialogue of 1632.
+
+## [Rest and constant-velocity motion](notes/kinematics/rest-and-constant-velocity-motion.mdx)
+
+- The wrong idea this note works on is that rest and motion are different kinds of thing.
+- The speed of sound, 340 m/s, has no source beside it. It is right for air at about 15 °C.
+- The remark on two thousand years of thinking about motion is very short and has no source.
+
+## [Constant-acceleration motion](notes/kinematics/constant-acceleration-motion.mdx)
+
+- The wrong idea this note works on is that twice the speed needs twice the road to stop.
+- Braking at 7 m/s² on a dry road, and one second to react, are common values without a source.
+- That Galileo knew the rule of odd numbers has no source beside it. It is in his Two New Sciences of 1638.
+
+## [Straight-line motion](notes/kinematics/straight-line-motion.mdx)
+
+- The wrong idea this note works on is that a negative acceleration means slowing down.
+
+## [Vertical free fall](notes/kinematics/vertical-free-fall.mdx)
+
+- The wrong idea this note works on is that the acceleration is zero at the highest point.
+- The page of the ESA was read by an agent. The values from the pole and the equator include the effect of the turning Earth.
+
+## [Projectile motion](notes/kinematics/projectile-motion.mdx)
+
+- The wrong idea this note works on is that a ball pushed off a table lands later than one that is dropped.
+- That air lowers the best angle and makes the fall steeper has no source beside it.
+
+## [Uniform circular motion](notes/kinematics/uniform-circular-motion.mdx)
+
+- The wrong idea this note works on is that things in a spin are thrown straight outwards.
+- The washing machine has typical numbers, not those of a real one.
+- That Newton compared the Moon with a falling body has no source beside it. It is in Book III of his Principia.
+
+## [Relative-motion models](notes/kinematics/relative-motion-models.mdx)
+
+- The wrong idea this note works on is that the shortest way across a river is the quickest.
+- The speed of the rain and the lengths of the vehicles are made up. The lorry can be 16 metres long, and rain does fall at a few to about 9 metres per second.
+
 ## Hidden drafts on vectors
 
 - Old short drafts in `notes/vectors-and-vector-operations`, kept as raw material. Every topic of the unit now has a note of its own, so they may go once Rajesh agrees. Their order: coordinate vectors, vector operations, span and coefficients, dot products and norms, angles and projections, lines and planes, real vector spaces, independence and bases, cross and triple products.

@@ -1,0 +1,104 @@
+---
+title: Motion graphs
+description: A graph that looks like a hill, from a walk on level ground. How to read slopes and areas, and get from one graph to the next.
+topics: [motion-graphs]
+---
+
+<BuildsOn>Builds on [Speed and velocity](/notes/speed-and-velocity) and [Acceleration](/notes/acceleration), and on [Definite integrals and signed area](/notes/definite-integrals-and-signed-area).</BuildsOn>
+
+<Label is="question" />
+
+You walk along a straight, level corridor. A sensor records how far you are from the door, and draws a graph. The line goes up, then level, then down.
+
+It looks like the side of a hill. What did you do?
+
+<Label is="happens" />
+
+## Not a picture of the path
+
+<Drawing name="walk-graphs">One walk, drawn as position and as velocity. Both share the time axis at the bottom.</Drawing>
+
+The graph isn't a picture of the ground. Its horizontal axis is time, and time never stands still or turns back. A line that goes up means that you get further from the door. A level line means that you stand still. A line that goes down means that you come back.
+
+So you walked away for 4 seconds, stood for 2, and came halfway back. Connecting such graphs with real motion is a known difficulty, even for university students[^mcdermott].
+
+A **trajectory** is a picture of the path. It shows where, but not when. A **time graph** shows when, but only one coordinate or one component at a time.
+
+<Label is="maths" />
+
+## Slope: from position to velocity
+
+In the first 4 seconds the position goes from 0 to 8 metres. The slope is
+
+$$
+\frac{\Delta x}{\Delta t}=\frac{8-0}{4-0}=\qty{2}{m/s}.
+$$
+
+That is your velocity there. In the last piece it is $(4-8)/(10-6)=\qty{-1}{m/s}$, with a minus because you walk back. Put these slopes in a graph of their own and you have the lower one.
+
+For the whole walk, join the first point to the last with a straight line, a secant. Its slope is $(4-0)/(10-0)=\qty{0.4}{m/s}$, your average velocity. On a curved graph, the slope of the **secant** gives the average velocity between two moments, and the slope of the **tangent** gives the velocity at one.
+
+<Label is="maths" />
+
+## Area: from velocity to displacement
+
+Now go the other way. For 4 seconds the velocity was 2 metres per second, which makes a rectangle of $2\cdot4=\qty{8}{m}$ under the graph. The last piece lies below the axis, 1 high and 4 wide, so it counts as $\qty{-4}{m}$:
+
+$$
+\Delta x=8+0-4=\qty{4}{m}.
+$$
+
+This is your displacement. Does it tell you where you are? Only if you know where you started. The velocity graph would look the same if the whole walk had begun 5 metres from the door.
+
+For the distance you walked, count both areas as positive: $8+4=\qty{12}{m}$. This is the area under a graph of the **speed**, which is the velocity graph with everything below the axis folded up.
+
+The same two steps lead from velocity to acceleration and back:
+
+| Graph | Its slope | Its area |
+| --- | --- | --- |
+| Position | Velocity | not used |
+| Velocity | Acceleration | Displacement |
+| Speed | Tangential acceleration | Distance |
+| Acceleration | not used | Change of velocity |
+
+<Label is="means" />
+
+## How the line bends
+
+On a position graph you can see the acceleration too, in the way the line bends. If it bends upwards, like a bowl, its slope grows, so the velocity grows and the acceleration is positive. If it bends downwards, like an arch, the acceleration is negative. On a straight piece the velocity is constant and the acceleration is zero.
+
+Don't mix up height and slope. A line that is high up means far away, not fast. If two walkers' position graphs cross, they are at the same place at that moment. They have the same velocity only where the two lines are equally steep.
+
+<Label is="limit" />
+
+## Corners that can't be real
+
+Our walk is made of pieces, and at 4 seconds the velocity drops from 2 to 0 at once. The slope of the position graph has no value at that corner. The acceleration would have to be infinite. Real walkers need a few tenths of a second to stop, so the real corner is rounded, and the step in the velocity is a steep slope. We drew it sharp because on the scale of 10 seconds you wouldn't see the difference.
+
+The position graph must never have a gap, though. Nobody gets from one place to another in no time.
+
+<Label is="check" />
+
+## A cyclist in three pieces
+
+A cyclist starts from rest on a straight road. The velocity rises steadily to $\qty{6}{m/s}$ in 3 seconds and stays there for 4 seconds. Then it falls steadily for 4 seconds, until it is $\qty{-6}{m/s}$. Find the acceleration in each piece, the displacement and the distance. When is the cyclist furthest from the start?
+
+<Answer>
+
+The accelerations are the slopes: $6/3=\qty{2}{m/s^2}$, then 0, then $(-6-6)/4=\qty{-3}{m/s^2}$.
+
+For the displacement, add the areas. The first is a triangle, $\tfrac12\cdot3\cdot6=\qty{9}{m}$. The second is a rectangle, $4\cdot6=\qty{24}{m}$. In the third piece the velocity crosses zero halfway, after 2 seconds. Before that there is a triangle of $\tfrac12\cdot2\cdot6=\qty{6}{m}$ above the axis, and after it an equal one below. They cancel, so the displacement is $9+24=\qty{33}{m}$.
+
+The distance counts both: $9+24+6+6=\qty{45}{m}$.
+
+The cyclist is furthest away when the velocity changes from plus to minus, at $3+4+2=\qty{9}{s}$. The distance from the start is then $9+24+6=\qty{39}{m}$.
+
+</Answer>
+
+<Next>
+
+Slopes and areas work for one coordinate at a time. A drone moves in three. If you have a formula for its position, you can get everything else without drawing a line. [Derivatives in kinematics](/notes/derivatives-in-kinematics) does it.
+
+</Next>
+
+[^mcdermott]: L. C. McDermott, M. L. Rosenquist and E. H. van Zee, [Student difficulties in connecting graphs and physics: Examples from kinematics](https://www.compadre.org/portal/items/detail.cfm?ID=2739), American Journal of Physics 55 (1987). The abstract names connecting graphs to the real world as one of two kinds of difficulty found among several hundred university students.

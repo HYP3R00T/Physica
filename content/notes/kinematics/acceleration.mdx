@@ -1,0 +1,106 @@
+---
+title: Acceleration
+description: A car goes round a bend while its speedometer stays at 50. It is accelerating all the same, and this note shows how much and which way.
+---
+
+<BuildsOn>Builds on [Speed and velocity](/notes/speed-and-velocity) and [Vector subtraction](/notes/vector-subtraction#what-changed-when-the-ball-came-back), where a ball came back just as fast with another velocity.</BuildsOn>
+
+<Label is="question" />
+
+A car goes round a bend. The speedometer stays at $\qty{50}{km/h}$, about $\qty{14}{m/s}$, all the way.
+
+Is the car accelerating? Its passengers would say that something is going on.
+
+<Label is="idea" />
+
+## How fast the velocity changes
+
+<Aside kind="quantity" name="Acceleration">In metres per second, per second: m/s². It says how much velocity is gained each second, and in which direction.</Aside>
+
+In everyday talk, to accelerate is to go faster. In physics, **acceleration** is how fast the velocity changes, in any way at all. As with velocity, there is an average over a time and a value at one moment:
+
+<Key role="definition" says="Acceleration is the rate of change of velocity.">
+
+$$
+\vb{a}_\text{av}=\frac{\Delta\vb{v}}{\Delta t},\qquad \vb{a}=\dv{\vb{v}}{t}
+$$
+
+</Key>
+
+On a straight road, driving forward, only the speed can change. A car that goes from 0 to $\qty{28}{m/s}$ in 10 seconds has an average acceleration of $\qty{2.8}{m/s^2}$. Each second it gains about $\qty{2.8}{m/s}$.
+
+<Label is="maths" />
+
+## Round the bend
+
+Now the bend. The car first drives to the right, and 5 seconds later it drives down the page, as fast as before. With $x$ to the right and $y$ up the page, subtract the first velocity from the second:
+
+$$
+\Delta\vb{v}=(0,-14)-(14,0)=(-14,-14).
+$$
+
+<Drawing name="bend">The same two velocities, on the road and drawn from one point.</Drawing>
+
+Divide each component by 5 seconds. The average acceleration is $(-2.8,-2.8)$, and its size is $\sqrt{2.8^2+2.8^2}\approx\qty{4.0}{m/s^2}$. That is more than the car on the straight road had. So yes, the car accelerates, although its speed never changes. The acceleration points into the bend.
+
+<Label is="maths" />
+
+## Along the path and across it
+
+It helps to split the acceleration into two parts at a right angle, as in [Vector resolution](/notes/vector-resolution). One lies along the path and one across it.
+
+The part along the path changes how fast you go. It is the rate of change of the speed, $\dv{v}{t}$, and it is called the **tangential** component, $a_\text{t}$. It is negative when you brake.
+
+The part across the path changes which way you go. It is called the **normal** component, $a_\text{n}$, and it always points to the inside of the bend. How large is it? Take a short time $\dd{t}$.
+
+1. The car moves on by $v\dd{t}$. On a circle with radius $R$, that turns its direction by the angle $\dd{\theta}=v\dd{t}/R$, in radians.
+2. The velocity arrow has the length $v$ and turns by the same angle. So its tip moves sideways by $v\dd{\theta}$.
+3. That is the change of velocity. Divide by the time: $v\dd{\theta}/\dd{t}=v\cdot v/R$.
+
+<Key role="result" says="One part changes the speed, the other changes the direction.">
+
+$$
+a_\text{t}=\dv{v}{t},\qquad a_\text{n}=\frac{v^2}{R}
+$$
+
+</Key>
+
+Together they give the size of the acceleration, $a=\sqrt{a_\text{t}^2+a_\text{n}^2}$. For our car, a quarter of a circle was $14\cdot5=\qty{70}{m}$ long, so the whole circle would be 280 m and its radius $280/2\pi\approx\qty{45}{m}$. At each moment $a_\text{n}=14^2/45\approx\qty{4.4}{m/s^2}$. This is a little more than the average of 4.0, because the acceleration itself turned on the way, and arrows that point in different directions partly cancel.
+
+<Label is="means" />
+
+## Bends that aren't circles
+
+<Aside drawing="two-parts">Braking in a bend. The two blue parts add up to the red acceleration. The dashed circle fits the road at this place.</Aside>
+
+Few roads are exact circles. But near any one place, there is a circle that fits the bend best. Its radius $R$ is the **radius of curvature** there, and $1/R$ is the **curvature**. A sharp bend has a small radius and a large curvature. On a straight piece the curvature is zero, and so is $a_\text{n}$.
+
+The speed counts twice in $v^2/R$. Take the same bend twice as fast, and $a_\text{n}$ is four times as large.
+
+<Label is="limit" />
+
+## Zero velocity, and corners
+
+Can you accelerate while your velocity is zero? The two are different things: one is an amount, the other is how fast that amount changes. Let go of a stone. In the first instant its velocity is zero, but its acceleration is $\qty{9.8}{m/s^2}$ already. That is why it doesn't stay where it is. A stone thrown up, at the top of its flight, is [another case](/notes/rates-of-change-in-motion#zero-but-not-staying-zero).
+
+And what about a sharp corner, with $R=0$? There the direction would have to change in no time at all. At any speed that takes an acceleration without limit, so nothing can go round a perfect corner without stopping there. Real paths round the corner off.
+
+<Label is="check" />
+
+## Braking in a bend
+
+A car enters a bend with a radius of $\qty{50}{m}$ at $\qty{15}{m/s}$. It brakes, so that its speed falls by $\qty{2}{m/s}$ every second. Find both parts of the acceleration at that moment, its size, and how far it points back from straight inwards.
+
+<Answer>
+
+Along the path, $a_\text{t}=\qty{-2}{m/s^2}$. Across it, $a_\text{n}=15^2/50=\qty{4.5}{m/s^2}$.
+
+The size is $\sqrt{2^2+4.5^2}\approx\qty{4.9}{m/s^2}$. It points inwards and backwards. The angle from straight inwards has the tangent $2/4.5\approx0.44$, so it is about 24°.
+
+</Answer>
+
+<Next>
+
+Position, velocity, acceleration: three quantities, each saying how the one before it changes. A graph can show all three at a glance, if you know how to read it. [Motion graphs](/notes/graphs-of-motion) starts with a graph that looks like a hill and isn't one.
+
+</Next>

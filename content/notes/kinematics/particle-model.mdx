@@ -1,0 +1,104 @@
+---
+title: Particle model
+description: When a train, a hammer or a whole planet can be treated as a single point, and how to tell when it can't.
+---
+
+<BuildsOn>Builds on [Anatomy of physics](/notes/anatomy-of-physics), where a model left things out on purpose, and on [Scalars and vectors](/notes/vectors).</BuildsOn>
+
+<Label is="question" />
+
+A train is $\qty{200}{m}$ long and runs at a steady $\qty{20}{m/s}$. How long does it take to cross a bridge that is $\qty{300}{m}$ long? And how long does it take to reach a town $\qty{400}{km}$ away?
+
+In one of these two questions you may forget how long the train is. In which one?
+
+<Label is="try" />
+
+## With and without its length
+
+Start with the bridge. If the train had no length, it would be done after 300 metres. But the front has to go 300 metres to reach the far end, and then another 200 until the last carriage is off as well:
+
+$$
+\begin{align*}
+\text{without its length:}\quad&\frac{\qty{300}{m}}{\qty{20}{m/s}}=\qty{15}{s}\\
+\text{with its length:}\quad&\frac{\qty{500}{m}}{\qty{20}{m/s}}=\qty{25}{s}
+\end{align*}
+$$
+
+Leaving out the length makes the answer badly wrong. Now the town. The way is $\qty{400000}{m}$, which takes $\qty{20000}{s}$, about five and a half hours. The length of the train adds the same 10 seconds as before. That is one part in 2000, and on a journey of hours nobody would notice.
+
+It is the same train both times. What changed is the question.
+
+<Label is="idea" />
+
+## A thing without a size
+
+<Aside kind="model" name="Particle">A point that moves. It has a place at each moment, and no size, shape or parts.</Aside>
+
+When its size doesn't matter, we put a single point in the place of the thing. This point is called a **particle**. At each moment it has one **position**, and nothing else has to be said about where it is.
+
+As time goes on, the particle passes through one position after another. Together they make a line, its **path** or **trajectory**. A vapour trail behind an aircraft shows one, as long as no wind moves it. The trajectory tells you where the thing has been. It doesn't tell you when. Two cyclists can follow the same road, one in an hour and one in three, and their trajectories are the same.
+
+<Label is="happens" />
+
+## Which point?
+
+A thrown hammer turns over and over. The end of its handle follows a wavy, uneven line. Is there any sense in calling the hammer a point?
+
+<Drawing name="turning-hammer">The hammer at equal steps of time. The red point is its centre of mass.</Drawing>
+
+There is, if we choose the point well. The [centre of mass](/notes/motion-and-accumulated-quantities#where-it-balances) is the point where the hammer would balance. It follows a smooth arch, the same one that a small stone would follow if it left with the same velocity, and the air didn't matter for either. So the motion splits into two simpler ones: the point flies, and the hammer turns about it. The particle model describes the first and leaves out the second. That the centre of mass behaves so well follows from the laws of forces, which come in a later unit.
+
+<Label is="maths" />
+
+## Large things can be particles
+
+A particle needn't be small. The Earth is about $\qty{6400}{km}$ from its centre to its surface, and it is 150 million kilometres away from the Sun. Compare the two:
+
+$$
+\frac{\qty{6.4e6}{m}}{\qty{1.5e11}{m}}\approx\num{4e-5}.
+$$
+
+On a drawing where its orbit has a radius of one metre, the Earth would be a dot with a radius of $\qty{0.04}{mm}$. To find its way round the Sun, treat it as a point.
+
+So before you use the model, ask two things:
+
+- Is the thing too small to matter for the accuracy you need?
+- Does the question ask about turning, bending or parts?
+
+If the first answer is yes and the second is no, the model will do.
+
+<Label is="limit" />
+
+## The same Earth, another question
+
+Why is it day here and night on the other side? A point has no other side. The question is about the Earth turning, so the particle model can't even put it into words.
+
+It can fail for small things too. A molecule of oxygen is far smaller than anything you can see, but it can spin like a rod. If you ask about its spin, a point won't do. Being small isn't what counts.
+
+<Label is="check" />
+
+## Sprinters, bricks and an orbit
+
+For each question, decide whether the particle model will do:
+
+1. How long does a sprinter take for 100 metres, to the nearest second?
+2. Who won, when two sprinters finish $\qty{0.01}{s}$ apart?
+3. Does a brick on a steep board slide down or tip over?
+
+A satellite goes round the Earth $\qty{400}{km}$ above the ground. You want to know whether it stays clear of the ground. May you treat the satellite as a point? And the Earth?
+
+<Answer>
+
+1. Yes. At about $\qty{10}{m/s}$, half a metre of body is worth $\qty{0.05}{s}$, much less than a second.
+2. No. In $\qty{0.01}{s}$ a sprinter goes $10\cdot0.01=\qty{0.1}{m}$, less than the depth of a body. So it has to be agreed which part of the body counts.
+3. No. Sliding would be fine, but tipping depends on how high and how wide the brick is.
+
+The satellite is a point, because a few metres are nothing beside its orbit. The Earth isn't. The satellite is only 400 km above a ball with a radius of 6400 km. If you drew the Earth as a dot, you couldn't say whether the satellite hits the ground. For another question, such as how long one round takes, the Earth may be a point as well. A later unit shows why.
+
+</Answer>
+
+<Next>
+
+A particle has a position at each moment. But a position is always counted from something. Sit in a moving train and ask where you are, and there are two good answers. [Reference frames and coordinates](/notes/reference-frames-and-coordinates) sorts them out.
+
+</Next>

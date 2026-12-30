@@ -1,0 +1,131 @@
+---
+title: Projectile motion
+description: One ball is dropped and one is thrown straight ahead. Who lands first, how far a throw goes, and which angle is best.
+---
+
+<BuildsOn>Builds on [Vertical free fall](/notes/vertical-free-fall) and [Constant-acceleration motion](/notes/constant-acceleration-motion).</BuildsOn>
+
+<Label is="question" />
+
+Two balls lie at the edge of a table. At the same moment, one is let fall and the other is pushed off, straight ahead and level.
+
+Which one reaches the floor first?
+
+<Label is="happens" />
+
+## Neither
+
+<Drawing name="dropped-and-thrown">Both balls every tenth of a second. The dashed lines join the same moments.</Drawing>
+
+They land together. You can try it with two coins and listen: there is one click. The thrown ball has further to go, but it is also faster, and its height at each moment is the same as that of the dropped one.
+
+Gravity pulls straight down. It changes the downward velocity in both balls by the same amount every second. It does nothing to the velocity ahead. So the two directions run side by side and don't disturb each other.
+
+<Label is="maths" />
+
+## Two motions in one
+
+<Aside kind="model" name="Projectile">Only gravity acts, with the same size and direction everywhere. No air, and a flat Earth that doesn't turn.</Aside>
+
+Let $x$ point ahead and $y$ up. The acceleration is $\vb{a}=(0,-g)$. If the ball leaves at a speed $v_0$ and an angle $\theta$ above the horizontal, [resolve](/notes/vector-resolution) its velocity:
+
+$$
+v_{0x}=v_0\cos\theta,\qquad v_{0y}=v_0\sin\theta.
+$$
+
+Then use constant velocity for one direction and free fall for the other. Start counting at the place where it leaves:
+
+<Key role="result" says="Steady ahead, free fall up and down. One time t for both.">
+
+$$
+\begin{align*}
+x&=v_{0x}\,t\\
+y&=v_{0y}\,t-\tfrac12\,g\,t^2
+\end{align*}
+$$
+
+</Key>
+
+The shape of the path comes from getting rid of the time. The first line says $t=x/v_{0x}$. In the second this gives
+
+$$
+y=\frac{v_{0y}}{v_{0x}}\,x-\frac{g}{2v_{0x}^2}\,x^2,
+$$
+
+a term with $x$ and a term with $x^2$. That is a parabola.
+
+<Label is="maths" />
+
+## A throw, step by step
+
+You throw a ball at $\qty{20}{m/s}$, so that its velocity is $(12,16)$ at the start. The angle has the tangent $16/12$, which makes it about 53°. It lands at the height it was thrown from.
+
+**How long does it fly?** It lands when $y=0$. Take out a factor: $t\,(16-4.9\,t)=0$. One answer is $t=0$, the start. The other is $t=16/4.9\approx\qty{3.27}{s}$.
+
+**How high does it get?** At the top it goes neither up nor down, so $v_y=0$. Then $v_y^2=v_{0y}^2-2g\,y$ gives $y=16^2/19.6\approx\qty{13.1}{m}$. Only the upward velocity is zero there. The ball still moves ahead at 12.
+
+**How far does it go?** It moves ahead at 12 the whole time: $12\cdot3.27\approx\qty{39.2}{m}$.
+
+Now in letters. Setting $y=0$ gives the flight time $T=2v_{0y}/g$. The distance is called the **range**, $R$. With $2\sin\theta\cos\theta=\sin2\theta$ it is
+
+$$
+R=v_{0x}T=\frac{2v_0^2\sin\theta\cos\theta}{g}=\frac{v_0^2\sin2\theta}{g}.
+$$
+
+<Label is="means" />
+
+## The best angle
+
+<Drawing name="four-angles">Four throws at 20 m/s that land at the height they started from. No air.</Drawing>
+
+If you throw steeply, the ball stays up for long but hardly moves ahead. If you throw flat, it moves ahead fast but lands soon. The formula finds the balance: $\sin2\theta$ is largest, 1, when $2\theta=90^\circ$. So 45° goes furthest, here $400/9.8\approx\qty{40.8}{m}$.
+
+Two angles that are equally far from 45° give the same range, such as 53° and 37°. One ball goes high and stays up for longer, the other goes low and moves ahead faster.
+
+<Label is="maths" />
+
+## Landing lower than it started
+
+Throw the same ball from the edge of a cliff, $\qty{10}{m}$ above the beach. It lands when $y=-10$:
+
+$$
+16\,t-4.9\,t^2=-10.
+$$
+
+That is $4.9\,t^2-16\,t-10=0$, with the solution
+
+$$
+t=\frac{16+\sqrt{16^2+4\cdot4.9\cdot10}}{9.8}\approx\qty{3.80}{s}.
+$$
+
+The other solution is negative, before the throw, so it doesn't count. The ball lands $12\cdot3.80\approx\qty{45.6}{m}$ away. The formula for $R$ doesn't hold here, and neither does the 45°. From a height, a flatter throw does better, because the ball has extra time to fall anyway.
+
+<Label is="limit" />
+
+## A real ball
+
+Air slows a ball down, more the faster it is. The real path is shorter and falls more steeply than it rose, and the best angle is below 45°. For a heavy ball thrown gently, the parabola is close. For a tennis ball hit hard it is far off, and a spinning ball even curves sideways.
+
+Over many kilometres, the ground curves away and gravity changes its direction, and the turning of the Earth shows too. Then the model needs replacing.
+
+<Label is="check" />
+
+## Off the table
+
+A ball rolls off a table at $\qty{2}{m/s}$. The table is $\qty{0.80}{m}$ high. How far from the edge does it land, and how fast is it then? If it had rolled twice as fast, what would change?
+
+<Answer>
+
+The height gives the time: $0.80=4.9\,t^2$, so $t\approx\qty{0.404}{s}$. Ahead it goes $2\cdot0.404\approx\qty{0.81}{m}$.
+
+When it lands, its downward velocity is $9.8\cdot0.404\approx\qty{3.96}{m/s}$. Together with the 2 ahead, the speed is $\sqrt{2^2+3.96^2}\approx\qty{4.4}{m/s}$.
+
+At twice the speed it takes just as long to fall. So it lands twice as far away, at $\qty{1.6}{m}$, with the speed $\sqrt{4^2+3.96^2}\approx\qty{5.6}{m/s}$.
+
+</Answer>
+
+<Next>
+
+Here the acceleration kept its direction, and the path was a parabola. What if the acceleration always turned along with the thing, so that it is always at a right angle to the motion? [Uniform circular motion](/notes/uniform-circular-motion) looks into a washing machine.
+
+</Next>

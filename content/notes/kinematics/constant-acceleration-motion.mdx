@@ -1,0 +1,136 @@
+---
+title: Constant-acceleration motion
+description: Drive twice as fast, and you need four times the road to stop. Three equations say why, and one of them has no time in it.
+---
+
+<BuildsOn>Builds on [Rest and constant-velocity motion](/notes/rest-and-constant-velocity-motion) and [Integrals in kinematics](/notes/integrals-in-kinematics).</BuildsOn>
+
+<Label is="question" />
+
+On a dry road a car can brake at about $\qty{7}{m/s^2}$. From $\qty{50}{km/h}$ it needs some 14 metres to stop.
+
+How many metres does it need from $\qty{100}{km/h}$?
+
+<Label is="maths" />
+
+## The velocity
+
+Constant acceleration means that the velocity changes by the same amount every second. Start with $\vb{v}_0$ and add $\vb{a}$ for each second that passes:
+
+$$
+\vb{v}=\vb{v}_0+\vb{a}\,t.
+$$
+
+This is also what integrating a constant $\vb{a}$ gives. It holds for vectors, and so for each component by itself. For motion along a line we need just one: $v=v_0+a\,t$.
+
+<Label is="maths" />
+
+## The position
+
+<Aside drawing="under-speed">The displacement is the area under the line.</Aside>
+
+Now integrate the velocity. $\vb{v}_0$ gives $\vb{v}_0t$, and $\vb{a}\,t$ gives $\tfrac12\vb{a}\,t^2$:
+
+<Key role="result" says="Only for constant acceleration. Each component has an equation like this.">
+
+$$
+\begin{align*}
+\vb{v}&=\vb{v}_0+\vb{a}\,t\\
+\vb{r}&=\vb{r}_0+\vb{v}_0\,t+\tfrac12\,\vb{a}\,t^2
+\end{align*}
+$$
+
+</Key>
+
+In the drawing you can see both terms. The rectangle, $v_0t$, is how far you would have got without accelerating. The triangle has the width $t$ and the height $a\,t$, so its area is $\tfrac12\cdot t\cdot at=\tfrac12at^2$. That is what the acceleration adds.
+
+The same area is also the width times the average height. The velocity rises evenly from $v_0$ to $v$, so its average is halfway between: $\Delta x=\tfrac12(v_0+v)\,t$. For other motions you can't rely on this.
+
+<Label is="maths" />
+
+## Without the time
+
+Our question about the car doesn't mention time. So get rid of it. From $v=v_0+a\,t$ we have $t=(v-v_0)/a$. Put that into the formula with the average velocity:
+
+$$
+\Delta x=\frac{v_0+v}{2}\cdot\frac{v-v_0}{a}=\frac{v^2-v_0^2}{2a}.
+$$
+
+The top is $(v+v_0)(v-v_0)$, the difference of two squares. Multiply by $2a$ and rearrange:
+
+<Key role="result" says="Velocity and displacement along a line, with constant acceleration.">
+
+$$
+v^2=v_0^2+2a\,\Delta x
+$$
+
+</Key>
+
+<Label is="means" />
+
+## Stopping
+
+Count forward as positive. The car stops, so $v=0$, and it brakes, so $a=\qty{-7}{m/s^2}$. Then $0=v_0^2-14\,\Delta x$, and
+
+$$
+\Delta x=\frac{v_0^2}{14}.
+$$
+
+First turn the speed into metres per second: $\qty{50}{km/h}$ is $50/3.6\approx\qty{13.9}{m/s}$. That gives $13.9^2/14\approx\qty{14}{m}$. For $\qty{100}{km/h}$ it is $27.8^2/14\approx\qty{55}{m}$, four times as much.
+
+The speed counts squared, for a reason you can follow. At twice the speed it takes twice as long to stop. And during that time you are, on average, twice as fast.
+
+Before any of this, the driver has to react. In one second at $\qty{100}{km/h}$ the car goes another 28 metres at full speed.
+
+<Label is="idea" />
+
+## Second by second
+
+Something starts from rest, with the acceleration $a$. After 1, 2 and 3 seconds it has gone $\tfrac12a$, $\tfrac12a\cdot4$ and $\tfrac12a\cdot9$. Subtract each from the next, and you have the way covered in each single second: $\tfrac12a$ times 1, 3, 5, and so on through the odd numbers. Galileo knew this rule.
+
+What does it do in the $n$th second? That second begins at $n-1$ and ends at $n$. With a velocity $v_0$ at the start, subtract the two positions:
+
+$$
+\begin{align*}
+\Delta x_n&=v_0\,n+\tfrac12a\,n^2\\
+&\quad-v_0\,(n-1)-\tfrac12a\,(n-1)^2.
+\end{align*}
+$$
+
+The terms with $v_0$ leave $v_0$. And $n^2-(n-1)^2=2n-1$, so
+
+$$
+\Delta x_n=v_0+a\,(n-\tfrac12),
+$$
+
+times one second. The right side is the velocity in the middle of that second, and it is also the average. Try it from rest with $a=\qty{2}{m/s^2}$: in the third second the thing goes $2\cdot2.5=\qty{5}{m}$, and from the positions it is $9-4=5$ as well. Each second adds $a$ more metres than the one before. You can use this as a test: if the steps don't grow by equal amounts, the acceleration isn't constant. If they do, try again with shorter times, because one choice of times can hide what happens in between.
+
+<Label is="limit" />
+
+## Formulas don't know when to stop
+
+The equations are true only while the acceleration is constant. Put $t=\qty{10}{s}$ into the braking car's equation, and it says that the car now drives backwards. A real car stops, and then its acceleration is zero. So first find out how long the constant acceleration lasts.
+
+It is a model for other reasons too. A car that sets off accelerates less and less as it gets faster, because its engine has a limited power, and near its top speed also because of the air. Over a short time, treating the acceleration as constant is often good enough. Over a long one it isn't.
+
+<Label is="check" />
+
+## After six seconds
+
+A car runs at $\qty{20}{m/s}$ and then brakes at $\qty{5}{m/s^2}$. How far has it gone 6 seconds after it began to brake? How far does it go in the third second?
+
+<Answer>
+
+First find when it stops: $20-5t=0$ gives $t=\qty{4}{s}$. So after 6 seconds it has been standing for 2. The way until it stops is $v_0^2/(2\cdot5)=400/10=\qty{40}{m}$, and that is the answer.
+
+If you put $t=6$ straight into the formula, you get $120-\tfrac12\cdot5\cdot36=\qty{30}{m}$. That would mean the car had come back 10 metres.
+
+In the third second, $\Delta x_3=20-5\cdot2.5=\qty{7.5}{m}$. Check it with positions: after 3 seconds $60-22.5=37.5$ and after 2 seconds $40-10=30$. The difference is 7.5.
+
+</Answer>
+
+<Next>
+
+A car stops and stays. A ball rolling up a ramp stops, and then comes back. The equations describe it well, but now you have to watch the signs. [Straight-line motion](/notes/straight-line-motion) does that.
+
+</Next>
