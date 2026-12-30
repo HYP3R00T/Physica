@@ -1,45 +1,110 @@
 ---
 title: Linear combinations
-description: Combining vectors with scalar coefficients and describing their span.
-hide: true
+description: With only two arrows to build from, which places can you reach? And when is one of them no use at all?
 ---
 
-<Definition title="Linear combination">
+<BuildsOn>Builds on [Component operations](/notes/component-operations) and [Vector resolution](/notes/vector-resolution). Now we are given a few arrows and ask what can be made from them.</BuildsOn>
 
-A **linear combination** of vectors $\mathbf v_1,\ldots,\mathbf v_k\in\mathbb R^n$ is a vector of the form
+<Label is="question" />
 
-$$
-a_1\mathbf v_1+\cdots+a_k\mathbf v_k,
-\qquad a_1,\ldots,a_k\in\mathbb R
-$$
+A drawing machine has two levers. One push of the first moves the pen by $\vb{u}=(2,1)$. One push of the second moves it by $\vb{v}=(1,3)$. You can also push part of the way, or pull a lever back.
 
-</Definition>
+Can you bring the pen from $(0,0)$ to $(4,7)$? Is there any point on the paper that you can't reach?
 
-The coefficients tell us how much of each vector to use. For $\mathbf u=(1,0)$ and $\mathbf v=(0,1)$, the combination $2\mathbf u+3\mathbf v=(2,3)$.
+<Label is="happens" />
 
-## Span
+## One push and two pushes
 
-The span of a collection is the set of all its linear combinations:
+Say we need $m$ pushes of the first lever and $n$ of the second. The columns must come out right:
 
 $$
-\operatorname{span}(\mathbf v_1,\ldots,\mathbf v_k)
-=\{a_1\mathbf v_1+\cdots+a_k\mathbf v_k:a_1,\ldots,a_k\in\mathbb R\}
+\begin{align*}
+2m+n&=4\\
+m+3n&=7
+\end{align*}
 $$
 
-One nonzero vector spans a line through the origin. Two nonparallel vectors in $\mathbb R^3$ span a plane through the origin. Three vectors that do not lie in one plane through the origin span $\mathbb R^3$. A collection consisting only of zero vectors spans $\{\mathbf0\}$.
+The solution is $m=1$ and $n=2$.
 
-## Components as coefficients
+<Drawing name="two-levers">One push of the first lever and two of the second. The slanted grid shows other places that whole pushes reach.</Drawing>
 
-In $\mathbb R^n$, the standard vector $\mathbf e_i$ has a $1$ in position $i$ and zeros elsewhere. Every coordinate vector satisfies
+The thin lines fill the paper with a slanted grid, like the streets of a slanted town. With parts of a push we can reach every place between the lines too. So no point on the paper is out of reach.
+
+<Label is="idea" />
+
+## Mixing vectors
+
+Stretch a few vectors and add the results. This is called a **linear combination**:
+
+<Key role="definition" says="The numbers m and n say how much of each to take.">
 
 $$
-\mathbf v=v_1\mathbf e_1+\cdots+v_n\mathbf e_n
+\vb{w}=m\,\vb{u}+n\,\vb{v}
 $$
 
-With other chosen directions, the coefficients generally change. For example, with $\mathbf b_1=(1,0)$ and $\mathbf b_2=(1,1)$,
+</Key>
+
+All the places that can be reached this way are the **span** of the vectors. The span of our two levers is the whole sheet of paper.
+
+<Label is="limit" />
+
+## A lever that adds nothing
+
+Suppose the second lever is replaced by one that moves the pen by $(4,2)$. That is twice $(2,1)$. Whatever it does, the first lever could do alone. Now the pen can only run up and down one line, and $(4,7)$ is out of reach.
+
+Two such vectors are **linearly dependent**. One of them is a combination of the other, and it brings nothing new. If none of the vectors can be made from the others, they are **independent**.
+
+There is a test that treats all of them alike. Try to come back to the start:
 
 $$
-(2,3)=-\mathbf b_1+3\mathbf b_2
+m\,\vb{u}+n\,\vb{v}=\vb{0}.
 $$
 
-The vector has standard coordinates $(2,3)$ and coordinates $(-1,3)$ relative to these directions. We will explain when such coordinates are unique in the note on independence and bases.
+With independent vectors the only way is not to move at all, $m=n=0$. With dependent ones there is another way. Here you can push the first lever twice and pull the second one back once[^ila-independence].
+
+<Label is="means" />
+
+## Two for a sheet, three for a room
+
+<Aside drawing="room-corner">Two arrows span the floor. The third gets you off it.</Aside>
+
+The test has a picture for each case:
+
+- Two vectors are dependent when they are **collinear**. Together they reach only a line, or nothing but the start if both are zero.
+- Three vectors are dependent when they are **coplanar**. At least one of them can be made from the other two.
+
+So two independent vectors are enough for a plane, and three for space. A set that reaches everything and has nothing to spare is called a **basis**.
+
+<Label is="means" />
+
+## One place, two addresses
+
+Counted in pushes, the point is "1 and 2". Counted in squares, it is "4 and 7". It is the same point, and neither pair of numbers is truer. In both cases they say how much of each basis vector to take.
+
+Within one basis the address is unique. Suppose 1 and 2 pushes led to the same point as 3 and 1. Do the first, then undo the second. In all you have made $-2$ pushes of one lever and $1$ of the other, and you are back at the start. For independent vectors that can't happen.
+
+<Label is="check" />
+
+## A third lever
+
+You add a third lever that moves the pen by $(3,4)$. Can you now reach more places? Are the three vectors independent?
+
+<Answer>
+
+No to both. The first two levers already reach the whole paper. Since $(3,4)=\vb{u}+\vb{v}$, the third does what one push of each would do. Three vectors in a plane are always dependent.
+
+</Answer>
+
+<LeftOpen>
+
+A sheet of paper needs two numbers for every point, and a room needs three. Is there any reason why space should need exactly three?
+
+</LeftOpen>
+
+<Next>
+
+We can add vectors, stretch them and build with them. We haven't multiplied one by another. When you pull a sledge at a slant over ten metres, how much of the effort counts? The answer takes a force and a displacement and gives a plain number, the [scalar product](/notes/scalar-product).
+
+</Next>
+
+[^ila-independence]: Dan Margalit and Joseph Rabinoff, [Interactive Linear Algebra, section 2.5](https://textbooks.math.gatech.edu/ila/linear-independence.html). The definition of linear independence, and that two vectors are dependent exactly when they are collinear.

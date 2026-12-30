@@ -1,57 +1,100 @@
 ---
 title: Cartesian components
-description: Coordinate vectors, notation and geometric interpretations.
-hide: true
+description: How to tell someone an arrow over the phone, with nothing but a few numbers.
 ---
 
-## Coordinate vectors
+<BuildsOn>Builds on [Vector addition](/notes/vector-addition) and [Scalar multiplication](/notes/scalar-multiplication). So far an arrow had to be drawn. Here we turn it into numbers.</BuildsOn>
 
-<Definition title="Coordinate vector">
+<Label is="question" />
 
-For a positive integer $n$, a **coordinate vector in $\mathbb R^n$** is an ordered list of $n$ real numbers,
+You and a friend each have a sheet of squared paper. You have drawn an arrow on yours, and they are on the phone. They have no ruler and nothing to measure an angle with.
 
-$$
-\mathbf v=(v_1,\ldots,v_n)
-$$
+What do you say, so that they can draw the same arrow?
 
-The numbers $v_1,\ldots,v_n$ are its **components**. The set of all such lists is denoted by $\mathbb R^n$.
+<Label is="happens" />
 
-</Definition>
+## Four across, three up
 
-Order matters: $(2,3)$ and $(3,2)$ are different vectors. Two vectors in $\mathbb R^n$ are equal exactly when their corresponding components are equal. A real number used to scale a vector is called a scalar.
+<Drawing name="across-and-up">The arrow is the sum of a walk across and a walk up.</Drawing>
 
-## How we write vectors
-
-We use bold letters such as $\mathbf v$. Arrow notation $\vec v$ is also common. Component tuples and column matrices represent the same coordinate vector:
+Count squares. "Four to the right and three up" is enough, wherever they begin. The two numbers are the **components** of the arrow. We write them in a fixed order, across first:
 
 $$
-\mathbf v=(v_1,\ldots,v_n)
-\qquad\longleftrightarrow\qquad
-\begin{bmatrix}v_1\\\vdots\\v_n\end{bmatrix}
+\vb{a}=(a_x,a_y)=(4,3).
 $$
 
-A column vector is an $n\times1$ matrix. A row matrix $\begin{bmatrix}v_1&\cdots&v_n\end{bmatrix}$ is its transpose; row and column shapes matter when multiplying matrices. Matrix notation supplies a representation, not a different geometric object.
+Left and down count as negative. The arrow from the tip back to the tail is $(-4,-3)$.
 
-The standard coordinate directions in $\mathbb R^3$ are
+For this we had to agree on two directions at a right angle, called **axes**, and on the size of a square. Components belong to that choice. Lay a turned grid under the same arrow and the numbers change, though the arrow is [as long as before](/notes/physical-quantities#some-quantities-have-a-direction).
+
+<Label is="idea" />
+
+## The same thing as a sum
+
+<Aside>Many books write $\vu{\imath}$, $\vu{\jmath}$ and $\vu{k}$ for the unit vectors along the axes across, up and, in space, a third one.</Aside>
+
+"Four to the right" is itself an arrow: four times one step to the right. Call one step to the right $\vu{x}$ and one step up $\vu{y}$. These are unit vectors, and
 
 $$
-\mathbf e_1=(1,0,0),\quad\mathbf e_2=(0,1,0),\quad\mathbf e_3=(0,0,1)
+\vb{a}=4\,\vu{x}+3\,\vu{y}.
 $$
 
-They are also written $\hat{\mathbf i},\hat{\mathbf j},\hat{\mathbf k}$. After introducing vector operations, we can write
+This says no more than $(4,3)$ does, but it shows what the numbers mean. Each component is how much to take of one direction.
+
+<Label is="maths" />
+
+## Back to length and direction
+
+The parts across and up make a right angle, so the length follows from Pythagoras: $\sqrt{4^2+3^2}=5$ squares.
+
+<Aside drawing="box-diagonal">First the diagonal of the floor, then the red one.</Aside>
+
+In space there is a third axis, $\vu{z}$, and a third component. Take a box with sides $a_x$, $a_y$ and $a_z$. The diagonal of its floor is $\sqrt{a_x^2+a_y^2}$. That diagonal and the upright edge make another right angle, so we use Pythagoras once more:
+
+<Key role="result" says="Pythagoras, used twice.">
 
 $$
-(v_1,v_2,v_3)=v_1\mathbf e_1+v_2\mathbf e_2+v_3\mathbf e_3
+\abs{\vb{a}}=\sqrt{a_x^2+a_y^2+a_z^2}
 $$
 
-## Geometric interpretation
+</Key>
 
-In a Cartesian plane, $(2,3)$ can represent an arrow from the origin to the point with coordinates $(2,3)$. Its components give the horizontal and vertical displacements. In three dimensions, a third component gives displacement along the third coordinate axis. The coordinate definition continues to work for any positive $n$, even when we cannot draw the whole space.
+The direction is in the numbers too. If $\alpha$ is the angle between the arrow and the first axis, then $a_x=\abs{\vb{a}}\cos\alpha$. The same goes for the other two axes, with angles $\beta$ and $\gamma$:
 
-A point records a location; a displacement records a change of location. If $A$ and $B$ have coordinates $\mathbf a$ and $\mathbf b$, the arrow from $A$ to $B$ represents $\mathbf b-\mathbf a$. For example, from $(1,1)$ to $(3,4)$ the displacement is $(2,3)$.
+$$
+\cos\alpha=\frac{a_x}{\abs{\vb{a}}},\ \
+\cos\beta=\frac{a_y}{\abs{\vb{a}}},\ \
+\cos\gamma=\frac{a_z}{\abs{\vb{a}}}.
+$$
 
-Translating an arrow without changing its displacement gives another representative of the same free vector. Choosing an origin associates each point with its position vector. This association explains why points and vectors can share coordinates while playing different roles.
+These are the **direction cosines**. They are the components of the unit vector $\vu{a}$, so their squares add up to 1.
 
-## Reading
+<Label is="means" />
 
-[Interactive Linear Algebra: Vectors](https://textbooks.math.gatech.edu/ila/vectors.html) gives a related coordinate introduction.
+## More numbers than directions
+
+Nothing stops us from writing a list of four numbers, or of $n$. The colour of a dot on a screen is a list of three: how much red, green and blue. We can't point an arrow at "more green", and yet lists can be added and scaled in the same way. Mathematics calls them vectors as well. When $n$ is more than 3 we lose the picture and keep the arithmetic.
+
+<Label is="check" />
+
+## A pole in a cupboard
+
+A cupboard is $\qty{1.2}{m}$ wide, $\qty{0.9}{m}$ deep and $\qty{1.4}{m}$ high inside. Does a thin pole of $\qty{2.0}{m}$ fit in? And one of $\qty{2.1}{m}$?
+
+<Answer>
+
+The longest straight line inside runs from a bottom corner to the opposite top corner:
+
+$$
+\sqrt{1.2^2+0.9^2+1.4^2}\ \unit{m}=\sqrt{4.21}\ \unit{m}\approx\qty{2.05}{m}.
+$$
+
+The first pole fits, just. The second doesn't.
+
+</Answer>
+
+<Next>
+
+An arrow is now a short list of numbers. Can we add two arrows without drawing either of them? [Component operations](/notes/component-operations) tries it on a map.
+
+</Next>

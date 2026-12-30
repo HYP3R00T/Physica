@@ -1,0 +1,90 @@
+---
+title: Vector resolution
+description: How much of a slanting pull moves a sledge forward, and why a parked car wants to roll.
+---
+
+<BuildsOn>Builds on [Cartesian components](/notes/cartesian-components). There any two axes at a right angle would do. Here the problem suggests which ones to take.</BuildsOn>
+
+<Label is="question" />
+
+You pull a sledge over level snow. The rope slants up to your hand at 30°, and you pull with $\qty{50}{N}$.
+
+The sledge can only slide forward. How much of your pull is moving it along? More than half, or less?
+
+<Label is="happens" />
+
+## One pull does two jobs
+
+<Drawing name="sledge">The pull and the two parts that replace it.</Drawing>
+
+Forces [add like walks](/notes/vector-addition#pulls-add-like-walks), so we can also go the other way and replace one force by two that add up to it. Take one part forward and one straight up. With the rope they make a right-angled triangle:
+
+$$
+\begin{align*}
+\text{forward}&=\qty{50}{N}\times\cos 30^\circ\approx\qty{43}{N}\\
+\text{upward}&=\qty{50}{N}\times\sin 30^\circ=\qty{25}{N}
+\end{align*}
+$$
+
+So 43 N moves the sledge along. The other 25 N lifts a little of its weight off the snow. The two sizes add up to more than 50, as the sides of a triangle do.
+
+Splitting a vector into parts along chosen directions is called **resolving** it.
+
+<Key role="result" says="The part of a vector along a direction, when the other part is at a right angle to it.">
+
+$$
+F_\text{along}=F\cos\theta
+$$
+
+</Key>
+
+Here $\theta$ is the angle between the vector and that direction. At $\theta=0$ all of it counts, and at 90° none does. It is a component again, only along a direction that we chose ourselves. It falls slowly at first: a third of the way to upright takes away only 13% of the pull.
+
+<Label is="idea" />
+
+## Choose directions that help
+
+<Aside drawing="slope">The slope is drawn far steeper than 5°, so that the small part can be seen.</Aside>
+
+A car that weighs $\qty{12000}{N}$ is parked on a hill that rises at 5°. Its weight points straight down. The car can't go that way, because the road is there. It can only roll along the road.
+
+So don't split the weight into across and down. Split it into a part along the road and a part straight into it. On a flat road the weight points straight into it. Tilt the road by 5° and the line into it tilts by 5° too, while the weight stays upright. So the angle between them is 5°, and
+
+$$
+\begin{align*}
+\text{into}&=\qty{12000}{N}\times\cos 5^\circ\approx\qty{11950}{N}\\
+\text{along}&=\qty{12000}{N}\times\sin 5^\circ\approx\qty{1050}{N}
+\end{align*}
+$$
+
+The road holds up the first part. The brakes have to hold the second. The weight never changed. We only chose to look at it along directions that matter to a car.
+
+<Label is="maths" />
+
+## Directions that aren't at a right angle
+
+Some towns have streets that cross at a slant. You can still get anywhere by following them.
+
+<Drawing name="skew-streets">These streets cross at 60°. Every crossing has its own pair of numbers.</Drawing>
+
+From the end of the arrow, draw a line back parallel to one street until it meets the other. This can be done in exactly one way. So in a plane, any vector splits into parts along two directions that aren't parallel, and it does so in **only one way**.
+
+The rule $F\cos\theta$ needs the right angle, so it doesn't give these parts. Read them off the drawing, or solve for them as in the next note.
+
+<Label is="check" />
+
+## Shorten the rope
+
+With a shorter rope the angle becomes 60°, and you still pull with $\qty{50}{N}$. How much of the pull is forward now? What would happen at 90°?
+
+<Answer>
+
+Forward is $\qty{50}{N}\times\cos 60^\circ=\qty{25}{N}$, down from 43 N. At 90° you would only be lifting, and nothing would pull the sledge along.
+
+</Answer>
+
+<Next>
+
+In the slanted town, "3 of these and 4 of those" described a place. How far does that idea go? If you have only a few arrows to build with, which places can you reach? That is the subject of [Linear combinations](/notes/linear-combinations).
+
+</Next>

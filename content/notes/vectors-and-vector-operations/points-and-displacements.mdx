@@ -1,0 +1,82 @@
+---
+title: Points and displacements
+description: How to find the place halfway between two others, or any part of the way, without drawing a map.
+---
+
+<BuildsOn>Builds on [Vector subtraction](/notes/vector-subtraction) and [Component operations](/notes/component-operations), where a hiker rested halfway home. Here we find any part of any way.</BuildsOn>
+
+<Label is="question" />
+
+Two friends live at $A$ and $B$. On a map with squares of $\qty{1}{km}$, $A$ is at $(1,2)$ and $B$ is at $(7,10)$.
+
+They want to meet halfway. Where is that, and how far does each have to go?
+
+<Label is="happens" />
+
+## Go there, but only half the way
+
+<Drawing name="part-way">The red arrow leads from A to B. Stop part of the way along it.</Drawing>
+
+Call the positions of the two homes $\vb{a}$ and $\vb{b}$. The way from $A$ to $B$ is the end minus the start:
+
+$$
+\vb{b}-\vb{a}=(7,10)-(1,2)=(6,8).
+$$
+
+Its length is $\sqrt{6^2+8^2}=\qty{10}{km}$, so each has to go $\qty{5}{km}$. This is how to find the **distance between two points**: the length of the difference, $\abs{\vb{b}-\vb{a}}$.
+
+For the meeting place, start at $A$ and go half of the arrow: $(1,2)+\tfrac12(6,8)=(4,6)$. In letters,
+
+<Key role="result" says="The midpoint is the average of the two positions.">
+
+$$
+\vb{a}+\tfrac12(\vb{b}-\vb{a})=\tfrac12(\vb{a}+\vb{b})
+$$
+
+</Key>
+
+<Label is="maths" />
+
+## Any part of the way
+
+Now suppose that the friend from $B$ comes by bicycle, three times as fast. If they leave together, they meet when $A$ has done a quarter of the way: $(1,2)+\tfrac14(6,8)=(2.5,\ 4)$.
+
+For any part $t$ of the way from $A$ to $B$,
+
+$$
+\vb{r}=\vb{a}+t(\vb{b}-\vb{a})=(1-t)\,\vb{a}+t\,\vb{b}.
+$$
+
+At $t=0$ you are at $A$, and at $t=1$ you are at $B$. Books often say that a point divides the line in the ratio $m:n$, counted from $A$. Then $t=m/(m+n)$. The friends met at $1:3$, so $t=\tfrac14$.
+
+The second form is a weighted average. The nearer you are to $B$, the more $\vb{b}$ counts.
+
+<Label is="limit" />
+
+## You can't add two houses
+
+The sum $\vb{a}+\vb{b}=(8,12)$ is a place on the map too. What is it?
+
+Nothing useful. Draw the same map with the origin one square further to the left. Both houses get 1 added to their first number, so $\vb{a}+\vb{b}$ gets 2, and it now marks a different place in the town. The midpoint gets just 1, like the houses, so it stays where it was.
+
+This is the difference between a point and a displacement. A displacement is the same for every choice of origin, and we may add as many as we like. Positions can be subtracted, which gives a displacement, or averaged, with weights that add up to 1, which gives a position. Just add them, as in $\vb{a}+\vb{b}$, and the result depends on where someone happened to put the origin.
+
+<Label is="check" />
+
+## Three friends
+
+A third friend lives at $C=(10,3)$. They try the average of the three positions. Where is it? Show that it also lies on the line from $C$ to the midpoint of $A$ and $B$, two thirds of the way along.
+
+<Answer>
+
+The average is $\tfrac13(1+7+10,\ 2+10+3)=(6,5)$.
+
+From $C$ to the midpoint $(4,6)$ is $(-6,3)$. Two thirds of that is $(-4,2)$, and $(10,3)+(-4,2)=(6,5)$. The same is true from each of the other corners, so the three lines cross at one point, the **centroid** of the triangle.
+
+</Answer>
+
+<Next>
+
+As $t$ runs from 0 to 1 we walk from $A$ to $B$. Nothing forces us to stop there. Let $t$ take every value, and we have a whole straight line. [Vector equations of lines and planes](/notes/vector-equations-of-lines-and-planes) follows an aircraft along one.
+
+</Next>

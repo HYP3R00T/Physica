@@ -1,8 +1,9 @@
+// Drawings for "Scalars and vectors" and "Vector addition".
 import { arrow, type Drawing, dot, panel, path, through, word } from "./ink.ts"
 
-type Place = [number, number]
-const from = ([x, y]: Place, across: number, up: number): Place => [x + across, y - up]
-const middle = (p: Place, q: Place): Place => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]
+export type Place = [number, number]
+export const from = ([x, y]: Place, across: number, up: number): Place => [x + across, y - up]
+export const middle = (p: Place, q: Place): Place => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]
 
 /** The two walks of the note, in kilometres. */
 const [A, B] = [3, 4]
@@ -143,7 +144,8 @@ const threePulls = () => {
   const ring: Place = [126, 118]
   const pull = (x: number, y: number) => {
     const long = Math.hypot(x, y)
-    return arrow(from(ring, (x / long) * 9, (y / long) * 9), from(ring, x * newton, y * newton), x < 0 ? "red" : "blue")
+    const at = (reach: number) => from(ring, (x / long) * reach, (y / long) * reach)
+    return arrow(at(9), at(9 + long * newton), x < 0 ? "red" : "blue")
   }
   return panel(
     270,
@@ -152,7 +154,7 @@ const threePulls = () => {
     pull(0, B),
     pull(-A, -B),
     `<circle class="strong" cx="${ring[0]}" cy="${ring[1]}" r="9"/>`,
-    word("3 N", ring[0] + 78, ring[1] + 6, "b"),
+    word("3 N", ring[0] + 86, ring[1] + 6, "b"),
     word("4 N", ring[0] + 12, ring[1] - 74, "b"),
     word("5 N", ring[0] - 30, ring[1] + 88, "r"),
   )

@@ -1,0 +1,120 @@
+---
+title: Scalar product
+description: A way to multiply two arrows that gives a plain number, and tells you how far they agree in direction.
+---
+
+<BuildsOn>Builds on [Vector resolution](/notes/vector-resolution), where only part of a slanting pull moved a sledge, and on [Component operations](/notes/component-operations).</BuildsOn>
+
+<Label is="question" />
+
+You pull a sledge with $\qty{50}{N}$ along a rope that slants up at 30°. It slides $\qty{10}{m}$ over the snow.
+
+Physics calls the force times the distance the work done, when the two point the same way. Here they don't. What should we multiply?
+
+<Label is="happens" />
+
+## Only the part along the way counts
+
+The upward part of the pull moves nothing upward. The forward part is $\qty{50}{N}\times\cos 30^\circ\approx\qty{43.3}{N}$, and it acts over all of the $\qty{10}{m}$. So the work is about $\qty{433}{J}$. One joule is one newton times one metre.
+
+Two arrows went in, a force and a displacement. One number came out, with no direction. This happens so often that it has a name and a sign.
+
+<Drawing name="shadow">The part of **a** along **b** is like its shadow on **b**, with the light falling at a right angle to **b**.</Drawing>
+
+<Key role="definition" says="The length of one, times the part of the other along it.">
+
+$$
+\vb{a}\cdot\vb{b}=ab\cos\theta
+$$
+
+</Key>
+
+This is the **scalar product**, or **dot product**. For a steady force on a straight way, the work is $W=\vb{F}\cdot\Delta\vb{r}$, where $\Delta\vb{r}$ is the displacement. It makes no difference which arrow we lay the shadow on: $a\cos\theta$ times $b$ is the same as $b\cos\theta$ times $a$.
+
+<Label is="means" />
+
+## What the number tells you
+
+<Aside>Carry a bag along a level road at a steady pace. You hold it up, it moves sideways, and your upward force does no work on it.</Aside>
+
+- The product is positive when the arrows point partly the same way, and largest when they are parallel.
+- It is **zero when they are at a right angle**. For arrows that aren't zero themselves, this is the quickest test for a right angle there is.
+- It is negative when they point partly against each other. Friction on the sledge does negative work.
+
+An arrow with itself gives $\vb{a}\cdot\vb{a}=a^2$, since $\cos 0=1$.
+
+<Label is="maths" />
+
+## Without an angle
+
+Often we know the components and not the angle. We already have [the length of a sum](/notes/component-operations#a-sum-at-any-angle), and it contains just the term we want:
+
+$$
+\abs{\vb{a}+\vb{b}}^2=a^2+b^2+\plum{2\,\vb{a}\cdot\vb{b}}.
+$$
+
+Work out the same length from components. For the first column,
+
+$$
+(a_x+b_x)^2=a_x^2+b_x^2+\plum{2\,a_xb_x},
+$$
+
+and the other columns look alike. The squares make up $a^2$ and $b^2$. What is left over on the two sides, <Term color="plum">the terms with a 2</Term>, must be equal:
+
+<Key role="result" says="Multiply column by column, then add.">
+
+$$
+\vb{a}\cdot\vb{b}=a_xb_x+a_yb_y+a_zb_z
+$$
+
+</Key>
+
+From this form you can read off that brackets open as usual: $\vb{a}\cdot(\vb{b}+\vb{c})=\vb{a}\cdot\vb{b}+\vb{a}\cdot\vb{c}$.
+
+Put the two forms together and you can find an angle that nobody measured:
+
+$$
+\cos\theta=\frac{\vb{a}\cdot\vb{b}}{ab}.
+$$
+
+For $\vb{a}=(3,4)$ and $\vb{b}=(4,3)$ this is $24/25$, so the angle is about 16°.
+
+<Label is="maths" />
+
+## The shadow as an arrow
+
+The part of $\vb{a}$ along $\vb{b}$ is $\vb{a}\cdot\vu{b}$, where $\vu{b}$ is the [unit vector](/notes/scalar-multiplication#keeping-only-the-direction) along $\vb{b}$. It is called the **scalar projection**. Its size is the length of the shadow, and it is negative when the shadow falls backwards, away from the tip of $\vb{b}$. To make it an arrow along $\vb{b}$, multiply by the direction once more. This is the **vector projection**, $(\vb{a}\cdot\vu{b})\,\vu{b}$. What remains of $\vb{a}$ is at a right angle to $\vb{b}$.
+
+A shadow made this way is never longer than the arrow. Therefore
+
+$$
+\abs{\vb{a}\cdot\vb{b}}\le ab,
+$$
+
+which is the **Cauchy–Schwarz inequality**. So $\abs{\vb{a}+\vb{b}}^2$ is at most $a^2+b^2+2ab=(a+b)^2$. That is $\abs{\vb{a}+\vb{b}}\le a+b$, the **triangle inequality**: no detour is shorter than the straight way.
+
+<Label is="limit" />
+
+## What you can't do with it
+
+The result is a number, so $\vb{a}\cdot\vb{b}\cdot\vb{c}$ has no meaning. And you can't cancel. If $\vb{a}\cdot\vb{b}=\vb{a}\cdot\vb{c}$ and $\vb{a}$ isn't zero, then $\vb{b}$ and $\vb{c}$ have the same shadow on $\vb{a}$, and they may still be different arrows.
+
+<Label is="check" />
+
+## Is the corner square?
+
+You mark out a rectangular field. From one corner, the first side goes $(6,8)$ and the second $(-12,9)$, in metres. Is the corner a right angle? What would it be if the second side went $(-12,10)$?
+
+<Answer>
+
+$(6,8)\cdot(-12,9)=-72+72=0$, so it is a right angle.
+
+With $(-12,10)$ the product is $-72+80=8$. The lengths are 10 and about 15.6, so $\cos\theta\approx 8/156\approx 0.05$ and the angle is about 87°.
+
+</Answer>
+
+<Next>
+
+The scalar product fades to nothing at a right angle. When you turn a bolt with a spanner, a right angle is just what you want. That needs another kind of product, one that gives an arrow: the [vector product](/notes/vector-product-in-three-dimensions).
+
+</Next>

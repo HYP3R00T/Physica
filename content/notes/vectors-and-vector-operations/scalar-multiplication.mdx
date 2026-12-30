@@ -1,0 +1,97 @@
+---
+title: Scalar multiplication
+description: Twice an arrow, half an arrow and minus an arrow, and how to get a pure direction out of any of them.
+---
+
+<BuildsOn>Builds on [Vector addition](/notes/vector-addition) and on the opposite vector from [Special vectors and relationships](/notes/special-vectors-and-relationships). Here a number and a vector work together.</BuildsOn>
+
+<Label is="question" />
+
+A boat drifts with the current. Every hour it moves by the same arrow, $\vb{a}$.
+
+Where is it after two hours? Where was it an hour ago? And where after half an hour?
+
+<Label is="happens" />
+
+## Longer, shorter, or turned round
+
+<Drawing name="stretched">All four lie along one direction.</Drawing>
+
+After two hours it has moved by $\vb{a}+\vb{a}$. That is an arrow twice as long in the same direction, so we write $2\vb{a}$. After half an hour it has done half the way, $\tfrac12\vb{a}$. An hour ago it was where $-\vb{a}$ points, back along the line it came.
+
+<Key role="definition" says="A positive k keeps the direction, a negative k reverses it, and zero gives the zero vector.">
+
+$$
+\abs{k\,\vb{a}}=\abs{k}\,\abs{\vb{a}}
+$$
+
+</Key>
+
+The number $k$ stretches or shrinks the arrow. It can't turn it to a new direction, only reverse it.
+
+In physics $k$ often has a unit. If $\vb{v}$ is the boat's velocity, then in a time $t$ it moves by $t\,\vb{v}$. A velocity went in and a displacement came out. They are different things, and they point the same way.
+
+<Label is="maths" />
+
+## Scaling a whole walk
+
+Make a walk of $\vb{a}$ and then $\vb{b}$. Now double every part of it. Do you end twice as far from home, in the same direction?
+
+<Drawing name="enlarged">The second triangle is an enlarged copy of the first.</Drawing>
+
+You do, because doubling two sides of a triangle and keeping the angle between them doubles the third side too. The same holds for any number $k$, and two numbers add as you would hope:
+
+$$
+\begin{align*}
+k(\vb{a}+\vb{b})&=k\vb{a}+k\vb{b}\\
+(k+m)\,\vb{a}&=k\vb{a}+m\vb{a}
+\end{align*}
+$$
+
+So brackets open as they do in ordinary algebra.
+
+<Label is="means" />
+
+## A test for parallel
+
+If $\vb{b}=k\vb{a}$, the two lie along one direction. It works the other way as well: when two arrows are parallel or antiparallel, stretching one gives the other. So two vectors that aren't zero are parallel or antiparallel exactly when
+
+$$
+\vb{b}=k\,\vb{a}\qquad\text{for some number }k.
+$$
+
+The sign of $k$ tells you which of the two it is.
+
+<Label is="means" />
+
+## Keeping only the direction
+
+A walk of $\qty{5}{km}$ and a pull of $\qty{8}{N}$ may point the same way. To get the direction alone, divide an arrow by its own length:
+
+<Key role="result" says="Dividing by the length leaves a length of 1.">
+
+$$
+\vu{a}=\frac{\vb{a}}{\abs{\vb{a}}}
+$$
+
+</Key>
+
+This is called **normalising**. The result is a unit vector, and the units cancel as well, so the walk and the pull give the same $\vu{a}$. Turned round, it says that $\vb{a}=\abs{\vb{a}}\,\vu{a}$: how much, times which way. Only the zero vector can't be normalised, because we would have to divide by zero, and it has no direction to find.
+
+<Label is="check" />
+
+## Catching up
+
+A path runs from a hut to a lake, $\qty{6}{km}$ away. The displacement from hut to lake is $\vb{d}$. Write the displacement of someone who has walked $\qty{4}{km}$ of the straight path from the hut, and of someone who set out from the hut in exactly the wrong direction and has gone $\qty{3}{km}$.
+
+<Answer>
+
+The direction is $\vu{d}=\vb{d}/\qty{6}{km}$. The first has moved by $\qty{4}{km}\ \vu{d}=\tfrac23\vb{d}$, and the second by $-\qty{3}{km}\ \vu{d}=-\tfrac12\vb{d}$.
+
+</Answer>
+
+<Next>
+
+So far every sum needed a drawing, and a drawing is only as good as the ruler. Is there a way to write an arrow down in numbers and calculate? [Cartesian components](/notes/cartesian-components) do that.
+
+</Next>

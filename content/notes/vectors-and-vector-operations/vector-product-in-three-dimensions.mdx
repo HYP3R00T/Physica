@@ -1,0 +1,137 @@
+---
+title: Vector product in three dimensions
+description: What a spanner does to a bolt, and why the answer is an arrow that points along neither the spanner nor the pull.
+---
+
+<BuildsOn>Builds on [Scalar product](/notes/scalar-product). There we kept the part of one arrow along another. Here we keep the part across it.</BuildsOn>
+
+<Label is="question" />
+
+You turn a bolt with a spanner $\qty{0.30}{m}$ long, and pull at its end with $\qty{20}{N}$. You can pull straight across the spanner, at a slant, or along it.
+
+Which turns the bolt best? And if the turning effect is to be an arrow, where could it point?
+
+<Label is="happens" />
+
+## Only the part across counts
+
+<Drawing name="spanner">The part of the pull along the spanner only tugs at the bolt.</Drawing>
+
+Pull along the spanner and nothing turns. Pull straight across and you do the most. In between, only the part across the spanner counts, and that is $F\sin\theta$, where $\theta$ is the angle between the spanner and the pull. A longer spanner helps too. With a length $r$ from the bolt to your hand, the turning effect is $rF\sin\theta$. Here:
+
+$$
+\begin{align*}
+\text{at }90^\circ&:\quad 0.30\times20\times1=\qty{6}{N.m}\\
+\text{at }30^\circ&:\quad 0.30\times20\times\tfrac12=\qty{3}{N.m}
+\end{align*}
+$$
+
+The spanner and the pull both lie flat above the surface. The bolt turns about neither of them. It turns about its own line, which stands at a right angle to both. We could draw a curved arrow, but this straight line already says everything about which way the bolt turns, except which of the two ways round. So we let the arrow point along it.
+
+<Label is="idea" />
+
+## An arrow at a right angle to both
+
+<Aside drawing="right-hand">Curl the fingers of your right hand from **a** to **b**. The thumb shows **a** × **b**.</Aside>
+
+The **vector product** or **cross product** $\vb{a}\times\vb{b}$ is an arrow.
+
+<Key role="definition" says="This is its length. It stands at a right angle to both arrows, on the side that the right hand shows.">
+
+$$
+\abs{\vb{a}\times\vb{b}}=ab\sin\theta
+$$
+
+</Key>
+
+A line has two ends, so we had to agree on one. That is the **right-hand rule**: curl your fingers from the first arrow to the second through the smaller angle, and the thumb points along the product. The turning effect of a force is the **torque**, $\vb*{\tau}=\vb{r}\times\vb{F}$, with $\vb{r}$ from the bolt to the point where you pull. An ordinary bolt moves the way the thumb points.
+
+This is what was missing when we [pushed a door](/notes/vectors#what-the-arrow-leaves-out). The force alone didn't say where it acts, and $\vb{r}$ does.
+
+The axes of space are drawn so that the rule goes round in a ring:
+
+$$
+\vu{x}\times\vu{y}=\vu{z},\quad \vu{y}\times\vu{z}=\vu{x},\quad \vu{z}\times\vu{x}=\vu{y}.
+$$
+
+<Label is="means" />
+
+## It is also an area
+
+Draw the parallelogram with sides $\vb{a}$ and $\vb{b}$. Its base is $a$ and its height is $b\sin\theta$, so its area is $ab\sin\theta$, the magnitude of $\vb{a}\times\vb{b}$. Two lengths multiplied give an area, so this arrow is measured in square metres when $\vb{a}$ and $\vb{b}$ are in metres. Half of that is the area of the triangle.
+
+If the two are collinear, the parallelogram is flat, and $\vb{a}\times\vb{b}=\vb{0}$. In particular $\vb{a}\times\vb{a}=\vb{0}$.
+
+<Label is="limit" />
+
+## Habits to give up
+
+**The order matters.** Curl your fingers from $\vb{b}$ to $\vb{a}$ and the thumb points the other way:
+
+$$
+\vb{b}\times\vb{a}=-\,\vb{a}\times\vb{b}.
+$$
+
+**The brackets matter.** With the unit vectors along the axes, $\vu{x}\times\vu{x}=\vb{0}$, so $(\vu{x}\times\vu{x})\times\vu{y}=\vb{0}$. But $\vu{x}\times(\vu{x}\times\vu{y})=\vu{x}\times\vu{z}=-\vu{y}$.
+
+Opening brackets over a sum still works, as long as you keep the order: $\vb{a}\times(\vb{b}+\vb{c})=\vb{a}\times\vb{b}+\vb{a}\times\vb{c}$. We use this here without proving it.
+
+<Label is="maths" />
+
+## From components
+
+Write both vectors with $\vu{x}$, $\vu{y}$ and $\vu{z}$ and open the brackets. There are nine products. Three of them, such as $\vu{x}\times\vu{x}$, are zero. Of the other six, just two point along $\vu{x}$:
+
+$$
+\begin{align*}
+a_yb_z\;\vu{y}\times\vu{z}&=a_yb_z\,\vu{x}\\
+a_zb_y\;\vu{z}\times\vu{y}&=-a_zb_y\,\vu{x}
+\end{align*}
+$$
+
+Together they are the first component. Two more point along $\vu{y}$ and two along $\vu{z}$. We write the three components in a column, because a row would be too long:
+
+<Key role="result" says="Each component uses the other two.">
+
+$$
+\vb{a}\times\vb{b}=
+\begin{pmatrix}
+a_yb_z-a_zb_y\\
+a_zb_x-a_xb_z\\
+a_xb_y-a_yb_x
+\end{pmatrix}
+$$
+
+</Key>
+
+The first line leads to the others: replace $x$ by $y$, $y$ by $z$ and $z$ by $x$. A good check afterwards is that the scalar product with $\vb{a}$ must be zero, and with $\vb{b}$ too.
+
+<Label is="check" />
+
+## A sail in three corners
+
+A triangular sail is tied at three points, $(1,0,0)$, $(0,1,0)$ and $(0,0,1)$, in metres. How large is it, and which way does it face?
+
+<Answer>
+
+Two of its edges, both from the first point, are $(-1,1,0)$ and $(-1,0,1)$. Their vector product is
+
+$$
+\begin{pmatrix}1\cdot1-0\cdot0\\0\cdot(-1)-(-1)\cdot1\\(-1)\cdot0-1\cdot(-1)\end{pmatrix}=\begin{pmatrix}1\\1\\1\end{pmatrix}.
+$$
+
+Its length is $\sqrt3$, so the sail has an area of $\tfrac12\sqrt3\approx\qty{0.87}{m^2}$. It faces along $(1,1,1)$, equally towards all three axes, or the opposite way if you look at its back.
+
+</Answer>
+
+<LeftOpen>
+
+We chose the right hand, and the left would have done as well. Does nature ever tell the two apart?
+
+</LeftOpen>
+
+<Next>
+
+Two arrows make a parallelogram, and their product gives its area. Three arrows make a box. Is there a product that gives its volume? [Triple products](/notes/triple-products) puts together the two that we have.
+
+</Next>

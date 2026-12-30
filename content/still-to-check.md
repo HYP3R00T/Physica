@@ -66,6 +66,11 @@ What somebody should look at before a note is called reviewed. Readers never see
 - `\vb` prints vectors upright and bold. NIST prints them bold and italic. Rajesh hasn't chosen yet.
 - Where a later note could answer the question left open at the end: a later note on frames of reference or on relativity. Newton and Leibniz disagreed about it.
 
+## [Special vectors and relationships](notes/vectors-and-vector-operations/special-vectors-and-relationships.mdx)
+
+- The wrong ideas this note works on are that something at rest has no velocity vector, and that antiparallel means opposite.
+- The zero vector is left out of parallel, antiparallel and orthogonal here. Linear algebra counts it as collinear with every vector, and later notes follow that.
+
 ## [Vector addition](notes/vectors-and-vector-operations/vector-addition.mdx)
 
 - The wrong ideas this note works on are that sizes of vectors add like numbers, and that anything with a size and a direction is a vector.
@@ -73,8 +78,62 @@ What somebody should look at before a note is called reviewed. Readers never see
 - The two turns of the book were worked out, not tried with a real book. Somebody should try them.
 - Where a later note could answer the question left open at the end: a later note on curved surfaces or on general relativity, through parallel transport.
 
+## [Vector subtraction](notes/vectors-and-vector-operations/vector-subtraction.mdx)
+
+- The wrong ideas this note works on are that equal speeds mean no change in velocity, and that the order of a difference doesn't matter.
+- The ball loses no speed at the wall. A real one loses some.
+
+## [Scalar multiplication](notes/vectors-and-vector-operations/scalar-multiplication.mdx)
+
+- The wrong idea this note works on is that multiplying by a number can turn an arrow to a new direction.
+
+## [Cartesian components](notes/vectors-and-vector-operations/cartesian-components.mdx)
+
+- The wrong idea this note works on is that the components are the vector, whatever the axes.
+- The unit vectors along the axes are written x, y and z with a hat, not i, j and k. Rajesh hasn't chosen.
+
+## [Component operations](notes/vectors-and-vector-operations/component-operations.mdx)
+
+- The wrong idea this note works on is that the inverse tangent on a calculator always gives the direction.
+
+## [Vector resolution](notes/vectors-and-vector-operations/vector-resolution.mdx)
+
+- The wrong ideas this note works on are that the parts of a force must add up to its size, and that axes are always across and up.
+- The weights and pulls are made up.
+
+## [Linear combinations](notes/vectors-and-vector-operations/linear-combinations.mdx)
+
+- The wrong idea this note works on is that more vectors always reach more places.
+- Where a later note could answer the question left open at the end: physics has no agreed answer. A note on relativity or on orbits in other numbers of dimensions could take it up.
+
+## [Scalar product](notes/vectors-and-vector-operations/scalar-product.mdx)
+
+- The wrong idea this note works on is that work is always force times distance.
+- Work is used before the note on work exists. That one should lead back here.
+- Neither the definition nor the formula from components has a source beside it. The formula is derived in the note.
+
+## [Vector product in three dimensions](notes/vectors-and-vector-operations/vector-product-in-three-dimensions.mdx)
+
+- The wrong ideas this note works on are that the product points along one of the two arrows, and that order and brackets don't matter.
+- That brackets open over a sum is stated without proof.
+- Where a later note could answer the question left open at the end: a note on the weak interaction, through the experiment of Wu on beta decay in 1957.
+
+## [Triple products](notes/vectors-and-vector-operations/triple-products.mdx)
+
+- The wrong idea this note works on is that a leaning box holds less than a straight one.
+- The formula for the vector triple product is stated without proof.
+
+## [Points and displacements](notes/vectors-and-vector-operations/points-and-displacements.mdx)
+
+- The wrong idea this note works on is that positions can be added like displacements.
+
+## [Vector equations of lines and planes](notes/vectors-and-vector-operations/vector-equations-of-lines-and-planes.mdx)
+
+- The wrong idea this note works on is that a line in space has just one equation.
+- The numbers of the aircraft are made up. It flies at 300 km/h.
+
 ## Hidden drafts on vectors
 
-- Old short drafts in `notes/vectors-and-vector-operations`, kept as raw material for the notes still to write. Their order: Cartesian components, vector operations, linear combinations, dot products and norms, angles and projections, lines and planes, real vector spaces, independence and bases, cross and triple products.
+- Old short drafts in `notes/vectors-and-vector-operations`, kept as raw material. Every topic of the unit now has a note of its own, so they may go once Rajesh agrees. Their order: coordinate vectors, vector operations, span and coefficients, dot products and norms, angles and projections, lines and planes, real vector spaces, independence and bases, cross and triple products.
 - Main reading: Serge Lang, Introduction to Linear Algebra, second edition, Chapter I. Chapter III follows from the definition of a real vector space.
 - More examples: https://textbooks.math.gatech.edu/ila/vectors.html and https://ximera.osu.edu/linearalgebra/textbook/vectorSpaces/definition

@@ -1,0 +1,104 @@
+---
+title: Triple products
+description: Three arrows make a leaning box. Its volume also tells you whether a four-legged table will wobble.
+---
+
+<BuildsOn>Builds on [Scalar product](/notes/scalar-product) and [Vector product in three dimensions](/notes/vector-product-in-three-dimensions). Here we use one after the other. The last part also uses [Linear combinations](/notes/linear-combinations).</BuildsOn>
+
+<Label is="question" />
+
+Take a straight stack of paper and push it sideways, so that it leans. Its sides are now slanted.
+
+Has its volume changed?
+
+<Label is="happens" />
+
+## Base times height
+
+<Drawing name="stacks">The same sheets, straight and leaning.</Drawing>
+
+It is still the same paper, so the volume is the same. What counts is the area of the base and the height straight up. The slanted edge got longer, and that makes no difference.
+
+<Label is="maths" />
+
+## A box made of three arrows
+
+Let $\vb{a}$ and $\vb{b}$ be the edges of the base and $\vb{c}$ the slanted edge. A box like this is called a **parallelepiped**.
+
+The base has the area $\abs{\vb{a}\times\vb{b}}$, and the arrow $\vb{a}\times\vb{b}$ stands straight up from it. The height is the part of $\vb{c}$ along that arrow. Area times the part along it is just what a scalar product gives:
+
+<Key role="result" says="The size of this number is the volume of the box.">
+
+$$
+(\vb{a}\times\vb{b})\cdot\vb{c}
+$$
+
+</Key>
+
+This is the **scalar triple product**. It is positive if $\vb{c}$ is on the side of the thumb and negative if it is on the other side.
+
+We could have stood the box on any of its faces, and the volume is the same. The sign stays the same as well, if we move the letters round in a ring. The right-hand rule goes round in the same ring for the axes. So
+
+$$
+(\vb{a}\times\vb{b})\cdot\vb{c}=(\vb{b}\times\vb{c})\cdot\vb{a}=(\vb{c}\times\vb{a})\cdot\vb{b}.
+$$
+
+Swap just two of the letters and you change hands, so the sign changes.
+
+<Label is="means" />
+
+## Flat boxes
+
+If the three arrows lie on one flat sheet, the box has no height and its volume is zero. It works the other way too, so three arrows are coplanar exactly when
+
+$$
+(\vb{a}\times\vb{b})\cdot\vb{c}=0.
+$$
+
+That is the same as saying that they are linearly dependent.
+
+A table with three legs never wobbles, because any three points lie on a flat floor. The fourth foot has to lie in the plane of the other three, and now we can test it.
+
+<Label is="maths" />
+
+## Two crosses
+
+We can also cross twice, $\vb{a}\times(\vb{b}\times\vb{c})$. This **vector triple product** is an arrow, and we can say where it lies without calculating. Take $\vb{b}$ and $\vb{c}$ that aren't collinear. The result is at a right angle to $\vb{b}\times\vb{c}$. That arrow stands up from the sheet of $\vb{b}$ and $\vb{c}$, so the result lies back in the sheet. It must be a combination of $\vb{b}$ and $\vb{c}$:
+
+<Key role="result" says="Working out the components shows which one. We only state it here.">
+
+$$
+\vb{a}\times(\vb{b}\times\vb{c})=\vb{b}\,(\vb{a}\cdot\vb{c})-\vb{c}\,(\vb{a}\cdot\vb{b})
+$$
+
+</Key>
+
+Try it on a case we know. For $\vu{x}\times(\vu{x}\times\vu{y})$ the right side is $\vu{x}\,(\vu{x}\cdot\vu{y})-\vu{y}\,(\vu{x}\cdot\vu{x})=-\vu{y}$, as [before](/notes/vector-product-in-three-dimensions#habits-to-give-up).
+
+With the brackets on the other side, the result lies in the sheet of $\vb{a}$ and $\vb{b}$ instead, so it is usually a different arrow.
+
+<Label is="check" />
+
+## Does the table wobble?
+
+The feet of a table are at $(0,0,0)$, $(80,0,0)$, $(0,60,1)$ and $(80,60,1)$, in centimetres. Two of them are 1 cm too high. Does it wobble on a flat floor?
+
+<Answer>
+
+From the first foot, the arrows to the others are $\vb{a}=(80,0,0)$, $\vb{b}=(0,60,1)$ and $\vb{c}=(80,60,1)$. The vector product is
+
+$$
+\vb{a}\times\vb{b}=(0,\,-80,\,4800),
+$$
+
+and $(\vb{a}\times\vb{b})\cdot\vb{c}=-4800+4800=0$. The four feet are coplanar. The table leans a little, but it doesn't wobble. You could have seen it from $\vb{c}=\vb{a}+\vb{b}$.
+
+If only the last foot were too high, at $(80,60,1)$ with the third at $(0,60,0)$, the product would be 4800. That table wobbles.
+
+</Answer>
+
+<Next>
+
+So far most arrows were free to slide. Feet of a table and houses on a map stay where they are. What can we do with points, and what not? [Points and displacements](/notes/points-and-displacements) begins with two friends who want to meet halfway.
+
+</Next>

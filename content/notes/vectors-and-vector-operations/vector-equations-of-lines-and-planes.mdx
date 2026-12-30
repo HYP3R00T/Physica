@@ -1,0 +1,128 @@
+---
+title: Vector equations of lines and planes
+description: Follow an aircraft along a straight line, find how close it comes to a tower, and describe a flat surface with one arrow.
+---
+
+<BuildsOn>Builds on [Points and displacements](/notes/points-and-displacements) and on both products, [scalar](/notes/scalar-product) and [vector](/notes/vector-product-in-three-dimensions).</BuildsOn>
+
+<Label is="question" />
+
+An aircraft flies straight and level at a height of $\qty{1}{km}$. At noon it is at $(-10,-5,1)$, counted in kilometres east, north and up from the foot of a tower. Every minute it moves by $(4,3,0)$.
+
+Where is it after $t$ minutes? How close does it come to the foot of the tower?
+
+<Label is="idea" />
+
+## A starting point and a direction
+
+<Drawing name="flight">The path from above. The height can't be seen here.</Drawing>
+
+Start at $\vb{p}$ and go $t$ times the step $\vb{d}$:
+
+<Key role="result" says="Each value of t gives one point of the line.">
+
+$$
+\vb{r}=\vb{p}+t\,\vb{d}
+$$
+
+</Key>
+
+This is the **vector equation of a line**. For the aircraft it is $\vb{r}=(-10,-5,1)+t\,(4,3,0)$. Negative $t$ gives the places it was before noon.
+
+Any point of the line can serve as $\vb{p}$, and any stretched or reversed $\vb{d}$ gives the same line. So two equations that look different may describe one line.
+
+<Label is="maths" />
+
+## Closest approach
+
+At the closest point, the arrow from the tower to the aircraft is at a right angle to the path. If it weren't, a place a little further along or a little further back would be closer. The tower is the origin, so that arrow is $\vb{r}$ itself:
+
+$$
+\begin{align*}
+\vb{r}\cdot\vb{d}&=0\\
+4(-10+4t)+3(-5+3t)&=0\\
+25t&=55
+\end{align*}
+$$
+
+So $t=2.2$ minutes, and the aircraft is then at $(-1.2,\ 1.6,\ 1)$. Its distance is $\sqrt{1.2^2+1.6^2+1^2}=\sqrt5\approx\qty{2.2}{km}$.
+
+There is also a shortcut that skips the time. Let $\vb{q}$ be the point we measure from, here the foot of the tower. The part of $\vb{q}-\vb{p}$ across the line is the distance, and a vector product picks out just that part:
+
+$$
+\text{distance}=\frac{\abs{(\vb{q}-\vb{p})\times\vb{d}}}{\abs{\vb{d}}}.
+$$
+
+For the aircraft, $(10,5,-1)\times(4,3,0)=(3,-4,10)$. Its length is $\sqrt{125}$, and $\sqrt{125}/5=\sqrt5$ again.
+
+<Label is="idea" />
+
+## One arrow for a whole surface
+
+<Aside kind="concept" name="Normal vector" drawing="tabletop">Every arrow in the surface is at a right angle to it.</Aside>
+
+How would you describe a tabletop? You could name two directions that lie in it, $\vb{u}$ and $\vb{v}$, not parallel, and go any amount of each: $\vb{r}=\vb{p}+s\vb{u}+t\vb{v}$. That is the [span](/notes/linear-combinations#mixing-vectors) of the two, moved to start at $\vb{p}$.
+
+There is a shorter way. Stand a pencil upright on the table. Whichever way you go on the tabletop, you move at a right angle to the pencil. An arrow like this is a **normal vector**, $\vb{n}$. A point $\vb{r}$ is in the plane when the way to it from a known point $\vb{p}$ of the plane has no part along $\vb{n}$:
+
+<Key role="result" says="The equation of a plane.">
+
+$$
+\vb{n}\cdot(\vb{r}-\vb{p})=0
+$$
+
+</Key>
+
+Open the bracket and it says $\vb{n}\cdot\vb{r}=\vb{n}\cdot\vb{p}$, where the right side is just a number. Take $\vb{n}=(1,2,2)$ and $\vb{p}=(1,2,2)$, and write $\vb{r}=(x,y,z)$. Then the plane is
+
+$$
+x+2y+2z=9.
+$$
+
+The numbers in front are the normal, and 9 is $\vb{n}\cdot\vb{p}$. If you know two directions in the plane instead, $\vb{u}\times\vb{v}$ is a normal.
+
+The distance of a point $\vb{q}$ from the plane is the part of $\vb{q}-\vb{p}$ along the normal:
+
+$$
+\text{distance}=\frac{\abs{\vb{n}\cdot(\vb{q}-\vb{p})}}{\abs{\vb{n}}}.
+$$
+
+<Label is="means" />
+
+## Comparing and meeting
+
+The arrows $\vb{d}$ and $\vb{n}$ tell you how lines and planes are turned:
+
+| | Parallel when | At a right angle when |
+| --- | --- | --- |
+| Two lines | $\vb{d}_1$ and $\vb{d}_2$ are collinear | $\vb{d}_1\cdot\vb{d}_2=0$ |
+| Two planes | $\vb{n}_1$ and $\vb{n}_2$ are collinear | $\vb{n}_1\cdot\vb{n}_2=0$ |
+| A line and a plane | $\vb{d}\cdot\vb{n}=0$ | $\vb{d}$ and $\vb{n}$ are collinear |
+
+Angles in between come from the scalar product of the same arrows. Take the size of the cosine, because either arrow could be reversed. For a line and a plane this gives the angle between the line and the normal, and the angle to the plane is 90° minus that.
+
+Whether they meet depends on $\vb{p}$ too.
+
+Two planes that aren't parallel always meet, in a line. To find where a line meets a plane, put the line into the equation of the plane. The line $\vb{r}=t\,(1,1,1)$ meets $x+2y+2z=9$ when $5t=9$, at $t=1.8$.
+
+Two lines in space usually don't meet at all, even when they aren't parallel. A road and the road on a bridge above it are like that. Such lines are called **skew**.
+
+<Label is="check" />
+
+## Above the slope
+
+A hillside is the plane $x+2y+2z=9$, with lengths in metres and $z$ pointing up. A lamp hangs at $(3,3,3)$. How far is it from the hillside? A cable runs along $\vb{r}=(0,0,6)+t\,(2,-1,0)$. Does it ever touch the hill?
+
+<Answer>
+
+The normal is $(1,2,2)$, with length 3. At the lamp $\vb{n}\cdot\vb{q}=3+6+6=15$, and $\vb{n}\cdot\vb{p}=9$. The distance is $(15-9)/3=\qty{2}{m}$.
+
+For the cable, $\vb{d}\cdot\vb{n}=2-2+0=0$, so it runs parallel to the hillside. At its starting point $x+2y+2z=12$, so it stays $(12-9)/3=\qty{1}{m}$ clear of the ground, on the same side as the lamp, and never touches it.
+
+</Answer>
+
+<Next>
+
+A plane is one equation for three unknown numbers. With three such planes, we can ask for the point that lies on all of them. Many problems in physics come down to that question, with more equations than three. Matrices were made for it, and [the next unit](/roadmap/algebra/matrices-and-linear-systems) takes them up.
+
+</Next>
