@@ -444,12 +444,9 @@ def main() -> None:
     note = "/* Written by scripts/build-fonts.py. Change the parts there, not here. */"
 
     if only in (None, "roots"):
-        css = []
+        # src/styles/math.css says where they are used.
         for name, gap in BLANK_ROOTS.items():
             blank_root(name, gap)
-            file = f"{name.lower().replace(' ', '-')}.woff2"
-            css.append(f'@font-face {{\n  font-family: "{name}";\n  src: url("./{file}") format("woff2");\n}}')
-        write_text("roots.css", "\n\n".join([note, *css]))
 
     if only in (None, "math"):
         build_math(note)

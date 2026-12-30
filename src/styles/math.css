@@ -1,6 +1,5 @@
 /* Browsers draw the equations themselves, from MathML. Temml's CSS evens out differences between browsers. */
 @import "./fonts/math.css";
-@import "./fonts/roots.css";
 @import "temml/dist/Temml-Local.css";
 
 /* XCharter looks a little smaller than Literata at the same size. STIX Two has the rare signs that XCharter lacks. */
@@ -232,71 +231,89 @@ math:not([display="block"]) > :is(mfrac, mrow:only-child > mfrac):only-child {
   margin-inline: 0;
 }
 
+/* A root sign with nothing drawn in it, from scripts/build-fonts.py. Each is a part of this stylesheet and never a file of its
+   own: without it Chrome would draw a second root sign beside ours. */
+@font-face {
+  font-family: "Physica Roots";
+  src: url("./fonts/physica-roots.woff2?inline") format("woff2");
+}
+
+@font-face {
+  font-family: "Physica Roots Firefox";
+  src: url("./fonts/physica-roots-firefox.woff2?inline") format("woff2");
+}
+
 /* A browser draws the line of a root on whole pixels and its hook between them, so the two never quite meet. Here the
-   browser only makes room, with a font whose root sign is empty, and the hook and the line are drawn as one shape. Safari
-   keeps its own roots. */
-@supports not (-webkit-backdrop-filter: blur(1px)) {
-  :is(msqrt, mroot) {
-    font-family: "Physica Roots";
-    /* Hides the line Firefox draws. */
-    -webkit-text-fill-color: transparent;
+   browser only makes room, with a font whose root sign is empty, and the hook and the line are drawn as one shape. The
+   browser's own root stays in Safari, on paper, in forced colours, which take the drawing away, and wherever there is no box
+   to draw in: a server that was already running when the markup changed sends the old one with these styles. Only the root
+   itself is ever transparent, never what stands in it. */
+@supports (not (-webkit-backdrop-filter: blur(1px))) and selector(:has(a)) {
+  @media screen and (forced-colors: none) {
+    :is(msqrt, mroot):has(> .root) {
+      font-family: "Physica Roots";
+      /* Hides the line Firefox draws. */
+      -webkit-text-fill-color: transparent;
 
-    @supports (-moz-appearance: none) {
-      font-family: "Physica Roots Firefox";
-    }
-  }
+      > * {
+        -webkit-text-fill-color: currentColor;
+      }
 
-  .root,
-  .root-index > * {
-    font-family: var(--maths);
-    -webkit-text-fill-color: currentColor;
-  }
-
-  .root {
-    --thin: max(1.1px, 0.05em);
-    --thick: max(1.7px, 0.085em);
-    --soft: 0.5px;
-    padding: 0 0 0.1em 0.68em;
-    /* The long stroke up to the line, the heavy one down, and the small one it starts with. */
-    background:
-      linear-gradient(
-          to bottom right,
-          transparent calc(50% - var(--thin) - var(--soft)),
-          currentColor calc(50% - var(--thin) + var(--soft)) calc(50% - var(--soft)),
-          transparent calc(50% + var(--soft))
-        )
-        0.36em 0 / 0.32em 100% no-repeat,
-      linear-gradient(
-          to top right,
-          transparent calc(50% - var(--thick) / 2 - var(--soft)),
-          currentColor calc(50% - var(--thick) / 2 + var(--soft)) calc(50% + var(--thick) / 2 - var(--soft)),
-          transparent calc(50% + var(--thick) / 2 + var(--soft))
-        )
-        0.13em 100% / 0.26em 0.5em no-repeat,
-      linear-gradient(
-          to bottom right,
-          transparent calc(50% - var(--thin) / 2 - var(--soft)),
-          currentColor calc(50% - var(--thin) / 2 + var(--soft)) calc(50% + var(--thin) / 2 - var(--soft)),
-          transparent calc(50% + var(--thin) / 2 + var(--soft))
-        )
-        0 calc(100% - 0.4em) / 0.17em 0.11em no-repeat;
-    print-color-adjust: exact;
-
-    /* Chrome gives the empty sign one pixel. */
-    @supports not (-moz-appearance: none) {
-      position: relative;
-      left: -1px;
+      @supports (-moz-appearance: none) {
+        font-family: "Physica Roots Firefox";
+      }
     }
 
-    @media (min-resolution: 1.5dppx) {
-      --soft: 0.3px;
+    .root,
+    .root-index > * {
+      font-family: var(--maths);
     }
-  }
 
-  .root-line {
-    margin-left: -0.08em;
-    padding: 0.13em 0.05em 0 0.1em;
-    border-top: 0.055em solid;
+    .root {
+      --thin: max(1.1px, 0.05em);
+      --thick: max(1.7px, 0.085em);
+      --soft: 0.5px;
+      padding: 0 0 0.1em 0.68em;
+      /* The long stroke up to the line, the heavy one down, and the small one it starts with. */
+      background:
+        linear-gradient(
+            to bottom right,
+            transparent calc(50% - var(--thin) - var(--soft)),
+            currentColor calc(50% - var(--thin) + var(--soft)) calc(50% - var(--soft)),
+            transparent calc(50% + var(--soft))
+          )
+          0.36em 0 / 0.32em 100% no-repeat,
+        linear-gradient(
+            to top right,
+            transparent calc(50% - var(--thick) / 2 - var(--soft)),
+            currentColor calc(50% - var(--thick) / 2 + var(--soft)) calc(50% + var(--thick) / 2 - var(--soft)),
+            transparent calc(50% + var(--thick) / 2 + var(--soft))
+          )
+          0.13em 100% / 0.26em 0.5em no-repeat,
+        linear-gradient(
+            to bottom right,
+            transparent calc(50% - var(--thin) / 2 - var(--soft)),
+            currentColor calc(50% - var(--thin) / 2 + var(--soft)) calc(50% + var(--thin) / 2 - var(--soft)),
+            transparent calc(50% + var(--thin) / 2 + var(--soft))
+          )
+          0 calc(100% - 0.4em) / 0.17em 0.11em no-repeat;
+
+      /* Chrome gives the empty sign one pixel. */
+      @supports not (-moz-appearance: none) {
+        position: relative;
+        left: -1px;
+      }
+
+      @media (min-resolution: 1.5dppx) {
+        --soft: 0.3px;
+      }
+    }
+
+    .root-line {
+      margin-left: -0.08em;
+      padding: 0.13em 0.05em 0 0.1em;
+      border-top: 0.055em solid;
+    }
   }
 }
 
@@ -349,6 +366,13 @@ mover > mo.tml-vec {
 .slashed {
   padding-block: 0.12em;
   background: linear-gradient(to bottom right, transparent 44%, currentColor 46% 54%, transparent 56%) center / 0.34em 100% no-repeat;
+  print-color-adjust: exact;
+
+  /* A letter without its slash is another letter, and forced colours would take the slash away. */
+  @media (forced-colors: active) {
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
 }
 
 /* The bars of a determinant would touch its letters. */

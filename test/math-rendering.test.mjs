@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
 import { unified } from "@astrojs/markdown-remark"
 import { describe, expect, test } from "vitest"
 import { rehypePlugins, remarkPlugins } from "../src/markdown/index.ts"
@@ -187,4 +188,21 @@ test("a root holds the box its sign is drawn in, and keeps its index", async () 
   expect(code).toMatch(/<msqrt><mrow class="root"><mrow class="root-line"><mspace height="0.68em"><\/mspace>/)
   expect(code).toMatch(/<mroot><mrow class="root">.*<\/mrow><mrow class="root-index"><mn>3<\/mn><\/mrow><\/mroot>/)
   expect(code.match(/class="root"/g)).toHaveLength(3)
+})
+
+test("the styles hide a root sign only where ours is drawn, and never what stands in it", () => {
+  const styles = readFileSync(new URL("../src/styles/math.css", import.meta.url), "utf8").replace(/\/\*.*?\*\//gs, "")
+  // A running site can send old markup with new styles. A root without our box must keep the browser's sign.
+  const hidden = [...styles.matchAll(/([^{};]*)\{[^{}]*-webkit-text-fill-color: transparent;\s*([^{}]*)\{([^{}]*)\}/g)]
+  expect(hidden.map(([, selector]) => selector.trim())).toEqual([":is(msqrt, mroot):has(> .root)"])
+  expect(styles.match(/text-fill-color: transparent/g)).toHaveLength(1)
+  const [[, , inside, rule]] = hidden
+  expect(inside.trim()).toBe("> *")
+  expect(rule).toContain("-webkit-text-fill-color: currentColor")
+  expect(styles).toMatch(/@media screen and \(forced-colors: none\) \{\s*:is\(msqrt, mroot\)/)
+  // Chrome draws a second root sign when this font is missing, so it is a part of the stylesheet.
+  expect(styles.match(/physica-roots[\w-]*\.woff2[^"]*/g)).toEqual([
+    "physica-roots.woff2?inline",
+    "physica-roots-firefox.woff2?inline",
+  ])
 })
