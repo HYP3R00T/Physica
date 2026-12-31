@@ -1,10 +1,12 @@
 // The still drawings of the notes, by name. A note puts one in with <Drawing name="…"> or <Aside drawing="…">.
 import { anatomy } from "./anatomy.ts"
 import { arrows } from "./arrows.ts"
+import { bodies } from "./bodies.ts"
 import { components } from "./components.ts"
 import { coordinates } from "./coordinates.ts"
 import { data } from "./data.ts"
 import { dimensions } from "./dimensions.ts"
+import { forces } from "./forces.ts"
 import type { Drawing } from "./ink.ts"
 import { limits } from "./limits.ts"
 import { motion } from "./motion.ts"
@@ -42,6 +44,8 @@ export const drawings: Record<string, Drawing> = {
   ...motion,
   ...coordinates,
   ...movers,
+  ...forces,
+  ...bodies,
 }
 
 /** What each one shows, in words. */

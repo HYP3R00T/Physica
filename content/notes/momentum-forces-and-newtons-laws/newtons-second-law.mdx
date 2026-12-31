@@ -1,0 +1,172 @@
+---
+title: Newton's second law
+description: How a force changes a motion, by how much and in which direction. From an empty trolley to a puck on ice and sand on a conveyor belt.
+---
+
+<BuildsOn>Builds on [Newton's first law](/notes/newtons-first-law), [Change in momentum](/notes/change-in-momentum) and [Systems and surroundings](/notes/systems-and-surroundings).</BuildsOn>
+
+<Label is="question" />
+
+You push an empty shopping trolley, and it shoots forward. You give a full one the same push, and it only creeps. Push the full one harder, and it picks up speed more quickly.
+
+If you know how hard you push, can you say exactly how the trolley will move?
+
+<Label is="idea" />
+
+## A force sets the rate
+
+The first law says that without a resultant force the velocity stays as it is. With the same mass, that also means the momentum stays as it is. So what does a resultant force do? It changes the momentum. The second law says how fast:
+
+<Aside kind="law" name="Newton's second law">Holds in inertial frames, for a system that always contains the same matter, at speeds far below that of light.</Aside>
+
+<Key role="law" says="The resultant of the external forces equals the rate at which the momentum changes.">
+
+$$
+\sum\vb{F}_\text{ext}=\dv{\vb{p}}{t}
+$$
+
+</Key>
+
+Read it from the right. $\dv{\vb{p}}{t}$ is what we observe: how quickly the momentum changes, and in which direction. On the left is what causes it. They are equal at every moment and they point the same way. Newton himself wrote about the change of the motion, meaning the momentum, and not about acceleration[^newton-second].
+
+We have already used it for the ball that hits a wall. Its momentum changed by $\qty{-7.2}{kg.m/s}$ in $\qty{0.012}{s}$, so the average resultant force on it was $-7.2/0.012=\qty{-600}{N}$, away from the wall.
+
+<Label is="maths" />
+
+## Mass times acceleration
+
+Most things we study keep their mass. Then the law can be written in a form that is easier to use. Put in $\vb{p}=m\vb{v}$ and use the product rule:
+
+$$
+\begin{align*}
+\sum\vb{F}_\text{ext}&=\dv{(m\vb{v})}{t}&&\text{definition of momentum}\\
+&=\dv{m}{t}\,\vb{v}+m\,\dv{\vb{v}}{t}&&\text{product rule}\\
+&=m\,\dv{\vb{v}}{t}&&\text{constant mass, so }\dv{m}{t}=0
+\end{align*}
+$$
+
+The last derivative is the acceleration:
+
+<Key role="result" says="The second law for a constant mass.">
+
+$$
+\sum\vb{F}_\text{ext}=m\,\vb{a}
+$$
+
+</Key>
+
+Solve it for the acceleration, $\vb{a}=\sum\vb{F}/m$, and it says what you felt with the trolley. Twice the force gives twice the acceleration. Twice the mass gives half of it.
+
+The trolley has a mass of $\qty{20}{kg}$. You push forward with $\qty{50}{N}$, and its wheels rub with $\qty{10}{N}$ backward. What is its acceleration?
+
+$$
+a=\frac{\sum F}{m}=\frac{50-10}{20}=\frac{\qty{40}{N}}{\qty{20}{kg}}=\qty{2.0}{m/s^2}.
+$$
+
+It is the resultant that counts, 40, and not your push alone. The unit works out too, because a newton is $\unit{kg.m/s^2}$. Divided by kilograms, $\unit{m/s^2}$ is left. Now load the trolley until it has $\qty{80}{kg}$ and suppose that the wheels still rub with $\qty{10}{N}$. Then $a=40/80=\qty{0.5}{m/s^2}$. Four times the mass, a quarter of the acceleration.
+
+<Label is="maths" />
+
+## One equation for each axis
+
+The law is a vector equation. Two vectors are equal when their components are equal, so it is really three equations:
+
+$$
+\begin{align*}
+\sum F_x&=m\,a_x\\
+\sum F_y&=m\,a_y\\
+\sum F_z&=m\,a_z
+\end{align*}
+$$
+
+Each axis has its own. A force along $x$ changes only the velocity along $x$. This is why, in [projectile motion](/notes/projectile-motion), the way ahead and the fall didn't disturb each other. Gravity has no component ahead, so $a_x=0$.
+
+<Label is="maths" />
+
+## The same force, two different motions
+
+<Drawing name="two-pucks">Two pucks with the same force on them, shown every half second. The red one started from rest and the other one was already moving to the right.</Drawing>
+
+A puck of $\qty{0.50}{kg}$ lies on smooth ice. From $t=0$ on, it is pushed with a constant $\qty{1.5}{N}$ in the $y$ direction, for example by a small fan that is fixed on top of it. Find its motion.
+
+**1. Forces to acceleration.** The components of the resultant are $(0,\,1.5)$, so
+
+$$
+\vb{a}=\frac{\sum\vb{F}}{m}=\frac{(0,\,1.5)}{0.50}=(0,\,3)\,\unit{m/s^2}.
+$$
+
+**2. Acceleration to velocity.** Integrate. Each integration needs a starting value, as in [Integrals in kinematics](/notes/integrals-in-kinematics):
+
+$$
+\vb{v}=\vb{v}_0+\vb{a}\,t.
+$$
+
+**3. Velocity to position.** Integrate once more:
+
+$$
+\vb{r}=\vb{r}_0+\vb{v}_0\,t+\tfrac12\,\vb{a}\,t^2.
+$$
+
+Here we are stuck until we know $\vb{r}_0$ and $\vb{v}_0$. The second law gave us the acceleration and nothing else. Where the puck was and how it moved at the start are extra facts, called the **initial conditions**. Let it start at the origin, and take two cases. In the first it starts from rest, and in the second it is already moving along $x$ at $\qty{4}{m/s}$:
+
+$$
+\begin{align*}
+\vb{v}_0=(0,0):&\quad\vb{r}=(0,\;1.5\,t^2)\\
+\vb{v}_0=(4,0):&\quad\vb{r}=(4t,\;1.5\,t^2)
+\end{align*}
+$$
+
+After 2 seconds the first puck is at $(0,6)$ and the second at $(8,6)$. The first moves in a straight line, the way it is pushed. The second follows a parabola. At $t=2$ its velocity is $(4,6)$, which isn't in the direction of the force at all.
+
+So a force doesn't tell a thing where to go. It tells the velocity how to *change*. The motion is along the force only if the velocity at the start is zero or already lies along the force, and the force keeps its direction.
+
+Forces and initial conditions together fix the whole motion, before and after. If the force changes with time or place, the steps are the same, but the integrals are harder. If a force on a mass of $\qty{2}{kg}$ grows as $F=6t$ newtons, then $a=3t$, and from rest the velocity is $\int_0^t3\tau\dd{\tau}=\tfrac32t^2$. (Here $\tau$ stands for the moments between 0 and $t$.)
+
+<Label is="limit" />
+
+## When matter comes in or goes out
+
+The law is about a **fixed collection of matter**. If matter enters or leaves, you have to choose the system with care.
+
+Sand falls straight down onto a conveyor belt, $\qty{3.0}{kg}$ every second. The belt runs at a steady $\qty{2.0}{m/s}$. Which force is needed to keep it going, leaving out friction in the machine? The belt isn't accelerated, so $m\vb{a}$ might make you say zero. But the sand is. Before it lands it has no momentum along the belt, and afterwards it has. Take as the system the belt and *all* the sand, including the sand that is still falling. That is always the same matter. Each second, $\qty{3.0}{kg}$ of it go from 0 to $\qty{2.0}{m/s}$ along the belt:
+
+$$
+F=\frac{\Delta p}{\Delta t}=\frac{\qty{3.0}{kg}\cdot\qty{2.0}{m/s}}{\qty{1}{s}}=\qty{6.0}{N}.
+$$
+
+Now the reverse. A cart rolls along freely, and sand trickles out through a hole in its floor. The mass of the cart gets smaller, so the momentum of the cart gets smaller. Does that mean that a force acts on it? No. The sand drops out at the same velocity as the cart and takes its share of the momentum along. Nothing pushes, and the cart keeps its speed. If you put the shrinking mass of the cart into $\sum\vb{F}=\dv{\vb{p}}{t}$, you would find a force that isn't there. The cart alone isn't a fixed collection of matter. The cart with all of its sand is.
+
+The other two conditions are in the margin note above. In a braking bus the law fails like the first one, because the bus isn't an inertial frame. And at speeds near that of light, $m\vb{a}$ is no longer right.
+
+<Label is="check" />
+
+## A lift, and a boat with an engine
+
+**First.** A lift of $\qty{800}{kg}$ is pulled up by its cable with $\qty{8640}{N}$, and the Earth pulls it down with $\qty{7840}{N}$. What is its acceleration? Can you say whether it is moving up or down?
+
+**Second.** A model boat of $\qty{2.0}{kg}$ drifts east at $\qty{3.0}{m/s}$. Then its engine pushes it north with a steady $\qty{1.0}{N}$ for 4 seconds. Leave out the drag of the water. Which way and how fast does it move at the end, and where is it?
+
+<Answer>
+
+**First.** With up as positive, $a=(8640-7840)/800=800/800=\qty{1.0}{m/s^2}$, upwards. You can't say which way it moves. It may be going up and getting faster, or going down and getting slower. The forces fix the acceleration, and the velocity depends on what went before.
+
+**Second.** With $x$ east and $y$ north, $\vb{a}=(0,\,1.0)/2.0=(0,\,0.5)\,\unit{m/s^2}$. Then
+
+$$
+\begin{align*}
+\vb{v}&=(3.0,\;0.5\cdot4)=(3.0,\,2.0)\,\unit{m/s}\\
+\vb{r}&=(3.0\cdot4,\;\tfrac12\cdot0.5\cdot4^2)=(12,\,4)\,\unit{m}
+\end{align*}
+$$
+
+Its speed is $\sqrt{3.0^2+2.0^2}\approx\qty{3.6}{m/s}$. The tangent of the angle is $2/3$, so it moves at about 34° north of east. Although the engine pushed due north all the time, the boat never went that way.
+
+</Answer>
+
+<Next>
+
+The wall pushed the ball with 600 newtons. What did the ball do to the wall? And when a lorry runs into a small car, which of them is pushed harder? [Newton's third law](/notes/newtons-third-law) has an answer that most people don't believe at first.
+
+</Next>
+
+[^newton-second]: Isaac Newton, [Mathematical Principles of Natural Philosophy, translated by Andrew Motte, Laws of Motion, Law II](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1846)/Axioms,_or_Laws_of_Motion). The change of motion is proportional to the force and in its direction.

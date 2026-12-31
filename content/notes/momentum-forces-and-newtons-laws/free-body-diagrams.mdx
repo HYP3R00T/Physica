@@ -1,0 +1,159 @@
+---
+title: Free-body diagrams
+description: One thing, cut free from everything around it, with an arrow for each force on it. How to draw it, and how to get the equations from it.
+---
+
+<BuildsOn>Builds on [Systems and surroundings](/notes/systems-and-surroundings), [Newton's third law](/notes/newtons-third-law), [Vector resolution](/notes/vector-resolution) and the notes on [normal force](/notes/normal-force), [tension](/notes/tension) and [friction](/notes/dry-friction).</BuildsOn>
+
+<Label is="question" />
+
+You pull a child on a sledge over level snow, with a rope that slants up to your hand. The sledge and the child together have a mass of $\qty{30}{kg}$. You pull with $\qty{100}{N}$ at 30° above the horizontal, and the snow rubs with $\qty{40}{N}$.
+
+What is the acceleration? And how hard does the snow push up? Is it as much as the weight?
+
+<Label is="idea" />
+
+## Draw one thing and nothing else
+
+<Aside kind="concept" name="Free-body diagram">A drawing of one system alone, with all external forces on it. Not a picture of the scene.</Aside>
+
+There are you, a rope, a sledge, a child, the snow and the Earth, and they all push and pull each other. If you draw all of it in one picture, you get a tangle of arrows. The way out is to look at one system at a time. A **free-body diagram** shows this system alone, cut free from everything around it. What was around it is replaced by the forces that it exerts.
+
+<Drawing name="sledge-free">On the left the scene. On the right the free-body diagram of the sledge with the child, as a single point.</Drawing>
+
+Five steps lead from the scene to the answer.
+
+### 1. Choose the system
+
+Here it is the sledge with the child on it. They move together, and we don't ask what they do to each other. We only ask about motion along a line, so a dot is enough to stand for them.
+
+### 2. Find the forces on it
+
+Go through them in a fixed order, so that you don't forget any:
+
+- **What acts from a distance?** The Earth: the weight $\vb{W}$, down.
+- **What touches the system?** Go once round it. The snow touches it from below. A surface can do two things, push straight out, which is the normal force $\vb{N}$, and rub along itself, which is the friction $\vb{f}$. The rope touches it in front: the tension $\vb{T}$, along the rope and away from the sledge.
+
+The air touches it too, but at this speed its push is small, and we leave it out. Say so when you leave something out. Nothing else touches it, so there are no more forces. For each arrow, say "on the sledge by ___". The answers are the Earth, the snow, the snow and the rope. If you can't name who exerts a force, cross it out.
+
+### 3. Choose a frame and axes
+
+The frame has to be [inertial](/notes/newtons-first-law#a-bus-in-which-the-law-fails), or the second law doesn't hold. The ground is one. Then choose the axes so that the acceleration lies along one of them. The sledge moves along the snow, so take $x$ forward and $y$ up.
+
+### 4. Split what is at a slant
+
+$\vb{W}$, $\vb{N}$ and $\vb{f}$ already lie along the axes. The rope doesn't. Its angle to the $x$ axis is 30°:
+
+$$
+\begin{align*}
+T_x&=T\cos30^\circ=100\cdot0.866\approx\qty{86.6}{N}\\
+T_y&=T\sin30^\circ=100\cdot0.500=\qty{50}{N}
+\end{align*}
+$$
+
+If you draw the parts, draw them dashed. They *replace* $\vb{T}$ and don't come on top of it.
+
+### 5. Write the second law for each axis
+
+Along $y$ the sledge doesn't move, so $a_y=0$. The weight is $30\cdot9.8=\qty{294}{N}$:
+
+$$
+\begin{align*}
+N+T_y-W&=0\\
+N&=294-50=\qty{244}{N}
+\end{align*}
+$$
+
+The snow pushes with *less* than the weight, because the rope carries a part. Along $x$:
+
+$$
+\begin{align*}
+T_x-f&=m\,a\\
+a&=\frac{86.6-40}{30}\approx\qty{1.6}{m/s^2}
+\end{align*}
+$$
+
+A look back is part of the method. Is the sign right? The sledge speeds up forward, yes. Is the size believable? It is about a sixth of $g$, which is possible for a good pull. And if you let the angle go to zero, the rope no longer lifts, and $N$ goes back to 294, as it should.
+
+<Label is="means" />
+
+## What doesn't belong in the drawing
+
+- **"$m\vb{a}$" isn't a force.** It is what the forces add up to. It stands on the other side of the equation.
+- **There is no "force of motion".** A sledge that glides on after you let go of the rope has three forces on it: weight, normal force and friction. None of them points forward. If you want to show the velocity, draw it beside the diagram and not on it.
+- **Forces on other things stay out.** The sledge pulls the rope back and presses on the snow. Both are real, but they don't act on the sledge.
+- **The resultant isn't one more arrow.** If you draw the forces, you already have it. Counting both counts everything twice.
+
+<Label is="maths" />
+
+## Two bodies, two diagrams
+
+Book A of $\qty{1.0}{kg}$ lies on book B of $\qty{2.0}{kg}$, and B lies on a table. How hard does the table push?
+
+<Drawing name="two-books">Each book with the forces on it. The two blue arrows are one interaction pair.</Drawing>
+
+Each book gets its own diagram. **On A** act the Earth, down with $1.0\cdot9.8=\qty{9.8}{N}$, and book B, up with $N_1$. A is at rest:
+
+$$
+N_1-9.8=0\quad\Rightarrow\quad N_1=\qty{9.8}{N}.
+$$
+
+**On B** act three forces. The Earth pulls it down with $2.0\cdot9.8=\qty{19.6}{N}$. The table pushes it up with $N_2$. And book A presses it down. By the third law, A presses on B just as hard as B on A, with $N_1$:
+
+$$
+\begin{align*}
+N_2-19.6-N_1&=0\\
+N_2&=19.6+9.8=\qty{29.4}{N}
+\end{align*}
+$$
+
+Notice what presses on B: a *contact force* from A. It isn't "the weight of A". That acts on A and is exerted by the Earth. Here the two happen to be equally large. In a lift that speeds up they aren't, and if you mix them up you get it wrong.
+
+A check: take both books as one system. Then $N_1$ is internal, and $N_2=(1.0+2.0)\cdot9.8=\qty{29.4}{N}$ again.
+
+<Label is="idea" />
+
+## Pair or balance?
+
+The drawing of the books shows two kinds of equal and opposite forces. Keep them apart:
+
+| | Interaction pair | Balanced forces |
+| --- | --- | --- |
+| Example | On A by B, and on B by A | On A by the Earth, and on A by B |
+| They act on | Two different things | The same thing |
+| In the diagrams | One arrow in each | Both in the same one |
+| Equal because of | The third law, always | The first law, only in equilibrium |
+
+There is a quick test. If you find both forces of a pair in *one* diagram, there is a mistake: either one of them doesn't belong there, or the system has both things inside, and then the pair is internal and neither should be drawn.
+
+<Label is="limit" />
+
+## A dot has no edges
+
+By drawing a dot, we have decided that all forces act at one place. For the sledge that is fine. If you ask whether a ladder slips or a cupboard tips over, it matters where each force acts. Then you have to draw the thing with its shape, and each arrow at its place. The unit on rotation needs diagrams like that.
+
+<Label is="check" />
+
+## Draw three
+
+Draw a free-body diagram for each of these. Then write down the forces with "on ___ by ___":
+
+1. A football in the air after the kick, with the air left out.
+2. A car that drives up a hill at a steady speed.
+3. A magnet of $\qty{0.050}{kg}$ that sticks to the side of a fridge. The fridge attracts it with $\qty{4.0}{N}$. How large are the normal force and the friction?
+
+<Answer>
+
+1. One arrow: on the ball by the Earth, down. No force from the foot, which isn't touching the ball any more.
+2. Four kinds. By the Earth, straight down. By the road, straight out of the surface: the normal force. By the road, along the surface and *uphill*: the friction on the driven wheels, which push backward against the road. By the air, downhill, against the motion. They add up to zero because the velocity is constant.
+3. On the magnet act four forces: its weight, $0.050\cdot9.8=\qty{0.49}{N}$, down. The magnetic pull of the fridge, $\qty{4.0}{N}$, into the door. The normal force of the door, straight out of it. The friction of the door, along it. The magnet is at rest, so each axis has to balance. Across the door: $N=\qty{4.0}{N}$. Along the door: $f=\qty{0.49}{N}$, upwards.
+
+   Both the magnetic pull and the normal force are exerted by the fridge on the magnet. So they aren't a pair, although they are equal and opposite. They only balance.
+
+</Answer>
+
+<Next>
+
+With this method you can take on almost any situation with one body. A few come up again and again: a hanging lamp, a crate that is pushed at an angle, a block on a slope. [Basic force-diagram models](/notes/basic-force-diagram-models) works through them.
+
+</Next>

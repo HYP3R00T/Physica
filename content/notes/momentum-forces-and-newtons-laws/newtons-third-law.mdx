@@ -1,0 +1,161 @@
+---
+title: Newton's third law
+description: A lorry and a small car collide, and each pushes the other equally hard. Why that is true, and why the car still comes off worse.
+---
+
+<BuildsOn>Builds on [Newton's second law](/notes/newtons-second-law) and [Systems and surroundings](/notes/systems-and-surroundings).</BuildsOn>
+
+<Label is="question" />
+
+A lorry of $\qty{10000}{kg}$ runs head-on into a car of $\qty{1000}{kg}$. The car is thrown back and crushed. The lorry hardly slows down.
+
+During the crash, which is larger: the force on the car by the lorry, or the force on the lorry by the car?
+
+<Label is="idea" />
+
+## They are equal
+
+Most people choose the force on the car. In studies of how students think about collisions, two ideas come up again and again: that the heavier one pushes harder, and that the more active one does[^wells]. Both are wrong. At every moment of the crash, the two forces are equally large.
+
+<Aside kind="law" name="Newton's third law">For forces between things that touch, or attract each other as slow or resting bodies. Its limit is described below.</Aside>
+
+> When one thing exerts a force on another, the other exerts a force on the first that is equally large and points the opposite way.
+
+This is Newton's third law[^newton-third]. Write $\vb{F}_{\text{on A by B}}$ for the force on A by B:
+
+<Key role="law" says="The two sides of one interaction: the same size, opposite directions, on different things.">
+
+$$
+\vb{F}_{\text{on A by B}}=-\vb{F}_{\text{on B by A}}
+$$
+
+</Key>
+
+This fits with what a force is. It is an interaction between two things, and not something that the stronger one does to the weaker one. You can't touch without being touched. Hook two spring balances together and let two people pull, one at each end. However they pull, and even if only one of them "really" pulls, both balances show the same number (as long as they are light).
+
+Newton called the two forces *action* and *reaction*. The words are unlucky, because they sound as if one came first and the other were an answer. Neither comes first. Both begin together and end together, and you may call either one the action. It is better to speak of an **interaction pair**.
+
+<Label is="maths" />
+
+## So why is the car crushed?
+
+<Drawing name="lorry-and-car">The forces are equally long arrows. The accelerations aren't.</Drawing>
+
+Equal forces don't have equal effects. Say that at some moment each of them is pushed with $\qty{200000}{N}$. Let $x$ point the way the lorry drives. Then use the second law for each one separately, with its own mass:
+
+$$
+\begin{align*}
+\text{lorry:}\quad a&=\frac{\qty{-200000}{N}}{\qty{10000}{kg}}=\qty{-20}{m/s^2}\\
+\text{car:}\quad a&=\frac{\qty{+200000}{N}}{\qty{1000}{kg}}=\qty{+200}{m/s^2}
+\end{align*}
+$$
+
+The car has a tenth of the mass and so ten times the acceleration. In the time in which the lorry loses $\qty{2}{m/s}$, the velocity of the car changes by $\qty{20}{m/s}$. That is what the people inside feel. What we see in the wreck is the *effect* of the forces, and we take it for the forces themselves.
+
+<Label is="idea" />
+
+## How to find the partner of a force
+
+Say the force in the form "on A by B", and swap the two names. The partner of "on the car by the lorry" is "on the lorry by the car". A few more:
+
+| Force | Its partner |
+| --- | --- |
+| On the apple by the Earth (gravity, down) | On the Earth by the apple (gravity, up) |
+| On the book by the table (up) | On the table by the book (down) |
+| On the ground by your foot (backward) | On your foot by the ground (forward) |
+
+The third row is how you walk. You push the ground backward, and it is the ground that pushes *you* forward.
+
+The first row looks strange. Does an apple really pull up the whole Earth? It does, with $\qty{1}{N}$ if the Earth pulls it with $\qty{1}{N}$. The mass of the Earth is about $\qty{6e24}{kg}$, so its acceleration is
+
+$$
+a=\frac{\qty{1}{N}}{\qty{6e24}{kg}}\approx\qty{2e-25}{m/s^2}.
+$$
+
+While the apple falls for one second, the Earth moves by about $\qty{e-25}{m}$ towards it. That is far less than the size of a single proton.
+
+<Label is="means" />
+
+## Balanced isn't the same as paired
+
+A book lies on a table. The Earth pulls it down with $\qty{10}{N}$, and the table pushes it up with $\qty{10}{N}$. These two are equal and opposite. Are they an interaction pair?
+
+No, and there are two ways to see it. **They act on the same thing**, the book. The two forces of a pair never do. **They are of different kinds**: one is gravity and the other a contact force. The two forces of a pair are always the same kind, because they are one interaction.
+
+They are equal for another reason: the book is at rest, so by the first law the forces on it must add up to zero. Put the table into a lift that starts going up. Now the book is accelerated upwards, and the table pushes with more than $\qty{10}{N}$ while the Earth still pulls with 10. Balanced forces are equal only as long as there is equilibrium. The forces of a pair are equal *always*, at rest, in a crash or in a rocket.
+
+This also settles an old riddle. A horse pulls a cart, and the cart pulls the horse back just as hard. How can they ever get going? The two forces act on different things, so they can't cancel each other for either one. Ask about the cart: the horse pulls it forward, the ground rubs backward, and if the first is larger, the cart speeds up. Ask about the horse: the cart pulls it backward and the ground pushes its hooves forward. If the push of the ground is larger, the horse speeds up. In the end it is the ground that gets both of them going.
+
+<Label is="maths" />
+
+## Why internal forces cancel
+
+In [Systems and surroundings](/notes/systems-and-surroundings) we used the rule that internal forces don't change the momentum of the whole. Now we can prove it. Take a system of two things, 1 and 2. On each act the force of the other one and perhaps an external force. The second law for each:
+
+$$
+\begin{align*}
+\dv{\vb{p}_1}{t}&=\vb{F}_{1,\text{ext}}+\vb{F}_{\text{on 1 by 2}}\\
+\dv{\vb{p}_2}{t}&=\vb{F}_{2,\text{ext}}+\vb{F}_{\text{on 2 by 1}}
+\end{align*}
+$$
+
+Add the two lines. On the left, the sum of the derivatives is the derivative of the sum $\vb{P}=\vb{p}_1+\vb{p}_2$, the momentum of the whole system. On the right, the last two terms are an interaction pair, so by the third law they add up to zero:
+
+$$
+\dv{\vb{P}}{t}=\vb{F}_{1,\text{ext}}+\vb{F}_{2,\text{ext}}+\underbrace{\vb{F}_{\text{on 1 by 2}}+\vb{F}_{\text{on 2 by 1}}}_{=\,\vb{0}}.
+$$
+
+Only the external forces are left. With three, or with a million parts, it is the same: every internal force has its partner inside the system, and they go out in pairs.
+
+<Key role="result" says="For a whole system, only external forces change the total momentum.">
+
+$$
+\dv{\vb{P}}{t}=\sum\vb{F}_\text{ext}
+$$
+
+</Key>
+
+This is why you can't push a car from the inside. It also explains the trolleys with the spring in [Mass and inertia](/notes/mass-and-inertia). They are pushed equally hard for the same time, so their momenta change by equal amounts, $m\,\abs{\Delta v}=m_\text{s}\,\abs{\Delta v_\text{s}}$. Divide by $m_\text{s}$ and by $\abs{\Delta v}$, and there is the ratio that we used to define the mass.
+
+<Label is="limit" />
+
+## When the two are far apart
+
+The law compares two forces *at the same moment*. That makes sense for things that touch. For things far apart it can't be the whole truth, because no effect travels faster than light. If you suddenly shake an electric charge here, a charge on the Moon notices it more than a second later, and in between the two forces needn't be equal and opposite. The field between them carries the missing momentum. If the field is counted as part of the system, the momentum still adds up.
+
+For contact forces, for ropes, and for gravity between slow bodies, you can rely on the third law.
+
+<Label is="check" />
+
+## On the ice
+
+Two skaters stand face to face on smooth ice. Nadia has a mass of $\qty{60}{kg}$ and Tom $\qty{40}{kg}$. Only Nadia pushes, with a steady $\qty{90}{N}$ for $\qty{0.50}{s}$. How fast does each of them move afterwards? What is the total momentum?
+
+Then: you stand on bathroom scales, at rest. The Earth pulls you down. What is the partner of that force? (It isn't the push of the scales.)
+
+<Answer>
+
+The third law gives the force on Nadia by Tom: also $\qty{90}{N}$, in the opposite direction, although Tom did nothing. Let $x$ point from Nadia to Tom:
+
+$$
+\begin{align*}
+\text{Tom:}\quad v&=\frac{90}{40}\cdot0.50\approx\qty{+1.13}{m/s}\\
+\text{Nadia:}\quad v&=\frac{-90}{60}\cdot0.50=\qty{-0.75}{m/s}
+\end{align*}
+$$
+
+The momenta are $+45$ and $\qty{-45}{kg.m/s}$ and add up to zero, as before the push. No horizontal external force acted on the pair.
+
+Swap the names in "on you by the Earth" and you get "on the Earth by you": you pull the whole Earth upwards, by gravity. The push of the scales is a contact force on you, and its partner is your push on the scales.
+
+</Answer>
+
+<Next>
+
+These three laws are all we need to work with forces. They have been tested for more than three hundred years, from falling stones to planets. And still they aren't exactly true. [Scope of Newtonian mechanics](/notes/scope-of-newtonian-mechanics) looks for the places where they give out.
+
+</Next>
+
+[^wells]: J. Wells, R. Henderson, A. Traxler, P. Miller and J. Stewart, [Exploring the structure of misconceptions in the Force and Motion Conceptual Evaluation with modified module analysis](https://arxiv.org/abs/2001.00967), Physical Review Physics Education Research 16, 010121 (2020). Greater mass and greater activity taken as signs of a greater force, in questions about a truck and a car.
+
+[^newton-third]: Isaac Newton, [Mathematical Principles of Natural Philosophy, translated by Andrew Motte, Laws of Motion, Law III](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1846)/Axioms,_or_Laws_of_Motion). To every action there is an equal and opposite reaction.

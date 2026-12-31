@@ -1,0 +1,172 @@
+---
+title: Systems with ideal strings and pulleys
+description: Two weights on one string over a pulley, and a bucket that pulls a block across a table. How fast they go, and what the string feels.
+---
+
+<BuildsOn>Builds on [Tension](/notes/tension) and [Free-body diagrams](/notes/free-body-diagrams).</BuildsOn>
+
+<Label is="question" />
+
+A block of $\qty{4.0}{kg}$ lies on a smooth table. A string runs from it over a pulley at the edge, and a bucket of $\qty{1.0}{kg}$ hangs on the string. You let go.
+
+The bucket has a weight of $\qty{9.8}{N}$. Is that how hard the string pulls the block?
+
+<Label is="idea" />
+
+## The string can't pull with the full weight
+
+Suppose it did, with $\qty{9.8}{N}$. Then the string would also pull the *bucket* up with $\qty{9.8}{N}$, because an ideal string has the same tension at both ends. The forces on the bucket would cancel, and it wouldn't start to move. But it does move. So the string has to pull with less than the weight of the bucket. How much less, we don't know yet. The tension is an unknown, just like the acceleration.
+
+Two unknowns need two equations, and we have two bodies. Each gives one.
+
+<Aside kind="model" name="Ideal string and pulley">The string has no mass, keeps its length and stays taut. The pulley has no mass and doesn't rub.</Aside>
+
+The ideal string and the ideal pulley do two things for us, as in [Tension](/notes/tension):
+
+- **One tension.** $T$ is the same at both ends of the string, also round the pulley.
+- **One acceleration.** The string keeps its length, so the motions are linked.
+
+<Label is="maths" />
+
+## How the motions are linked
+
+Let $x$ be the distance of the block from the pulley, along the table, and $y$ the distance of the bucket below the pulley. The string runs along both, plus a short piece round the wheel, which doesn't change. Its length is fixed:
+
+$$
+x+y=\text{constant}.
+$$
+
+Differentiate twice with respect to time. The constant drops out:
+
+$$
+\dv[2]{x}{t}+\dv[2]{y}{t}=0\quad\Rightarrow\quad\dv[2]{y}{t}=-\dv[2]{x}{t}.
+$$
+
+When the bucket sinks by a centimetre, the block gets a centimetre closer to the pulley. The accelerations are equally large. This is the **constraint**. To avoid the minus sign, choose for each body its own positive direction, the one in which it will move: towards the pulley for the block, down for the bucket. Then both have the same acceleration $a$.
+
+<Label is="maths" />
+
+## Block and bucket
+
+<Drawing name="table-and-bucket">The setup, and a free-body diagram for each of the two. The tension T is the same in both. The faint arrows, the weight and the normal force of the block, aren't to scale.</Drawing>
+
+Call the masses $M=\qty{4.0}{kg}$ for the block and $m=\qty{1.0}{kg}$ for the bucket.
+
+**The block.** Along the table only the string acts. (Its weight and the normal force cancel.)
+
+$$
+T=M\,a
+$$
+
+**The bucket.** The Earth pulls it down and the string pulls it up. Down is positive here:
+
+$$
+mg-T=m\,a
+$$
+
+**Add the two equations.** The tension has the opposite sign in the second, so it drops out:
+
+$$
+\begin{align*}
+mg&=M\,a+m\,a\\
+mg&=(M+m)\,a\\
+a&=\frac{m}{M+m}\,g=\frac{1.0}{5.0}\cdot9.8=\qty{1.96}{m/s^2}
+\end{align*}
+$$
+
+**Go back for the tension.** Use the simpler of the two equations: $T=M\,a=4.0\cdot1.96=\qty{7.84}{N}$. As we expected, that is less than $\qty{9.8}{N}$. Test it with the other equation: $9.8-7.84=\qty{1.96}{N}$, and $m\,a=1.0\cdot1.96$. It fits.
+
+<Label is="means" />
+
+## The same as one body
+
+Look at the line $mg=(M+m)\,a$. It reads like the second law for a single body with the mass $M+m$ that is pulled by one force, $mg$. That is what we get if we take both bodies and the string as *one system*. The tension is then internal and doesn't appear. What drives the system is the weight of the bucket alone, and what has to be set in motion is everything.
+
+This is the **combined-system** equation. It needs some care, because the block moves sideways and the bucket moves down. As vectors, their accelerations are different, and the pulley also pushes on the string from outside. The equation is a shortcut *along the string*. For each body we took only the direction in which it moves, and in that direction both have the same $a$. The ideal pulley turns the direction of the string but neither helps nor hinders its motion along itself, so its push doesn't appear. What allows the shortcut is the pair of equations that we have just added. It gives $a$ quickly. But it can't give $T$, since an internal force can't be seen from outside. For that you have to cut the string and look at one body. So a good order is: first the whole for $a$, then one part for $T$.
+
+<Label is="maths" />
+
+## The Atwood machine
+
+Hang a mass on both ends of the string: $m_1=\qty{3.0}{kg}$ and $m_2=\qty{2.0}{kg}$. This is called an **Atwood machine**.
+
+<Drawing name="atwood">The two masses and a free-body diagram for each.</Drawing>
+
+The heavier one will sink. Take down as positive for $m_1$ and up as positive for $m_2$. Then both have the same acceleration $a$:
+
+$$
+\begin{align*}
+m_1g-T&=m_1a&&\text{heavier mass, down is positive}\\
+T-m_2g&=m_2a&&\text{lighter mass, up is positive}
+\end{align*}
+$$
+
+Add them, and $T$ drops out:
+
+$$
+(m_1-m_2)\,g=(m_1+m_2)\,a.
+$$
+
+<Key role="result" says="Atwood machine: the difference of the masses drives it, and the sum has to be moved.">
+
+$$
+a=\frac{m_1-m_2}{m_1+m_2}\,g
+$$
+
+</Key>
+
+With the numbers, $a=\frac{1.0}{5.0}\cdot9.8=\qty{1.96}{m/s^2}$. The second equation gives the tension:
+
+$$
+\begin{align*}
+T&=m_2\,(g+a)\\
+&=2.0\cdot(9.8+1.96)\approx\qty{23.5}{N}.
+\end{align*}
+$$
+
+It lies between the two weights, 19.6 and $\qty{29.4}{N}$. It must: the lighter one is being lifted, so $T$ is more than its weight. The heavier one sinks faster and faster, so $T$ is less than its weight.
+
+Test the formula at its ends. With equal masses, $a=0$, and they stay at rest or move steadily. If $m_2$ is zero, $a=g$, and $m_1$ falls freely with a loose string. If the masses are nearly equal, the acceleration is small and easy to measure with a simple clock. Solve the formula for $g$, and you can find $g$ from this slow motion, without having to time a fast fall.
+
+How hard does the string press on the pulley? It pulls down on both sides, so with $2T\approx\qty{47}{N}$. The two masses together weigh $\qty{49}{N}$. Why less? If the hook carried the full 49, the resultant on the two masses together would be zero, and their total momentum couldn't change. But it does change. The mass of $\qty{3.0}{kg}$ gets faster downwards and that of $\qty{2.0}{kg}$ equally fast upwards, so the total momentum grows downwards, at the rate $(3.0-2.0)\cdot1.96=\qty{1.96}{N}$. That is just the difference, $49-47.04$.
+
+<Label is="limit" />
+
+## When the string isn't ideal
+
+**It must be taut.** We assumed $T>0$. If you give the block on the table a push towards the pulley, faster than the bucket sinks, the string goes slack. Then $T=0$, the link between the accelerations is broken, and the bucket falls freely until the string is taut again, with a jerk.
+
+**The pulley must be light.** A real wheel has to be set turning too. For that the string has to pull harder on one side than on the other, and the acceleration is smaller than our result. The unit on rotation puts this right.
+
+**The strings must be simple.** With a [moving pulley](/notes/tension#round-a-pulley), the hand goes twice as far as the load, so the accelerations aren't equal. Start again from the length of the string. If the load hangs at the distance $y$ below the beam and your hand is at the distance $h$ below it, the string goes down to the pulley and up again to the hand, so its length is $y+(y-h)$ and a constant piece. From $2y-h=\text{constant}$ follows $\dv[2]{h}{t}=2\,\dv[2]{y}{t}$: the hand has twice the acceleration of the load.
+
+<Label is="check" />
+
+## A rough table
+
+The table is rough now, with $\mu_\text{s}=0.22$ and $\mu_\text{k}=0.20$ for the block of $\qty{4.0}{kg}$. The bucket still has $\qty{1.0}{kg}$. Does it start to move by itself? If so, what are the acceleration and the tension?
+
+<Answer>
+
+**Does it start?** Assume that it stays at rest. Then the bucket is in equilibrium, so $T=mg=\qty{9.8}{N}$, and the friction on the block must be $\qty{9.8}{N}$ as well. Available are $\mu_\text{s}Mg=0.22\cdot4.0\cdot9.8\approx\qty{8.6}{N}$. That isn't enough, so it starts to move.
+
+**The motion.** Now the friction is kinetic, $f=0.20\cdot4.0\cdot9.8=\qty{7.84}{N}$, against the motion of the block:
+
+$$
+\begin{align*}
+\text{block:}\quad&T-7.84=4.0\,a\\
+\text{bucket:}\quad&9.8-T=1.0\,a
+\end{align*}
+$$
+
+Add them: $9.8-7.84=5.0\,a$, so $a=1.96/5.0\approx\qty{0.39}{m/s^2}$. Then $T=9.8-1.0\cdot0.39\approx\qty{9.4}{N}$, nearly the full weight of the bucket, because it is hardly accelerated.
+
+While at rest and held by friction, $T$ really would be the weight of the bucket. The answer to the question at the top depends on whether it moves.
+
+</Answer>
+
+<Next>
+
+A string links two bodies until it goes slack. Friction can link two bodies as well, until they slip. Pull the lower one of two stacked boxes: how hard may you pull before the upper one is left behind? [Multiple frictional contacts](/notes/multiple-frictional-contacts) is the last note of this unit.
+
+</Next>

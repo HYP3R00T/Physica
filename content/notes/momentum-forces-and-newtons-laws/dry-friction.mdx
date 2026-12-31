@@ -1,0 +1,134 @@
+---
+title: Dry friction
+description: Why a wardrobe won't move at first and then slides easily, which way friction points, and how it can push a thing forward.
+---
+
+<BuildsOn>Builds on [Normal force](/notes/normal-force) and [Newton's second law](/notes/newtons-second-law).</BuildsOn>
+
+<Label is="question" />
+
+A wardrobe of $\qty{60}{kg}$ stands on a level floor. You push it with $\qty{100}{N}$, and it doesn't move. You push with $\qty{200}{N}$, and it doesn't move either. With $\qty{320}{N}$ it suddenly gives way and slides.
+
+How large was the friction in each of the three cases?
+
+<Label is="idea" />
+
+## As much as it takes, up to a limit
+
+The first two cases need no knowledge of friction at all. The wardrobe is at rest, so the forces on it add up to zero. If you push with 100, the floor holds back with 100. If you push with 200, it holds back with 200. And if nobody pushes, there is no friction. The floor doesn't push a wardrobe that is left in peace.
+
+So the friction on a thing at rest isn't a fixed number. Like the normal force, it takes the size that is needed. It comes from the contact. Even smooth surfaces are rough when you look closely enough. They touch only at small spots, and there they stick to each other. When you push, these spots are strained sideways and pull back. Push harder, and they are strained more. At some point they tear off, and the wardrobe slides.
+
+<Aside kind="model" name="Dry friction">Often called Coulomb friction. A simple rule for dry, solid surfaces. It leaves out speed, area, time and dirt.</Aside>
+
+While the surfaces don't slip against each other, we speak of **static friction**, $f_\text{s}$. Once they slip, it is **kinetic friction**, $f_\text{k}$.
+
+<Label is="maths" />
+
+## Two rules
+
+Press the surfaces together harder, and more spots touch. Experiments show that the largest possible static friction grows in proportion to the normal force $N$. So does the friction during sliding. The two factors are called the **coefficients of friction**, $\mu_\text{s}$ and $\mu_\text{k}$:
+
+<Key role="approximation" says="Static friction takes any size up to a limit. Kinetic friction has one size.">
+
+$$
+f_\text{s}\le\mu_\text{s}N,\qquad f_\text{k}=\mu_\text{k}N
+$$
+
+</Key>
+
+Look closely at the first sign. It is "at most", and not "equals". $\mu_\text{s}N$ is the friction that is **available**. What is really there is the friction that is **required** to keep the surfaces from slipping. Writing $f_\text{s}=\mu_\text{s}N$ for everything at rest is the most common mistake with friction. It is true only at the very point of slipping.
+
+A coefficient is a force divided by a force, so it has no unit. It belongs to a *pair* of surfaces, such as wood on wood or steel on ice. Usually $\mu_\text{k}$ is a little smaller than $\mu_\text{s}$. For the wardrobe on its floor, take $\mu_\text{s}=0.50$ and $\mu_\text{k}=0.40$.
+
+<Label is="maths" />
+
+## The wardrobe
+
+<Drawing name="friction-and-push">The friction on the wardrobe as you push harder. It follows your push up to 294 N, then drops.</Drawing>
+
+**First the normal force.** The floor is level, and nobody pushes up or down, so $N=mg=60\cdot9.8=\qty{588}{N}$.
+
+**The available static friction.** $\mu_\text{s}N=0.50\cdot588=\qty{294}{N}$.
+
+**Compare the required friction with it.**
+
+- Push of 100: required 100, which is less than 294. It stays, and $f=\qty{100}{N}$.
+- Push of 200: required 200, also less. It stays, and $f=\qty{200}{N}$.
+- Push of 320: required 320, but only 294 are available. It slips.
+
+**After it slips**, the friction is kinetic: $f_\text{k}=0.40\cdot588\approx\qty{235}{N}$. The resultant isn't zero any more, and
+
+$$
+a=\frac{320-235}{60}\approx\qty{1.4}{m/s^2}.
+$$
+
+Now that it slides, you could push less. With $\qty{235}{N}$ it keeps going at a steady speed. That is why it is harder to *get* a wardrobe moving than to *keep* it moving.
+
+So friction problems follow this order. First find $N$. Then ask whether the surfaces are *already* slipping. If they are, the friction is $\mu_\text{k}N$, whatever the push is. A sliding wardrobe that you push with $\qty{250}{N}$ keeps sliding and gets a little faster, although 250 wouldn't have been enough to start it. If they aren't slipping, or if you don't know, work out how much friction would be required to prevent it, and compare that with $\mu_\text{s}N$. If it is enough, the friction is the required one. If it isn't, they begin to slip, and from then on it is $\mu_\text{k}N$.
+
+<Label is="idea" />
+
+## Which way does it point?
+
+"Friction acts against the motion" is only half right. A better rule is this: **friction acts along the surface, against the slipping of the two surfaces over each other**, or against the slipping that would happen without it.
+
+Think of a crate on the back of a lorry that speeds up. What would happen without friction, on a perfectly slippery floor? The lorry would drive away under the crate, and the crate would slip backward on it. Friction acts against that, so it pushes the crate *forward*. It is the only horizontal force on the crate, and it is what speeds it up.
+
+Walking works the same way. Without friction, your foot would slip backward as you push off. So friction on the foot points forward. On ice you can see what is missing.
+
+To find the direction, imagine the friction gone and ask which way the thing would slip *on the other surface*. Friction on it points the other way.
+
+<Label is="maths" />
+
+## How hard may a lorry brake?
+
+A crate of mass $m$ stands on the level back of a lorry, with $\mu_\text{s}=0.40$ and $\mu_\text{k}=0.30$. How large can the acceleration of the lorry be before the crate slips?
+
+As long as it doesn't slip, the crate has the acceleration $a$ of the lorry. Friction alone must provide it:
+
+$$
+\begin{align*}
+f_\text{required}&=m\,a&&\text{second law for the crate}\\
+m\,a&\le\mu_\text{s}\,m\,g&&\text{at most }\mu_\text{s}N\\
+a&\le\mu_\text{s}\,g&&\text{divide by }m
+\end{align*}
+$$
+
+With the numbers, $a\le0.40\cdot9.8\approx\qty{3.9}{m/s^2}$. The mass has dropped out. A heavy crate needs more friction, but it also gets more, because it presses harder on the floor. Braking is the same calculation with the direction reversed. The crate must then lose speed at the rate $a$, friction points backward, and the limit is again $\qty{3.9}{m/s^2}$. If the lorry brakes harder, the crate slips forward, and from then on kinetic friction acts on it, with $\mu_\text{k}$. The exercise at the end works that out.
+
+<Label is="limit" />
+
+## A rule with rough edges
+
+The rules leave out a lot. They say that the *area* of contact doesn't matter: a brick slides equally hard on its large and on its small side. That sounds wrong, but on the small side each square centimetre is pressed harder, and more spots touch there. They also say that the *speed* doesn't matter, which is roughly true for slow sliding.
+
+These are rules of thumb and not laws of nature. Coefficients change with dirt, moisture and temperature, and with how long the surfaces have rested on each other. In careful experiments, the static coefficient of one and the same pair of blocks changed with the way they were loaded[^fineberg]. A computer model of a soft block gave a coefficient that falls when the block is larger or pressed harder[^iwashita]. So a value from a table is a guide, and good to one or two digits at best.
+
+The rules don't hold at all for sticky surfaces such as tape, for soft rubber, or for surfaces with oil or water between them. Then you are dealing with glue or with a liquid, and not with dry friction.
+
+<Label is="check" />
+
+## The crate on the braking lorry
+
+The lorry from above drives at a steady speed and then brakes. The crate has a mass of $\qty{50}{kg}$ and stands $\qty{1.0}{m}$ behind the front wall.
+
+1. The lorry brakes at $\qty{3.0}{m/s^2}$. How large is the friction on the crate, and which way does it point?
+2. It brakes at $\qty{5.0}{m/s^2}$. What happens to the crate, and when does it hit the front wall?
+
+<Answer>
+
+1. Required: $f=ma=50\cdot3.0=\qty{150}{N}$. Available: $0.40\cdot50\cdot9.8=\qty{196}{N}$. That is enough, so the crate stays and the friction is $\qty{150}{N}$, not 196. Without friction the crate would slip forward on the lorry, so friction points backward.
+2. Required: $50\cdot5.0=\qty{250}{N}$, more than 196. The crate slips forward on the lorry. Now friction is kinetic, and it slows the crate at $\mu_\text{k}g=0.30\cdot9.8=\qty{2.94}{m/s^2}$. The lorry slows at 5.0. Relative to the lorry, the crate is accelerated forward at $5.0-2.94=\qty{2.06}{m/s^2}$, starting from rest. It covers one metre when $\tfrac12\cdot2.06\,t^2=1.0$, so $t=\sqrt{2/2.06}\approx\qty{0.99}{s}$, if the lorry hasn't stopped by then.
+
+</Answer>
+
+<Next>
+
+Tables, ropes and rough spots all give way a little and push or pull back. We have hidden this behind words like "rigid" and "inextensible". Now take a thing that is made to give way, and measure how hard it pulls back: [Elastic spring force](/notes/elastic-spring-force).
+
+</Next>
+
+[^fineberg]: O. Ben-David and J. Fineberg, [The dependence of the dry friction threshold on rupture dynamics](https://arxiv.org/abs/1104.5479) (2011). The ratio of forces at which blocks begin to slip changes with the way they are loaded.
+
+[^iwashita]: W. Iwashita, H. Matsukawa and M. Otsuki, [Static friction coefficient depends on the external pressure and block shape due to precursor slip](https://arxiv.org/abs/2211.01066), Scientific Reports 13, 2511 (2023).

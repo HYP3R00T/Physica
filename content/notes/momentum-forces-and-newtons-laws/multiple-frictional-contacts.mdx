@@ -1,0 +1,176 @@
+---
+title: Multiple frictional contacts
+description: Pull the lower of two stacked boxes. Up to a certain force the upper one comes along, and beyond it, it is left behind.
+---
+
+<BuildsOn>Builds on [Dry friction](/notes/dry-friction) and [Free-body diagrams](/notes/free-body-diagrams). The way of thinking about two bodies comes from [Systems with ideal strings and pulleys](/notes/systems-with-ideal-strings-and-pulleys).</BuildsOn>
+
+<Label is="question" />
+
+A box of $\qty{1.0}{kg}$ stands on a board of $\qty{3.0}{kg}$, and the board lies on smooth ice. You pull the board to the right. If you pull gently, the box rides along. If you pull hard, the board shoots away under the box.
+
+Nothing pulls the box to the right except the board under it. How hard may you pull before you lose the box?
+
+<Label is="try" />
+
+## Which way does friction push the box?
+
+Decide this before you read on. The box moves to the right. Does the friction on it point to the left, against its motion, or to the right?
+
+Take the friction away in your mind. The board would slide out to the right, and the box would stay where it is. So on the board it would slip to the *left*. Friction acts against that and pushes the box to the **right**. Friction is the only thing that makes the box move at all.
+
+By the third law, the box pushes the board to the **left**, equally hard. So one contact gives two arrows, in opposite directions, on two different bodies.
+
+<Drawing name="box-on-board">The horizontal forces on each, for F = 12 N. The two red arrows are the friction between them, an interaction pair. The vertical forces are left out.</Drawing>
+
+<Label is="maths" />
+
+## Step 1: assume that they stick together
+
+We don't know yet whether the box slips. So assume that it doesn't, and see whether friction can do what that requires.
+
+Let $m=\qty{1.0}{kg}$ be the box and $M=\qty{3.0}{kg}$ the board, and let the pull be $F$. If they stick together, they have a common acceleration $a$. Take both as one system. The friction between them is internal, and the ice doesn't rub, so $F$ is the only horizontal external force:
+
+$$
+F=(m+M)\,a\quad\Rightarrow\quad a=\frac{F}{m+M}.
+$$
+
+For $F=\qty{12}{N}$ this gives $a=12/4.0=\qty{3.0}{m/s^2}$.
+
+## Step 2: how much friction does that require?
+
+Look at the box alone. The friction $f$ is the only horizontal force on it, and it must give the box the acceleration $a$:
+
+$$
+f_\text{required}=m\,a=1.0\cdot3.0=\qty{3.0}{N}.
+$$
+
+## Step 3: is that much available?
+
+The normal force between the two is found from the box as well. It doesn't move up or down, so $N=mg=\qty{9.8}{N}$. Let the coefficients between box and board be $\mu_\text{s}=0.40$ and $\mu_\text{k}=0.30$. The largest static friction is
+
+$$
+\mu_\text{s}N=0.40\cdot9.8=\qty{3.92}{N}.
+$$
+
+Required are 3.0 and available are 3.92. The assumption was right: they move together at $\qty{3.0}{m/s^2}$, and the friction is $\qty{3.0}{N}$, not 3.92.
+
+<Label is="maths" />
+
+## Where it begins to slip
+
+Raise $F$, and the required friction grows with it. Slipping begins when it reaches what is available. In letters, with step 2 and step 3:
+
+$$
+\begin{align*}
+m\,a&\le\mu_\text{s}\,mg&&\text{required at most available}\\
+a&\le\mu_\text{s}\,g&&\text{divide by }m
+\end{align*}
+$$
+
+Friction can't give the box more than $a_\text{max}=\mu_\text{s}g=0.40\cdot9.8=\qty{3.92}{m/s^2}$, whatever you do to the board. This is the same limit as for the [crate on a lorry](/notes/dry-friction#how-hard-may-a-lorry-brake). To give both bodies this acceleration you need
+
+<Key role="result" says="The largest pull on the lower body with no slipping, when the floor under it is smooth.">
+
+$$
+F_\text{max}=(m+M)\,\mu_\text{s}\,g
+$$
+
+</Key>
+
+With the numbers, $F_\text{max}=4.0\cdot3.92\approx\qty{15.7}{N}$.
+
+<Label is="maths" />
+
+## After it slips
+
+Pull with $F=\qty{20}{N}$. That is more than 15.7, so the common acceleration is gone, and each body has its own. The friction between them is now kinetic, $f_\text{k}=\mu_\text{k}N=0.30\cdot9.8=\qty{2.94}{N}$. It still pushes the box to the right and the board to the left:
+
+$$
+\begin{align*}
+\text{box: }f_\text{k}&=m\,a_1\\
+a_1&=\frac{2.94}{1.0}=\qty{2.94}{m/s^2}\\
+\text{board: }F-f_\text{k}&=M\,a_2\\
+a_2&=\frac{20-2.94}{3.0}\approx\qty{5.69}{m/s^2}
+\end{align*}
+$$
+
+Both are accelerated to the right, but the board faster. Relative to the board, the box is left behind at $5.69-2.94=\qty{2.75}{m/s^2}$. This also confirms that the direction of the friction was right: the box does slip to the left *on the board*, while it moves to the right over the ice.
+
+Pull even harder, and the box doesn't notice. Its acceleration stays at $\qty{2.94}{m/s^2}$, because the friction no longer depends on $F$. This is how you pull a tablecloth out from under the plates. The plates are pushed for such a short time that they hardly get moving.
+
+<Label is="means" />
+
+## Pull the box instead
+
+Now tie the rope to the *upper* body, the box, and pull that, on smooth ice again. Is the limit the same?
+
+The acceleration of both together is again $a=F/(m+M)$. But now the *board* is the one that is moved only by friction. Without friction the box would slip off to the right and leave the board behind. So friction pushes the board to the right, and the box to the left. The board has the larger mass:
+
+$$
+f_\text{required}=M\,a=\frac{M}{m+M}\,F=\tfrac34\,F.
+$$
+
+Available are 3.92 N, as before. So $\tfrac34F\le3.92$, which gives $F\le\qty{5.2}{N}$. That is only a third of the limit from before. It is easier to bring a light load along on a heavy board than to drag a heavy board along under a light load.
+
+So there is no single formula for "the stack". Ask each time which body has nothing but friction to move it, and how much friction that takes.
+
+<Label is="maths" />
+
+## A rough floor too
+
+Replace the ice by a floor that rubs. Between board and floor let $\mu_\text{s}=0.25$ and $\mu_\text{k}=0.20$. You pull the board again. Now there are two contacts, and each has its own normal force.
+
+- **Between box and board:** $N_1=mg=\qty{9.8}{N}$, as before.
+- **Between board and floor:** the floor has to carry *both*. For the board, $N_2-N_1-Mg=0$, so $N_2=(m+M)\,g=\qty{39.2}{N}$.
+
+First, does it start? The floor can hold with up to $0.25\cdot39.2=\qty{9.8}{N}$, so you have to pull harder than that. Once the board slides, the floor holds it back with $f_2=0.20\cdot39.2=\qty{7.84}{N}$. This is an external force on the pair, so for the two together
+
+$$
+F-f_2=(m+M)\,a.
+$$
+
+The box still can't have more than $\qty{3.92}{m/s^2}$, since nothing has changed at the upper contact. So the largest pull without slipping is
+
+$$
+\begin{align*}
+F_\text{max}&=(m+M)\,\mu_\text{s}\,g+f_2\\
+&=15.7+7.84\approx\qty{23.5}{N}.
+\end{align*}
+$$
+
+The pull has to do two jobs now. It overcomes the floor and accelerates both bodies.
+
+<Label is="limit" />
+
+## Check your assumption at the end
+
+The method starts with an assumption, and it is only finished when you have tested it. If you assumed sticking, compare the required friction with $\mu_\text{s}N$. If you assumed slipping, look whether the bodies really move against each other in the direction you had in mind. If a test fails, start again with the other case.
+
+With three boxes or more, there are more cases to go through, but the steps are the same: one diagram for each body, and one test for each contact. And all of it is only as exact as the two coefficients of friction, which are rough numbers.
+
+<Label is="check" />
+
+## Pull the box on the rough floor
+
+Same bodies, same rough floor. Between box and board $\mu_\text{s}=0.40$ and $\mu_\text{k}=0.30$. Between board and floor $\mu_\text{s}=0.25$ and $\mu_\text{k}=0.20$. This time you pull the *box*, with $\qty{10}{N}$. What does each of them do? Could you get the board moving with a stronger pull on the box?
+
+<Answer>
+
+What could move the board? Only the friction from the box above, and that is at most $0.40\cdot9.8=\qty{3.92}{N}$. The floor can hold the board with up to $0.25\cdot39.2=\qty{9.8}{N}$. So the board stays at rest, however hard you pull the box.
+
+Does the box slip? If it stayed at rest on the board, the friction on it would have to be $\qty{10}{N}$. Only 3.92 are available, so it slips. With kinetic friction,
+
+$$
+a=\frac{10-2.94}{1.0}\approx\qty{7.1}{m/s^2}.
+$$
+
+The box pushes the board to the right with $\qty{2.94}{N}$, and the floor holds it back with exactly $\qty{2.94}{N}$, not with 9.8.
+
+</Answer>
+
+<Next>
+
+With this you can find the motion of blocks, ropes and slopes, as long as you know the forces at every moment. Often you don't. In a collision, they come and go in a thousandth of a second. And if a force changes along the way, the calculation becomes long. There are quantities that get around this, by comparing only the beginning with the end. The next unit starts with one of them: [Work and energy](/roadmap/classical-mechanics/work-and-energy).
+
+</Next>

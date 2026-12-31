@@ -1,0 +1,146 @@
+---
+title: Elastic spring force
+description: How hard a spring pulls back when you stretch it, how it pushes when you squeeze it, and why so many other things behave like springs.
+---
+
+<BuildsOn>Builds on [Weight near Earth's surface](/notes/weight-near-earths-surface) and on the spring in [Measurement data](/notes/measurement-data).</BuildsOn>
+
+<Label is="question" />
+
+In [Measurement data](/notes/measurement-data) we hung weights on a spring and measured its length. It was $\qty{12.0}{cm}$ long with nothing on it, and it became $\qty{0.040}{cm}$ longer for each gram.
+
+You take off the weights and pull the spring by hand until it is $\qty{19.0}{cm}$ long. How hard are you pulling?
+
+<Label is="maths" />
+
+## From grams to newtons
+
+The spring doesn't know about grams. What stretches it is a force. A weight that hangs at rest is pulled down by $mg$, and the spring pulls it up equally hard. So for each reading we know the force of the spring: it is $mg$.
+
+One gram more makes the spring $\qty{0.040}{cm}$ longer. Turn both into SI units:
+
+$$
+\begin{align*}
+\text{force:}\quad&\qty{0.001}{kg}\cdot\qty{9.8}{N/kg}=\qty{0.0098}{N}\\
+\text{length:}\quad&\qty{0.040}{cm}=\qty{0.00040}{m}
+\end{align*}
+$$
+
+The readings lay on a straight line, so every further $\qty{0.0098}{N}$ gives another $\qty{0.00040}{m}$. For a whole metre that would be
+
+$$
+k=\frac{\qty{0.0098}{N}}{\qty{0.00040}{m}}=\qty{24.5}{N/m}.
+$$
+
+Now the question. At $\qty{19.0}{cm}$ the spring is $19.0-12.0=\qty{7.0}{cm}$ longer than by itself. So it pulls with $24.5\cdot0.070\approx\qty{1.7}{N}$, and you pull equally hard at the other side. That is the weight of 175 grams. In that note there was no 175 gram weight in the box, and the line through the readings gave the same length of $\qty{19.0}{cm}$ for it.
+
+<Label is="idea" />
+
+## Hooke's law
+
+<Aside kind="quantity" name="Spring constant">Symbol $k$, unit N/m. How many newtons for each metre. A stiff spring has a large $k$.</Aside>
+
+What counts isn't the length of the spring but how much it differs from its **natural length**, the length it has when nobody pulls or pushes. This difference is called the **extension** if the spring is longer, and the **compression** if it is shorter.
+
+Fix one end of the spring to a wall and lay it along an axis. Put the zero where the free end is at the natural length, and let $x$ point in the direction of stretching. Say that this is to the right. Then $x$ is positive for an extension and negative for a compression, and one equation covers both:
+
+<Key role="law" says="Hooke's law. The force of the spring is proportional to how far its end is displaced, and points back.">
+
+$$
+F_x=-k\,x
+$$
+
+</Key>
+
+Here $F_x$ is the force *by the spring* on whatever holds its end. The number $k$ is the **spring constant**, or stiffness. Hooke's law is a law about springs. It isn't a law for all of nature, like Newton's.
+
+<Label is="means" />
+
+## What the minus sign says
+
+<Drawing name="spring-three-ways">The same spring at its natural length, stretched and squeezed. The red arrow is the force of the spring on the block.</Drawing>
+
+Try both sides with $k=\qty{24.5}{N/m}$:
+
+- **Stretched** by 4 cm: $x=\qty{+0.040}{m}$, so $F_x=-24.5\cdot0.040\approx\qty{-0.98}{N}$. The force points to the left, back towards zero. The spring pulls.
+- **Squeezed** by 4 cm: $x=\qty{-0.040}{m}$, so $F_x=-24.5\cdot(-0.040)\approx\qty{+0.98}{N}$. The force points to the right, again back towards zero. The spring pushes.
+
+The force always points towards the place where the spring is relaxed. That is why it is called a **restoring force**. If the sign were plus, the spring would push you further away the further you had gone, and nothing could ever come to rest on it.
+
+Because the force is proportional to $x$, a spring makes a good balance. Read off how far it is stretched, multiply that by $k$, and you know the force.
+
+<Label is="maths" />
+
+## Hang something on it and let go
+
+Hang a block of $\qty{0.175}{kg}$ on the spring. It comes to rest when the spring has become longer by some distance $x_0$. Let $x$ point down now, from the natural length. The Earth pulls down with $mg$ and the spring pulls up with $kx_0$:
+
+$$
+\begin{align*}
+mg-k\,x_0&=0\\
+x_0&=\frac{mg}{k}\\
+&=\frac{0.175\cdot9.8}{24.5}=\qty{0.070}{m}
+\end{align*}
+$$
+
+Now pull the block down by another $\qty{3.0}{cm}$ and let go. What is its acceleration at that moment? Call the extra distance $d$. The spring is stretched by $x_0+d$, and
+
+$$
+\begin{align*}
+\sum F&=mg-k\,(x_0+d)&&\text{Earth down, spring up}\\
+&=mg-k\,x_0-k\,d&&\text{multiply out}\\
+&=-k\,d&&\text{because }mg-kx_0=0
+\end{align*}
+$$
+
+The weight has dropped out. Counted from its new resting place, the block feels a spring without gravity. Then
+
+$$
+a=\frac{-k\,d}{m}=\frac{-24.5\cdot0.030}{0.175}=\qty{-4.2}{m/s^2},
+$$
+
+upwards, since $x$ points down. As the block rises, $d$ gets smaller and so does the acceleration. It isn't constant, so the equations for constant acceleration don't apply here. When the block reaches its resting place, the force is zero but its velocity isn't. By the first law it doesn't stop there. It moves on, the spring now pulls too little to carry it, and it is slowed down and pulled back. So it swings up and down. The unit on oscillations finds out how.
+
+<Label is="limit" />
+
+## Only for small stretches
+
+Pull a spring too far, and it stays longer when you let go. It has passed its **elastic limit**. Squeeze it until the coils touch, and it suddenly becomes as hard as a rod. A rubber band follows a curve from the start. So Hooke's law is an approximation, and it has a range.
+
+Within that range it works for much more than springs, for a ruler that you bend, a table top, a steel cable, or the bond between two atoms. This isn't chance. Let the force of any such thing be some smooth function $F(x)$, with $F(0)=0$ at its resting place. For small $x$, a smooth curve is close to its tangent, as in [linear approximation](/notes/linear-approximation-and-differentials):
+
+$$
+F(x)\approx F(0)+F'(0)\,x=F'(0)\,x.
+$$
+
+If the force points back, it is negative for positive $x$, so the slope $F'(0)$ can't be positive. Usually it is negative. Call it $-k$, and we have Hooke's law. (It could also be exactly zero, as for a force $-cx^3$. Then the tangent is level and tells us nothing, and Hooke's law doesn't hold however small $x$ is. This is rare.) So nearly everything that springs back does so in proportion, as long as you don't bend it far. How far is "far" depends on the thing, and only an experiment tells.
+
+We also leave out the mass of the spring. As with a [massless rope](/notes/tension#is-it-the-same-all-along-the-rope), the pull is then the same at both of its ends.
+
+<Label is="check" />
+
+## Two springs
+
+You have two springs like the one above, each with $k=\qty{24.5}{N/m}$, and a weight of $\qty{2.45}{N}$. How far does the weight sink if it hangs on
+
+1. one spring,
+2. both springs side by side, each carrying a part,
+3. both springs one below the other?
+
+What is the stiffness of each arrangement as a whole?
+
+<Answer>
+
+1. $x=F/k=2.45/24.5=\qty{0.10}{m}$.
+2. Side by side, both are stretched equally and share the weight, $\qty{1.225}{N}$ each. Each one gets longer by $1.225/24.5=\qty{0.050}{m}$, so the weight sinks by $\qty{0.050}{m}$. The stiffness of the pair is $2.45/0.050=\qty{49}{N/m}$, twice as large.
+3. One below the other, each of them carries the whole $\qty{2.45}{N}$, because the pull is the same at every place in a chain without mass. Each gets longer by $\qty{0.10}{m}$, together $\qty{0.20}{m}$. The stiffness is $2.45/0.20\approx\qty{12}{N/m}$, half as large.
+
+The third case also tells you what happens when you cut a spring in half. The whole spring is its two halves, one below the other. So the whole is half as stiff as each half, and each half is twice as stiff as the whole.
+
+</Answer>
+
+<Next>
+
+You now have five forces to work with: weight, normal force, tension, friction and springs. In a real problem several of them act at once, and it is easy to forget one or to invent one. A simple drawing prevents both: [Free-body diagrams](/notes/free-body-diagrams).
+
+</Next>

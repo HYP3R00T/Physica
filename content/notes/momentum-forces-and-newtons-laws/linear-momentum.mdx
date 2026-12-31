@@ -1,0 +1,139 @@
+---
+title: Linear momentum
+description: A fast table tennis ball or a slow bowling ball, which is harder to stop? One quantity takes both the mass and the velocity into account.
+---
+
+<BuildsOn>Builds on [Mass and inertia](/notes/mass-and-inertia) and [Speed and velocity](/notes/speed-and-velocity).</BuildsOn>
+
+<Label is="question" />
+
+A table tennis ball comes at you at $\qty{25}{m/s}$. It has a mass of $\qty{2.7}{g}$. A bowling ball of $\qty{6.0}{kg}$ rolls towards you at only $\qty{1.0}{m/s}$.
+
+You may push against one of them with one finger, gently and always equally hard. Which one takes longer to stop?
+
+<Label is="idea" />
+
+## Both the mass and the velocity count
+
+You would stop the table tennis ball almost at once, although it is 25 times as fast. The bowling ball takes much longer. So speed alone doesn't tell how much there is to stop. Mass alone doesn't either, because a bowling ball at rest needs no stopping at all.
+
+How should the two be put together? Think of the same steady push each time, and ask how long it has to act.
+
+- **Twice the mass.** Take two equal balls rolling side by side at the same velocity. Each needs the push for a certain time. If you stop one and then the other, that is twice the time. Glue them together and nothing changes: twice the mass, twice as much to stop.
+- **Twice the velocity.** Bring a ball from $\qty{2}{m/s}$ down to $\qty{1}{m/s}$, and then from $\qty{1}{m/s}$ to rest. Experiments with a steady push show that it takes away the same amount of velocity in each second, whether the ball is fast or slow at the time. (This is a fact about nature, and [Newton's second law](/notes/newtons-second-law) will build on it.) So these are two equal steps, and twice the velocity means twice as much to stop.
+
+A quantity that doubles with the mass and also doubles with the velocity is their product.
+
+<Label is="maths" />
+
+## Mass times velocity
+
+<Aside kind="quantity" name="Momentum">Symbol $\vb{p}$, unit kg m/s. Found by measuring the mass and the velocity.</Aside>
+
+The **linear momentum** of a thing, or just its **momentum**, is
+
+<Key role="definition" says="Momentum is mass times velocity, and points along the velocity.">
+
+$$
+\vb{p}=m\,\vb{v}
+$$
+
+</Key>
+
+Newton called it the *quantity of motion* and defined it from the velocity and the quantity of matter together[^newton-motion]. The word *linear* sets it apart from angular momentum, which belongs to turning.
+
+Its unit follows from the definition. Kilograms times metres per second give $\unit{kg.m/s}$, and there is no shorter name for it. The [dimensions](/notes/dimensions) are $\mathsf{M\,L\,T^{-1}}$.
+
+Now compare the two balls. For the table tennis ball, first turn the grams into kilograms, $\qty{2.7}{g}=\qty{0.0027}{kg}$:
+
+$$
+\begin{align*}
+p_\text{tennis}&=\qty{0.0027}{kg}\cdot\qty{25}{m/s}\\
+&\approx\qty{0.068}{kg.m/s}\\
+p_\text{bowling}&=\qty{6.0}{kg}\cdot\qty{1.0}{m/s}\\
+&=\qty{6.0}{kg.m/s}
+\end{align*}
+$$
+
+The bowling ball has about $6.0/0.068\approx90$ times as much momentum. With the same push it takes about 90 times as long to stop. (We look only at the motion ahead. A ball that rolls also turns, and stopping that as well takes a little longer still.)
+
+<Label is="maths" />
+
+## It has a direction
+
+Mass is a positive number and velocity is a vector, so momentum is a vector in the direction of the velocity. In components, each one is multiplied by the mass:
+
+$$
+\vb{p}=(m\,v_x,\;m\,v_y,\;m\,v_z).
+$$
+
+An ice hockey puck of $\qty{0.16}{kg}$ slides with the velocity $(3,4)\,\unit{m/s}$. Then
+
+$$
+\vb{p}=0.16\cdot(3,4)=(0.48,\,0.64)\,\unit{kg.m/s}.
+$$
+
+Its size is $\sqrt{0.48^2+0.64^2}=\qty{0.80}{kg.m/s}$. You can also take the speed first, $\sqrt{3^2+4^2}=\qty{5}{m/s}$, and multiply that by the mass. It gives the same, $0.16\cdot5=0.80$.
+
+The direction matters most when there are several things. Two equal pucks move towards each other at the same speed, one to the right and one to the left. Along an axis to the right their momenta are $+0.80$ and $-0.80$. The momentum of the pair is the sum, and that is zero, although both are moving. With speeds in place of velocities we would never have seen this. If they stick together when they meet, they stop, and zero fits that well.
+
+<Label is="maths" />
+
+## It depends on the frame
+
+A suitcase of $\qty{20}{kg}$ lies in a train that runs at $\qty{30}{m/s}$. For you in the train its velocity is zero, and so is its momentum. For someone on the platform it has $20\cdot30=\qty{600}{kg.m/s}$. Both are right, because a velocity is always measured from some [frame](/notes/reference-frames-and-coordinates).
+
+To go from one to the other, let the train have the constant velocity $\vb{V}$. The velocity in the train is $\vb{v}'=\vb{v}-\vb{V}$, from [Translating reference frames](/notes/translating-reference-frames). Multiply both sides by the mass:
+
+$$
+\vb{p}'=m\,\vb{v}'=m\,(\vb{v}-\vb{V})=\vb{p}-m\,\vb{V}.
+$$
+
+For the suitcase that is $600-20\cdot30=0$, as it should be.
+
+So "how much momentum does it have?" has no answer until a frame is named. But look at what happens when the momentum *changes*, from $\vb{p}_1$ to $\vb{p}_2$, while the mass stays the same. In the train,
+
+$$
+\begin{align*}
+\vb{p}_2'-\vb{p}_1'&=(\vb{p}_2-m\vb{V})-(\vb{p}_1-m\vb{V})\\
+&=\vb{p}_2-\vb{p}_1.
+\end{align*}
+$$
+
+The part $m\vb{V}$ is the same before and after, so it drops out. All frames that move steadily agree about the change, even though they disagree about the momentum. This is a first sign that the change is the more important of the two.
+
+<Label is="limit" />
+
+## "Harder to stop" has two meanings
+
+We asked how *long* it takes to stop something with a steady push. If you ask how *far* it goes until it stops, the answer is different. A car at twice the speed needs twice the time to brake, but [four times the road](/notes/constant-acceleration-motion). Momentum answers the question about time. The question about distance leads to another quantity, kinetic energy, in the unit on work and energy.
+
+The formula has a limit too. Near the speed of light, momentum grows faster than $m\vb{v}$. And light itself carries momentum although it has no mass. For the things around us, $m\vb{v}$ is as exact as we can measure.
+
+<Label is="check" />
+
+## A cyclist and a car
+
+A cyclist and bicycle have a mass of $\qty{80}{kg}$ and go north at $\qty{9.0}{m/s}$. A car of $\qty{1200}{kg}$ creeps east through a car park. How fast is the car if its momentum has the same size? Do the two then have the same momentum? And what is the momentum of the cyclist for a second cyclist, who rides beside the first at the same velocity?
+
+<Answer>
+
+The size of the cyclist's momentum is $80\cdot9.0=\qty{720}{kg.m/s}$. The car needs
+
+$$
+v=\frac{p}{m}=\frac{\qty{720}{kg.m/s}}{\qty{1200}{kg}}=\qty{0.60}{m/s}.
+$$
+
+That is slower than walking. The two momenta are equal in size but not equal, because one points north and the other east. With $x$ to the east and $y$ to the north they are $(0,720)$ and $(720,0)$.
+
+For the second cyclist, the first one is at rest, so the momentum is zero.
+
+</Answer>
+
+<Next>
+
+Momentum is worth looking at when it changes. A ball flies at a wall and comes back almost as fast as before. Has its momentum changed a little, or a lot? [Change in momentum](/notes/change-in-momentum) works it out.
+
+</Next>
+
+[^newton-motion]: Isaac Newton, [Mathematical Principles of Natural Philosophy, translated by Andrew Motte, Definitions, Definition II](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1846)/Definitions). The quantity of motion comes from the velocity and the quantity of matter together.

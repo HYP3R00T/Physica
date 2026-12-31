@@ -1,0 +1,153 @@
+---
+title: Scope of Newtonian mechanics
+description: Newton's laws guide spacecraft and hold up bridges, and still they fail in some places. Where the edges are, and how to tell when you are near one.
+---
+
+<BuildsOn>Builds on [Newton's first law](/notes/newtons-first-law), [the second](/notes/newtons-second-law) and [the third](/notes/newtons-third-law).</BuildsOn>
+
+<Label is="question" />
+
+With Newton's laws people have built bridges, sent spacecraft to the outer planets and predicted eclipses centuries ahead. Yet we know that these laws aren't exactly true.
+
+If something isn't exactly true, when may you trust it?
+
+<Label is="idea" />
+
+## A theory with edges
+
+<Aside kind="theory" name="Newtonian mechanics">The three laws together with rules for the forces. It explains motion from machines to planets, and it is a limit of deeper theories.</Aside>
+
+A theory isn't thrown away when a better one is found. The better one has to give the same results wherever the old one had been tested and worked. So we can say where Newtonian mechanics is good: wherever the differences from the deeper theories are too small to matter for the question.
+
+There are four things to check: the frame, the speed, the size and the strength of gravity. The first is different from the others. There the laws aren't slightly wrong. They were never meant for that case.
+
+<Label is="maths" />
+
+## The frame: is it inertial?
+
+The laws hold in [inertial frames](/notes/newtons-first-law#a-bus-in-which-the-law-fails). In a frame that is itself accelerated, things change their velocity without any force on them.
+
+How large is the error if you forget it? If the frame doesn't turn and has the acceleration $\vb{A}$, then every acceleration that you measure in it is off by $-\vb{A}$, as [Translating reference frames](/notes/translating-reference-frames#when-it-stops-being-true) showed. So compare $A$ with the accelerations you care about:
+
+- **A braking bus**, $A=\qty{2}{m/s^2}$. A thing left alone appears to be accelerated by 2 metres per second squared. You can't miss it.
+- **The ground at the equator**, which goes round once in a day on a circle with the radius $R=\qty{6.38e6}{m}$. One turn takes $\qty{86164}{s}$, a little less than 24 hours. From one noon to the next, the Earth has to turn slightly more than once, because it has moved on around the Sun in the meantime. With the formula from [uniform circular motion](/notes/uniform-circular-motion):
+
+$$
+\begin{align*}
+\omega&=\frac{2\pi}{\qty{86164}{s}}\\
+&\approx\qty{7.29e-5}{rad/s}\\
+A&=\omega^2R\\
+&=(\num{7.29e-5})^2\cdot\num{6.38e6}\\
+&\approx\qty{0.034}{m/s^2}
+\end{align*}
+$$
+
+That is about 0.3% of $g$, and in most school experiments it is hidden in the errors of measurement. But the ground also *turns*, and in a turning frame there is a second error, which grows with the speed of the thing you look at. For a ball in a room it is even smaller than the first. For a rocket or a storm it is large enough to change the path. The unit on non-inertial frames derives it.
+
+There are two ways out. Describe the motion from a frame that is inertial, as we do in this unit. Or stay in the accelerated frame and add correction terms, called inertial forces, to the equations. A later unit does that.
+
+<Label is="maths" />
+
+## The speed: is it far below that of light?
+
+Special relativity says that the momentum of a thing with the mass $m$ isn't $m\vb{v}$ but
+
+$$
+\vb{p}=\gamma\,m\,\vb{v},\qquad\gamma=\frac{1}{\sqrt{1-v^2/c^2}},
+$$
+
+where $c\approx\qty{3.0e8}{m/s}$ is the speed of light. (Here we only use this formula. Relativity has its own units.) The law $\sum\vb{F}=\dv{\vb{p}}{t}$ still holds with this momentum. It is $\sum\vb{F}=m\vb{a}$ that fails.
+
+Everything depends on how far $\gamma$ is from 1. For small speeds there is a simple estimate. Write $x=v^2/c^2$ and use the [linear approximation](/notes/linear-approximation-and-differentials) of $f(x)=(1-x)^{-1/2}$ near $x=0$. The derivative is $f'(x)=\tfrac12(1-x)^{-3/2}$, so $f(0)=1$ and $f'(0)=\tfrac12$:
+
+$$
+\gamma\approx f(0)+f'(0)\,x=1+\frac{v^2}{2c^2}.
+$$
+
+So $v^2/2c^2$ is the fraction by which $m\vb{v}$ is wrong. Put in some speeds:
+
+| Thing | Speed | Error of $mv$ |
+| --- | --- | --- |
+| Train | $\qty{30}{m/s}$ | $\num{5e-15}$ |
+| Airliner | $\qty{250}{m/s}$ | $\num{3.5e-13}$ |
+| Voyager 1 | $\qty{16500}{m/s}$ | $\num{1.5e-9}$ |
+| Electron at $0.1\,c$ | $\qty{3e7}{m/s}$ | 0.5% |
+| Electron at $0.9\,c$ | $\qty{2.7e8}{m/s}$ | $\gamma\approx2.3$ |
+
+In the last row the estimate can't be used any more, so take the full formula: $\gamma=1/\sqrt{1-0.81}\approx2.3$. The true momentum is more than twice $mv$. Particle accelerators would not work if they were built with $m\vb{v}$. For Voyager 1, one of the fastest things we have sent into space, the error is about a billionth.
+
+<Label is="maths" />
+
+## The size: is it far above that of atoms?
+
+In Newtonian mechanics a particle has a position and a velocity at each moment, and together with the forces they fix its future. For an electron in an atom, that picture breaks down. Quantum mechanics replaces it, and there matter behaves in some ways like a wave. A rough test is the wavelength that belongs to a momentum $p$,
+
+$$
+\lambda=\frac{h}{p}=\frac{h}{mv},
+$$
+
+with the Planck constant $h=\qty{6.63e-34}{J.s}$. (Again, we only borrow the formula.) If $\lambda$ is tiny compared with the thing itself and with the space it moves in, you won't notice the wave. Compare a ball of $\qty{0.40}{kg}$ at $\qty{10}{m/s}$ with an electron, $\qty{9.1e-31}{kg}$, at $\qty{e6}{m/s}$:
+
+$$
+\begin{align*}
+\lambda_\text{ball}&=\frac{\num{6.63e-34}}{0.40\cdot10}\approx\qty{1.7e-34}{m}\\
+\lambda_\text{electron}&=\frac{\num{6.63e-34}}{\num{9.1e-31}\cdot\num{e6}}\\
+&\approx\qty{7e-10}{m}
+\end{align*}
+$$
+
+An atom is about $\qty{e-10}{m}$ across. For the ball, the wave is smaller than anything that could ever be measured. For the electron it is larger than the atom that the electron belongs to, so it makes no sense to ask where on its path the electron is.
+
+<Label is="idea" />
+
+## The strength of gravity
+
+Newton's rule for gravity is part of what we use with these laws, and it has an edge as well. Near very massive and dense things, such as neutron stars and black holes, Einstein's general relativity is needed. Even in our solar system the difference can be measured. The long axis of Mercury's orbit turns a tiny bit faster than Newton's theory allows, and this was known, and unexplained, for more than fifty years before Einstein.
+
+<Label is="means" />
+
+## What stays
+
+At each edge a different part of the theory changes. In relativity, the formula for momentum changes and time is no longer the same for everyone. In quantum mechanics, a particle no longer has a path. But some things outlive the change. In relativity and in quantum mechanics too, the total momentum of a system that nothing acts on stays constant. It is a good sign that we began this unit with momentum and not with acceleration.
+
+And at low speed, for large things, in weak gravity, each of the deeper theories gives Newton's laws back. You saw it happen with $\gamma$, which goes to 1 when $v$ is small compared with $c$. That is why learning Newtonian mechanics is no detour.
+
+<Label is="limit" />
+
+## Inside the edges it can still go wrong
+
+A wrong prediction doesn't always mean that you have crossed an edge. Far more often a force was forgotten, or a model of a force was too simple. If a real ball doesn't fly as far as calculated, look for the air before you doubt the second law.
+
+There is also a limit to *predicting*, even where the laws hold perfectly. Some systems, such as a double pendulum or the weather, react to the tiniest difference in the initial conditions. The laws fix what happens next, but we can never know the start exactly enough. A later unit is about that.
+
+<Label is="check" />
+
+## Which edge?
+
+Can you use Newton's laws here? If not, which edge is the problem?
+
+1. A spacecraft on its way to Jupiter, seen from the Sun.
+2. A cup that slides across the table of a ship in heavy seas, seen from the ship.
+3. An electron in a hydrogen atom.
+4. The clock in a navigation satellite that moves at $\qty{3.9}{km/s}$. Moving clocks run slow by the fraction $v^2/2c^2$. How much is that in a day, and how far does light travel in that time?
+
+<Answer>
+
+1. Yes. It is slow compared with light, it is large, gravity is weak there, and a frame that is fixed to the Sun and doesn't turn is inertial to very good accuracy.
+2. Not directly. The ship is accelerated all the time, so it isn't an inertial frame. Seen from the shore, the laws work.
+3. No. It is far too small.
+4. For the motion of the satellite, yes. For its clock, no. The edge is the speed:
+
+$$
+\frac{v^2}{2c^2}=\frac{(\num{3.9e3})^2}{2\cdot(\num{3.0e8})^2}\approx\num{8.5e-11}.
+$$
+
+A day has $\qty{86400}{s}$, so the clock falls behind by $86400\cdot\num{8.5e-11}\approx\qty{7.3e-6}{s}$. Light travels $\num{3.0e8}\cdot\num{7.3e-6}\approx\qty{2200}{m}$ in that time. Since such a system finds your place from the travel times of signals, an error of a few millionths of a second isn't small at all. (Gravity changes the clock too, in the other direction and by more. Engineers correct for both.)
+
+</Answer>
+
+<Next>
+
+For the rest of this unit we stay well inside the edges. The laws tell us what forces do, but not how large they are. For that we need a rule for each kind of force. The first one is the pull that you have felt all your life: [Weight near Earth's surface](/notes/weight-near-earths-surface).
+
+</Next>

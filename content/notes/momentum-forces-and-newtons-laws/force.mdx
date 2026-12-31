@@ -1,0 +1,147 @@
+---
+title: Force
+description: What a force is and what it isn't, how a magnet can pull without touching, and how to add up several pulls on one thing.
+---
+
+<BuildsOn>Builds on [Change in momentum](/notes/change-in-momentum) and [Vector addition](/notes/vector-addition), where pulls were found to add as arrows do.</BuildsOn>
+
+<Label is="question" />
+
+You throw a ball straight up. It has left your hand and is still rising. Which forces act on it now?
+
+Many people name two: gravity, which pulls it down, and the force of the throw, which is still carrying it up. Is that second one there?
+
+<Label is="idea" />
+
+## A force needs two things
+
+<Aside kind="concept" name="Force">A push or a pull of one thing on another. Often mixed up with momentum: a thing has momentum, but it doesn't have force.</Aside>
+
+A **force** is a push or a pull that one thing exerts on another. It is an **interaction**, something that goes on between two things, and not a property that one of them carries around. So for every force you should be able to fill in this sentence:
+
+> The force *on* ___ *by* ___.
+
+Try it on the ball. "The force on the ball by the Earth" is fine: that is gravity. "The force on the ball by the air" is fine too, though small. "The force on the ball by the throw" doesn't work, because a throw isn't a thing. "By the hand" would be a thing, but the hand is no longer touching the ball. So there is no such force. When the hand did push, it changed the ball's momentum. The ball kept that momentum when it left, and that is why it still rises.
+
+A force is what *changes* a momentum. It isn't what keeps a motion going.
+
+<Label is="idea" />
+
+## With and without touching
+
+Forces can be sorted by whether the two things touch.
+
+**Contact forces** act where two things touch, and stop when they part. A table holds up a book, a rope pulls a sledge, the ground rubs against a shoe, a stretched spring pulls on a hand, and air presses against a sail. Each of these has a note later in this unit or a later one.
+
+**Non-contact forces** act across a distance. The Earth pulls the ball while there is nothing but air between them. A magnet makes a paperclip jump. A balloon that you rubbed on your hair pulls small bits of paper.
+
+How can a thing pull another one that it doesn't touch? A good way to describe it is with a **field**. We say that the Earth gives every place around it a property, an arrow that tells what force a body *would* feel there, for each kilogram of its mass. This arrow is the gravitational field $\vb{g}$. A body then responds to the field at the place where it is:
+
+$$
+\vb{F}=m\,\vb{g}.
+$$
+
+Forces are measured in newtons, N, which the next section explains. Near the ground $\vb{g}$ points down, and its size is about $\qty{9.8}{N}$ for each kilogram. A bag of $\qty{3.0}{kg}$ is pulled with $3.0\cdot9.8\approx\qty{29}{N}$. Put a bag of $\qty{5.0}{kg}$ in the same place, and the field is the same but the force is $\qty{49}{N}$. The field is there even while no bag is. Magnets and electric charges have fields of their own, and they turn out to be far more than a way of speaking. In the unit on electromagnetism they carry energy and momentum themselves.
+
+<Label is="maths" />
+
+## Size, direction and unit
+
+<Aside kind="quantity" name="Force, measured">Symbol $\vb{F}$, unit newton. Measured by how far it stretches a spring, or by how fast it changes a momentum.</Aside>
+
+A push to the left does something else than an equally strong push to the right. So a force has a size and a direction. That alone doesn't make it a vector. It also has to add as arrows do, and [experiments with pulls](/notes/vector-addition#pulls-add-like-walks) show that it does.
+
+The unit is the **newton**, N. In base units it is[^nist-newton]
+
+$$
+\qty{1}{N}=\qty{1}{kg.m/s^2}.
+$$
+
+You have met the unit on the right already. It is that of the rate at which a momentum changes, and this is no accident. A force of one newton is one that changes a momentum by $\qty{1}{kg.m/s}$ every second. The ball that hit the wall changed its momentum at $\qty{600}{kg.m/s^2}$ on average, and so the average force on it was $\qty{600}{N}$. [Newton's second law](/notes/newtons-second-law) makes this exact. The [dimensions](/notes/dimensions) of force are $\mathsf{M\,L\,T^{-2}}$.
+
+To get a feeling for it: the Earth pulls a small apple of about 100 grams with $0.10\cdot9.8\approx\qty{1}{N}$.
+
+<Label is="maths" />
+
+## Several forces at once
+
+<Drawing name="three-ropes">Seen from above. On the left the three pulls on the crate, on the right the same arrows tip to tail.</Drawing>
+
+Three people pull at a crate with ropes. Seen from above, with $x$ to the right and $y$ up the page, their pulls in newtons are
+
+$$
+\begin{align*}
+\vb{F}_1&=(40,\,30)\\
+\vb{F}_2&=(24,\,-10)\\
+\vb{F}_3&=(-14,\,0)
+\end{align*}
+$$
+
+What do they do together? Two rules of nature answer this. They are known together as **superposition**:
+
+1. Each force does its part as if the others weren't there.
+2. So all of them together do the same as one single force, their vector sum.
+
+That sum is called the **resultant force** or **net force**. The sign $\sum$ means "add up all of them":
+
+<Key role="law" says="Forces on one thing add as vectors. Their sum is the resultant.">
+
+$$
+\vb{F}_\text{net}=\vb{F}_1+\vb{F}_2+\dots=\sum\vb{F}
+$$
+
+</Key>
+
+Add the components separately:
+
+$$
+\begin{align*}
+F_{\text{net},x}&=40+24-14=\qty{50}{N}\\
+F_{\text{net},y}&=30-10+0=\qty{20}{N}
+\end{align*}
+$$
+
+The size is $\sqrt{50^2+20^2}\approx\qty{54}{N}$. The direction has the tangent $20/50=0.4$, which makes about 22°, turned from the $x$ direction towards $y$. On the floor that is to the right and a little up the page. Nothing is lifted. The sizes of the three pulls are 50, 26 and $\qty{14}{N}$. If you added those you would get 90, which is far too much, because the ropes partly pull against each other.
+
+The resultant isn't a fourth force. Nobody exerts it, so the sentence "on ___ by ___" can't be filled in. It stands *in place of* the three.
+
+<Label is="limit" />
+
+## What superposition doesn't promise
+
+The rule says how to add the forces that are there. It doesn't say that they stay the same when a new one comes along. Put your hand on a book on a table and press. Now there is a new force, and the table pushes harder than it did before. The sum still holds, but one of its terms has changed. In a problem, always ask what each force is in the situation *as it is now*.
+
+Adding forces into one resultant also treats the thing as a [particle](/notes/particle-model). Two equal and opposite pushes on the two ends of a pencil add up to zero, and still the pencil turns. For turning it matters where a force acts, and that is a topic for later.
+
+<Label is="check" />
+
+## A kite and a boat
+
+**First.** A kite hangs in the wind on its string. Name every force on it with "on the kite by ___".
+
+**Second.** Two tugs pull a ship with the forces $(30,16)$ and $(30,-9)$, in kilonewtons, with $x$ straight ahead. The water pushes it back with $(-36,0)$. Find the resultant, its size and its direction.
+
+<Answer>
+
+**First.** There are three: by the Earth (gravity), by the air (the wind presses on it), and by the string (it pulls down and towards you). "The force of flying" isn't one. You aren't on the list either, because you hold the string and don't touch the kite.
+
+**Second.** Add the components:
+
+$$
+\begin{align*}
+F_{\text{net},x}&=30+30-36=\qty{24}{kN}\\
+F_{\text{net},y}&=16-9+0=\qty{7}{kN}
+\end{align*}
+$$
+
+The size is $\sqrt{24^2+7^2}=\sqrt{625}=\qty{25}{kN}$. The tangent of the angle is $7/24\approx0.29$, so it points about 16° to the side of straight ahead.
+
+</Answer>
+
+<Next>
+
+Ropes, tables, magnets, wind, glue, muscles: there seem to be endless kinds of forces. How many are there really, if you look closely enough? [Fundamental interactions](/notes/fundamental-interactions-overview) gives a surprisingly short list.
+
+</Next>
+
+[^nist-newton]: NIST, [Guide to the SI, chapter 4, table 3](https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-4-two-classes-si-units-and-si-prefixes). The newton in base units.

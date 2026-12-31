@@ -1,0 +1,222 @@
+---
+title: Basic force-diagram models
+description: Is it better to push a crate or to pull it? When does a block begin to slide down a slope? Four situations that many others are made of.
+---
+
+<BuildsOn>Builds on [Free-body diagrams](/notes/free-body-diagrams) and [Dry friction](/notes/dry-friction).</BuildsOn>
+
+<Label is="question" />
+
+You have to move a heavy crate across a room. You can push it from behind, leaning down on it at an angle. Or you can pull it from the front on a rope that slants up. The force is the same, and so is the angle.
+
+Does it make a difference?
+
+<Label is="idea" />
+
+## One method for all of them
+
+Every situation in this note is solved in the same way. Choose the system, draw the forces on it, choose axes, split what is at a slant, and write the second law for each axis. Only two questions change from case to case:
+
+- **Is there an acceleration?** In **translational equilibrium** there is none, and both sums are zero. Otherwise put the axis $x$ along the acceleration.
+- **Does it slip?** If you don't know, assume that it doesn't, work out the friction that is required, and compare it with $\mu_\text{s}N$.
+
+We go from the simplest case to the one with the most parts.
+
+<Label is="maths" />
+
+## A lamp on two cords
+
+A lamp of $\qty{3.0}{kg}$ hangs on two cords. The left one rises at 53° above the horizontal and the right one at 37°. How large are the tensions?
+
+<Drawing name="lamp-on-cords">The lamp and its free-body diagram. The steeper cord pulls harder.</Drawing>
+
+The system is the lamp, as a particle. Three forces act on it: its weight $W=3.0\cdot9.8=\qty{29.4}{N}$, and the tensions $T_1$ on the left and $T_2$ on the right. It is in equilibrium. Take $x$ to the right and $y$ up. These angles have handy values: $\cos53^\circ\approx0.6$, $\sin53^\circ\approx0.8$, $\cos37^\circ\approx0.8$, $\sin37^\circ\approx0.6$.
+
+$$
+\begin{align*}
+x:\quad&-0.6\,T_1+0.8\,T_2=0\\
+y:\quad&0.8\,T_1+0.6\,T_2-29.4=0
+\end{align*}
+$$
+
+Two equations for two unknowns. The first gives $T_2=\frac{0.6}{0.8}\,T_1=0.75\,T_1$. Put this into the second:
+
+$$
+\begin{align*}
+0.8\,T_1+0.6\cdot0.75\,T_1&=29.4\\
+1.25\,T_1&=29.4\\
+T_1&\approx\qty{23.5}{N}
+\end{align*}
+$$
+
+and $T_2=0.75\cdot23.5\approx\qty{17.6}{N}$. The steeper cord carries more. Together the sizes are 41, more than the weight, because the cords also pull against each other sideways.
+
+<Label is="maths" />
+
+## Push or pull?
+
+The crate has a mass of $\qty{20}{kg}$, so its weight is $\qty{196}{N}$. It already slides, with $\mu_\text{k}=0.30$. The force is $P=\qty{120}{N}$ at 30° to the horizontal. Its parts are
+
+$$
+\begin{align*}
+\text{forward:}\quad&P\cos30^\circ\approx\qty{103.9}{N}\\
+\text{up or down:}\quad&P\sin30^\circ=\qty{60}{N}
+\end{align*}
+$$
+
+<Drawing name="push-or-pull">The same force, once pulling up and once pushing down. The normal force and the friction are larger on the right.</Drawing>
+
+Forward it is the same in both cases. The difference is in the vertical part. **Pulling** lifts the crate a little:
+
+$$
+\begin{align*}
+N+60-196&=0\\
+N&=\qty{136}{N}\\
+f_\text{k}&=0.30\cdot136=\qty{40.8}{N}\\
+a&=\frac{103.9-40.8}{20}\\
+&\approx\qty{3.2}{m/s^2}
+\end{align*}
+$$
+
+**Pushing** presses it down:
+
+$$
+\begin{align*}
+N-60-196&=0\\
+N&=\qty{256}{N}\\
+f_\text{k}&=0.30\cdot256=\qty{76.8}{N}\\
+a&=\frac{103.9-76.8}{20}\\
+&\approx\qty{1.4}{m/s^2}
+\end{align*}
+$$
+
+So pulling is much better. The friction isn't $\mu_\text{k}mg$ in either case. It follows the normal force, and that depends on *all* the vertical forces. If you use $N=mg$ without thinking, both answers come out the same, and wrong.
+
+<Label is="maths" />
+
+## A slope without friction
+
+A block lies on a smooth board that is tilted by the angle $\theta$. How fast does it get going?
+
+Two forces act: the weight, straight down, and the normal force, straight out of the board. The block will move along the board, so put $x$ down along it and $y$ out of it. (See the drawing in [Normal force](/notes/normal-force#on-a-slope).) When the board is tilted by $\theta$, the line straight into it is tilted by $\theta$ from the vertical, and the weight stays vertical. So the angle between them is $\theta$, and the parts of the weight are $mg\sin\theta$ along $x$ and $-mg\cos\theta$ along $y$:
+
+$$
+\begin{align*}
+y:\quad&N-mg\cos\theta=0\\
+x:\quad&mg\sin\theta=m\,a
+\end{align*}
+$$
+
+Divide the second by $m$:
+
+$$
+a=g\sin\theta.
+$$
+
+The mass has dropped out, as in free fall. For $\theta=30^\circ$ it is $9.8\cdot0.5=\qty{4.9}{m/s^2}$. Test the ends: for $\theta=0$ the board is level and $a=0$. For 90° it is upright, and $a=g$.
+
+<Label is="maths" />
+
+## When does it begin to slide?
+
+Now the board is rough, with $\mu_\text{s}=0.50$. Raise it slowly from the level. The block stays at first, and at a certain angle it begins to slide. Which one?
+
+While it rests, both sums are zero. Without friction it would slip down, so friction points up along the board:
+
+$$
+\begin{align*}
+y:\quad&N=mg\cos\theta\\
+x:\quad&mg\sin\theta-f=0\\
+&f_\text{required}=mg\sin\theta
+\end{align*}
+$$
+
+It holds as long as the required friction is at most the available one:
+
+$$
+\begin{align*}
+mg\sin\theta&\le\mu_\text{s}\,mg\cos\theta\\
+\frac{\sin\theta}{\cos\theta}&\le\mu_\text{s}&&\text{divide by }mg\cos\theta\\
+\tan\theta&\le\mu_\text{s}
+\end{align*}
+$$
+
+At the largest possible angle the two are equal. The block is then in **limiting equilibrium**, at the very point of slipping. This angle is called the **angle of repose**, $\theta_\text{r}$:
+
+<Key role="result" says="The steepest slope on which a block stays at rest. It doesn't depend on its mass.">
+
+$$
+\tan\theta_\text{r}=\mu_\text{s}
+$$
+
+</Key>
+
+For $\mu_\text{s}=0.50$ we need the angle whose tangent is 0.50. The key $\tan^{-1}$ of a calculator gives about 27°. This works in both directions. Lay a coin on a book, raise the cover until the coin slides, measure the angle, and its tangent is the coefficient of friction. Something similar happens to a heap of dry sand. If its side is too steep, grains slide down until it isn't.
+
+<Label is="maths" />
+
+## Sliding down a rough slope
+
+Now tilt the board to 30°, which is steeper than 27°. The block slides, and the friction becomes kinetic, with $\mu_\text{k}=0.40$. It still points up the board, against the slipping. Write the second law along $x$, and then divide by $m$:
+
+$$
+\begin{align*}
+x:\quad&mg\sin\theta-\mu_\text{k}\,mg\cos\theta=m\,a\\
+&a=g\,(\sin\theta-\mu_\text{k}\cos\theta)\\
+&\phantom{a}=9.8\cdot(0.500-0.40\cdot0.866)\\
+&\phantom{a}\approx\qty{1.5}{m/s^2}
+\end{align*}
+$$
+
+Without friction it was 4.9. Friction has taken away more than two thirds.
+
+<Label is="limit" />
+
+## Don't collect formulas
+
+Each result here belongs to its own situation. $a=g\sin\theta$ is wrong as soon as there is friction or a rope. The formula for sliding down is wrong for sliding *up*, because there the friction points the other way. What you can carry over is the method, and that takes only a few lines.
+
+All of this also treats the crate and the block as points. A tall crate that is pushed near its top may tip over before it slides. These equations can't see that.
+
+<Label is="check" />
+
+## Up the slope and back?
+
+On the same board, at 30° with $\mu_\text{s}=0.50$ and $\mu_\text{k}=0.40$, you give the block a push so that it starts *up* the slope at $\qty{5.0}{m/s}$. How far does it go? Does it come back? And how fast is it when it gets back to the start?
+
+<Answer>
+
+**Going up.** Friction acts against the slipping, so now it points *down* the board, and so does the part $mg\sin\theta$ of the weight. With $x$ down the slope as before:
+
+$$
+\begin{align*}
+a&=g\,(\sin\theta+\mu_\text{k}\cos\theta)\\
+&=9.8\cdot(0.500+0.346)\approx\qty{8.3}{m/s^2}.
+\end{align*}
+$$
+
+The velocity at the start is $\qty{-5.0}{m/s}$, up the slope, and the acceleration is positive. Their signs are opposite, so the block slows down. From $v^2=v_0^2+2a\,\Delta x$ with $v=0$:
+
+$$
+\Delta x=-\frac{5.0^2}{2\cdot8.3}\approx\qty{-1.5}{m},
+$$
+
+which is 1.5 metres up the board.
+
+**At the top** it is at rest for a moment. Can static friction hold it? That needs $\tan30^\circ\le\mu_\text{s}$. But $\tan30^\circ\approx0.58$ is more than 0.50, so it slides back.
+
+**Coming down**, the acceleration is the $\qty{1.5}{m/s^2}$ from above. After 1.5 metres:
+
+$$
+v=\sqrt{2\cdot1.5\cdot1.5}\approx\qty{2.1}{m/s}.
+$$
+
+It comes back at less than half the speed. In [vertical free fall](/notes/vertical-free-fall) up and down were mirror images. Friction spoils that, because it changes its direction when the motion does.
+
+</Answer>
+
+<Next>
+
+So far there was only one body at a time. Tie two together with a rope over a pulley, and neither can move without the other. [Systems with ideal strings and pulleys](/notes/systems-with-ideal-strings-and-pulleys) shows how to find the motion and the tension together.
+
+</Next>

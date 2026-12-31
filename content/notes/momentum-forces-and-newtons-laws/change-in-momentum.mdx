@@ -1,0 +1,167 @@
+---
+title: Change in momentum
+description: A ball hits a wall and comes back almost as fast. How much its momentum changed, in which direction, and how quickly.
+---
+
+<BuildsOn>Builds on [Linear momentum](/notes/linear-momentum) and on [Average and instantaneous rates of change](/notes/average-and-instantaneous-rates-of-change).</BuildsOn>
+
+<Label is="question" />
+
+A ball of $\qty{0.40}{kg}$ hits a wall straight on at $\qty{10}{m/s}$. It comes straight back at $\qty{8}{m/s}$.
+
+By how much did its momentum change? Write down your answer before you read on.
+
+<Label is="maths" />
+
+## After minus before
+
+It is tempting to say that the ball lost $\qty{2}{m/s}$, so its momentum changed by $0.40\cdot2=\qty{0.8}{kg.m/s}$. But momentum is a vector, and the ball turned round. Its direction has to go into the calculation.
+
+**Choose an axis.** Let $x$ point towards the wall. Before the hit the velocity is $+10$, and afterwards it is $-8$, because the ball moves away from the wall.
+
+**Find the momentum before and after.**
+
+$$
+\begin{align*}
+p_1&=0.40\cdot(+10)=\qty{+4.0}{kg.m/s}\\
+p_2&=0.40\cdot(-8)=\qty{-3.2}{kg.m/s}
+\end{align*}
+$$
+
+**Subtract.** A change is always the later value minus the earlier one:
+
+$$
+\begin{align*}
+\Delta p&=p_2-p_1\\
+&=-3.2-4.0=\qty{-7.2}{kg.m/s}.
+\end{align*}
+$$
+
+That is nine times the first guess. The minus sign says that the change points away from the wall. You can also see it in two stages. To bring the ball to rest, its momentum must change by $-4.0$. To send it back, it must change by another $-3.2$. Had the ball stuck to the wall, only the first stage would have happened. So bouncing back is a *larger* change than stopping.
+
+In general, with vectors:
+
+<Key role="definition" says="The change is a vector too: the momentum after, minus the momentum before.">
+
+$$
+\Delta\vb{p}=\vb{p}_2-\vb{p}_1
+$$
+
+</Key>
+
+<Label is="maths" />
+
+## Round a corner
+
+A cyclist and bicycle with a mass of $\qty{80}{kg}$ ride east at $\qty{5}{m/s}$, take a corner, and ride north at $\qty{5}{m/s}$. The speed is the same as before. Did the momentum change?
+
+<Drawing name="corner-momentum">Both momenta drawn from one point. The change goes from the tip of the first to the tip of the second.</Drawing>
+
+Let $x$ point east and $y$ north. Then
+
+$$
+\begin{align*}
+\vb{p}_1&=80\cdot(5,0)=(400,\,0)\,\unit{kg.m/s}\\
+\vb{p}_2&=80\cdot(0,5)=(0,\,400)\,\unit{kg.m/s}\\
+\Delta\vb{p}&=\vb{p}_2-\vb{p}_1=(-400,\,400)\,\unit{kg.m/s}
+\end{align*}
+$$
+
+Its size is $\sqrt{400^2+400^2}\approx\qty{566}{kg.m/s}$, and it points north-west, to the inside of the bend. So the momentum changed by more than there was to begin with, while its size stayed at 400 the whole time. The size of the change and the change of the size are different things: here one is 566 and the other is 0.
+
+<Label is="maths" />
+
+## How quickly it changes
+
+The wall changed the ball's momentum by $\qty{-7.2}{kg.m/s}$. A pillow could do the same more gently, by taking longer. What differs is the **rate** at which the momentum changes.
+
+<Drawing name="bounce-momentum">The momentum of the ball during the hit. The dashed line has the average slope. The curve itself is steepest in the middle.</Drawing>
+
+If the ball touches the wall for $\qty{0.012}{s}$, the **average rate of change** is the change divided by the time:
+
+$$
+\frac{\Delta p}{\Delta t}=\frac{\qty{-7.2}{kg.m/s}}{\qty{0.012}{s}}=\qty{-600}{kg.m/s^2}.
+$$
+
+With a pillow that takes $\qty{0.12}{s}$, ten times as long, it is only $\qty{-60}{kg.m/s^2}$. The change is the same, and the rate is ten times smaller.
+
+An average hides what goes on in between. When the ball first touches the wall it is hardly squashed, and its momentum changes slowly. In the middle of the hit it changes fastest. To get the rate at one moment, make the interval shorter and shorter, as for a velocity. The limit is the derivative:
+
+$$
+\dv{\vb{p}}{t}=\lim_{\Delta t\to0}\frac{\Delta\vb{p}}{\Delta t}.
+$$
+
+This is the **instantaneous rate of change** of the momentum. On the graph it is the slope of the tangent, and the average rate is the slope of the chord.
+
+Try it with a formula. Somebody pushes a trolley harder and harder, so that its momentum is $p=2t^2$, in kg m/s, with $t$ in seconds. How fast does it change at $t=1$? Take the interval from $1$ to $1+h$:
+
+$$
+\begin{align*}
+\frac{\Delta p}{\Delta t}&=\frac{2(1+h)^2-2\cdot1^2}{h}\\
+&=\frac{2+4h+2h^2-2}{h}&&\text{multiply out the square}\\
+&=4+2h&&\text{divide by }h
+\end{align*}
+$$
+
+With $h=1$ the average rate is 6. With $h=0.1$ it is 4.2, and as $h$ goes to zero it becomes 4. The power rule gives the same at once: $\dv{p}{t}=4t$, which is 4 at $t=1$.
+
+<Label is="maths" />
+
+## What it has to do with acceleration
+
+Put $\vb{p}=m\vb{v}$ into the derivative. Both the mass and the velocity could depend on the time, so use the [product rule](/notes/differentiation-rules):
+
+$$
+\dv{\vb{p}}{t}=\dv{(m\vb{v})}{t}=\dv{m}{t}\,\vb{v}+m\,\dv{\vb{v}}{t}.
+$$
+
+For a ball, a cyclist or a car the mass stays the same, so $\dv{m}{t}=0$ and the first term is gone. The derivative of the velocity is the acceleration $\vb{a}$:
+
+<Key role="result" says="For a thing with a constant mass, its momentum changes at the rate mass times acceleration.">
+
+$$
+\dv{\vb{p}}{t}=m\,\vb{a}
+$$
+
+</Key>
+
+So for the average during the hit we could also have used the acceleration. The velocity changes by $-8-10=\qty{-18}{m/s}$ in $\qty{0.012}{s}$, which is $\qty{-1500}{m/s^2}$. Times $\qty{0.40}{kg}$ that is $\qty{-600}{kg.m/s^2}$ again.
+
+<Label is="limit" />
+
+## What Δp can't tell you
+
+The change depends only on the momentum before and after. It doesn't say what happened on the way or how long it took. A cyclist who rides round the block and comes back at the same velocity has $\Delta\vb{p}=0$, although the momentum changed at every corner.
+
+The rule $\dv{\vb{p}}{t}=m\vb{a}$ needs a constant mass. It isn't safe for something that gains or loses matter on the way, such as a rocket or a leaking bucket. [Newton's second law](/notes/newtons-second-law) says how to treat those.
+
+<Label is="check" />
+
+## Two ways to land
+
+You jump off a wall and reach the ground at $\qty{4.0}{m/s}$. Your mass is $\qty{60}{kg}$. Find the change of your momentum until you stand still. Then find the average rate of change if you land with stiff legs, in $\qty{0.05}{s}$, and if you bend your knees, in $\qty{0.40}{s}$.
+
+And a second question. A ball of $\qty{0.10}{kg}$ hits the floor at a slant with the velocity $(6,-4)\,\unit{m/s}$ and leaves it with $(6,4)\,\unit{m/s}$. In which direction does its momentum change?
+
+<Answer>
+
+Let the axis point up. Before, $p_1=60\cdot(-4.0)=\qty{-240}{kg.m/s}$. After, $p_2=0$. So $\Delta p=0-(-240)=\qty{+240}{kg.m/s}$, upwards. It is the same for both ways of landing. The rates are
+
+$$
+\begin{align*}
+\text{stiff legs:}\quad&\frac{240}{0.05}=\qty{4800}{kg.m/s^2}\\
+\text{bent knees:}\quad&\frac{240}{0.40}=\qty{600}{kg.m/s^2}
+\end{align*}
+$$
+
+Bending your knees makes the rate eight times smaller.
+
+For the ball, $\Delta\vb{p}=0.10\cdot\bigl((6,4)-(6,-4)\bigr)=0.10\cdot(0,8)=(0,\,0.8)\,\unit{kg.m/s}$. The part along the floor didn't change, so the change points straight up, although the ball never moved straight up.
+
+</Answer>
+
+<Next>
+
+The momentum of the ball changed because of the wall, and yours because of the ground. A thing doesn't do this to itself. What it takes is something else that pushes or pulls: a [force](/notes/force).
+
+</Next>

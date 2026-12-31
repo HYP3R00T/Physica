@@ -1,0 +1,158 @@
+---
+title: Weight near Earth's surface
+description: On the Moon a suitcase is easy to lift but just as hard to stop. What weight is, how it depends on mass, and why everything falls alike.
+---
+
+<BuildsOn>Builds on [Newton's second law](/notes/newtons-second-law), [Mass and inertia](/notes/mass-and-inertia) and [Vertical free fall](/notes/vertical-free-fall).</BuildsOn>
+
+<Label is="question" />
+
+An astronaut on the Moon picks up a suitcase full of tools with two fingers. On Earth it takes a strong arm. Then the suitcase slides across a smooth floor towards the astronaut at $\qty{2}{m/s}$, and it has to be stopped.
+
+Is stopping it also easier on the Moon?
+
+<Label is="maths" />
+
+## From falling to a force
+
+Drop the suitcase on Earth, and it falls with the acceleration $g\approx\qty{9.8}{m/s^2}$. We took this from experiments in [Vertical free fall](/notes/vertical-free-fall). Now we can say what force is behind it. While it falls, and if we leave out the air, only the pull of the Earth acts on it. Call this force $\vb{W}$. The second law says
+
+$$
+\begin{align*}
+\sum\vb{F}&=m\,\vb{a}\\
+\vb{W}&=m\,\vb{g}&&\text{one force, and }\vb{a}=\vb{g}
+\end{align*}
+$$
+
+<Aside kind="quantity" name="Weight">Symbol $W$, unit newton. The gravitational pull on a thing. Some books use the word for what scales show, which isn't always the same.</Aside>
+
+This pull is called the **weight**.
+
+<Key role="law" says="Near the ground, weight is mass times the gravitational field, and points straight down.">
+
+$$
+\vb{W}=m\,\vb{g},\qquad g\approx\qty{9.8}{m/s^2}=\qty{9.8}{N/kg}
+$$
+
+</Key>
+
+A suitcase of $\qty{20}{kg}$ has the weight $20\cdot9.8=\qty{196}{N}$.
+
+We found the force by letting the suitcase fall. But the Earth pulls on it just as hard when it stands on the floor, because the pull depends on the suitcase and the Earth and not on what else is there. It doesn't fall then because the floor pushes up as well. So the weight is $mg$ whether a thing falls, stands, or flies upwards.
+
+The two units for $g$ are the same, since $\qty{1}{N}=\qty{1}{kg.m/s^2}$. They remind you of its two meanings. In m/s² it is the acceleration of something that falls freely. In N/kg it is the strength of the gravitational [field](/notes/force#with-and-without-touching), the pull on each kilogram, even on one that lies still.
+
+<Label is="means" />
+
+## Mass and weight
+
+On the Moon, $g$ is only $\qty{1.62}{m/s^2}$[^nasa-moon]. Compare the same suitcase in both places:
+
+| | On Earth | On the Moon |
+| --- | --- | --- |
+| Mass | $\qty{20}{kg}$ | $\qty{20}{kg}$ |
+| Weight | $20\cdot9.8=\qty{196}{N}$ | $20\cdot1.62\approx\qty{32}{N}$ |
+
+To hold it up, you need a force as large as the weight. On the Moon that is a sixth. To *stop* it, you have to change its momentum from $20\cdot2=\qty{40}{kg.m/s}$ to zero. If you do that in half a second, the average force is
+
+$$
+F=\frac{\qty{40}{kg.m/s}}{\qty{0.5}{s}}=\qty{80}{N},
+$$
+
+and $g$ doesn't appear anywhere. So stopping it is just as hard on the Moon as on Earth. A gentle-looking suitcase can still break a hand.
+
+In everyday life we say "it weighs 20 kilograms". In physics, kilograms are for the mass and newtons for the weight. Kitchen and bathroom scales measure a force and then divide it by 9.8 before they show you a number in kilograms. Take such a scale to the Moon, and it would say that the suitcase has $32.4/9.8\approx\qty{3.3}{kg}$. A balance that compares the suitcase with known masses on the other side gives 20 in both places, since both sides become lighter together.
+
+<Label is="maths" />
+
+## Is g the same everywhere?
+
+We treat $\vb{g}$ as one fixed vector, with the same size and direction everywhere. This is the **uniform field** approximation. How good is it?
+
+**With height.** The pull gets weaker with the square of the distance from the centre of the Earth. (The unit on gravitation explains why.) On the ground that distance is $R=\qty{6371}{km}$. At a height $h$ it is $R+h$, so
+
+$$
+\frac{g(h)}{g(0)}=\left(\frac{R}{R+h}\right)^2.
+$$
+
+At the top of a mountain, one kilometre up, that is $(6371/6372)^2\approx0.9997$. The field is 0.03% weaker, and the value 9.8 doesn't change.
+
+**With direction.** "Down" is towards the centre of the Earth, very nearly, so it isn't exactly the same direction in two places. If they are one kilometre apart, the two directions differ by an angle of $1/6371$ of a radian, which is 0.009°.
+
+**From place to place.** At the equator $g$ is about 9.78 and at the poles 9.83[^esa]. The Earth is a little flattened, so the poles are closer to its centre. And the ground at the equator is accelerated because the Earth turns, which makes things fall a little more slowly relative to it. Strictly, only the first of these belongs to the pull of the Earth itself. The second is an effect of our turning frame, at most 0.3% of $g$, and we include it in the value of $g$ because every scale and every falling stone does. For trade and engineering, one value has been agreed on as standard, $\qty{9.80665}{m/s^2}$ exactly[^nist-gn].
+
+So in a room, on a sports field or in a town, the uniform field is an excellent model. For a satellite it isn't, because the direction of the pull keeps turning on the way round.
+
+<Label is="idea" />
+
+## Why everything falls alike
+
+Double the mass of a stone, and the Earth pulls twice as hard. It should fall faster. But twice the mass is also twice as hard to accelerate. The two cancel, and that is why a heavy and a light stone fall together.
+
+This hides something strange. Mass has done two different jobs here:
+
+- **Inertial mass** $m_\text{I}$ says how hard it is to change a velocity. It stands in $\sum F=m_\text{I}\,a$. You find it with trolleys and springs, without any gravity.
+- **Gravitational mass** $m_\text{G}$ says how strongly gravity pulls. It stands in $W=m_\text{G}\,g$. You find it with a balance, without anything moving.
+
+Nothing in Newton's laws says that they must be the same. An electric charge also decides how strongly something is pulled, and it has nothing to do with inertia. So keep them apart for a moment and work out how a thing falls:
+
+$$
+\begin{align*}
+m_\text{I}\,a&=m_\text{G}\,g&&\text{second law, only gravity acts}\\
+a&=\frac{m_\text{G}}{m_\text{I}}\,g&&\text{divide by }m_\text{I}
+\end{align*}
+$$
+
+If the ratio $m_\text{G}/m_\text{I}$ were a little larger for lead than for wood, lead would fall a little faster. So falling things test whether the ratio is the same for all materials. This is called the **universality of free fall**.
+
+It has been tested again and again. In the space mission MICROSCOPE, cylinders of a titanium and a platinum alloy fell around the Earth together in a satellite for months. Their accelerations agreed to within a few parts in $10^{15}$[^microscope]. That is like comparing the distance from here to the Sun to within less than a millimetre.
+
+<Key role="law" says="Found by experiment, not derived. The ratio is the same for everything. We measure both masses in kilograms, so that it is 1.">
+
+$$
+m_\text{G}=m_\text{I}=m
+$$
+
+</Key>
+
+Why may we set the ratio to 1? If it were 2 for every material, we could call half as much pull "one kilogram of gravitational mass", and it would be 1. That works only because one choice fits all materials. So we may write one $m$ for both. In Newton's theory, their being equal is a coincidence that nobody can explain. Einstein took it as a clue and built his theory of gravity on it.
+
+<Label is="limit" />
+
+## Weightless with a weight
+
+Astronauts in a space station float. Yet at a height of $\qty{400}{km}$, the field is still $(6371/6771)^2\approx0.89$ of that on the ground. Their weight, in the sense of $m\vb{g}$, is almost what it is here. They float because they and the station are falling, all with the same acceleration. They don't hit the ground because the station also moves sideways, at almost $\qty{8}{km}$ every second. While it falls a little, the round Earth curves away below it by just as much. So it falls all the time and stays at the same height. And when a floor falls exactly as you do, it doesn't have to press against you.
+
+What you *feel* as your weight is the push of the floor on your feet, and not the pull of the Earth. Usually they are equally large. When they aren't, as in a lift that starts to move, you feel heavier or lighter while your weight stays the same. That push is the subject of the next note.
+
+<Label is="check" />
+
+## On Mars
+
+On Mars, $g$ is about $\qty{3.7}{m/s^2}$. A rover has a weight of $\qty{8820}{N}$ on Earth. What are its mass and its weight on Mars? Which horizontal force does it need, on Earth and on Mars, to speed up at $\qty{0.10}{m/s^2}$ on level ground, if we leave out friction?
+
+<Answer>
+
+The mass follows from the weight on Earth, and it is the same in both places:
+
+$$
+m=\frac{W}{g}=\frac{\qty{8820}{N}}{\qty{9.8}{N/kg}}=\qty{900}{kg}.
+$$
+
+On Mars its weight is $900\cdot3.7\approx\qty{3300}{N}$. To speed it up, the force has to be $F=ma=900\cdot0.10=\qty{90}{N}$, on Earth as well as on Mars. Gravity has no part along level ground.
+
+</Answer>
+
+<Next>
+
+A book of $\qty{2}{kg}$ is pulled down with about 20 newtons, and it stays on the table. So the table pushes up with 20 newtons. Put a second book on top, and it pushes with more. How does a table know how hard to push? [Normal force](/notes/normal-force) finds out.
+
+</Next>
+
+[^nasa-moon]: NASA, [Moon Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html). The strength of gravity on the Moon.
+
+[^esa]: European Space Agency, [A force that shapes our planet](https://www.esa.int/Applications/Observing_the_Earth/FutureEO/GOCE/A_force_that_shapes_our_planet). The range of the acceleration due to gravity from the equator to the poles.
+
+[^nist-gn]: NIST, [CODATA value: standard acceleration of gravity](https://physics.nist.gov/cgi-bin/cuu/Value?gn). The agreed standard value, which is exact.
+
+[^microscope]: P. Touboul and others, [MICROSCOPE mission: final results of the test of the equivalence principle](https://arxiv.org/abs/2209.15487), Physical Review Letters 129, 121102 (2022). Titanium and platinum fall alike, with an uncertainty of a few parts in 10¹⁵.

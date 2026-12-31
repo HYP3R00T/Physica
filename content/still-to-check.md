@@ -456,6 +456,96 @@ What somebody should look at before a note is called reviewed. Readers never see
 - The wrong idea this note works on is that the shortest way across a river is the quickest.
 - The speed of the rain and the lengths of the vehicles are made up. The lorry can be 16 metres long, and rain does fall at a few to about 9 metres per second.
 
+## [Mass and inertia](notes/momentum-forces-and-newtons-laws/mass-and-inertia.mdx)
+
+- The wrong ideas this note works on are that mass is weight, and that a small push can't move a large mass.
+- The trolleys, the astronauts and their speeds are made up. That such experiments give the same ratio every time is stated without a source.
+
+## [Linear momentum](notes/momentum-forces-and-newtons-laws/linear-momentum.mdx)
+
+- The wrong idea this note works on is that how hard something is to stop depends on its speed alone or its mass alone.
+
+## [Change in momentum](notes/momentum-forces-and-newtons-laws/change-in-momentum.mdx)
+
+- The wrong idea this note works on is that a ball that bounces back has lost only the difference of its speeds.
+- The contact times are plausible, not measured. The curve of the momentum during the hit is a smooth guess.
+
+## [Force](notes/momentum-forces-and-newtons-laws/force.mdx)
+
+- The wrong idea this note works on is that a thrown ball carries the force of the throw with it.
+
+## [Fundamental interactions: overview](notes/momentum-forces-and-newtons-laws/fundamental-interactions-overview.mdx)
+
+- The wrong idea this note works on is that there are many kinds of force.
+- The ranges of the strong and the weak interaction, and the constants in the comparison, have no source beside them. The CERN and DOE pages say only that both ranges are very short.
+- That the first step of the reaction in the Sun is weak has no source beside it.
+
+## [Systems and surroundings](notes/momentum-forces-and-newtons-laws/systems-and-surroundings.mdx)
+
+- The wrong idea this note works on is that any push on a car moves the car.
+- The boat with the fan assumes that the sail stops all the air and that the air on deck was at rest.
+
+## [Newton's first law](notes/momentum-forces-and-newtons-laws/newtons-first-law.mdx)
+
+- The wrong idea this note works on is that motion needs a force to keep it going.
+- NASA's fact sheet gives the 520 million kilometres a year without a date.
+- That the turning of the Earth shapes winds has no source beside it.
+
+## [Newton's second law](notes/momentum-forces-and-newtons-laws/newtons-second-law.mdx)
+
+- The wrong idea this note works on is that a thing moves in the direction of the force.
+
+## [Newton's third law](notes/momentum-forces-and-newtons-laws/newtons-third-law.mdx)
+
+- The wrong ideas this note works on are that the heavier or more active thing pushes harder, and that weight and normal force are a pair.
+- An agent read the passages on the truck and the car in the paper by Wells and others.
+
+## [Scope of Newtonian mechanics](notes/momentum-forces-and-newtons-laws/scope-of-newtonian-mechanics.mdx)
+
+- The wrong idea this note works on is that Newton's laws have been shown to be wrong and thrown away.
+- The formulas from relativity and quantum physics are borrowed. The story of Mercury's orbit has no source beside it.
+
+## [Weight near Earth's surface](notes/momentum-forces-and-newtons-laws/weight-near-earths-surface.mdx)
+
+- The wrong idea this note works on is that things with less weight are easier to stop.
+- Weight means the pull of gravity here. Some books use the word for what scales show. Rajesh hasn't chosen.
+- The value for Mars has no source beside it. An agent read only the abstract of the MICROSCOPE paper.
+
+## [Normal force](notes/momentum-forces-and-newtons-laws/normal-force.mdx)
+
+- The wrong idea this note works on is that the normal force is always equal to the weight.
+
+## [Tension](notes/momentum-forces-and-newtons-laws/tension.mdx)
+
+- The wrong idea this note works on is that two pulls of 200 newtons give a tension of 400.
+- The letter T also stands for a period and a temperature. The note says so.
+
+## [Dry friction](notes/momentum-forces-and-newtons-laws/dry-friction.mdx)
+
+- The wrong ideas this note works on are that static friction is always μN, and that friction always points against the motion.
+- The coefficients are made up. An agent read only the abstracts of the two papers on friction.
+
+## [Elastic spring force](notes/momentum-forces-and-newtons-laws/elastic-spring-force.mdx)
+
+- The wrong idea this note works on is that the force depends on the length of the spring.
+- The spring is the one from Measurement data. A change of its numbers there has to be made here too.
+
+## [Free-body diagrams](notes/momentum-forces-and-newtons-laws/free-body-diagrams.mdx)
+
+- The wrong ideas this note works on are a force of motion, and the weight of the upper book acting on the lower one.
+
+## [Basic force-diagram models](notes/momentum-forces-and-newtons-laws/basic-force-diagram-models.mdx)
+
+- The wrong idea this note works on is that the friction is μmg whatever the direction of the push.
+
+## [Systems with ideal strings and pulleys](notes/momentum-forces-and-newtons-laws/systems-with-ideal-strings-and-pulleys.mdx)
+
+- The wrong idea this note works on is that the string pulls with the full weight of the hanging mass.
+
+## [Multiple frictional contacts](notes/momentum-forces-and-newtons-laws/multiple-frictional-contacts.mdx)
+
+- The wrong idea this note works on is that friction on the upper box points against its motion.
+
 ## Hidden drafts on vectors
 
 - Old short drafts in `notes/vectors-and-vector-operations`, kept as raw material. Every topic of the unit now has a note of its own, so they may go once Rajesh agrees. Their order: coordinate vectors, vector operations, span and coefficients, dot products and norms, angles and projections, lines and planes, real vector spaces, independence and bases, cross and triple products.

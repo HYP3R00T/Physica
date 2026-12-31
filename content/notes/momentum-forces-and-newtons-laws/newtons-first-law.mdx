@@ -1,0 +1,140 @@
+---
+title: Newton's first law
+description: Why a spacecraft keeps going with no engine pushing it, what a thing does when nothing acts on it, and for whom that is true.
+---
+
+<BuildsOn>Builds on [Rest and constant-velocity motion](/notes/rest-and-constant-velocity-motion), [Force](/notes/force) and [Translating reference frames](/notes/translating-reference-frames).</BuildsOn>
+
+<Label is="question" />
+
+Push a book across a table and let go. It slides a little way and stops. A bicycle rolls to a stop, and so does a ball. Things seem to need a push to keep moving.
+
+Now look far out. The spacecraft Voyager 1 is leaving the solar system at about 520 million kilometres a year[^nasa-voyager]. That is roughly $\qty{16}{km}$ every second, and no engine is pushing it. Who is right, the book or the spacecraft?
+
+<Label is="try" />
+
+## Take away what stops it
+
+Slide the book over the table again, and then over smooth ice. Give it the same push each time. On the ice it goes much further. Slide something on a cushion of air, as on an air hockey table, and it goes further still and hardly slows down at all.
+
+So the book doesn't stop because its push is used up. It stops because the table rubs against it. Each time we take away some of the rubbing, it keeps its velocity for longer. We can never take away all of it on Earth, but the direction is plain. With nothing at all to slow it down, it would go on for ever, straight ahead and at a steady speed. Far from any star, Voyager 1 comes close to that.
+
+<Label is="idea" />
+
+## The law
+
+<Aside kind="law" name="Newton's first law">Also called the law of inertia. It holds in inertial frames, which are explained below.</Aside>
+
+> A thing at rest stays at rest, and a moving thing keeps moving in a straight line at a constant speed, unless a resultant force acts on it.
+
+This is what Newton's first law of motion says, in today's words[^newton-first]. In symbols:
+
+<Key role="law" says="If the forces on a thing add up to zero, its velocity doesn't change. This holds in an inertial frame.">
+
+$$
+\sum\vb{F}=\vb{0}\quad\Longrightarrow\quad\vb{v}=\text{constant}
+$$
+
+</Key>
+
+Rest isn't special. It is the case where the constant velocity is zero. And there is no need for anything to keep up a steady motion. What needs a cause is a *change* of the velocity. This tendency to keep the velocity is the [inertia](/notes/mass-and-inertia) that you felt in the floating box.
+
+<Label is="means" />
+
+## Zero resultant doesn't mean no forces
+
+On Earth nothing is ever free of forces. But the forces can cancel. The state in which they add up to zero is called **equilibrium**. (More exactly, this is equilibrium for a [particle](/notes/particle-model). For a thing that can turn, the turning effects of the forces must cancel too.)
+
+A lamp hangs from the ceiling. The Earth pulls it down with $\qty{20}{N}$ and the cable pulls it up with $\qty{20}{N}$. The resultant is zero, and the lamp stays at rest.
+
+A parachutist sinks at a steady $\qty{5}{m/s}$. The Earth pulls her and the parachute down with $\qty{900}{N}$. How hard does the air push them upwards? Many people say "less than 900, because she is moving down". But her velocity is constant, so by the first law the resultant is zero:
+
+$$
+F_\text{air}-900=0,\qquad F_\text{air}=\qty{900}{N}.
+$$
+
+The air pushes up exactly as hard as the Earth pulls down. The downward motion doesn't need a downward surplus. There was one earlier, when she began to fall and got faster.
+
+It is the same for a car at a steady $\qty{100}{km/h}$ on a straight, level road. The road pushes it forward just as hard as the air and the rolling of the tyres hold it back. You need the engine to *cancel* those forces, and not to keep the motion alive.
+
+So equilibrium comes in two forms, at rest or moving steadily. From the forces alone you can't tell which.
+
+<Label is="happens" />
+
+## A bus in which the law fails
+
+You sit in a bus. A small block of ice lies still in the middle of the smooth floor. It melts a little, so the floor hardly rubs on it, and we leave the rubbing out. The driver brakes, and the block begins to slide forward, faster and faster.
+
+Which force pushes it forward? Go through the things that could: the floor holds it up, the Earth pulls it down, and nothing else touches it. (Friction with the floor, if there were any, would hold it back and not push it forward.) There is no forward force. Yet, seen from the bus, its velocity changes. In the bus, the first law is wrong.
+
+Now look from the pavement. Before the braking, the block and the bus both moved at $\qty{10}{m/s}$. Then the brakes slow down the *bus*. Nothing slows down the block, so it keeps its $\qty{10}{m/s}$, just as the law says. The floor slows down underneath it.
+
+<Aside kind="concept" name="Inertial frame">A reference frame in which a thing without a resultant force keeps its velocity.</Aside>
+
+So the law isn't true for everybody. A reference frame in which it holds is called an **inertial frame**. The pavement is one, to good accuracy, and the braking bus isn't. You could read the first law as a claim that such frames exist. All the laws that follow are meant for them.
+
+This also answers a common question. The [next law](/notes/newtons-second-law) will say how a resultant force changes a velocity, and with no force it gives no change. Isn't the first law just that case, and so not needed? Without the first law we wouldn't know *in which frames* the second one may be used.
+
+<Label is="maths" />
+
+## If one is inertial, so are many others
+
+Suppose the pavement is an inertial frame, and call it $S$. A bus $S'$ moves past it with the constant velocity $\vb{V}$, and its axes don't turn. Is the bus an inertial frame too?
+
+Let the origins be together at the time zero, and let clocks in both frames show the same time, $t'=t$. [Translating reference frames](/notes/translating-reference-frames) found how to change from one to the other. Start with the position, and differentiate each line to get the next:
+
+$$
+\begin{align*}
+\vb{r}'&=\vb{r}-\vb{V}t&&\text{position}\\
+\vb{v}'&=\vb{v}-\vb{V}&&\text{velocity, since }\vb{V}\text{ is constant}\\
+\vb{a}'&=\vb{a}&&\text{acceleration, since }\dv{\vb{V}}{t}=\vb{0}
+\end{align*}
+$$
+
+Take a thing without a resultant force. In $S$ it keeps its velocity $\vb{v}$. Then in $S'$ its velocity is $\vb{v}-\vb{V}$, a constant minus a constant, which is constant again. So the first law holds in the steadily moving bus as well.
+
+<Key role="principle" says="Galilean relativity.">
+
+Every frame that moves with a constant velocity relative to an inertial frame, and doesn't turn, is an inertial frame too. The laws of mechanics are the same in all of them.
+
+</Key>
+
+The last line of the calculation says more. All these frames agree on every *acceleration*. They also agree on the *forces*. A force shows in how far a spring is stretched, and the length of a spring is the same whether you read it from the bus or from the pavement: both of its ends are shifted by the same $\vb{V}t$, so their distance isn't changed. So whatever law connects forces with accelerations looks the same in each. No experiment with balls, springs and pendulums inside a closed, steadily moving bus can tell you that it moves. Newton gave a ship as his example[^newton-ship]. "At absolute rest" therefore means nothing in mechanics: none of these frames is better than the others.
+
+When the bus brakes, $\vb{V}$ isn't constant. Then its derivative isn't zero, the accelerations no longer agree, and the block slides.
+
+<Label is="limit" />
+
+## Is the ground really inertial?
+
+Not exactly. The Earth turns, so the ground moves in a circle and is accelerated. At the equator this acceleration is about $\qty{0.03}{m/s^2}$, which is a third of one per cent of $g$. For books, bicycles and balls you will never notice it. But a turning frame has a second effect as well, which grows with the speed of whatever moves in it. It is also tiny for a thrown ball. For winds and ocean currents, which keep moving for days, it adds up, and it is what makes large storms spin. The unit on non-inertial frames works it out. Whether a frame counts as inertial depends on how exact you need to be.
+
+That all frames share the same time is an assumption too, and it fails for speeds near that of light. [Scope of Newtonian mechanics](/notes/scope-of-newtonian-mechanics) comes back to this.
+
+<Label is="check" />
+
+## Three situations
+
+1. A lift goes up at a steady $\qty{3}{m/s}$. The lift and the people in it are pulled down with $\qty{8000}{N}$. How hard does the cable pull?
+2. You stand in a tram that turns a sharp corner to the left at a steady speed, and you are thrown to the right. Which force does that? Is the tram an inertial frame?
+3. A curling stone slides over the ice and gets slower. A child says: "It slows down because the force you gave it is running out." What would you answer?
+
+<Answer>
+
+1. The velocity is constant, so the resultant is zero, and the cable pulls with $\qty{8000}{N}$. It would be the same going down at a steady speed, or standing still. (We leave out friction in the shaft.)
+2. No force throws you to the right. You keep going straight ahead while the tram turns to the left under you. The tram isn't an inertial frame, although its speed is steady, because the direction of its velocity changes.
+3. The stone never carried a force with it. The hand exerted one only while it touched the stone. What the stone has is a velocity, and it would keep that. It slows down because a force *is* acting: the ice and the air rub against it.
+
+</Answer>
+
+<Next>
+
+If no resultant force means no change of velocity, then a resultant force means a change. How large is it, and in which direction? That is the question of [Newton's second law](/notes/newtons-second-law).
+
+</Next>
+
+[^nasa-voyager]: NASA, [Voyager fact sheet](https://science.nasa.gov/mission/voyager/fact-sheet/). Voyager 1 is leaving the solar system at about 520 million kilometres a year.
+
+[^newton-first]: Isaac Newton, [Mathematical Principles of Natural Philosophy, translated by Andrew Motte, Laws of Motion, Law I](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1846)/Axioms,_or_Laws_of_Motion). A body stays at rest or moves uniformly in a straight line unless forces change that.
+
+[^newton-ship]: Isaac Newton, [the same chapter, Corollary V](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1846)/Axioms,_or_Laws_of_Motion). Motions among bodies in a space are the same whether it is at rest or moves uniformly in a straight line, with a ship as the example.

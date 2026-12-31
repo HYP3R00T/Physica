@@ -1,0 +1,141 @@
+---
+title: "Fundamental interactions: overview"
+description: Ropes, tables, magnets, muscles and falling apples. Look closely enough, and all their forces come from only four interactions.
+---
+
+<BuildsOn>Builds on [Force](/notes/force), where a force was an interaction between two things.</BuildsOn>
+
+<Label is="question" />
+
+Press your hand on a table. It holds. Pull a rubber band, strike a match, stick a magnet to a fridge, let an apple fall. These look like five different kinds of force.
+
+If you could look as closely as you liked, how many kinds would be left?
+
+<Label is="idea" />
+
+## Your hand never quite touches the table
+
+Start with the table. Your hand and the table are made of atoms, and each atom has a small nucleus with a positive electric charge and electrons around it with a negative one. When you press, the outer electrons of your skin come close to those of the wood. Charges of the same sign push each other away. Quantum physics adds a rule of its own: electrons can't be squeezed into the same state, so they resist being pushed into each other's space. This rule isn't one more interaction. It is a rule about how electrons may be arranged, whatever forces there are, and it makes matter as firm as it is. The arrangement as a whole is held together by electric forces, and those are what your hand has to work against. All this stops your hand, and what we call *touching* is this standoff between the electrons on both sides.
+
+The rubber band pulls back because its long molecules are tied together by electric attraction. The same holds for the threads of a rope, for glue, for a burning match and for a muscle. The fridge magnet belongs here as well, since electricity and magnetism are two sides of one thing.
+
+So all the contact forces of everyday life come from one interaction between charged particles, together with the quantum rules for how those particles arrange themselves. The apple is the odd one out. It falls whether it is charged or not.
+
+<Label is="idea" />
+
+## Four interactions
+
+<Aside kind="concept" name="Fundamental interaction">One that we can't explain, so far, by anything simpler. The list is what is known today, and it isn't guaranteed to be final.</Aside>
+
+As far as we know today, everything that happens in nature comes down to four interactions[^cern-sm]:
+
+| Interaction | What it acts on | How far it reaches | What it does |
+| --- | --- | --- | --- |
+| **Gravitational** | Everything with mass or energy | Without limit, weaker with distance | Makes apples fall, keeps planets on their orbits |
+| **Electromagnetic** | Electric charges and magnets | Without limit, weaker with distance | Holds atoms and molecules together. Light. Every contact force |
+| **Strong** | Quarks, and what is made of them, such as protons and neutrons | About the size of a nucleus, $\qty{e-15}{m}$ | Holds protons, neutrons and nuclei together |
+| **Weak** | Quarks, electrons and their relatives | About $\qty{e-18}{m}$, far less than a nucleus | Turns one kind of particle into another |
+
+The word has become wider here. Until now an interaction was a push or a pull. For small particles it means any way in which they affect each other, and that includes one particle turning into another. **Quarks** are the particles that protons and neutrons are made of, three in each.
+
+The first two reach far, so you can see them at work. The other two reach no further than about the size of a nucleus. In daily life you never see them pull or push anything, and they were recognised only in the twentieth century.
+
+<Label is="maths" />
+
+## Gravity is absurdly weak
+
+Which is stronger, gravity or electricity? Let the smallest nucleus decide. Take two protons at a distance $r$. They attract each other by gravity and repel each other electrically. Both forces follow the same pattern, in which the force falls with the square of the distance. (Later units give the reasons. Here we only need the formulas.)
+
+$$
+F_\text{grav}=\frac{G\,m^2}{r^2},\qquad F_\text{el}=\frac{k\,e^2}{r^2}.
+$$
+
+Here $m=\qty{1.67e-27}{kg}$ is the mass of a proton and $e=\qty{1.60e-19}{C}$ its charge, in coulombs. The other two are constants of nature: $G=\qty{6.67e-11}{N.m^2/kg^2}$ and $k=\qty{8.99e9}{N.m^2/C^2}$.
+
+Divide one by the other. The $r^2$ is in both, so it cancels, and the result is the same at any distance:
+
+$$
+\begin{align*}
+\frac{F_\text{el}}{F_\text{grav}}&=\frac{k\,e^2}{G\,m^2}\\
+&=\frac{\num{8.99e9}\cdot(\num{1.60e-19})^2}{\num{6.67e-11}\cdot(\num{1.67e-27})^2}\\
+&=\frac{\num{2.30e-28}}{\num{1.86e-64}}\approx\num{1.2e36}.
+\end{align*}
+$$
+
+The electric force is larger by a number with 37 digits. You can see how weak gravity is without any formula: a small magnet holds a paperclip up against the pull of the whole Earth.
+
+<Label is="means" />
+
+## Then why does gravity rule the sky?
+
+Electric charge comes in two kinds, and they cancel. A planet has almost exactly as many positive charges as negative ones, so from far away it seems to have none. Mass comes in one kind only. It never cancels, and each kilogram adds a little more pull. For a planet, all those tiny pulls add up to something huge, while the giant electric forces have balanced themselves away. For two protons it is the other way round, and gravity can be forgotten.
+
+So over long distances gravity wins, because it adds up. Over the shortest distances neither of the two wins. In the nucleus of helium there are two protons about $\qty{2e-15}{m}$ apart. Their electric repulsion is
+
+$$
+\begin{align*}
+F_\text{el}&=\frac{k\,e^2}{r^2}=\frac{\num{2.30e-28}}{(\num{2e-15})^2}\\
+&=\frac{\num{2.30e-28}}{\num{4e-30}}\approx\qty{58}{N}.
+\end{align*}
+$$
+
+That is the weight of about 6 kilograms, on a single proton. They should fly apart at once. They don't, so something still stronger must hold them. It must also stop within a very short distance, or it would pull the nuclei of neighbouring atoms together, and there would be no separate atoms. This is the **strong interaction**[^doe-strong].
+
+The **weak interaction** doesn't hold anything together. Its work is to change particles. In carbon-14, a neutron can turn into a proton, and an electron and an antineutrino (a very light particle without charge) fly off. What was carbon is now nitrogen[^doe-weak]. This is called beta decay. It happens at a known rate, so the amount of carbon-14 that is left in a piece of old wood tells how long ago the tree died. The first step of the reaction that lets the Sun shine is weak as well, and because that step is so rare, the Sun burns slowly.
+
+<Label is="limit" />
+
+## What the list leaves open
+
+"Four" is how we count today. Electricity and magnetism used to be counted as two, until the nineteenth century showed that they are one. In the twentieth century, the electromagnetic and the weak interaction turned out to be two forms of a single one, which can be seen only at very high energies. So some people say three.
+
+For small particles, "force" isn't the best word either. The strong, the weak and the electromagnetic interaction are described together by a quantum theory, the Standard Model, in which particles are exchanged. Gravity isn't part of it, and nobody has managed to fit it in[^cern-sm]. In Einstein's theory, gravity isn't a force at all but a bending of space and time.
+
+And knowing the four doesn't tell you how hard a rope pulls. No one works out the pull of a rope from its electrons. For that there are simple rules about whole ropes, tables and springs, and they come later in this unit. They are models, and they work well because the details average out.
+
+<Label is="check" />
+
+## Which one is it?
+
+For each, name the interaction behind it: friction between a tyre and the road, the tides, the light of a lamp, a nucleus of iron that stays together, the wind that pushes a sail, and a free neutron that turns into a proton.
+
+Then: suppose the electrons had a charge a tiny bit smaller than that of the protons, so that matter no longer cancelled exactly. What would happen to the Earth?
+
+<Answer>
+
+- Tyre and road: electromagnetic, like every contact force.
+- Tides: gravitational. The Moon and the Sun pull on the oceans.
+- Light: electromagnetic.
+- Iron nucleus: strong. It holds against the electric repulsion of 26 protons.
+- Wind: electromagnetic. Molecules of air bump into the sail, and a bump is a contact.
+- Neutron: weak, because one particle changes into another.
+
+If matter didn't cancel exactly, every piece of it would have a small charge of the same sign, and all pieces would repel each other. If this repulsion were stronger than gravity, nothing would hold the Earth together, and it would fly apart.
+
+How small a mismatch would do that? Take two atoms of hydrogen, each with one proton and one electron, and let the charge that is left over on each be the small fraction $\delta$ of $e$. The electric force has the charge twice, once for each atom, so it becomes $\delta^2$ times the force between two protons. The mass of the atom is almost that of the proton, so gravity stays the same:
+
+$$
+\frac{F_\text{el}}{F_\text{grav}}\approx\delta^2\cdot\num{1.2e36}.
+$$
+
+The two forces are equal when this is 1, so
+
+$$
+\delta=\frac{1}{\sqrt{\num{1.2e36}}}\approx\num{e-18}.
+$$
+
+The square is why it is $10^{18}$ and not $10^{36}$. A mismatch of one part in a billion billion would already undo gravity. So the charges of the proton and the electron must be equal to an extraordinary accuracy.
+
+</Answer>
+
+<Next>
+
+You now know what kinds of forces there are. To work with them you have to decide which ones to count. Push against the dashboard of a car from the inside, as hard as you like, and it won't start to roll. Why don't those forces count? [Systems and surroundings](/notes/systems-and-surroundings) draws a line round things.
+
+</Next>
+
+[^cern-sm]: CERN, [The Standard Model](https://home.cern/science/physics/standard-model). The four forces, which of them reach far, how they compare, and that gravity isn't part of the Standard Model.
+
+[^doe-strong]: US Department of Energy, [DOE Explains: The Strong Force](https://www.energy.gov/science/doe-explainsthe-strong-force). It holds quarks together in protons and neutrons, and those in nuclei, over very small distances.
+
+[^doe-weak]: US Department of Energy, [DOE Explains: The Weak Force](https://www.energy.gov/science/doe-explainsthe-weak-force). It turns neutrons into protons and the reverse, as in the decay of carbon-14 to nitrogen-14.

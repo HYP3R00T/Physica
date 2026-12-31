@@ -1,0 +1,134 @@
+---
+title: Normal force
+description: A table pushes up exactly as hard as it has to. How it does that, how to find the push, and when it drops to zero.
+---
+
+<BuildsOn>Builds on [Weight near Earth's surface](/notes/weight-near-earths-surface) and [Newton's second law](/notes/newtons-second-law).</BuildsOn>
+
+<Label is="question" />
+
+A book lies on a table. The table holds it up with just the right force. If it pushed a little less, the book would sink into the wood. If it pushed a little more, the book would take off.
+
+Now you put your hand on the book and press. The table pushes harder at once, and again by just the right amount. How does a piece of wood know how hard to push?
+
+<Label is="idea" />
+
+## The table gives way
+
+It doesn't know anything. It bends. Lay a heavy book on a thin shelf, and you can see the shelf sag. A thick table sags as well, only so little that you can't see it. And like anything springy, it pushes back harder the more it is bent.
+
+So this happens when you put a book down. At first the table pushes too little, and the book sinks. As it sinks, the table is squeezed and pushes harder. After a tiny distance the push is as large as the weight. The book may overshoot that place a little and tremble, but the wood soon damps this, and there the book comes to rest. Press on it with your hand, and it sinks a little further until the forces balance again. For a stiff table all this is over in a moment, and the distance is less than the thickness of a hair.
+
+This push is called the **normal force**. *Normal* is the old word for "at a right angle". It is the push that comes from squeezing the surface straight in, and it points straight back out.
+
+<Aside kind="concept" name="Normal force">Symbol $\vb{N}$. The part of a contact force that is at a right angle to the surface. The part along the surface is friction.</Aside>
+
+In a calculation we don't want to work with invisible bending. We use a model: the surface is perfectly **rigid**, and it pushes with whatever force is needed so that the thing doesn't sink in. The price is that there is no formula for $N$. You have to *find* it from the second law, each time anew.
+
+<Label is="maths" />
+
+## Three pushes for one book
+
+<Drawing name="three-books">The same book in three situations. The arrows are drawn to scale, and the table's push is red.</Drawing>
+
+The book has a mass of $\qty{2.0}{kg}$ and so a weight of $2.0\cdot9.8=\qty{19.6}{N}$. It stays at rest in all three cases, so its acceleration is zero and the forces on it add up to zero. Let $y$ point up.
+
+**It just lies there.** The forces are $N$ up and the weight down:
+
+$$
+N-19.6=0\quad\Rightarrow\quad N=\qty{19.6}{N}.
+$$
+
+**You press down with 10 N.** Now there are two forces down:
+
+$$
+N-19.6-10=0\quad\Rightarrow\quad N=\qty{29.6}{N}.
+$$
+
+**You pull up with 5 N, on a string.** That is too little to lift the book, but it helps the table:
+
+$$
+N+5-19.6=0\quad\Rightarrow\quad N=\qty{14.6}{N}.
+$$
+
+So $N=mg$ holds only in the first case. It isn't a law. It is what comes out when a thing lies on a *level* surface, isn't accelerated up or down, and nothing else pushes or pulls it up or down.
+
+<Label is="maths" />
+
+## In a lift
+
+You stand on scales in a lift, and your mass is $\qty{70}{kg}$. The scales show the force with which you press on them. By the third law that is as large as their push on you, $N$. Your weight is $70\cdot9.8=\qty{686}{N}$ all the time.
+
+The lift starts upwards with the acceleration $\qty{2.0}{m/s^2}$. You move with it, so your acceleration is the same, and the forces on you no longer balance:
+
+$$
+\begin{align*}
+N-mg&=m\,a&&\text{second law, up is positive}\\
+N&=m\,(g+a)&&\text{add }mg\text{ and take out }m\\
+&=70\cdot(9.8+2.0)=\qty{826}{N}.
+\end{align*}
+$$
+
+The scales show more, and you feel heavier. Your weight hasn't changed. The floor has to do two things now, hold you up and speed you up. If the lift moves at a *steady* speed, $a=0$, and the scales show 686 again, however fast it goes.
+
+<Label is="maths" />
+
+## On a slope
+
+A block lies on a board that is tilted by the angle $\theta$, and it either rests or slides along the board. The normal force stands at a right angle to the board, so it now points at a slant.
+
+<Drawing name="block-on-slope">The weight split into a part along the board and a part into it. The normal force balances only the second.</Drawing>
+
+Choose the axes to fit: $x$ down along the board and $y$ straight out of it. Now split the weight along these axes, as in [Vector resolution](/notes/vector-resolution#choose-directions-that-help). For that we need the angle between the weight and the line straight into the board. While the board is level, that line points straight down, just like the weight. Tilt the board by $\theta$, and the line tilts with it by the same angle, while the weight still points straight down. So the angle between them is $\theta$. The part of the weight next to that angle, into the board, is $mg\cos\theta$. The part opposite to it, along the board, is $mg\sin\theta$. The block doesn't leave the board and doesn't sink into it, so its acceleration in the $y$ direction is zero, even if it slides along $x$:
+
+<Key role="result" says="On a slope, when nothing else pushes into it or away from it.">
+
+$$
+N-mg\cos\theta=0\quad\Rightarrow\quad N=mg\cos\theta
+$$
+
+</Key>
+
+On the level, $\theta=0$ and $\cos0=1$, and we get $N=mg$ back. At 60° the board carries only half of the weight. At 90° it is a wall, and $N=0$. A block that falls alongside a wall isn't pressed against it at all.
+
+<Label is="limit" />
+
+## A table can't pull
+
+A table can push the book up, but it can't hold it back. Unless there is glue, the normal force points only one way:
+
+$$
+N\ge0.
+$$
+
+This gives a test for **losing contact**. Assume that the two still touch, and work out $N$. If the answer is positive, all is well. If it comes out negative, the table would have to pull. It can't do that, so the assumption was wrong. The things have separated, and then $N=0$. The moment when they part is the one at which $N$ reaches zero.
+
+Pull up on the book with $\qty{25}{N}$. With contact and at rest, $N=19.6-25=\qty{-5.4}{N}$. That is impossible, so the book has left the table. Now put in $N=0$ and ask for the acceleration instead:
+
+$$
+a=\frac{25-19.6}{2.0}=\qty{2.7}{m/s^2}.
+$$
+
+The same happens in a lift whose acceleration points down. With $a=\qty{-2.0}{m/s^2}$ you get $N=70\cdot(9.8-2.0)=\qty{546}{N}$. The larger this downward acceleration, the less the floor has to carry. (It is the acceleration that matters. At a steady speed downwards the scales show 686, as before.) At $a=-g$ you get $N=0$: you and the lift fall together, and the scales show nothing.
+
+The rigid surface is a model, and it fails for things that visibly give way, such as a mattress, or at the moment of a hard blow. There you have to look at the bending itself.
+
+<Label is="check" />
+
+## Going up, coming down, and a tray
+
+1. You have a mass of $\qty{60}{kg}$. The lift is going *up* and slows down at $\qty{1.5}{m/s^2}$. What do the scales show, in newtons?
+2. A cup stands on a tray. You jerk the tray downwards with an acceleration of $\qty{12}{m/s^2}$. What happens to the cup?
+
+<Answer>
+
+1. The velocity points up and gets smaller, so the acceleration points down: $a=\qty{-1.5}{m/s^2}$. Then $N=60\cdot(9.8-1.5)=\qty{498}{N}$, less than your weight of $\qty{588}{N}$. What counts is the direction of the acceleration and not that of the motion.
+2. If the cup stayed on the tray, its acceleration would be $\qty{-12}{m/s^2}$, and $N=m\,(9.8-12)$ would be negative. The tray would have to pull the cup down, and it can't. So the tray leaves the cup behind. The cup is in free fall, at $\qty{9.8}{m/s^2}$, and the tray runs ahead of it.
+
+</Answer>
+
+<Next>
+
+A table can only push. A rope is the opposite: it can only pull. When two people pull on its ends with 200 newtons each, how hard is the rope being pulled, 200 or 400? [Tension](/notes/tension) cuts the rope to find out.
+
+</Next>

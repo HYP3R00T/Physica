@@ -1,0 +1,122 @@
+---
+title: Systems and surroundings
+description: Why you can't push a car from the inside. Drawing a line round the thing you study decides which forces count.
+---
+
+<BuildsOn>Builds on [Force](/notes/force). There every force was "on one thing by another". Here we choose what the one thing is.</BuildsOn>
+
+<Label is="question" />
+
+A car has run out of fuel on a level road. You get out and push from behind, and it starts to roll. Then you sit down in the front seat and push against the dashboard just as hard. Nothing happens.
+
+It is the same car and the same push. Why does it matter where you stand?
+
+<Label is="idea" />
+
+## Draw a line round it
+
+<Aside kind="concept" name="System">Whatever we choose to look at. Everything else is the surroundings. The choice is ours, but it must stay the same through the whole problem.</Aside>
+
+Decide first what you are asking about, and draw a closed line round it in your mind. What is inside is the **system**. Everything outside is the **surroundings**.
+
+Every force is exerted *on* one thing *by* another, so now each one belongs to one of three groups:
+
+- **External force:** it acts on something inside, and is exerted by something outside.
+- **Internal force:** both things are inside.
+- **Neither:** it acts on something outside. Then it doesn't act on our system, and we leave it out.
+
+Now look at the car. You want the whole car to roll, with everything in it. When you push from behind, you stand on the road, outside the line. Your push is external. When you sit in the seat, you are inside the line, and so is the dashboard. Your push on it is internal.
+
+Follow what happens inside. You press forward on the dashboard. You feel that the dashboard presses back on your hands, just as hard. That would push you backward, but you don't slide backward, because the seat holds you: it presses forward on your back. And you press backward on the seat, again just as hard. Now count only what acts on the *car*. Your hands push it forward at the dashboard, and your back pushes it backward at the seat. The two are equally large, and the car as a whole gets nothing.
+
+If you could brace yourself against the *road*, it would be different. That is just what you do when you stand behind the car.
+
+We used something here that we haven't proved: that whatever you push pushes back on you just as hard. This is [Newton's third law](/notes/newtons-third-law). With it we will show in that note that the internal forces of *any* system add up to zero. For now we use the result:
+
+<Key role="result" says="Internal forces can change how the parts move against each other. Only external forces change the momentum of the whole.">
+
+$$
+\sum\vb{F}_\text{on the system}=\sum\vb{F}_\text{external}
+$$
+
+</Key>
+
+<Label is="maths" />
+
+## Same scene, three systems
+
+A tractor pulls two trailers in a row along a level road, first A and then B. A rope runs from the tractor to A, and another from A to B. The first pulls with $\qty{900}{N}$ and the second with $\qty{500}{N}$. Friction holds back A with $\qty{300}{N}$ and B with $\qty{400}{N}$.
+
+<Drawing name="two-trailers">The same trailers with three different lines round them. The arrows are the horizontal external forces for each choice.</Drawing>
+
+Which horizontal forces count? Let forward be positive. (Up and down, the road carries the trailers, and those forces cancel.)
+
+**System: trailer A.** The first rope pulls it forward. The second rope pulls it *backward*. A stretched rope pulls the things at both of its ends towards each other, and if the rope is light, it pulls equally hard at both. ([Tension](/notes/tension) shows why.) Friction pulls backward too:
+
+$$
+\sum F_\text{ext}=900-500-300=\qty{+100}{N}.
+$$
+
+**System: trailer B.** The tractor doesn't touch B, so the 900 doesn't appear. Only the second rope and its own friction act on it:
+
+$$
+\sum F_\text{ext}=500-400=\qty{+100}{N}.
+$$
+
+**System: A and B together.** Now the second rope is inside the line. It pulls A back with 500 and B forward with 500, and both of these are internal. What crosses the line is the first rope and the two frictions:
+
+$$
+\sum F_\text{ext}=900-300-400=\qty{+200}{N}.
+$$
+
+The answers fit together. The sum for A and the sum for B add up to that of the pair, $100+100=200$, because the two 500s cancel when you add them. (A and B each get 100 here. That fits if they have the same mass and speed up together.)
+
+Notice that the pull of the second rope is external for A, external for B and internal for the pair. No force is internal by nature. It depends on where you drew the line.
+
+<Label is="means" />
+
+## Which line should I draw?
+
+All choices are right, but not all are useful. The choice depends on what you want to know:
+
+- **How does the whole thing move?** Take everything that moves together. The unknown forces inside drop out, and there is less to work out.
+- **How hard does one part pull on another?** Then the line has to pass *between* them. A force can be found only for a system for which it is external. To find the pull of the second rope, take A alone or B alone.
+
+Later we often do both, first the whole and then one part.
+
+Also say what is *in* the system and what isn't when it is doubtful. Do the ropes belong to A? Is the driver part of the car? If the rope is light, it hardly matters, because it adds almost nothing to the mass. But you must decide, or you will count a force twice or forget one.
+
+<Label is="limit" />
+
+## The system as a single point
+
+For the trailers we asked only about moving forward, and treated each one as a [particle](/notes/particle-model). All external forces were added up as if they acted at one point. For a system made of many parts, that point is its [centre of mass](/notes/particle-model#which-point).
+
+The particle model has nothing to say about these:
+
+- **Turning.** Push a book at the middle of its edge, and it slides. Push it equally hard near a corner, and it also turns. The external force is the same, and the particle model can't tell the two cases apart.
+- **Changing shape.** Stretch a rubber band by pulling at both ends. The external forces add up to zero, and the band as a whole goes nowhere. But something has happened to it.
+
+There is one more thing to watch. We assumed that nothing crosses the line except forces. If *matter* crosses it, such as fuel that leaves a rocket, momentum goes with it. The safe way is to choose a system that always contains the same matter, for example the rocket together with the gas it has thrown out.
+
+<Label is="check" />
+
+## A sailor and a fan
+
+A sailor has no wind. He puts a large fan on the deck of his boat and blows air against the sail. The sail catches all of the air and stops it. First take the boat, the sail, the fan and the air on deck as the system. Which forces on the sail and on the fan are external? Will the boat start to move? What if he takes down the sail?
+
+<Answer>
+
+The air pushes the sail forward. But the fan pushed that air forward, and the air pushes the fan backward just as hard. The boat, the sail, the fan and the air are all inside the line, so all these forces are internal. No external force acts along the water, and the boat doesn't start to move, as long as the sail really stops all the air.
+
+Without the sail, the air leaves the boat over the bow. Now take the boat with its fan and without the air. The air is outside the line, and its push on the fan is external. The boat moves *backward*. If he turns the fan round, it goes forward, and that is how boats in shallow swamps are driven.
+
+(With a sail that throws the air back instead of only stopping it, the boat would creep forward. Then air leaves the system backward and takes momentum with it.)
+
+</Answer>
+
+<Next>
+
+You can now say what acts on a system from outside. Start with the simplest case, in which nothing does, or everything cancels. What does a thing do when it is left alone? Everyday life suggests that it stops. [Newton's first law](/notes/newtons-first-law) says something else.
+
+</Next>

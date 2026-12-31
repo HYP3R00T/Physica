@@ -1,0 +1,135 @@
+---
+title: Mass and inertia
+description: Two closed boxes float in a space station, and you can't feel the weight of either. How to find out which one is full, and what mass really measures.
+---
+
+<BuildsOn>Builds on [Acceleration](/notes/acceleration). There we described how a velocity changes. Here we ask what makes it hard to change.</BuildsOn>
+
+<Label is="question" />
+
+Two closed boxes float in front of you in a space station. They look the same. One is full of books and the other is empty. You can't lift them to find out, because here nothing presses on your hand, however full it is.
+
+How can you tell which box is the full one, without opening it?
+
+<Label is="try" />
+
+## Shake them
+
+Take a box in both hands and move it quickly to and fro. The empty box follows your hands at once. The full one resists. You have to push hard to get it going, and then you have to pull just as hard to stop it again.
+
+You can feel this on Earth too. Hang a full bag and an empty one from long straps, so that the straps carry them, and give each one a short push sideways. You aren't lifting anything now, and hardly anything rubs. The full bag is still the one that is hard to set in motion, and once it swings it is hard to stop.
+
+So there is something in the box that has nothing to do with lifting. It shows only when the *velocity* changes. A box that floats along steadily doesn't need you at all.
+
+<Label is="idea" />
+
+## Inertia, and a number for it
+
+<Aside kind="concept" name="Inertia">That things keep their velocity unless something changes it. It isn't a force. A thing "resists" only while something else is changing its velocity.</Aside>
+
+Everything keeps the velocity it has until something else changes it. This property is called **inertia**. It works in both directions: a thing at rest stays at rest, and a thing that moves keeps moving. The full box was as hard to stop as it was to start for this reason.
+
+All things have inertia, but not equally much. The number that says how much is the **mass**. The larger the mass, the smaller the change of velocity that the same push gives in the same time. Because we find it from how a thing resists a change of its velocity, it is called the **inertial mass** when there is a need to be exact.
+
+To turn this into a measurement, we need a way to give two things "the same push". The next section uses a spring for that.
+
+<Label is="maths" />
+
+## Weigh without weight
+
+<Drawing name="trolleys-apart">The spring has pushed both trolleys. In the same second, the known one went 60 cm and the other 24 cm.</Drawing>
+
+Put two trolleys on a smooth, level track with a squeezed spring between them, and hold them together. Then let go. The spring pushes on both at the same time and for equally long, until it falls out and the trolleys roll apart. We take it that the spring pushes both equally hard. That is an assumption for now, and the test in the next section will support it.
+
+Let the left trolley be our standard, with the mass $m_\text{s}=\qty{1.0}{kg}$. Both start at rest. Afterwards we measure their speeds:
+
+$$
+\begin{align*}
+\text{standard:}\quad&\qty{0.60}{m/s}\\
+\text{unknown:}\quad&\qty{0.24}{m/s}
+\end{align*}
+$$
+
+The unknown trolley changed its velocity less, so it has more inertia. How much more? The standard changed its velocity by $0.60/0.24=2.5$ times as much. We say that the unknown trolley has 2.5 times the mass:
+
+<Aside kind="quantity" name="Mass">Symbol $m$, unit kilogram. Compared through changes of velocity, as here, or with a balance.</Aside>
+
+<Key role="definition" says="Let two things push each other apart. The one that changes its velocity less has more mass, in this ratio.">
+
+$$
+\frac{m}{m_\text{s}}=\frac{\abs{\Delta v_\text{s}}}{\abs{\Delta v}}
+$$
+
+</Key>
+
+The bars mean that we take only the sizes, since the two trolleys go in opposite directions. Solve for $m$ by multiplying both sides by $m_\text{s}$, and put in the numbers:
+
+$$
+m=m_\text{s}\,\frac{\abs{\Delta v_\text{s}}}{\abs{\Delta v}}=\qty{1.0}{kg}\cdot\frac{0.60}{0.24}=\qty{2.5}{kg}.
+$$
+
+Notice where each trolley stands in the fraction. The unknown mass is on top on the left, and its change of velocity is at the bottom on the right. That is what "more mass, less change" looks like in an equation.
+
+<Label is="happens" />
+
+## Is it a property of the trolley?
+
+A definition is only useful if it gives the same answer every time. If a stronger spring gave another ratio, the number would tell us about the spring, and not about the trolley. So this has to be tried:
+
+- **Another spring.** A stronger one gives larger speeds, for example $\qty{0.90}{m/s}$ and $\qty{0.36}{m/s}$. The ratio is $0.90/0.36=2.5$ again.
+- **Two things together.** Tie a trolley of $\qty{1.0}{kg}$ and one of $\qty{2.5}{kg}$ together and measure the pair. It behaves as one trolley of $\qty{3.5}{kg}$. Masses add up as plain numbers.
+- **Another place.** On the Moon or in a space station the result is the same.
+
+Experiments like these come out this way, within the accuracy of the measurement. That isn't guaranteed by logic. It is a fact about nature, and it is what allows us to say that a thing *has* a mass. [Newton's third law](/notes/newtons-third-law) will state as a general law that the spring pushes both sides equally hard.
+
+The scale also needs a starting point. For more than a century the kilogram was the mass of one metal cylinder near Paris. Today it is fixed through the Planck constant, a number from quantum physics that has been given an exact value[^bipm-kilogram].
+
+<Label is="means" />
+
+## What mass isn't
+
+**It isn't weight.** Weight is the pull of the Earth, or of the Moon if you are there, so it depends on where you are. In the space station the Earth still pulls on the box, but the box, your hand and the station all fall together, so you can't feel it. The mass you could feel. [Weight near Earth's surface](/notes/weight-near-earths-surface) looks at how the two are connected.
+
+**It isn't size.** A pillow is larger than a brick and has less mass.
+
+**It has no direction.** Mass is a scalar. A thing is equally hard to speed up to the left, to the right and upwards.
+
+**It isn't a threshold.** It is easy to think that a large mass can't be moved by a small push. It can. If a boat floats freely in still water, a child who keeps pushing will get it moving, only very slowly. When a heavy wardrobe won't move at all, the floor is holding it by friction. That isn't its inertia.
+
+<Label is="limit" />
+
+## Where it gets harder
+
+Our trolleys moved without turning. When a thing also turns, it matters where its mass is, not only how much there is. A later unit deals with that.
+
+At speeds close to that of light, a thing becomes harder and harder to speed up, and the simple ratio above no longer gives the same number at every speed. For everything that you can throw, drive or fly in, the difference is far too small to notice.
+
+<Label is="check" />
+
+## Two astronauts
+
+Two astronauts float at rest and push off from each other. Afterwards Asha moves at $\qty{0.50}{m/s}$ and Ben at $\qty{0.40}{m/s}$ in the opposite direction. Asha knows that her mass with her suit is $\qty{120}{kg}$. What is Ben's? Then Ben holds a toolbox of $\qty{30}{kg}$ and they repeat it, and Asha moves off at $\qty{0.50}{m/s}$ again. How fast is Ben now?
+
+<Answer>
+
+Ben changed his velocity less, so his mass is larger. Asha is the standard:
+
+$$
+m=\qty{120}{kg}\cdot\frac{0.50}{0.40}=\qty{150}{kg}.
+$$
+
+With the toolbox, Ben and the box together have $150+30=\qty{180}{kg}$, because masses add. This time the mass is known and the change of velocity isn't. The ratio of the masses is $180/120=1.5$, so Asha's velocity changes 1.5 times as much as Ben's. Divide hers by 1.5:
+
+$$
+\abs{\Delta v}=\frac{\qty{0.50}{m/s}}{1.5}\approx\qty{0.33}{m/s}.
+$$
+
+</Answer>
+
+<Next>
+
+Mass says how hard it is to change a velocity by a given amount. But a table tennis ball at high speed is easy to stop, and a slow lorry isn't. So the mass alone doesn't decide it, and neither does the speed. [Linear momentum](/notes/linear-momentum) puts the two together.
+
+</Next>
+
+[^bipm-kilogram]: BIPM, [SI base unit: kilogram](https://www.bipm.org/en/si-base-units/kilogram). The kilogram is defined by giving the Planck constant a fixed value.

@@ -1,0 +1,129 @@
+---
+title: Tension
+description: What a rope does to the things at its ends, what happens inside it, and how a pulley lets you lift a load with half the force.
+---
+
+<BuildsOn>Builds on [Newton's second law](/notes/newtons-second-law), [the third law](/notes/newtons-third-law) and [Systems and surroundings](/notes/systems-and-surroundings).</BuildsOn>
+
+<Label is="question" />
+
+Two teams pull on a rope, each with $\qty{200}{N}$, and nobody moves. Somebody has built a force meter into the middle of the rope.
+
+Does it show 0, because the two pulls cancel? Or 400, because there are two of them? Or 200?
+
+<Label is="idea" />
+
+## Cut the rope
+
+<Drawing name="cut-rope">The right half of the rope. For it to stay at rest, the left half must pull it with 200 N.</Drawing>
+
+A force can be found only for a system for which it is external. So cut the rope in your mind, at the place where the meter is, and take the right half as the system. The right team pulls it to the right with $\qty{200}{N}$. It stays at rest, so something must pull it to the left with $\qty{200}{N}$. That is the left half of the rope, and it pulls through the meter. So the meter shows 200.
+
+<Aside kind="quantity" name="Tension">Symbol $T$, unit newton. How hard the two sides of a cut would pull on each other. In other notes $T$ is a period or a temperature.</Aside>
+
+This pull of one part of the rope on the next is called the **tension**, $T$. You could cut anywhere and would find the same.
+
+If you tie the left end to a tree, the meter shows 200 as well. The tree pulls just as hard as the other team did. It takes a pull at *both* ends to stretch a rope. If only one team pulled and nothing held the other end, the rope would just come along.
+
+A rope pulls on whatever is tied to its end, along the rope and towards its middle. It can't push. Try to push a book with a string, and the string goes slack. So a tension is never negative, $T\ge0$. When a rope hangs loose, $T=0$.
+
+<Label is="maths" />
+
+## Is it the same all along the rope?
+
+In the tug of war nothing was accelerated. What if the rope is? Take a piece of rope with the mass $m_\text{r}$, with the tension $T_1$ at its front and $T_2$ at its back, and let it have the acceleration $a$ forward. The second law for this piece, on level ground:
+
+$$
+T_1-T_2=m_\text{r}\,a.
+$$
+
+A rope of $\qty{0.50}{kg}$ that is accelerated at $\qty{2.0}{m/s^2}$ has a difference of $0.50\cdot2.0=\qty{1.0}{N}$ between its ends. If the rope pulls a car with $\qty{2000}{N}$, nobody cares about one newton. So we make a model: the rope is **massless**. Put in $m_\text{r}=0$, and the right side is zero, whatever $a$ is:
+
+<Key role="approximation" says="In a rope whose mass can be left out, the tension is the same everywhere, even while it is accelerated.">
+
+$$
+T_1=T_2=T
+$$
+
+</Key>
+
+A massless rope passes on the pull at one end to the other end without changing it.
+
+The model has a second part. We treat the rope as **inextensible**, which means that it doesn't get longer. A real rope does get a little longer when it is pulled, and this is where its tension comes from, as with the bending of a table. We leave that out. Then the length of a taut rope between two things is fixed. Suppose that both move along the line of the rope, as a car does that tows another on a straight road. In every second both go equally far. So they have the same speed and the same acceleration. This is called a **constraint**: it doesn't come from a force, but from the way the things are tied together. If the rope swings round, as when you whirl a ball on a string, the length is still fixed, but the accelerations of the two ends are no longer equal: the ball is accelerated towards your hand, and your hand stays where it is. In this unit every straight piece of rope keeps its direction.
+
+It holds only while the rope is **taut**, that is, while $T>0$. If a calculation gives a negative $T$, the rope has gone slack. Then use $T=0$ and give up the constraint.
+
+<Label is="maths" />
+
+## A bucket on a rope
+
+You pull a bucket of $\qty{8.0}{kg}$ up from a well. How large is the tension when the bucket goes up at a steady speed? And how large while you speed it up at $\qty{0.50}{m/s^2}$?
+
+The system is the bucket. The rope pulls it up with $T$, and the Earth pulls it down with $mg$. Up is positive:
+
+$$
+\begin{align*}
+T-mg&=m\,a&&\text{second law}\\
+T&=m\,(g+a)&&\text{solve for }T
+\end{align*}
+$$
+
+At a steady speed $a=0$, and $T=8.0\cdot9.8\approx\qty{78}{N}$. While it gets faster, $T=8.0\cdot(9.8+0.50)\approx\qty{82}{N}$. So a rope can hold a load at rest and still break when you start with a jerk.
+
+<Label is="maths" />
+
+## Round a pulley
+
+Lead the rope over a wheel. Now you can stand on the ground and pull down while the bucket goes up. A pulley turns the *direction* of the pull. Does it change its size?
+
+The rope makes the wheel turn. If the tension were larger on one side, that side would win, and the wheel would turn faster and faster. It takes a difference in tension to get a wheel turning if it is heavy, or to keep it turning if it rubs on its axle. We leave out both, and call the pulley **massless and frictionless**. Then no difference is needed, and the tension is the same on both sides. To hold the bucket at rest you need the same $\qty{78}{N}$ as without the pulley, only downwards.
+
+Now hang the pulley on the rope instead, and the bucket on the pulley.
+
+<Drawing name="moving-pulley">The dashed line is the system: the pulley with the bucket. Two pieces of rope cross it.</Drawing>
+
+One end of the rope is tied to a beam, and you pull up at the other. Take the pulley and the bucket together as the system. *Two* pieces of rope pull it up, and each has the tension $T$, since it is one rope. For the bucket at rest or at a steady speed:
+
+$$
+\begin{align*}
+T+T-mg&=0\\
+2T&=mg\\
+T&=\tfrac12\,mg\approx\qty{39}{N}
+\end{align*}
+$$
+
+You need half the force. The beam carries the other half. But you pay for it in length: if the bucket is to rise by one metre, both pieces must get shorter by one metre, so you have to pull in two metres of rope.
+
+<Label is="limit" />
+
+## When the rope has a weight
+
+Hang a heavy rope from the ceiling, with nothing at its lower end. At the bottom the tension is zero, since nothing hangs there. At the top the ceiling has to carry the whole rope. If its mass is $\qty{6.0}{kg}$, the tension goes from 0 at the bottom to $6.0\cdot9.8\approx\qty{59}{N}$ at the top. A cut in the middle finds half of that. The massless model fails here, because the mass of the rope is all there is. In a deep mine, the lifting cable can weigh more than the cage.
+
+And if the pulley is heavy, or rubs, the two sides no longer have the same tension. The unit on rotation shows how to deal with that.
+
+<Label is="check" />
+
+## A lamp on two ropes
+
+A lamp with the weight $W=\qty{40}{N}$ hangs in the middle between two houses on two ropes. Each rope rises from the lamp to its house at the angle $\theta$ above the horizontal. How large is the tension for $\theta=30^\circ$? And for $5^\circ$? Can the ropes be pulled so tight that they are level?
+
+<Answer>
+
+The system is the lamp. Both ropes have the same tension $T$, because the two sides are mirror images. Their parts to the left and to the right cancel. Each has the part $T\sin\theta$ upwards:
+
+$$
+2T\sin\theta-W=0\quad\Rightarrow\quad T=\frac{W}{2\sin\theta}.
+$$
+
+For 30°, $\sin\theta=\tfrac12$ and $T=\qty{40}{N}$. Each rope pulls as hard as the whole lamp weighs. For 5°, $\sin\theta\approx0.087$ and $T\approx40/0.174\approx\qty{230}{N}$, almost six times the weight.
+
+As the ropes become level, $\theta$ goes to zero and $T$ grows without limit. A level rope has no part upwards, so it can't carry anything. A loaded rope always sags a little, and one that is stretched too tight will break.
+
+</Answer>
+
+<Next>
+
+You push a heavy wardrobe, and it doesn't move. You push harder, and it still doesn't. So the floor must hold it back, first a little and then more. How far will it go along with that? [Dry friction](/notes/dry-friction) has two answers, one for before it slips and one for after.
+
+</Next>
