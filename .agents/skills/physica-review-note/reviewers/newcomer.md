@@ -22,7 +22,8 @@ Start with these, in your own words, without looking back:
 1. **What it taught me.** Three to five sentences, including why it is true.
 2. **What I'd now say** to the opening question.
 3. **What I'm still wondering.**
-4. **My answer** to each thing the page asked me to try, with your working, done before reading the solution.
+4. **Could I do it alone?** Say whether you could now explain the topic to a friend and use it on a new case from this page alone. Name every part where you'd have to take a step or a reason on trust, or look it up.
+5. **My answer** to each thing the page asked me to try, with your working, done before reading the solution.
 
 Then list problems. For each: severity (blocker, major or nit), the heading and a short quotation, what you thought at that moment, and what you needed instead.
 

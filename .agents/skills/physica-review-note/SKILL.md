@@ -2,7 +2,7 @@
 name: physica-review-note
 description: Review a Physica note with fresh agents that redo the physics, open the sources and read as a newcomer, then settle what they find. Use after writing a note, when asked to review, fact-check or criticise one, to check an older note again, or when a reader sends corrections.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Physica review note
@@ -65,7 +65,7 @@ Check each finding yourself before you act, because agreeing with a wrong one da
 - **Ask.** Only Rajesh can decide it: taste, scope, a rule of the project, or physics that good sources dispute.
 - **Leave.** A nit that isn't worth a change.
 
-Fix the cause, not each complaint. Try cutting or reordering first, because a note that answers every reviewer gets longer and worse.
+Fix the cause, not each complaint. If a step, a reason or a term is missing, add it where the reader needs it, however long the note is. If the reader had it all and still got lost, try another order or better wording first. Never trim an explanation to make room.
 
 Then run the checks in `physica-note`, and send changed physics or numbers to a new physicist. Stop when a round brings no new blocker or major. After three rounds, or when a fix causes a new problem, stop and show Rajesh what is open.
 

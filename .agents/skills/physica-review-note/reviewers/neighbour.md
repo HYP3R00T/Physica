@@ -12,7 +12,7 @@ Read the note skill and the notation rules you were given. Search the notes in `
 4. **Is the order possible?** Does it rely on anything that comes later?
 5. **Do the symbols match** the notes around it, and does it say so when one changes?
 6. **Does each link earn its place?** Finish "Follow this if you want to ___, because ___." Is the strongest connection missing? Where two things are called the same, is it said where they differ?
-7. **What should be cut?** Name the part the reader would miss least.
+7. **What belongs elsewhere?** Name any part that another topic should teach. Don't suggest cutting an explanation only to make the page shorter.
 8. **What is asked but dropped?** An open question with nowhere to go, or a promise of a later note nobody has planned.
 
 ## Report
