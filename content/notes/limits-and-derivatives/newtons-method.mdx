@@ -23,7 +23,19 @@ Start with a guess, say $x_1=1$. There the curve is at height 1, so the guess is
 
 <Drawing name="newton-steps">From each guess go to the curve, then down its tangent.</Drawing>
 
-How far back is that? The tangent at $x_n$ has the slope $f'(x_n)$, and a slope is height divided by distance. So the distance is height divided by slope. We come down from the height $f(x_n)$, so we go back by $f(x_n)/f'(x_n)$:
+How far back is that? The tangent at $x_n$ has the slope $f'(x_n)$, and a slope is height divided by distance. So the distance is height divided by slope. We come down from the height $f(x_n)$, so we go back by $f(x_n)/f'(x_n)$.
+
+The equation of the tangent gives the same, and it takes care of the signs. The tangent at $x_n$ has the height $f(x_n)+f'(x_n)(x-x_n)$. We look for the $x$ where that is zero. Take $f(x_n)$ to the other side, then divide by the slope:
+
+$$
+\begin{align*}
+f(x_n)+f'(x_n)\,(x-x_n)&=0\\
+f'(x_n)\,(x-x_n)&=-f(x_n)\\
+x-x_n&=-\frac{f(x_n)}{f'(x_n)}.
+\end{align*}
+$$
+
+Add $x_n$, and call the result the next guess:
 
 <Key role="result" says="The next guess is where the tangent reaches zero.">
 
@@ -51,15 +63,23 @@ At 0.75 the height is $0.4219+0.75-1=0.1719$ and the slope is $3\cdot0.5625+1=2.
 | $x_4$ | 0.68234 |
 | $x_5$ | 0.68233 |
 
-The last two agree to four decimals. Put 0.68233 back into the equation, and it gives almost zero.
+The last two agree to four decimals. Put 0.68233 back into the equation, and it gives almost zero. That is how you know when to stop: go on until the digits you need no longer change, then check.
 
-Once it is close, each step roughly doubles the number of correct digits. The reason is the square in [the error of a tangent](/notes/linear-approximation-and-differentials#how-far-can-you-walk): an error of 0.01 becomes one of the order of 0.0001. (That error is in the height. Dividing by the slope makes it an error of the guess.) This holds when the curve crosses the axis at an angle. If it only touches the axis, like $x^2$ at 0, the step gives $x-x^2/2x=x/2$, which just halves the error.
+Once it is close, each step roughly doubles the number of correct digits. The reason is the square in [the error of a tangent](/notes/linear-approximation-and-differentials#how-far-can-you-walk). Let $e$ be the distance from the guess to the root. At the root the curve is at zero, and the tangent misses it there by about $\tfrac12f''\,e^2$ in height. (There we had "at most", with the largest $f''$ on the way. On a short way $f''$ hardly changes, so it is also about right.) Divide this height by the slope, and you have the distance by which the next guess is wrong, about
+
+$$
+\frac{f''}{2f'}\,e^2.
+$$
+
+For our equation $f''=6x\approx4.1$ and $f'\approx2.4$ near the root, so the factor is about 0.85. The guess $x_3$ was wrong by 0.0037. Its square times 0.85 is 0.000012, and that is how far off $x_4$ is. An error of 0.01 becomes one of the order of 0.0001, and that one becomes 0.00000001.
+
+This holds when the curve crosses the axis at an angle. If it only touches the axis, like $x^2$ at 0, its slope goes to zero there as well. The step gives $x-\frac{x^2}{2x}=\frac x2$, which just halves the error.
 
 <Label is="limit" />
 
 ## Bad places to start
 
-- **A level tangent.** If $f'(x_n)=0$, the tangent never reaches the axis. If the slope is only small, the next guess lands far away.
+- **A level tangent.** If $f'(x_n)=0$, the tangent never reaches the axis, and the formula divides by zero. If the slope is only small, and the height isn't, the next guess lands far away.
 - **Going in circles.** For $x^3-2x+2$, start at 0. The height is 2 and the slope $-2$, so the next guess is $0+1=1$. There the height is 1 and the slope 1, so the one after it is $1-1=0$ again, and so on for ever.
 - **The wrong root.** If there are several, you may get another one than you wanted.
 
@@ -81,7 +101,13 @@ $$
 
 From 1.5: $\tfrac12(1.5+1.3333)=1.41667$, then $\tfrac12(1.41667+1.41176)=1.41422$. The true value is 1.41421.
 
-If $x$ is too large, $2/x$ is too small, because their product is 2. The root lies between them, and their middle is nearer to it than $x$ was.
+If $x$ is too large, $2/x$ is too small, because their product is 2. So the root lies between them, and the middle is a sensible next guess. The new error even has a formula:
+
+$$
+\frac12\left(x+\frac2x\right)-\sqrt2=\frac{(x-\sqrt2)^2}{2x}.
+$$
+
+Multiply out the square on the right to check it. The old error $x-\sqrt2$ is squared, so a small error becomes a much smaller one.
 
 </Answer>
 

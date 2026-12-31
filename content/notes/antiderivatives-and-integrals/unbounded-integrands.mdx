@@ -7,7 +7,7 @@ description: A dropped stone starts with speed zero, so the time per metre is in
 
 <Label is="question" />
 
-You drop a stone from a height $H$. After it has fallen a distance $y$, its speed is $v=\sqrt{2gy}$. A short piece $\dd{y}$ takes the time $\dd{y}/v$, so the fall takes
+You drop a stone from a height $H$. After it has fallen a distance $y$, its speed is $v=\sqrt{2gy}$. (It falls $y=\tfrac12gt^2$ and has the speed $v=gt$. Put $t=v/g$ into the first, and $y=\frac{v^2}{2g}$.) A short piece $\dd{y}$ takes the time $\dd{y}/v$, so the fall takes
 
 $$
 \int_0^H\frac{\dd{y}}{\sqrt{2gy}}.
@@ -39,7 +39,9 @@ $$
 
 This is the second kind of **improper integral**. If the bad place is at $b$, stop at $b-\varepsilon$ instead.
 
-For the stone, take the constant $\frac1{\sqrt{2g}}$ out in front. What is left is $\int_0^H\frac{\dd{y}}{\sqrt y}$, which is $2\sqrt H$ in the same way. Together that is $\frac{2\sqrt H}{\sqrt{2g}}=\sqrt{2H/g}$. From 20 metres that is about $\qty{2.0}{s}$. It is the same as from $H=\tfrac12gt^2$. Gravity pulls on the stone even while it is at rest. And measured by the distance fallen, its speed grows fastest at the very start. The first millimetre takes only about 0.014 seconds.
+For the stone, take the constant $\frac1{\sqrt{2g}}$ out in front. What is left is $\int_0^H\frac{\dd{y}}{\sqrt y}$, which is $2\sqrt H$ in the same way. Together that is $\frac{2\sqrt H}{\sqrt{2g}}=\sqrt{2H/g}$. From 20 metres that is about $\qty{2.0}{s}$. It is the same as from $H=\tfrac12gt^2$.
+
+So how does the stone get away? It has the speed zero only at one point, and it leaves that point at once, because gravity pulls on it even while it is at rest. Look at the speeds $\sqrt{2gy}$. After a tenth of a millimetre it is already $\qty{0.04}{m/s}$, and after a millimetre $\qty{0.14}{m/s}$. The time per metre is huge near the start, but the part of the way where it is huge is tiny. The first millimetre takes only about 0.014 seconds.
 
 <Label is="happens" />
 
@@ -51,7 +53,7 @@ $$
 \int_\varepsilon^1\frac{\dd{x}}x=-\ln\varepsilon.
 $$
 
-Here $\ln1=0$, and $\ln\varepsilon$ is negative, so the result is positive. For $\varepsilon=0.01$ it is 4.6, and for $\varepsilon=0.0001$ it is 9.2. As $\varepsilon$ goes to zero, this grows without end. The spike of $\frac1x$ holds an infinite area. If the stone's speed were in proportion to the distance fallen, $v=ky$, it would never leave your hand. It too would be at rest only at one point, but near that point it would be far too slow.
+Here $\ln1=0$, and $\ln\varepsilon$ is negative, so the result is positive. For $\varepsilon=0.01$ it is 4.6, and for $\varepsilon=0.0001$ it is 9.2. As $\varepsilon$ goes to zero, this grows without end. The spike of $\frac1x$ holds an infinite area. If the stone's speed were in proportion to the distance fallen, $v=ky$, it would never leave your hand. The time from a small $\varepsilon$ down to $H$ would be $\int_\varepsilon^H\frac{\dd{y}}{ky}=\frac1k\ln\frac H\varepsilon$, and that grows without end as $\varepsilon$ goes to zero. It too would be at rest only at one point, but near that point it would be far too slow.
 
 <Label is="idea" />
 
@@ -59,7 +61,16 @@ Here $\ln1=0$, and $\ln\varepsilon$ is negative, so the result is positive. For 
 
 If the function runs off somewhere inside the interval, cut there. Each side is an improper integral of its own, with its own $\varepsilon$. The whole converges only if **both** do.
 
-The same goes for an integral with two bad ends, such as $\int_0^\infty\frac{\dd{x}}{\sqrt x\,(1+x)}$. Cut it at 1 and take the two limits separately. Both exist here, and the value is $\pi$.
+The same goes for an integral with two bad ends, such as $\int_0^\infty\frac{\dd{x}}{\sqrt x\,(1+x)}$. Cut it at 1 and take the two limits separately. To find them, let $u=\sqrt x$, so $x=u^2$ and $\dd{x}=2u\dd{u}$. The $u$ cancels the root:
+
+$$
+\begin{align*}
+\int\frac{2u\dd{u}}{u\,(1+u^2)}&=2\arctan u\\
+&=2\arctan\sqrt x.
+\end{align*}
+$$
+
+At 1 this is $2\cdot\frac\pi4=\frac\pi2$. Towards 0 it goes to 0, and far out to $2\cdot\frac\pi2=\pi$. So the left side gives $\frac\pi2-0$ and the right side $\pi-\frac\pi2$, which is $\frac\pi2$ each. Both limits exist, and the value is $\pi$.
 
 <Label is="limit" />
 

@@ -15,11 +15,13 @@ Within a day of it the chance is small. Within a second it is much smaller. For 
 
 ## Ask for an interval
 
-They don't add up, because you can't add moments one by one. Ask for a stretch of time instead. "Between one year and two years" has a chance that isn't zero.
+Think of a metal rod. A single point of it has no mass at all, because it has no length. And still the rod, which consists of such points, has a mass. So the mass of a piece can't be the sum of the masses of its points. A sum goes step by step, and no list of steps ever gets through all the points of a line. What has a mass is a stretch of the rod.
+
+With the chance it is the same. A single moment has none. A stretch of time, such as "between one year and two years", has a chance that isn't zero. And the stretches do add up to a certainty.
 
 <Aside kind="concept" name="Probability density">Chance per unit of the variable, here per year. It isn't a chance itself.</Aside>
 
-It is the same with a rod. A single point has no mass, but a piece has, and there is a mass per metre. So describe the chance by a density $f$, a chance per year. Let $X$ be the time at which the lamp fails, and write $P$ for the chance:
+For the rod we used a density, a mass per metre. So describe the chance by a density $f$, a chance per year. Let $X$ be the time at which the lamp fails, and write $P$ for the chance:
 
 <Key role="definition" says="The chance that X lies between a and b is the area under the density.">
 
@@ -29,13 +31,21 @@ $$
 
 </Key>
 
+For one exact moment, $a$ and $b$ are the same. Then the area has no width, and the chance is 0, as we found.
+
 Two things must hold. A chance is never negative, so $f\ge0$. And the lamp fails at some time, so the whole area is 1. Making it so is called **normalisation**.
 
 <Label is="maths" />
 
 ## A lamp that doesn't age
 
-Suppose an old lamp that still works is as good as a new one. Then in each short time the same fraction of the lamps still working fails. So their number falls at a rate proportional to itself, like $e^{-kt}$. The density is the rate at which they fail, $k\,e^{-kt}$. With $k=1$ per year the average turns out to be one year, so $f(t)=e^{-t}$, with $t$ in years. Check the whole area. Up to a time $b$ it is $1-e^{-b}$, and as $b$ grows this goes to 1, as it must.
+Suppose an old lamp that still works is as good as a new one. Imagine a very large number of such lamps. The share of them that fails in some time is the chance for yours. Now in each short time the same fraction of the lamps still working fails. So their number falls at a rate proportional to itself. [We know](/notes/derivatives-of-elementary-functions#the-function-that-is-its-own-slope) what does that: after the time $t$ the share $e^{-kt}$ still works, and the share $1-e^{-kt}$ has failed. The density is the rate at which this second share grows. Differentiate it, and the two minus signs make a plus:
+
+$$
+f(t)=\dv{t}\left(1-e^{-kt}\right)=k\,e^{-kt}.
+$$
+
+With $k=1$ per year the average turns out to be one year, so $f(t)=e^{-t}$, with $t$ in years. Check the whole area. Up to a time $b$ it is $1-e^{-b}$, and as $b$ grows this goes to 1, as it must.
 
 <Drawing name="chances">The filled area is the chance that the lamp fails in its second year.</Drawing>
 
@@ -58,7 +68,7 @@ $$
 \mu=\int x\,f(x)\dd{x}.
 $$
 
-For the lamp, use integration by parts with $u=t$ and $v=-e^{-t}$:
+For the lamp, use integration by parts with $u=t$ and $v=-e^{-t}$. An $\infty$ at a bracket is short for a limit: put in $b$, and let $b$ grow.
 
 $$
 \int_0^\infty t\,e^{-t}\dd{t}=\Big[-t\,e^{-t}\Big]_0^\infty+\int_0^\infty e^{-t}\dd{t}.
@@ -75,7 +85,16 @@ $$
 \end{align*}
 $$
 
-The second line comes from multiplying out the square, $x^2-2\mu x+\mu^2$, and integrating term by term. The middle term gives $-2\mu\cdot\mu$, because $\int xf\dd{x}=\mu$. The last gives $\mu^2$, because the whole area is 1. Together they make $-\mu^2$. For the lamp, parts twice gives $\int_0^\infty t^2e^{-t}\dd{t}=2$, so the variance is $2-1=1$. Its root $\sigma$, the **standard deviation**, is one year too.
+The second line comes from multiplying out the square, $x^2-2\mu x+\mu^2$, and integrating term by term. The middle term gives $-2\mu\cdot\mu$, because $\int xf\dd{x}=\mu$. The last gives $\mu^2$, because the whole area is 1. Together they make $-\mu^2$. For the lamp, use parts again, now with $u=t^2$, so $\dd{u}=2t\dd{t}$, and $v=-e^{-t}$:
+
+$$
+\begin{align*}
+\int_0^\infty t^2e^{-t}\dd{t}&=\Big[-t^2e^{-t}\Big]_0^\infty\\
+&\quad+2\int_0^\infty t\,e^{-t}\dd{t}.
+\end{align*}
+$$
+
+The bracket is 0 at both ends, because the exponential beats [every power](/notes/indeterminate-forms-and-lhopitals-rule#back-to-the-calculator) of $t$. The last integral is the average, 1. So this makes 2, and the variance is $2-1^2=1$. Its root $\sigma$, the **standard deviation**, is one year too.
 
 <Label is="means" />
 
@@ -101,12 +120,12 @@ A bus comes every 10 minutes, and you turn up at a random time. Every waiting ti
 
 The density is a constant $c$ with $10c=1$, so $f=\tfrac1{10}$ per minute. The chance to wait less than 3 minutes is a rectangle, 3 wide and $\tfrac1{10}$ high, so it is 0.3.
 
-The expectation is $\int_0^{10}\frac x{10}\dd{x}=\frac{100}{20}=5$ minutes. For the variance, $\int_0^{10}\frac{x^2}{10}\dd{x}-25=\frac{100}3-25\approx8.3$. Its root is about 2.9 minutes.
+The expectation is $\int_0^{10}\frac x{10}\dd{x}=\frac{100}{20}=5$ minutes. For the variance, first $\int_0^{10}\frac{x^2}{10}\dd{x}=\frac{1000}{30}=\frac{100}3$. Take away $\mu^2=25$, and about 8.3 is left. Its root is about 2.9 minutes.
 
 </Answer>
 
 <Next>
 
-This is the last note on integrals. Through all of them we have asked a calculator for $e^{-1}$ and $\ln99$. It can only add and multiply, so how does it know? The next unit answers that with sums that never end.
+This is the last note on integrals. Through all of them we have asked a calculator for numbers like $e^{-1}$ and $\ln2$. It can only add and multiply, so how does it know? The next unit answers that with sums that never end.
 
 </Next>

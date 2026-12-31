@@ -35,13 +35,20 @@ $$
 
 ## Where the slope is zero
 
-The ends of the can want a small $r$ and the side wants a large one. At the best radius the two balance, and the slope is zero. To differentiate the second term, write it as $2V r^{-1}$. The power rule turns it into $-2Vr^{-2}$. Then multiply the equation by $r^2$ and solve for $r^3$:
+The ends of the can want a small $r$ and the side wants a large one. At the best radius the two balance, and the slope is zero. To differentiate the second term, write it as $2V r^{-1}$. The power rule turns it into $-2Vr^{-2}$. Set the slope to zero. Then take the second term to the other side, multiply by $r^2$, and divide by $4\pi$:
 
 $$
-S'(r)=4\pi r-\frac{2V}{r^2}=0,\qquad r^3=\frac{V}{2\pi}.
+\begin{align*}
+S'(r)=4\pi r-\frac{2V}{r^2}&=0\\
+4\pi r&=\frac{2V}{r^2}\\
+4\pi r^3&=2V\\
+r^3&=\frac{V}{2\pi}.
+\end{align*}
 $$
 
-For $\qty{330}{cm^3}$ we get $r^3=330/6.28\approx52.5$. The cube root is $r\approx\qty{3.74}{cm}$, and then $h=V/\pi r^2\approx\qty{7.5}{cm}$. It is a minimum: for smaller $r$ the slope is negative, and for larger $r$ it is positive. As there is no other critical point, nothing else can be lower.
+For $\qty{330}{cm^3}$ we get $r^3=330/6.28\approx52.5$. The cube root is $r\approx\qty{3.74}{cm}$, and then $h=\dfrac V{\pi r^2}\approx\dfrac{330}{3.14\cdot14.0}\approx\qty{7.5}{cm}$.
+
+Is it a minimum? Test the slope on both sides. At $r=3$ it is $37.7-73.3$, which is negative. At $r=5$ it is $62.8-26.4$, which is positive. The slope can change its sign only where it is zero, and that is at one place only. So the area falls all the way down to this radius and rises all the way after it. No other radius can do better, near or far.
 
 The height is exactly twice the radius. The equation for $r^3$ says $V=2\pi r^3$, so
 
@@ -59,19 +66,34 @@ Find a can of this size. The usual one is about $\qty{6.6}{cm}$ wide and clearly
 
 <Drawing name="can-metal">Near the lowest point the curve is almost level.</Drawing>
 
-Take a plain cylinder of that width, so $r=\qty{3.3}{cm}$. To hold $\qty{330}{cm^3}$ it has to be $\qty{9.6}{cm}$ tall, and it needs $\qty{268}{cm^2}$. The best is $\qty{264}{cm^2}$. The slimmer can costs only 1.5 % more. This is so at every smooth minimum: the slope is zero there, so a small step away changes very little. The makers can choose a can that fits a hand.
+Take a plain cylinder of that width, so $r=\qty{3.3}{cm}$. To hold $\qty{330}{cm^3}$ it has to be $330/(\pi\cdot3.3^2)\approx\qty{9.6}{cm}$ tall. Compare the metal, with $S=2\pi r^2+2V/r$:
+
+| Radius | Ends | Side | Together |
+| --- | --- | --- | --- |
+| 3.74 cm | 88 cm² | 176 cm² | 264 cm² |
+| 3.3 cm | 68 cm² | 200 cm² | 268 cm² |
+
+The slimmer can costs only 1.5 % more. This is so at every smooth minimum: the slope is zero there, so a small step away changes very little. What the slimmer can loses on its side, it nearly gets back at its ends. The makers can choose a can that fits a hand.
 
 <Label is="limit" />
 
 ## The model left something out
 
-A real can is even taller than $\qty{9.6}{cm}$, because its top is narrower, its bottom is pushed in and some space is left above the drink. Our cylinder also has the same thin metal everywhere. The real one has a thicker lid and a rim, and round pieces cut from a sheet leave scraps. All of this makes the ends more expensive and favours a taller can. An answer is the best one only for the function we wrote down.
+A real can is even taller than $\qty{9.6}{cm}$, because its top is narrower, its bottom is pushed in and some space is left above the drink. Our cylinder also has the same thin metal everywhere. The real one has a thicker lid and a rim, and round pieces cut from a sheet leave scraps. All of this makes the ends more expensive. Smaller ends mean a smaller radius, and for the same volume that means a taller can. An answer is the best one only for the function we wrote down.
 
 <Label is="idea" />
 
 ## Don't forget the ends
 
 Often the variable has a smallest and a largest value it may take. The best result may then be at one of these ends, where the slope needn't be zero. So for a continuous function from $a$ to $b$, find the values at all critical points inside and at both ends, and compare them. The [extreme value theorem](/notes/continuity#what-you-get-for-it) promises that there is a best one.
+
+So these are the steps, for any such question:
+
+1. Name the variables, and write down what should be largest or smallest.
+2. Use the constraint to get rid of all variables but one, and say which values this one may have.
+3. Differentiate, and find where the slope is zero or missing.
+4. Compare the values there with those at the ends. If there are no ends, look at the sign of the slope on both sides.
+5. Go back to the question, and see whether the answer makes sense.
 
 <Label is="check" />
 
@@ -83,7 +105,7 @@ You have $\qty{40}{m}$ of fence for a rectangular garden. One side is a long wal
 
 Let $x$ be the length of the two sides that meet the wall. The third side is what is left of the fence, $40-2x$. So $A=x(40-2x)=40x-2x^2$, with $x$ from 0 to 20. $A'=40-4x$ is zero at $x=10$. The area there is $10\times20=\qty{200}{m^2}$, and at both ends it is 0. So this is the best.
 
-With the short wall, $40-2x$ may be at most 16, so $x$ is at least 12. The critical point is no longer allowed. From 12 to 20 the slope is negative, so the best is at the end $x=12$, with $12\times16=\qty{192}{m^2}$.
+With the short wall, $40-2x$ may be at most 16. So $2x$ is at least 24, and $x$ is at least 12. The critical point is no longer allowed. From 12 to 20 the slope is negative, so the best is at the end $x=12$, with $12\times16=\qty{192}{m^2}$.
 
 </Answer>
 

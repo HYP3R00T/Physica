@@ -29,7 +29,7 @@ $$
 
 ## Products become sums
 
-A logarithm turns a product into a sum, a quotient into a difference and a power into a factor:
+$\ln u$ is the power to which $e$ must be raised to give $u$. When we multiply two powers of $e$, their exponents add: $e^p\cdot e^q=e^{p+q}$. So a logarithm turns a product into a sum. For a quotient the exponents are subtracted. And if $u=e^p$, then $u^n=e^{np}$, for every number $n$, so a power becomes a factor:
 
 $$
 \begin{align*}
@@ -47,7 +47,7 @@ $$
 \frac{f'}{f}=\frac{u'}{u}+\frac{v'}{v}.
 $$
 
-Relative rates of a product add. A picture that at this moment grows by 3 % per second in width and 2 % in height grows by 5 % per second in area. Multiply by $uv$, and you get $u'v+uv'$, the product rule again.
+Relative rates of a product add. A picture that at this moment grows by 3 % per second in width and 2 % in height grows by 5 % per second in area. Multiply by $f$, which is $uv$. In the first term the $u$ cancels and in the second the $v$, so you get $u'v+uv'$, the product rule again.
 
 It pays off when there are many factors. In the next example, take the logarithm of each factor first. The square brings a 2 in front, the root a $\tfrac12$, and the bottom a minus. Then differentiate term by term:
 
@@ -59,13 +59,22 @@ y&=\frac{x^2\sqrt{x+1}}{(x+2)^3}\\
 \end{align*}
 $$
 
-for positive $x$. To get $y'$, multiply by $y$.
+for positive $x$. In the last line each logarithm gave the rate of its inside over the inside, and all three insides have the rate 1. To get $y'$, multiply by $y$:
+
+$$
+\begin{align*}
+y'&=\frac{x^2\sqrt{x+1}}{(x+2)^3}\\
+&\quad\cdot\left(\frac2x+\frac1{2(x+1)}-\frac3{x+2}\right).
+\end{align*}
+$$
+
+With the product and quotient rules you would have needed three rules, one inside another.
 
 <Label is="maths" />
 
 ## When x is in the power
 
-For $y=x^n$ with any fixed $n$ and positive $x$, the logarithm is $n\ln x$. So $y'/y=n/x$ and $y'=n\,x^{n-1}$. This is the power rule for powers that aren't whole numbers.
+For $y=x^n$ with any fixed $n$ and positive $x$, the logarithm is $n\ln x$. So $y'/y=n/x$. Multiply by $y=x^n$, and $y'=n\cdot\frac{x^n}x=n\,x^{n-1}$. This is the power rule for powers that aren't whole numbers.
 
 For $x^x$, with positive $x$, neither the power rule nor the rule for $a^x$ fits, because both numbers change. The logarithm copes. It brings the power down, and $x\ln x$ is an ordinary product. Its rate is $1\cdot\ln x+x\cdot\frac1x$, which is $\ln x+1$:
 
@@ -81,7 +90,7 @@ $$
 
 ## Only where there is a logarithm
 
-$\ln f$ needs a positive $f$. If $f$ is negative, use $\ln\abs{f}$, which leads to the same $f'/f$. Where $f$ is zero the method fails, even if $f'$ exists there.
+$\ln f$ needs a positive $f$. If $f$ is negative, use $\ln\abs{f}$. There $\abs{f}$ is $-f$, whose rate is $-f'$. So the derivative is $\frac{-f'}{-f}$, which is the same $\frac{f'}f$. Where $f$ is zero the method fails, even if $f'$ exists there.
 
 <Label is="check" />
 
@@ -91,7 +100,13 @@ A pendulum of length $\ell$ takes $T=2\pi\sqrt{\ell/g}$ for a small swing, where
 
 <Answer>
 
-$\ln T=\ln(2\pi)+\tfrac12\ln\ell-\tfrac12\ln g$. Only $\ell$ changes, so the relative rate of $T$ is half that of $\ell$. For a change as small as this, the rates give the change itself almost exactly: 0.01 %.
+$\ln T=\ln(2\pi)+\tfrac12\ln\ell-\tfrac12\ln g$. Think of the length as growing slowly in time, and take the rates in time. Only $\ell$ changes, and the other two terms are constants. So
+
+$$
+\frac{T'}T=\frac12\cdot\frac{\ell'}\ell.
+$$
+
+The relative rate of $T$ is half that of $\ell$. So while the length grows by 0.02 %, $T$ grows by about 0.01 %. A rate gives the change itself only as long as it hardly changes on the way. Here it does: the length stays the same to within 0.02 %, so the rate does too, roughly. For the [shared pizza](/notes/average-and-instantaneous-rates-of-change#sharing-a-pizza) the step from 4 to 5 was a large one, and the guess was off.
 
 Each swing takes 0.01 % longer. A day has $\num{86400}$ seconds, and 0.01 % of that is 8.6. So the clock loses about 9 seconds a day.
 

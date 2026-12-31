@@ -29,7 +29,7 @@ Read across. The midpoint error is about half the trapezoid error, as we used fo
 
 ## Why four times
 
-A trapezoid is wrong because the curve bends away from the straight line. In a strip half as wide, the curve bends away only a quarter as far, as for a [tangent](/notes/linear-approximation-and-differentials). The strip is half as wide too, so the area it misses is an eighth. There are twice as many strips. Together, a quarter.
+A trapezoid is wrong because the curve bends away from the straight line. Near a [tangent](/notes/linear-approximation-and-differentials#how-far-can-you-walk) the curve bends away with the square of the step, and here it is the same. In a strip half as wide it bends away only a quarter as far. The strip is half as wide too, so the area it misses is an eighth. There are twice as many strips. Together, two eighths are a quarter.
 
 <Label is="maths" />
 
@@ -45,15 +45,37 @@ $$
 
 </Key>
 
-Simpson's rule already follows a parabola. It is even exact for a cubic, because what the parabola misses in the first half it gains in the second. So what remains goes with the fourth derivative. If $\abs{f^{(4)}}$ never passes $L$, its error is at most
+Simpson's rule already follows a parabola. It is even exact for a cubic, because what the parabola misses in the first half it gains in the second. (Take $x^3$ from $-h$ to $h$. The three readings are $-h^3$, 0 and $h^3$, so the rule gives 0, and the area is 0 too.) So what remains goes with the fourth derivative. If $\abs{f^{(4)}}$ never passes $L$, its error is at most
 
 $$
 \frac{L\,(b-a)^5}{180\,n^4}.
 $$
 
-Both are stated here without proof.
+Where does the 12 come from? Take the simplest curve that bends, a parabola $f(x)=\tfrac12Kx^2$, whose second derivative is $K$ everywhere. Look at one strip, from 0 to $h$:
 
-Now take one without a formula, $\int_0^1e^{-x^2}\dd{x}$, and ask for an error below 0.0001. Its second derivative is $(4x^2-2)\,e^{-x^2}$, never larger than 2 in size on this interval. So $K=2$ will do, and $b-a=1$. The bound has to be at most 0.0001. Multiply by $n^2$, divide by 0.0001, and take the root:
+$$
+\begin{align*}
+\text{true area}&=\int_0^h\tfrac12Kx^2\dd{x}=\tfrac16Kh^3\\
+\text{trapezoid}&=h\cdot\tfrac12\left(0+\tfrac12Kh^2\right)=\tfrac14Kh^3.
+\end{align*}
+$$
+
+The difference is $\tfrac14-\tfrac16=\tfrac1{12}$ of $Kh^3$. There are $n$ such strips, and each is $h=\frac{b-a}n$ wide. So together they are wrong by $n\cdot\frac K{12}\cdot\frac{(b-a)^3}{n^3}$, which is the bound above.
+
+The midpoint bar has the height $\tfrac12K\left(\tfrac h2\right)^2=\tfrac18Kh^2$, so its area is $\tfrac18Kh^3$. It misses $\tfrac16-\tfrac18=\tfrac1{24}$ of $Kh^3$, on the other side and half as much. That is what we used for Simpson's rule.
+
+For other curves $f''$ changes along the way, and the bounds take its largest size. We state that, and the bound for Simpson's rule, without a full proof.
+
+Now take one without a formula, $\int_0^1e^{-x^2}\dd{x}$, and ask for an error below 0.0001. We need its second derivative. The chain rule gives $f'=-2x\,e^{-x^2}$, and the product rule then gives
+
+$$
+\begin{align*}
+f''&=-2\,e^{-x^2}+(-2x)(-2x)\,e^{-x^2}\\
+&=(4x^2-2)\,e^{-x^2}.
+\end{align*}
+$$
+
+Between 0 and 1 the bracket runs from $-2$ to 2, and the exponential is at most 1. So $f''$ is never larger than 2 in size. $K=2$ will do, and $b-a=1$. The bound has to be at most 0.0001. Multiply by $n^2$, divide by 0.0001, and take the root:
 
 $$
 \begin{align*}
@@ -63,13 +85,25 @@ n&\ge40.8.
 \end{align*}
 $$
 
-41 trapezoids are enough. For Simpson's rule, the fourth derivative is largest at $x=0$, where it is 12. With $L=12$ the bound is $\frac{12}{180\,n^4}$. For that to be at most 0.0001, $n^4$ must be at least 667, so $n$ at least 5.1. The number of strips has to be even, so take six. The bound looks at the worst case. The real errors are smaller still.
+41 trapezoids are enough. For Simpson's rule, differentiate twice more. Each time the product rule gives the rate of the bracket, and $-2x$ times the bracket:
+
+$$
+\begin{align*}
+f^{(3)}&=\big(8x-2x(4x^2-2)\big)\,e^{-x^2}\\
+&=(12x-8x^3)\,e^{-x^2}\\
+f^{(4)}&=\big(12-24x^2\\
+&\quad-2x(12x-8x^3)\big)\,e^{-x^2}\\
+&=(16x^4-48x^2+12)\,e^{-x^2}.
+\end{align*}
+$$
+
+How large can that get between 0 and 1? At 0 it is 12. As $x$ grows, the bracket only falls, because its rate $64x^3-96x=32x\,(2x^2-3)$ is negative here. While it is positive, it is below 12, and the exponential is at most 1. It ends at $-20$, but there the exponential is $e^{-1}$, which makes about $-7.4$. In between, the bracket is below $-12$ only for $x$ above 0.79, where the exponential is at most 0.54. So the size stays below $20\cdot0.54\approx10.8$ there. Nowhere is it more than 12. With $L=12$ the bound is $\frac{12}{180\,n^4}$. For that to be at most 0.0001, $n^4$ must be at least 667, so $n$ at least 5.1. The number of strips has to be even, so take six. The bound looks at the worst case. The real errors are smaller still.
 
 <Label is="idea" />
 
 ## Without any derivative
 
-Often you have no $f''$ at hand. Then calculate twice, with $n$ strips and with $2n$. If the error falls to a quarter, three quarters of it have just disappeared. Those three quarters are the difference between your two results, and you can see that. The quarter that is left is a third of three quarters. So what is left is about **a third of the difference** between the two results. In the table, trapezoids with 4 and 8 strips differ by $0.0089-0.0022=0.0067$. A third of that is 0.0022, just the error that is left. For Simpson's rule it is a fifteenth.
+Often you have no $f''$ at hand. Then calculate twice, with $n$ strips and with $2n$. Let the first result be wrong by $E$. The second is then wrong by about $\tfrac14E$, on the same side. You know neither. But you know the difference between your two results, and that is $E-\tfrac14E=\tfrac34E$. The error that is left, $\tfrac14E$, is a third of $\tfrac34E$. So what is left is about **a third of the difference** between the two results. In the table, trapezoids with 4 and 8 strips differ by $0.0089-0.0022=0.0067$. A third of that is 0.0022, just the error that is left. For Simpson's rule the error falls to $\tfrac1{16}$, so the difference is $\tfrac{15}{16}E$, and what is left is a fifteenth of it.
 
 This isn't a guarantee, but it is how one works in practice.
 
@@ -77,7 +111,7 @@ This isn't a guarantee, but it is how one works in practice.
 
 ## Only for smooth curves
 
-Try Simpson's rule on $\int_0^1\sqrt x\dd{x}$. The errors for 4, 8 and 16 strips are 0.010, 0.0036 and 0.0013. Each time they get only about 3 times smaller, not 16. At $x=0$ the root is infinitely steep, so there is no $L$, and the promise doesn't hold.
+Try Simpson's rule on $\int_0^1\sqrt x\dd{x}$. The errors for 4, 8 and 16 strips are 0.010, 0.0036 and 0.0013. Each time they get only about 3 times smaller, not 16. The bound needs a number $L$ that the fourth derivative never passes. For $\sqrt x$ that derivative is $-\tfrac{15}{16}x^{-7/2}$, which grows without end near 0. So there is no $L$, and the promise doesn't hold. You can see the trouble in the graph, which is infinitely steep at 0. No parabola follows that.
 
 A corner or a jump also spoils it. Cut the integral there, and treat each piece by itself.
 

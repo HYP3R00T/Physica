@@ -1,6 +1,6 @@
 ---
 title: Limit laws and evaluation
-description: Why a small angle and its sine are nearly the same number, and four ways to find a limit without a table.
+description: Why a small angle and its sine are nearly the same number, and five ways to find a limit without a table.
 ---
 
 <BuildsOn>Builds on [Limits of functions](/notes/limits-of-functions). There we read a limit from a table. Here we calculate it.</BuildsOn>
@@ -15,7 +15,24 @@ Divide the sine by the angle and you get 0.998, then 0.99998. It looks as if the
 
 ## Just put the number in
 
-Limits get on with ordinary arithmetic. If $f$ and $g$ have limits at a place, then the limit of a sum is the sum of the limits, and the same goes for differences and products. It goes for quotients too, unless the limit below is zero.
+Limits get on with ordinary arithmetic. If $f$ goes to $L$ and $g$ goes to $M$ at the same place, then
+
+$$
+\begin{align*}
+f+g&\to L+M,&f-g&\to L-M,\\
+f\cdot g&\to L\cdot M,&\frac fg&\to\frac LM.
+\end{align*}
+$$
+
+The last one needs $M$ not to be zero. These are the **limit laws**.
+
+Here is why the first one holds. Close enough to the place, $f$ is within 0.01 of $L$, and $g$ is within 0.01 of $M$. Then their sum is within 0.02 of $L+M$, because the two errors can at most add up. Any other small number does in the place of 0.01, so the sum gets as close to $L+M$ as we like. The other laws rest on the same idea: small errors in the parts make only a small error in the result. For a product, let $f=L+p$ and $g=M+q$, where $p$ and $q$ are the small errors. Then
+
+$$
+f\cdot g=L\,M+L\,q+M\,p+p\,q.
+$$
+
+$L$ and $M$ are fixed numbers. So when $p$ and $q$ go to zero, each of the last three terms does too, and $L\,M$ is left. A division by something close to zero is the exception, because it can make a small error huge.
 
 Take $x^2+3x$ near $x=2$. There $x$ itself approaches 2. So $x^2$, which is $x$ times $x$, approaches $2\cdot2=4$, and $3x$ approaches 6. The sum approaches 10.
 
@@ -27,13 +44,15 @@ $$
 
 This is **direct substitution**. It also works for a fraction of polynomials, wherever the bottom isn't zero.
 
+If only the bottom goes to zero, and the top goes to some other number, there is no such limit. In $1/x$ near zero, a number near 1 is divided by a smaller and smaller one, and the size grows without end. The interesting case is the one where both go to zero.
+
 <Label is="maths" />
 
 ## When it gives zero over zero
 
 Zero over zero isn't an answer. It says that we have to work harder. Often it is enough to rewrite the fraction, in one of two ways.
 
-**Factorise and cancel.** Top and bottom are both zero at 3. A polynomial that is zero at 3 always contains the factor $x-3$, so both do:
+**Factorise and cancel.** Take $\dfrac{x^2-9}{x-3}$ near $x=3$. Top and bottom are both zero there. A polynomial that is zero at 3 always contains the factor $x-3$. To see why, divide it by $x-3$. You get another polynomial $q(x)$ and a remainder $r$, which is just a number, so the polynomial is $(x-3)\,q(x)+r$. At $x=3$ the first part is zero, and the whole is zero too, so $r$ must be 0. Nothing is left over, and the factor $x-3$ divides it exactly. So top and bottom both contain it:
 
 $$
 \begin{align*}
@@ -44,7 +63,7 @@ $$
 
 We may cancel <Term color="blue">the factor that vanishes</Term>, because a limit never asks about $x=3$ itself. Everywhere else the factor isn't zero.
 
-**Rationalise.** With a root there is no factor to see. But $(p-q)(p+q)=p^2-q^2$, and squaring removes a root. So multiply top and bottom by $\sqrt{4+h}+2$, which is the top with the other sign. That changes nothing, because it is the same as multiplying by 1:
+**Rationalise.** Take $\dfrac{\sqrt{4+h}-2}h$ for $h$ near zero. It is $0/0$ again, and with a root there is no factor to see. But $(p-q)(p+q)=p^2-q^2$, and squaring removes a root. So multiply top and bottom by $\sqrt{4+h}+2$, which is the top with the other sign. That changes nothing, because it is the same as multiplying by 1:
 
 $$
 \begin{align*}
@@ -63,7 +82,13 @@ The sine has no factor to cancel. So we compare it with things we know. Take a s
 
 <Drawing name="circle-slice">One triangle fits inside the slice, and a larger one covers it.</Drawing>
 
-Both triangles have a base of 1. The small one has the height $\sin x$ and the large one $\tan x$, so their areas are $\tfrac12\sin x$ and $\tfrac12\tan x$. The whole circle has the area $\pi$ and the angle $2\pi$, so the slice has $\tfrac12x$. Therefore
+Both triangles have a base of 1, along the lower edge of the slice.
+
+- **The small triangle.** Its top corner lies on the circle, at the angle $x$. The height of that point is $\sin x$, by the meaning of the sine on a circle with radius 1. So the area is $\tfrac12\sin x$.
+- **The slice.** A full circle has the angle $2\pi$ and the area $\pi$. The slice has the part $\frac x{2\pi}$ of it, so its area is $\frac x{2\pi}\cdot\pi=\tfrac12x$.
+- **The large triangle.** It has a right angle at the end of its base. The tangent of $x$ is the height divided by the base, and the base is 1, so the height is $\tan x$. The area is $\tfrac12\tan x$.
+
+Each one lies inside the next, so the areas grow in this order. Multiply them all by 2:
 
 $$
 \sin x<x<\tan x.
@@ -85,7 +110,7 @@ $$
 \cos x<\frac{\sin x}{x}<1.
 $$
 
-As $x$ approaches zero, $\cos x$ approaches 1, as you can see on the circle. The fraction is caught between two things that both go to 1, so it has to go there too. This is the **squeeze theorem**. For negative $x$ nothing changes, since $\sin x$ and $x$ both change sign.
+As $x$ approaches zero, $\cos x$ approaches 1: it is how far across the point on the circle lies, and at the angle 0 that point is at the end of the base, 1 from the middle. The fraction is caught between two things that both go to 1, so it has to go there too. This is the **squeeze theorem**: if $g\le f\le h$ near a place, and $g$ and $h$ have the same limit there, then $f$ has that limit as well. For negative $x$ nothing changes, since $\sin x$ and $x$ both change sign.
 
 <Key role="result" says="For small angles in radians, the sine is nearly the angle.">
 
@@ -101,6 +126,18 @@ $$
 
 The slice has the area $\tfrac12x$ only if $x$ is in radians. One degree is only $\pi/180$ of a radian, so the sine of a small angle of $x$ degrees is nearly $\pi x/180$. Divide by $x$, and in degrees the limit is $\pi/180$, about 0.017. This is the reason why formulas in physics use radians.
 
+<Label is="maths" />
+
+## When x grows without end
+
+What does $\dfrac{3x^2+x}{x^2+5}$ do for very large $x$? Top and bottom both grow without end, and infinity over infinity says as little as zero over zero. The laws need parts that have limits. So divide top and bottom by the highest power below, which is $x^2$:
+
+$$
+\frac{3x^2+x}{x^2+5}=\frac{3+\frac1x}{1+\frac5{x^2}}\ \to\ \frac{3+0}{1+0}=3.
+$$
+
+$\frac1x$ and $\frac5{x^2}$ both go to zero, because a fixed number is divided by something ever larger. Far out only the highest powers count. If the bottom has the higher power, the limit is 0. If the top has it, the size of the fraction grows without end.
+
 <Label is="means" />
 
 ## A few to know by heart
@@ -115,9 +152,9 @@ $$
 \end{align*}
 $$
 
-The first follows from the sine, as you can check below. The second is one way to define $e$: it is the base for which this limit is 1. For any other base, such as $2^x$, the limit is another number.
+The first follows from the sine, as you can check below. The second is one way to define $e$: it is the base for which this limit is 1. For any other base the limit is another number. For $2^x$ it is about 0.693, as you can try with $x=0.001$. [Later](/notes/derivatives-of-elementary-functions#the-function-that-is-its-own-slope) we will see that it is $\ln2$.
 
-The third is the second one turned over. Put $x=e^u-1$. Then $1+x=e^u$, so $\ln(1+x)=u$, and the fraction becomes $u/(e^u-1)$. When $x$ goes to zero, so does $u$. So this is 1 over the second fraction, and it goes to 1 too.
+The third is the second one turned over. Put $x=e^u-1$. Then $1+x=e^u$, so $\ln(1+x)=u$, and the fraction becomes $u/(e^u-1)$. When $x$ goes to zero, $1+x$ goes to 1, and $u$ goes to $\ln1=0$. So this is 1 over the second fraction, and it goes to 1 too.
 
 <Label is="check" />
 

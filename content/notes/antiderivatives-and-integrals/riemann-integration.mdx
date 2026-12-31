@@ -23,7 +23,7 @@ Now pretend that it keeps its highest speed: 2, 4 and 6. It went at most 12 metr
 
 A bar is as wide as a time and as high as a speed. So its area is a distance. With twelve pieces the distance is trapped between 8.25 and 9.75 metres.
 
-What if we go on? Take $n$ equal pieces. Each is $\frac3n$ seconds wide, and in each the speed grows by $2\cdot\frac3n=\frac6n$. So the lowest speeds are $0,\frac6n,2\cdot\frac6n$ and so on, up to $(n-1)\cdot\frac6n$. Take out what they share, and add. The numbers from 1 to $n-1$ add up to $\frac{n(n-1)}2$, because there are $n-1$ of them and their average is $\frac n2$:
+What if we go on? Take $n$ equal pieces. Each is $\frac3n$ seconds wide, and in each the speed grows by $2\cdot\frac3n=\frac6n$. So the lowest speeds are $0,\frac6n,2\cdot\frac6n$ and so on, up to $(n-1)\cdot\frac6n$. Each bar is one of these speeds times the width $\frac3n$. Every bar contains the factor $\frac3n\cdot\frac6n$, so take that out in front, and add what is left. The numbers from 1 to $n-1$ add up to $\frac{n(n-1)}2$, because there are $n-1$ of them and their average is $\frac n2$:
 
 $$
 \begin{align*}
@@ -32,7 +32,13 @@ $$
 \end{align*}
 $$
 
-The highest speeds are the same list moved on by one place, and in the same way they give $9+\frac9n$. Check both with $n=3$ and $n=12$. Any number other than 9 is shut out once $n$ is large enough. So the car goes exactly 9 metres.
+The highest speeds are the same list moved on by one place, from $\frac6n$ to $n\cdot\frac6n$. The numbers from 1 to $n$ add up to $\frac{n(n+1)}2$, so
+
+$$
+\text{upper}=\frac{18}{n^2}\cdot\frac{n(n+1)}2=9+\frac9n.
+$$
+
+Check both with $n=3$ and $n=12$. Any number other than 9 is shut out once $n$ is large enough. So the car goes exactly 9 metres.
 
 Perhaps you multiplied by the middle speed, $\qty{3}{m/s}$, and had 9 at once. That works because this speed rises steadily. For a car in traffic nobody can say which speed is the right one, and the bars still work.
 
@@ -44,9 +50,9 @@ Perhaps you multiplied by the middle speed, $\qty{3}{m/s}$, and had 9 at once. T
 
 Do the same with any bounded function $f$ on an interval from $a$ to $b$. Bounded means that its values stay between two fixed numbers.
 
-Cut the interval into pieces. This is a **partition**, and the pieces needn't be equally wide. Call their widths $\Delta x_1,\Delta x_2,\dots$ The **lower sum** uses the lowest value of $f$ on each piece and the **upper sum** the highest. (At a jump there may be no highest value, only one that $f$ comes ever closer to. Then use that.)
+Cut the interval into pieces. This is a **partition**, and the pieces needn't be equally wide. Call their widths $\Delta x_1,\Delta x_2,\dots$ The **lower sum** uses the lowest value of $f$ on each piece and the **upper sum** the highest. (At a jump there may be no highest value, only one that $f$ comes ever closer to. Then use that. The same goes for the lowest.)
 
-Add more cuts, and the lower sum can only rise and the upper sum only fall. If exactly one number lies between all of them, $f$ is **integrable**, and the number is its **definite integral**:
+Add more cuts, and the lower sum can only rise. On a part of a piece the lowest value is at least the lowest of the whole piece, so no bar gets lower. In the same way the upper sum can only fall. If exactly one number lies between all of them, $f$ is **integrable**, and the number is its **definite integral**:
 
 $$
 \int_a^b f(x)\dd{x}.
@@ -74,8 +80,8 @@ Such a sum is a **Riemann sum**. Now you can read the sign. The stretched S stan
 
 ## Which functions have an integral
 
-- **Every continuous function on an interval from $a$ to $b$, both ends included.** On a narrow piece its values hardly differ, so the two sums meet.
-- **Bounded functions with a few jumps.** At a jump the highest and the lowest value stay apart, however narrow the piece. But the piece with the jump gets narrower, and its share shrinks to nothing.
+- **Every continuous function on an interval from $a$ to $b$, both ends included.** On a narrow piece its values hardly differ. Say that on every piece the highest and the lowest differ by less than 0.01. Then the two sums differ by less than $0.01\,(b-a)$. Finer cuts do the same for any smaller number, so the two sums meet. (That one width is narrow enough for the whole interval at once is true when both ends belong to it. We use this without proof.)
+- **Bounded functions with a few jumps.** At a jump the highest and the lowest value stay apart, however narrow the piece. But the piece with the jump gets narrower. It adds the height of the jump times its width to the difference, and that shrinks to nothing.
 
 <Label is="limit" />
 

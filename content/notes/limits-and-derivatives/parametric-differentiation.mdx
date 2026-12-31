@@ -24,6 +24,8 @@ y&=1-\cos t.
 \end{align*}
 $$
 
+Why behind? The wheel rolls forward, so its top moves forward and its lowest part swings back, seen from the centre. Check a quarter of a turn, $t=\pi/2$. The formulas give $x=\pi/2-1\approx0.57$ and $y=1$. The valve is then as high as the centre, one radius behind it. That is right.
+
 This curve is a **cycloid**. Each of its points is given by a third number, $t$, called the **parameter**. Getting rid of $t$ here would only make a mess.
 
 <Label is="maths" />
@@ -46,7 +48,7 @@ $$
 \dv{y}{x}=\frac{\sin t}{1-\cos t}.
 $$
 
-After a quarter of a turn, $t=\pi/2$. There the sine is 1 and the cosine is 0, so the slope is $1/1=1$. The path climbs at 45°. Seen from the bicycle, the valve goes straight up at that moment. But the bicycle carries it forward just as fast. After half a turn the slope is $0/2=0$, and the valve is at the top of its arch.
+After a quarter of a turn, $t=\pi/2$. There the sine is 1 and the cosine is 0, so the slope is $1/1=1$. The path climbs at 45°. Seen from the bicycle, the valve goes straight up at that moment. But the bicycle carries it forward just as fast. The two rates say so: $\dv{y}{t}=1$ and $\dv{x}{t}=1$. After half a turn the slope is $0/2=0$, and the valve is at the top of its arch.
 
 <Label is="maths" />
 
@@ -58,30 +60,37 @@ $$
 \dv[2]{y}{x}=\dv{t}\left(\dv{y}{x}\right)\bigg/\dv{x}{t}.
 $$
 
-It isn't the second derivative of $y$ over the second derivative of $x$. For the valve, the quotient rule gives for the top
+It isn't the second derivative of $y$ over the second derivative of $x$. For the valve, first find the rate of the slope $\frac{\sin t}{1-\cos t}$ in $t$. The quotient rule gives
 
 $$
 \begin{align*}
-\frac{\cos t\,(1-\cos t)-\sin^2t}{(1-\cos t)^2}&=\frac{\cos t-1}{(1-\cos t)^2}\\
-&=\frac{-1}{1-\cos t},
+&\frac{\cos t\,(1-\cos t)-\sin t\cdot\sin t}{(1-\cos t)^2}\\
+&\quad=\frac{\cos t-(\cos^2t+\sin^2t)}{(1-\cos t)^2}\\
+&\quad=\frac{\cos t-1}{(1-\cos t)^2}=\frac{-1}{1-\cos t}.
 \end{align*}
 $$
 
-because $\cos^2t+\sin^2t=1$. Divide by $1-\cos t$ once more:
+In the second line $\cos^2t+\sin^2t$ is 1. In the last one, the top is minus the bracket below, so one of the two brackets cancels. Divide by $1-\cos t$ once more:
 
 $$
 \dv[2]{y}{x}=\frac{-1}{(1-\cos t)^2}.
 $$
 
-This is always negative. The whole arch bends downwards.
+A square is never negative, so this is always negative. The whole arch bends downwards.
 
 <Label is="limit" />
 
 ## When the valve touches the road
 
-At $t=0$ both rates are zero, and the formula says zero over zero. For an instant the valve doesn't move at all, even though the bicycle does. The path has a sharp point there, a cusp, with a vertical tangent. For small $t$ the sine is close to $t$. And $1-\cos t$ is close to $t^2/2$, since it is equal to $\sin^2t/(1+\cos t)$. So the slope is close to $t/(t^2/2)=2/t$, which grows without end.
+At $t=0$ both rates are zero, and the formula says zero over zero. For an instant the valve doesn't move at all, even though the bicycle does. The path has a sharp point there, a cusp, with a vertical tangent. For small $t$ the sine is close to $t$. For $1-\cos t$, multiply and divide by $1+\cos t$. The top becomes $1-\cos^2t=\sin^2t$:
 
-If only $\dv{x}{t}$ is zero, the tangent is vertical.
+$$
+1-\cos t=\frac{\sin^2t}{1+\cos t}.
+$$
+
+For small $t$ the top is close to $t^2$ and the bottom close to 2, so $1-\cos t$ is close to $t^2/2$. So the slope is close to $t/(t^2/2)=2/t$, which grows without end.
+
+If only $\dv{x}{t}$ is zero and $\dv{y}{t}$ isn't, the point moves straight up or down at that moment, so the tangent is vertical.
 
 <Label is="check" />
 
@@ -91,9 +100,9 @@ A ball is thrown so that after $t$ seconds it is at $x=12t$ and $y=16t-5t^2$, in
 
 <Answer>
 
-The rates are $\dv{x}{t}=12$ and $\dv{y}{t}=16-10t$, so the slope is $(16-10t)/12$. At the start it is $\tfrac43$. It is zero at $t=\qty{1.6}{s}$, when the ball is at $x=\qty{19.2}{m}$ and $y=\qty{12.8}{m}$.
+The rates are $\dv{x}{t}=12$ and $\dv{y}{t}=16-10t$, so the slope is $(16-10t)/12$. At the start it is $\tfrac43$. It is zero when $16-10t=0$, at $t=\qty{1.6}{s}$. Put that into both formulas: the ball is at $x=12\cdot1.6=\qty{19.2}{m}$ and $y=\qty{12.8}{m}$.
 
-The slope changes by $-\tfrac{10}{12}$ per second. Divide by 12 again: $\dv[2]{y}{x}=-\tfrac{10}{144}\approx-0.07$ per metre. It is negative and the same everywhere, so the path is a parabola that opens downwards.
+The slope is $\tfrac{16}{12}-\tfrac{10}{12}t$, so it changes by $-\tfrac{10}{12}$ per second. Divide by 12 again: $\dv[2]{y}{x}=-\tfrac{10}{144}\approx-0.07$ per metre. It is negative and the same everywhere, so the path bends downwards all the way. (It is a parabola: $t=x/12$, and with that $y=\tfrac43x-\tfrac5{144}x^2$.)
 
 </Answer>
 

@@ -15,7 +15,7 @@ After 10 seconds Ben is as fast as Ana. Has he caught up with her?
 
 ## The gap is an area
 
-In each short time $\dd{t}$, Ana gains the difference of the speeds times $\dd{t}$. So her lead after 10 seconds is
+In each short time $\dd{t}$, Ana gains the difference of the speeds times $\dd{t}$. Add up these gains. An antiderivative of $8-0.8\,t$ is $8t-0.4\,t^2$, so her lead after 10 seconds is
 
 $$
 \int_0^{10}(8-0.8\,t)\dd{t}=80-40=\qty{40}{m}.
@@ -57,7 +57,11 @@ At 2 the bracket is $2+4-\tfrac83=\tfrac{10}3$. At −1 it is $\tfrac12-2+\tfrac
 
 ## Sideways strips
 
-Some shapes are easier to cut the other way. Between $x=y^2$ and $x=y+2$, an upright strip would run from parabola to parabola for $x$ below 1, and from the line to the parabola after that. A sketch shows it. A level strip always goes from the parabola on the left to the line on the right. So integrate over $y$, right minus left:
+Some shapes are easier to cut the other way. Take the area between $x=y^2$ and $x=y+2$. The first is a parabola lying on its side, with an upper half $y=\sqrt x$ and a lower half $y=-\sqrt x$. The line meets it where $y^2=y+2$, so at $y=-1$, where $x=1$, and at $y=2$, where $x=4$.
+
+<Drawing name="level-strips">Upright strips are of two kinds, dashed. Level ones are all alike, red.</Drawing>
+
+For $x$ below 1, an upright strip would run from the lower half of the parabola to its upper half. After that it would run from the line to the upper half. You would need two integrals. A level strip always goes from the parabola on the left to the line on the right. So integrate over $y$, right minus left:
 
 $$
 \int_{-1}^2(y+2-y^2)\dd{y}=\frac92.
@@ -71,7 +75,7 @@ It is the shape from before, with $x$ and $y$ exchanged.
 
 The curves $y=x$ and $y=x^3$ meet at −1, 0 and 1. On one side of zero the line is above, on the other the cubic. If you integrate $x-x^3$ from −1 to 1, the two parts cancel and you get 0.
 
-For the cyclists that would be right. A lead won and a lead lost do cancel. For an area it is wrong. Cut where the curves cross, and take top minus bottom in each part. From 0 to 1 that is $\int_0^1(x-x^3)\dd{x}=\tfrac12-\tfrac14=\tfrac14$. The part from −1 to 0 has the same size, so the area is $\tfrac12$.
+For the cyclists that would be right. A lead won and a lead lost do cancel. For an area it is wrong. Cut where the curves cross, and take top minus bottom in each part. From 0 to 1 that is $\int_0^1(x-x^3)\dd{x}=\tfrac12-\tfrac14=\tfrac14$. From −1 to 0 the cubic is on top, so take $x^3-x$ there. Its antiderivative $\tfrac14x^4-\tfrac12x^2$ is 0 at 0 and $-\tfrac14$ at −1, so this part is $0-\left(-\tfrac14\right)=\tfrac14$ too. The area is $\tfrac12$.
 
 <Label is="check" />
 
@@ -81,13 +85,13 @@ Find the area between $y=\sqrt x$ and $y=x^2$. Then find how far Ben and Ana are
 
 <Answer>
 
-The curves meet where $\sqrt x=x^2$. Square both sides: $x=x^4$. So $x=0$ or $x^3=1$, which gives 0 and 1. At $x=\tfrac14$ the root is $\tfrac12$ and the square $\tfrac1{16}$, so the root is on top. The area is
+The curves meet where $\sqrt x=x^2$. Square both sides: $x=x^4$. So $x=0$ or $x^3=1$, which gives 0 and 1. At $x=\tfrac14$ the root is $\tfrac12$ and the square $\tfrac1{16}$, so the root is on top. $\sqrt x=x^{1/2}$ has the antiderivative $\tfrac23x^{3/2}$, and $x^2$ has $\tfrac13x^3$. Both are 0 at 0, so the area is
 
 $$
 \int_0^1\left(\sqrt x-x^2\right)\dd{x}=\frac23-\frac13=\frac13.
 $$
 
-Ana has gone $8t$ and Ben $0.4\,t^2$. These are equal at $t=20$, when both are $\qty{160}{m}$ from the tree.
+Ana has gone $8t$ and Ben $0.4\,t^2$. These are equal at $t=20$. Then $8\cdot20=160$ and $0.4\cdot400=160$, so both are $\qty{160}{m}$ from the tree.
 
 </Answer>
 

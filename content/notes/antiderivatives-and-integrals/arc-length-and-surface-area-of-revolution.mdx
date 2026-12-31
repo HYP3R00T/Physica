@@ -52,7 +52,7 @@ $$
 r^2\,(2-2\cos t)=4r^2\sin^2\frac t2.
 $$
 
-The last step is $1-\cos t=2\sin^2\frac t2$. It is the formula for the square of a sine from [Trigonometric integrals](/notes/trigonometric-integrals#turn-the-square-into-a-cosine), with $\frac t2$ in the place of $x$. We want it because a square can come out of the root. Now the root is easy, because $\sin\frac t2$ isn't negative between 0 and $2\pi$:
+The last step comes from [Trigonometric integrals](/notes/trigonometric-integrals#turn-the-square-into-a-cosine), where we had $\cos2x=1-2\sin^2x$. Put $x=\frac t2$, and it says $\cos t=1-2\sin^2\frac t2$. So $1-\cos t=2\sin^2\frac t2$, and twice that is $4\sin^2\frac t2$. We want it because a square can come out of the root. Now the root is easy, because $\sin\frac t2$ isn't negative between 0 and $2\pi$. The antiderivative of $\sin\frac t2$ is $-2\cos\frac t2$, where the 2 makes up for the $\tfrac12$ inside:
 
 $$
 \begin{align*}
@@ -69,7 +69,7 @@ The bicycle moved $6.28\,r$ and the valve $8r$, about 27 % more. There is no $\p
 
 ## The skin of a turned shape
 
-Turn a curve about the x axis. A short step $\dd{s}$ sweeps out a narrow band. The band is $2\pi y$ long, where $y$ is its distance from the axis, and $\dd{s}$ wide:
+Turn a curve about the x axis. A short step $\dd{s}$ sweeps out a narrow band. The band is $2\pi y$ long, where $y$ is its distance from the axis, and $\dd{s}$ wide. (One edge of a slanted band is a little longer than the other, but for a very narrow band that makes no difference.) Added up, the bands give the surface:
 
 <Key role="result" says="Surface made by turning a curve about the x axis. Here y isn't negative.">
 
@@ -81,7 +81,7 @@ $$
 
 For a volume, a disc $\dd{x}$ thick was good enough. Its slanted rim holds only a tiny ring more or less, $\dd{x}$ thick and $\dd{y}$ wide. That is one small number times another, and it vanishes as the slices get thinner. A band is different. If it slants at 45°, it is $\sqrt2$ times as wide as $\dd{x}$, however thin you cut it. So here you need $\dd{s}$.
 
-A ball of radius $r$ comes from $y=\sqrt{r^2-x^2}$. There $\dv{y}{x}=-\frac xy$, as for every circle about the middle. On the curve $x^2+y^2=r^2$, so
+A ball of radius $r$ comes from $y=\sqrt{r^2-x^2}$. There $\dv{y}{x}=-\frac xy$, as [for every circle](/notes/implicit-differentiation#differentiate-the-equation-as-it-stands) about the middle. On the curve $x^2+y^2=r^2$, so
 
 $$
 1+\frac{x^2}{y^2}=\frac{y^2+x^2}{y^2}=\frac{r^2}{y^2}.
@@ -114,12 +114,31 @@ Find the length of $y=x^{3/2}$ from $x=0$ to 4. Then find the area of the side o
 
 <Answer>
 
-The slope is $\tfrac32\sqrt x$, so $L=\int_0^4\sqrt{1+\tfrac94x}\dd{x}$. Take $u=1+\tfrac94x$, so $\dd{x}=\tfrac49\dd{u}$, and $u$ goes from 1 to 10. That gives $\tfrac49\cdot\tfrac23\big[u^{3/2}\big]_1^{10}$, which is $\tfrac8{27}\left(10^{3/2}-1\right)\approx9.07$. The straight way from $(0,0)$ to $(4,8)$ is 8.94, so this makes sense.
-
-The cone comes from the line $y=\frac rhx$. Let $\ell=\sqrt{r^2+h^2}$ be the length of its slanted side. Then $\dd{s}=\frac\ell h\dd{x}$, and
+The slope is $\tfrac32\sqrt x$, and its square is $\tfrac94x$. Take $u=1+\tfrac94x$. Then $\dd{u}=\tfrac94\dd{x}$, so $\dd{x}=\tfrac49\dd{u}$, and $u$ goes from 1 to 10. The root $\sqrt u=u^{1/2}$ has the antiderivative $\tfrac23u^{3/2}$:
 
 $$
-S=\int_0^h2\pi\frac rhx\cdot\frac\ell h\dd{x}=\pi r\ell.
+\begin{align*}
+L&=\int_0^4\sqrt{1+\tfrac94x}\dd{x}=\tfrac49\int_1^{10}\sqrt u\dd{u}\\
+&=\tfrac49\cdot\tfrac23\big[u^{3/2}\big]_1^{10}\\
+&=\tfrac8{27}\left(10^{3/2}-1\right)\approx9.07.
+\end{align*}
+$$
+
+The straight way from $(0,0)$ to $(4,8)$ is 8.94, so this makes sense.
+
+The cone comes from the line $y=\frac rhx$. Its slope is $\frac rh$. Let $\ell=\sqrt{r^2+h^2}$ be the length of its slanted side. Then
+
+$$
+\sqrt{1+\frac{r^2}{h^2}}=\sqrt{\frac{h^2+r^2}{h^2}}=\frac\ell h,
+$$
+
+so $\dd{s}=\frac\ell h\dd{x}$. All but $x$ is constant, and $\int_0^hx\dd{x}=\tfrac12h^2$:
+
+$$
+\begin{align*}
+S&=\int_0^h2\pi\frac rhx\cdot\frac\ell h\dd{x}\\
+&=\frac{2\pi r\ell}{h^2}\cdot\frac{h^2}2=\pi r\ell.
+\end{align*}
 $$
 
 </Answer>

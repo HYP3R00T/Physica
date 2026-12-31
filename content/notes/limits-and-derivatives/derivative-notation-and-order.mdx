@@ -21,6 +21,8 @@ A bus between two stops has the same three.
 
 In the second half of the ride the bus slows down, and it still moves forward. Its position rises while its velocity falls, just like the prices.
 
+Follow the three curves. In the first half the velocity grows, so its rate, the acceleration, is positive. In the second half the velocity gets smaller, so the acceleration is negative. But the velocity itself is never negative, so the position never goes down. It only rises more slowly towards the end. The sign of each curve tells which way the curve above it goes.
+
 <Label is="idea" />
 
 ## A derivative is a function too
@@ -59,9 +61,15 @@ $$
 
 </Key>
 
-The sign on the left is read "d two x by d t squared". It is short for the right side, where $\dv{t}$ means "the rate in time of". It is also written $f''(x)$ or $\ddot x$. A velocity is in metres per second. Its rate says how many metres per second it gains in each second. So the unit is divided by the unit of time twice, and an acceleration comes in metres per second squared.
+The sign on the left is read "d two x by d t squared". It is short for the right side, where $\dv{t}$ means "the rate in time of". It is applied twice, so there is a d twice on top and a $\dd{t}$ twice below. That is why the 2 stands after the d above and after the $t$ below. Nothing is squared. It is also written $\ddot x$. For a function $f$ of a variable $x$, it is $f''(x)$. There $x$ is what we choose, and not a position. A velocity is in metres per second. Its rate says how many metres per second it gains in each second. So the unit is divided by the unit of time twice, and an acceleration comes in metres per second squared.
 
-For the car the velocity was $2t$. Work out its rate as before. In $h$ seconds it grows from $2t$ to $2(t+h)$, which is $2h$ more. Divide by $h$, and you get 2, whatever $h$ is. So its derivative is 2. The acceleration is a steady $\qty{2}{m/s^2}$. A steady 2 doesn't change, so the third derivative is 0, and so is every one after it.
+For the car the velocity was $2t$. Work out its rate as before. In $h$ seconds it grows from $2t$ to $2(t+h)$, which is $2h$ more. Divide by $h$, and you get 2, whatever $h$ is. So its derivative is 2:
+
+$$
+\frac{2(t+h)-2t}h=\frac{2h}h=2.
+$$
+
+The acceleration is a steady $\qty{2}{m/s^2}$. A steady 2 doesn't change, so the third derivative is 0, and so is every one after it.
 
 From the fourth on, a number in brackets replaces the primes: $f^{(4)}(x)$.
 
@@ -71,7 +79,9 @@ From the fourth on, a number in brackets replaces the primes: $f^{(4)}(x)$.
 
 Take some numbers. A basket of shopping costs 100, a year later 110, and after another year 115. It got dearer both times. But the first rise was 10 and the second only 5. The price went up, and its rate went down.
 
-Now in signs. Call the price level $P$. Rising prices mean that $P'$ is positive. If we count the rise in money per year, rising more slowly means that $P''$ is negative. (News often counts in percent per year. That is a slightly different rate, and [Logarithmic differentiation](/notes/logarithmic-differentiation) comes to it.) Things would get cheaper only if $P'$ were negative.
+Now in signs. Call the price level $P$. Rising prices mean that $P'$ is positive. If we count the rise in money per year, rising more slowly means that $P''$ is negative. (News often counts in percent per year. That is a slightly different rate, and [Logarithmic differentiation](/notes/logarithmic-differentiation) comes to it.) Things would get cheaper only if $P'$ were negative. A negative $P''$ leads there only if it lasts long enough to bring $P'$ down through zero.
+
+On a graph of the prices, a positive $P'$ means that the curve goes up. A negative $P''$ means that its slope gets smaller from left to right, so the curve bends downwards while it climbs.
 
 <Label is="check" />
 

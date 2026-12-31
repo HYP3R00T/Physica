@@ -29,7 +29,9 @@ $$
 x=a\sin\theta,\qquad\sqrt{a^2-x^2}=a\cos\theta.
 $$
 
-You can check the second one without the triangle. Put $x=a\sin\theta$ under the root:
+This is substitution the other way round. Until now we named an inside, $u=g(x)$. Here we write the old variable with a new one. The rule is the same formula, read from right to left: replace $x$, and replace $\dd{x}$ by the rate of $a\sin\theta$ times $\dd{\theta}$. For that, each $x$ must belong to just one $\theta$, so that we can come back. That is why we keep $\theta$ between $-\pi/2$ and $\pi/2$, where the sine only rises.
+
+You can check the second formula without the triangle. Put $x=a\sin\theta$ under the root:
 
 $$
 a^2-a^2\sin^2\theta=a^2\cos^2\theta,
@@ -59,7 +61,13 @@ This is a check of the method, and not a new proof. We used the derivative of th
 
 ## Back to x
 
-Without bounds, the answer has to be written with $x$ again. From $\sin\theta=x/a$ we get $\theta=\arcsin(x/a)$. For $\sin2\theta$ use $2\sin\theta\cos\theta$, and read both from the triangle: $\sin\theta=\frac xa$ and $\cos\theta=\frac{\sqrt{a^2-x^2}}a$. Then
+Without bounds, the answer has to be written with $x$ again. From $\sin\theta=x/a$ we get $\theta=\arcsin(x/a)$. For $\sin2\theta$ the addition formula $\sin(\theta+\theta)$ gives $2\sin\theta\cos\theta$, and read both from the triangle: $\sin\theta=\frac xa$ and $\cos\theta=\frac{\sqrt{a^2-x^2}}a$. The second term of $a^2\left(\frac\theta2+\frac{\sin2\theta}4\right)$ then becomes
+
+$$
+\frac{a^2}4\cdot2\cdot\frac xa\cdot\frac{\sqrt{a^2-x^2}}a=\frac x2\sqrt{a^2-x^2}.
+$$
+
+Together with the first term,
 
 $$
 \begin{align*}
@@ -76,17 +84,41 @@ This step is called **back-substitution**. The triangle saves you from rememberi
 
 The other two roots need other sides of the triangle. For $\sqrt{a^2+x^2}$ the root itself is the longest side, with $x$ opposite $\theta$ and $a$ beside it. For $\sqrt{x^2-a^2}$ the longest side is $x$, with $a$ beside $\theta$ and the root opposite. In each row $a$ is positive.
 
+Both rest on one identity. Divide $\sin^2\theta+\cos^2\theta=1$ by $\cos^2\theta$, and it says $\tan^2\theta+1=\frac1{\cos^2\theta}$. So
+
+$$
+\begin{align*}
+a^2+a^2\tan^2\theta&=\frac{a^2}{\cos^2\theta}\\
+\frac{a^2}{\cos^2\theta}-a^2&=a^2\tan^2\theta,
+\end{align*}
+$$
+
+and each time the root of the right side is easy.
+
 | Root | Set | It becomes | Range of the angle |
 | --- | --- | --- | --- |
 | $\sqrt{a^2-x^2}$ | $x=a\sin\theta$ | $a\cos\theta$ | $-\tfrac\pi2$ to $\tfrac\pi2$ |
 | $\sqrt{a^2+x^2}$ | $x=a\tan\theta$ | $a/\cos\theta$ | Between $-\tfrac\pi2$ and $\tfrac\pi2$ |
 | $\sqrt{x^2-a^2}$ | $x=a/\cos\theta$ | $a\tan\theta$ | $0$ to below $\tfrac\pi2$, for $x\ge a$ |
 
+Here is the third row at work, for $\int\frac{\dd{x}}{x^2\sqrt{x^2-1}}$ with $x>1$. Set $x=\frac1{\cos\theta}$. The chain rule gives $\dd{x}=\frac{\sin\theta}{\cos^2\theta}\dd{\theta}$. The root is $\tan\theta=\frac{\sin\theta}{\cos\theta}$, and $\frac1{x^2}$ is $\cos^2\theta$. Almost everything cancels:
+
+$$
+\begin{align*}
+&\int\cos^2\theta\cdot\frac{\cos\theta}{\sin\theta}\cdot\frac{\sin\theta}{\cos^2\theta}\dd{\theta}\\
+&\quad=\int\cos\theta\dd{\theta}=\sin\theta+C.
+\end{align*}
+$$
+
+In the triangle the longest side is $x$ and the root is opposite $\theta$, so $\sin\theta=\frac{\sqrt{x^2-1}}x$.
+
+Sometimes $\int\frac{\dd{\theta}}{\cos\theta}$ is left over, as for $\int\frac{\dd{x}}{\sqrt{a^2+x^2}}$. Its antiderivative is $\ln\left|\frac1{\cos\theta}+\tan\theta\right|$, which you can check by differentiating. For that integral the [table](/notes/elementary-antiderivatives#the-table-backwards) is quicker: with $x=au$ it is $\operatorname{arsinh}\frac xa+C$.
+
 <Label is="limit" />
 
 ## A root is never negative
 
-In truth $\sqrt{\cos^2\theta}$ is $\abs{\cos\theta}$. The ranges in the table are chosen so that the bars can go. In the last row that works only for $x\ge a$. For $x\le-a$ first replace $x$ by $-x$.
+In truth $\sqrt{\cos^2\theta}$ is $\abs{\cos\theta}$. The ranges in the table are chosen so that the absolute value signs can go. In the last row that works only for $x\ge a$. For $x\le-a$ first replace $x$ by $-x$.
 
 And look before you start. $\int x\sqrt{a^2-x^2}\dd{x}$ has a root as well, but also an $x$ beside it. There $u=a^2-x^2$ does the job in one line.
 
@@ -98,7 +130,7 @@ Find $\int\frac{\dd{x}}{(4+x^2)^{3/2}}$, and its value from 0 to 2.
 
 <Answer>
 
-The second row, with $a=2$: $x=2\tan\theta$, so $\dd{x}=\frac{2}{\cos^2\theta}\dd{\theta}$. The root $\sqrt{4+x^2}$ is $\frac2{\cos\theta}$, and its third power is $\frac8{\cos^3\theta}$. So
+The second row, with $a=2$: $x=2\tan\theta$, so $\dd{x}=\frac{2}{\cos^2\theta}\dd{\theta}$. The power $\tfrac32$ is the third power of the root. The root $\sqrt{4+x^2}$ is $\frac2{\cos\theta}$, and its third power is $\frac8{\cos^3\theta}$. So
 
 $$
 \begin{align*}

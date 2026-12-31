@@ -3,11 +3,11 @@ title: Fundamental theorem of calculus
 description: Why adding up thin bars and undoing a derivative give the same number.
 ---
 
-<BuildsOn>Builds on [Antiderivatives and indefinite integrals](/notes/antiderivatives-and-indefinite-integrals) and on [Riemann integration](/notes/riemann-integration). Each of them found the distance of the same car.</BuildsOn>
+<BuildsOn>Builds on [Antiderivatives and indefinite integrals](/notes/antiderivatives-and-indefinite-integrals) and on [Riemann integration](/notes/riemann-integration). Each of them found a distance for the same speed, $2t$.</BuildsOn>
 
 <Label is="question" />
 
-A car starts from rest with the speed $2t$. We added up thousands of thin bars and closed in on 9 metres after 3 seconds.
+A car starts from rest with the speed $2t$. We added up more and more thin bars and closed in on 9 metres after 3 seconds.
 
 An antiderivative of $2t$ is $t^2$. At $t=3$ it is 9 as well, with no adding at all. Is that luck?
 
@@ -39,7 +39,7 @@ $$
 m\le\frac{A(x+h)-A(x)}{h}\le M.
 $$
 
-As $h$ shrinks to zero, continuity takes both $m$ and $M$ to $f(x)$. The fraction is squeezed between them. For negative $h$ the edge moves back and the strip is taken away. Both the change and $h$ are then negative, and their quotient lies between $m$ and $M$ as before. The limit of the fraction is the derivative of $A$:
+By the [extreme value theorem](/notes/continuity#what-you-get-for-it) a continuous function really takes its lowest and its highest value, each at some place on the strip. As $h$ shrinks to zero, both places close in on $x$. Then continuity takes $m$ and $M$ to $f(x)$. The fraction is squeezed between them. For negative $h$ the edge moves back and the strip is taken away. Both the change and $h$ are then negative, and their quotient lies between $m$ and $M$ as before. The limit of the fraction is the derivative of $A$:
 
 <Key role="result" says="The area under f grows at the rate f. For continuous f.">
 
@@ -51,7 +51,7 @@ $$
 
 So every continuous function has an antiderivative: its own area.
 
-Now take any other antiderivative $F$ that you happen to know. It differs from $A$ only by a constant, $F(x)=A(x)+C$. Put in the two ends. At $a$ the area has no width yet, so $A(a)=0$. Then
+Now take any other antiderivative $F$ that you happen to know. $F$ and $A$ have the same derivative, $f$. By the [mean value theorem](/notes/mean-value-theorem#what-the-slope-says-about-the-function) they differ only by a constant, $F(x)=A(x)+C$. Put in the two ends. At $a$ the area has no width yet, so $A(a)=0$. Then
 
 $$
 \begin{align*}

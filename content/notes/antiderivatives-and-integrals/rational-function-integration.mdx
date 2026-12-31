@@ -19,13 +19,13 @@ At first 1 % have heard it. How long until half the town has?
 
 ## An integral over y
 
-We know the rate for each $y$, not for each $t$. So turn it over. The time per share is $\dv{t}{y}=\frac{1}{y(1-y)}$, and the time we want is
+We know the rate for each $y$, not for each $t$. So [turn it over](/notes/inverse-function-differentiation#turn-the-slope-over). The time per share is $\dv{t}{y}=\frac{1}{y(1-y)}$, and the time we want is
 
 $$
 \int_{0.01}^{0.5}\frac{\dd{y}}{y\,(1-y)}.
 $$
 
-There is no such row in our table. But try to split the fraction:
+There is no such row in our table. But the fraction can be split into two. How to find such pieces comes below. For now, check that these two fit:
 
 $$
 \begin{align*}
@@ -34,7 +34,7 @@ $$
 \end{align*}
 $$
 
-So it is a sum of two simple ones. For $y$ between 0 and 1, the first has the antiderivative $\ln y$. For the second take $-\ln(1-y)$, where the minus makes up for the $-y$ inside. A difference of logarithms is the logarithm of a quotient, so together they are $\ln\frac y{1-y}$. At $y=0.5$ the quotient is 1, and at $y=0.01$ it is $\frac{0.01}{0.99}=\frac1{99}$:
+So it is a sum of two simple ones. For $y$ between 0 and 1, the first has the antiderivative $\ln y$. For the second take $-\ln(1-y)$, where the minus makes up for the $-y$ inside. Its derivative is $-\frac{-1}{1-y}=\frac1{1-y}$, as it should be. A difference of logarithms is the logarithm of a quotient, so together they are $\ln y-\ln(1-y)=\ln\frac y{1-y}$. At $y=0.5$ the quotient is 1, and at $y=0.01$ it is $\frac{0.01}{0.99}=\frac1{99}$:
 
 $$
 \begin{align*}
@@ -49,9 +49,9 @@ It takes 4.6 days. By the same formula, going from half the town to 99 % takes 4
 
 ## Partial fractions
 
-A **rational function** is one polynomial divided by another. Every one of them can be split into simple pieces, and each piece can be integrated. The pieces are called **partial fractions**.
+A **rational function** is one polynomial divided by another. Every one of them can be split into simple pieces, and each piece can be integrated. That this always works is a theorem of algebra, which we use without proof. The pieces are called **partial fractions**.
 
-1. **Divide first** if the power on top isn't lower than the one below: $\frac{x^2}{x^2+1}=1-\frac1{x^2+1}$.
+1. **Divide first** if the power on top isn't lower than the one below: $\frac{x^2}{x^2+1}=\frac{(x^2+1)-1}{x^2+1}=1-\frac1{x^2+1}$. The steps below work only for what is left over, where the bottom has the higher power.
 2. **Factor the bottom** into factors like $x-r$, and quadratic ones that have no real zeros.
 3. **Write one piece for each factor**, with unknown numbers on top.
 4. **Find the numbers** by multiplying out.
@@ -64,7 +64,7 @@ Which pieces does each factor need?
 | $(x-r)^2$ | $\frac{A}{x-r}+\frac{B}{(x-r)^2}$ |
 | $x^2+bx+c$, without real zeros | $\frac{Ax+B}{x^2+bx+c}$ |
 
-Each factor brings as many unknown numbers as its highest power of $x$. That is just enough to match any top. With only $\frac{B}{(x-r)^2}$, for example, you could never get an $x$ on top. Higher powers go on in the same way, with one piece for each power up to the highest.
+Each factor brings as many unknown numbers as its highest power of $x$. That is just enough to match any top. With only $\frac{B}{(x-r)^2}$, for example, you could never get an $x$ on top. Higher powers go on in the same way, with one piece for each power up to the highest. If a quadratic factor is repeated, a piece like $\frac1{(x^2+1)^2}$ comes up. For that one set $x=\tan\theta$, as in [Trigonometric substitution](/notes/trigonometric-substitution#three-roots-three-triangles). It becomes $\int\cos^2\theta\dd{\theta}$.
 
 <Label is="maths" />
 
@@ -92,7 +92,9 @@ $$
 \end{align*}
 $$
 
-**A quadratic one.** Split the top into $2x$ and 3. The $2x$ is just the derivative of $x^2+1$, so that part gives a logarithm. The rest, $\frac3{x^2+1}$, is a row of the table and gives an inverse tangent:
+**Two kinds together.** For $\frac1{x(x^2+1)}$ the table asks for $\frac Ax+\frac{Bx+C}{x^2+1}$. Multiply by the bottom: $1=A(x^2+1)+(Bx+C)\,x$. The constants say $1=A$. The terms with $x$ say $0=C$. The terms with $x^2$ say $0=A+B$, so $B=-1$. The fraction is $\frac1x-\frac x{x^2+1}$, and its antiderivative is $\ln\abs{x}-\tfrac12\ln(x^2+1)$.
+
+**A quadratic one.** For $\frac{2x+3}{x^2+1}$ the bottom has no real zeros, so it can't be factored further. Split the top into $2x$ and 3. The $2x$ is just the derivative of $x^2+1$, so that part gives a logarithm. The rest, $\frac3{x^2+1}$, is a row of the table and gives an inverse tangent:
 
 $$
 \begin{align*}
@@ -101,7 +103,7 @@ $$
 \end{align*}
 $$
 
-If the quadratic has a middle term, complete the square first: $x^2+2x+5=(x+1)^2+4$. Then let $x+1=2u$, so that a 4 comes out below and $\dd{x}=2\dd{u}$:
+If the quadratic has a middle term, complete the square first: $x^2+2x+5=(x+1)^2+4$. Then let $x+1=2u$, so that $(x+1)^2=4u^2$ and $\dd{x}=2\dd{u}$. The 4 can be taken out below, and $\frac2{4(u^2+1)}$ is half a row of the table:
 
 $$
 \begin{align*}
@@ -127,7 +129,7 @@ Find $\int_2^3\frac2{x^2-1}\dd{x}$. Then find $\int\frac{x^3}{x^2+1}\dd{x}$.
 
 <Answer>
 
-The pieces are $\frac1{x-1}-\frac1{x+1}$. So
+The pieces are $\frac1{x-1}-\frac1{x+1}$. From 2 to 3 both bottoms are positive, so no absolute values are needed:
 
 $$
 \begin{align*}

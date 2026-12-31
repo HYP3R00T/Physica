@@ -27,7 +27,7 @@ $$
 
 </Key>
 
-Say the stone leaves your hand at $\qty{20}{m/s}$. Count upwards as positive and leave out the air. Here the position is the height $y$. Without gravity it would be $20t$ metres after $t$ seconds, and the stone falls $4.9t^2$ below that. Differentiate once for the velocity: $20t$ gives 20, and $4.9t^2$ gives $9.8t$. Differentiate again for the acceleration: the 20 is steady and gives nothing, and $9.8t$ gives 9.8.
+Say the stone leaves your hand at $\qty{20}{m/s}$. Count upwards as positive and leave out the air. Here the position is the height $y$. Without gravity it would be $20t$ metres after $t$ seconds, and gravity takes the stone $4.9t^2$ below that, just as far as a [dropped stone](/notes/limits-of-functions) falls. Differentiate once for the velocity: $20t$ gives 20, and $4.9t^2$ gives $9.8t$. Differentiate again for the acceleration: the 20 is steady and gives nothing, and $9.8t$ gives 9.8.
 
 $$
 \begin{align*}
@@ -37,7 +37,7 @@ a&=-9.8.
 \end{align*}
 $$
 
-At the highest point the velocity is zero: $20-9.8t=0$, so $t=20/9.8\approx\qty{2.0}{s}$. Put that time into $y$, and the stone is about $\qty{20}{m}$ up. The acceleration is $\qty{-9.8}{m/s^2}$ at that moment, as at every other.
+At the highest point the velocity is zero: $20-9.8t=0$, so $t=20/9.8\approx\qty{2.0}{s}$. Put that time into $y$: $20\cdot2.04-4.9\cdot2.04^2\approx40.8-20.4$, so the stone is about $\qty{20}{m}$ up. The acceleration is $\qty{-9.8}{m/s^2}$ at that moment, as at every other.
 
 <Drawing name="up-and-down">The dashed line marks the highest point.</Drawing>
 
@@ -45,7 +45,7 @@ At the highest point the velocity is zero: $20-9.8t=0$, so $t=20/9.8\approx\qty{
 
 ## Zero, but not staying zero
 
-The velocity passes through zero on its way from 20 to −20. A moment before it was a little above zero, and a moment later it is a little below. After $\qty{1.9}{s}$ it is $20-9.8\cdot1.9\approx\qty{+1.4}{m/s}$, and after $\qty{2.2}{s}$ about $\qty{-1.6}{m/s}$. So it is changing even then, and the acceleration says how fast it changes. If the acceleration were zero too, and stayed so, the stone would hang in the air.
+The velocity passes through zero on its way from 20 to −20, which it has when it is back at your hand. A moment before it was a little above zero, and a moment later it is a little below. After $\qty{1.9}{s}$ it is $20-9.8\cdot1.9\approx\qty{+1.4}{m/s}$, and after $\qty{2.2}{s}$ about $\qty{-1.6}{m/s}$. So it is changing even then, and the acceleration says how fast it changes. If the acceleration were zero too, and stayed so, the stone would hang in the air.
 
 On the velocity graph, the line crosses zero there, and its slope is the same as everywhere else.
 
@@ -53,10 +53,10 @@ On the velocity graph, the line crosses zero there, and its slope is the same as
 
 ## What the signs say
 
-The sign of $v$ gives the direction of the motion. A negative $a$ alone doesn't mean slowing down. Compare the two:
+The sign of $v$ gives the direction of the motion. The sign of $a$ says which way the velocity is being pushed, up or down the number line. A negative $a$ alone doesn't mean slowing down. Compare the two:
 
-- **Same sign:** the thing speeds up. The falling stone has $v$ and $a$ both negative.
-- **Opposite signs:** it slows down. The rising stone has $v$ positive and $a$ negative.
+- **Same sign:** the thing speeds up. The falling stone has $v$ and $a$ both negative. If it goes at $-10$ now, a second later it goes at $-19.8$. That number is lower, but its size, the speed, is larger.
+- **Opposite signs:** it slows down. The rising stone has $v$ positive and $a$ negative. From $+10$ it comes to $+0.2$ a second later.
 
 <Label is="idea" />
 
@@ -91,9 +91,9 @@ A weight bobs up and down on a spring. Its height above the middle is $x=0.1\cos
 
 The inside is $2t$, so the chain rule brings out a 2 each time. The cosine gives minus a sine, so $v=-0.1\cdot2\sin2t=-0.2\sin2t$. The sine gives a cosine, so $a=-0.2\cdot2\cos2t=-0.4\cos2t$.
 
-The speed is greatest, $\qty{0.2}{m/s}$, when $\sin 2t$ is 1 or −1. Then $\cos2t=0$, so the weight is in the middle, and $a$ is zero there. The acceleration is greatest at the two ends, where the weight stands still for an instant.
+The speed is greatest, $\qty{0.2}{m/s}$, when $\sin 2t$ is 1 or −1. Then $\cos2t=0$, so the weight is in the middle, and $a$ is zero there. The acceleration is greatest, $\qty{0.4}{m/s^2}$, when $\cos2t$ is 1 or −1. Then $x=\pm0.1$, so the weight is at one of the two ends. There $\sin2t=0$, and it stands still for an instant.
 
-Compare the formulas: $a=-4x$. The further from the middle, the harder the weight is pushed back.
+Compare the formulas. $a=-0.4\cos2t$ is $-4$ times $0.1\cos2t$, so $a=-4x$. The further from the middle, the harder the weight is pushed back.
 
 </Answer>
 

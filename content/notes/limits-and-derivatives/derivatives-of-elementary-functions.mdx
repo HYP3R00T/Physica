@@ -21,13 +21,13 @@ The curve is steepest in the middle of the swing, where it crosses the axis. Goi
 
 ## Sine and cosine
 
-A picture isn't a proof. Go back to the definition: take a step $h$, find the change, and divide by $h$. The addition formula takes $\sin(x+h)$ apart, so that $x$ and $h$ stand in separate factors:
+A picture isn't a proof. Go back to the definition: take a step $h$, find the change, and divide by $h$. The addition formula, which we take from trigonometry, takes $\sin(x+h)$ apart, so that $x$ and $h$ stand in separate factors:
 
 $$
 \sin(x+h)=\sin x\cos h+\cos x\sin h.
 $$
 
-Subtract $\sin x$, and collect the two terms that contain it. Then divide by $h$:
+Subtract $\sin x$. Two terms now contain it, $\sin x\cos h$ and $-\sin x$, and together they are $\sin x\,(\cos h-1)$. Then divide by $h$:
 
 $$
 \begin{align*}
@@ -36,7 +36,18 @@ $$
 \end{align*}
 $$
 
-We know both limits: the first fraction approaches 0 and the second 1. What is left is $\cos x$. The cosine works the same way. Its addition formula is $\cos(x+h)=\cos x\cos h-\sin x\sin h$, and the minus sign in it stays to the end.
+Only $h$ changes here, and $x$ stays fixed. We know both limits. The first fraction is minus $(1-\cos h)/h$, so it approaches 0. The second approaches 1. What is left is $\sin x\cdot0+\cos x\cdot1=\cos x$.
+
+The cosine works the same way, with its own addition formula $\cos(x+h)=\cos x\cos h-\sin x\sin h$:
+
+$$
+\begin{align*}
+\frac{\cos(x+h)-\cos x}{h}&=\cos x\,\frac{\cos h-1}{h}\\
+&\quad-\sin x\,\frac{\sin h}{h}.
+\end{align*}
+$$
+
+The first part goes to 0 again, and the second to $-\sin x$. The minus sign fits the graph: just after its highest point at 0, the cosine goes down, where the sine is positive.
 
 <Key role="result" says="With x in radians.">
 
@@ -58,11 +69,17 @@ $$
 \frac{e^{x+h}-e^x}{h}=e^x\cdot\frac{e^h-1}{h}\ \to\ e^x.
 $$
 
-<Aside>For another base, $a^x=e^{x\ln a}$, and the chain rule gives $a^x\ln a$. With $a=e$ the extra factor is 1.</Aside>
-
 The slope is equal to the height, everywhere. This is why $e$ turns up wherever something grows or shrinks at a rate proportional to how much there is: money, bacteria, heat, radioactive atoms.
 
-With a factor inside, the chain rule gives $(e^{kx})'=k\,e^{kx}$.
+With a factor inside, the chain rule gives $(e^{kx})'=k\,e^{kx}$. So the rate is $k$ times the amount. With a negative $k$ the amount shrinks.
+
+That takes care of every other base too. Any positive number $a$ is $e^{\ln a}$, so $a^x=e^{x\ln a}$. Here the factor inside is $k=\ln a$, and so
+
+$$
+(a^x)'=\ln a\cdot a^x.
+$$
+
+For $2^x$ the slope is about 0.693 times the height. Only for $a=e$ is the factor exactly 1.
 
 <Label is="maths" />
 
@@ -86,6 +103,7 @@ The last three run the other way: $\arcsin x$ is the angle whose sine is $x$. Th
 | $\cos x$ | $-\sin x$ | Everywhere |
 | $\tan x$ | $1/\cos^2x$ | $\cos x\neq0$ |
 | $e^x$ | $e^x$ | Everywhere |
+| $a^x$ | $a^x\ln a$ | Everywhere, for $a>0$ |
 | $\ln x$ | $1/x$ | $x>0$ |
 | $\arcsin x$ | $1/\sqrt{1-x^2}$ | $-1<x<1$ |
 | $\arccos x$ | $-1/\sqrt{1-x^2}$ | $-1<x<1$ |
@@ -97,7 +115,7 @@ A polynomial is a sum of powers, so take it term by term. For a fraction of poly
 
 ## The shape of a hanging chain
 
-Hold a chain at both ends and let it hang. Its curve is made from two exponentials, and it has a name, the hyperbolic cosine. With its partner, the hyperbolic sine:
+Hold a chain at both ends and let it hang. Its curve is made from two exponentials. Up to its size, which depends on how tightly you hold it, it is always the same curve, the hyperbolic cosine. With its partner, the hyperbolic sine:
 
 $$
 \begin{align*}
@@ -106,7 +124,16 @@ $$
 \end{align*}
 $$
 
-By the chain rule the derivative of $e^{-x}$ is $-e^{-x}$. So differentiating turns the sign between the two terms round. Each function becomes the other, with no minus sign in front:
+By the chain rule the derivative of $e^{-x}$ is $-e^{-x}$. So when you differentiate, a plus between the two terms becomes a minus, and a minus becomes a plus. For example,
+
+$$
+\begin{align*}
+(\cosh x)'&=\frac{e^x+(-e^{-x})}2\\
+&=\frac{e^x-e^{-x}}2=\sinh x.
+\end{align*}
+$$
+
+Each function becomes the other, with no minus sign in front:
 
 $$
 \begin{align*}
@@ -115,7 +142,22 @@ $$
 \end{align*}
 $$
 
-Their quotient $\sinh x/\cosh x$ is called $\tanh x$. They have inverses, with "ar" in front of the name. For the cosh we must keep to $x\ge0$, because it has the same value at $x$ and $-x$. You will meet these less often, so just remember that the table is here:
+Their quotient $\sinh x/\cosh x$ is called $\tanh x$. For its derivative we need one more fact. Square both functions. Since $e^x\cdot e^{-x}=1$, we get $\cosh^2x=\frac{e^{2x}+2+e^{-2x}}4$ and $\sinh^2x=\frac{e^{2x}-2+e^{-2x}}4$. Subtract, and only $\frac44$ is left:
+
+$$
+\cosh^2x-\sinh^2x=1.
+$$
+
+Now the quotient rule gives
+
+$$
+\begin{align*}
+(\tanh x)'&=\frac{\cosh^2x-\sinh^2x}{\cosh^2x}\\
+&=\frac1{\cosh^2x}.
+\end{align*}
+$$
+
+They have inverses, with "ar" in front of the name. For the cosh we must keep to $x\ge0$, because it has the same value at $x$ and $-x$. Their derivatives come from the ones above, and [Inverse-function differentiation](/notes/inverse-function-differentiation#the-angle-with-a-given-sine) shows how. You will meet these less often, so just remember that the table is here:
 
 | Function | Derivative | Where |
 | --- | --- | --- |

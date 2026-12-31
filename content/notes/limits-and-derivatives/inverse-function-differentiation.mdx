@@ -25,9 +25,16 @@ A function that answers the question the other way round is the **inverse functi
 
 Going there and back changes nothing: $f(f^{-1}(x))=x$. Differentiate both sides, with the chain rule on the left, at $x=b$. (This takes for granted that the inverse has a slope there. The drawing suggests it: a mirror image of a smooth curve is smooth, unless it stands upright.)
 
+The outside is $f$, and its rate is taken at the inside, $f^{-1}(b)$, which is $a$. The inside has the rate $(f^{-1})'(b)$. On the right, $x$ has the rate 1:
+
 $$
-f'(a)\cdot(f^{-1})'(b)=1.
+\begin{align*}
+f'\big(f^{-1}(b)\big)\cdot(f^{-1})'(b)&=1\\
+f'(a)\cdot(f^{-1})'(b)&=1.
+\end{align*}
 $$
+
+Divide by $f'(a)$:
 
 <Key role="result" says="With b = f(a), and f′(a) not zero.">
 
@@ -43,7 +50,7 @@ Mind the places. The two slopes belong to one point of the filling, but one func
 
 ## The logarithm
 
-$y=\ln x$ is the number for which $e^y=x$. So $f$ is the exponential, and it takes $y$ to $x$. The exponential is its own slope, so its slope at $y$ is $e^y$. Turn that over. Then use $e^y=x$ once more, because we want the answer in $x$:
+$y=\ln x$ is the number for which $e^y=x$. So $f$ is the exponential, and it takes $y$ to $x$. In this and the next examples $y$ plays the part of $a$, and $x$ that of $b$. The exponential is its own slope, so its slope at $y$ is $e^y$. Turn that over. Then use $e^y=x$ once more, because we want the answer in $x$:
 
 $$
 (\ln x)'=\frac1{e^y}=\frac1x.
@@ -59,21 +66,29 @@ $$
 (\arcsin x)'=\frac1{\cos y}=\frac1{\sqrt{1-x^2}}.
 $$
 
-The last step puts $x$ back in. From $\sin^2y+\cos^2y=1$ we get $\cos^2y=1-\sin^2y$, and $\sin y$ is $x$. So $\cos y$ is $\sqrt{1-x^2}$. We take the positive root, because the cosine isn't negative for these angles.
+The last step puts $x$ back in. From $\sin^2y+\cos^2y=1$ we get $\cos^2y=1-\sin^2y$, and $\sin y$ is $x$. So $\cos y$ is $\sqrt{1-x^2}$. We take the positive root, because the cosine isn't negative for these angles. At $x=1$ and $x=-1$ the root is zero, so there the arcsine has no derivative. Its graph stands upright at both ends.
 
-For $y=\arctan x$ the derivative of the tangent is $1/\cos^2y$, and we need it in terms of the tangent. Divide $\cos^2y+\sin^2y=1$ by $\cos^2y$:
+The arccosine differs only in the sign. For $y=\arccos x$, between 0 and $\pi$, the function is the cosine, whose slope is $-\sin y$. The sine is $\sqrt{1-x^2}$ now, and it isn't negative for these angles:
+
+$$
+(\arccos x)'=\frac1{-\sin y}=-\frac1{\sqrt{1-x^2}}.
+$$
+
+$y=\arctan x$ is the angle between $-\pi/2$ and $\pi/2$ whose tangent is $x$. The derivative of the tangent is $1/\cos^2y$, and we need it in terms of the tangent. Divide $\cos^2y+\sin^2y=1$ by $\cos^2y$:
 
 $$
 1+\tan^2y=\frac1{\cos^2y}.
 $$
 
-As $\tan y=x$, the slope is $1+x^2$. So $(\arctan x)'=1/(1+x^2)$. The other inverse functions in [the table](/notes/derivatives-of-elementary-functions#the-table) go the same way.
+As $\tan y=x$, the slope is $1+x^2$. So $(\arctan x)'=1/(1+x^2)$.
+
+The inverse hyperbolic functions in [the table](/notes/derivatives-of-elementary-functions#the-shape-of-a-hanging-chain) go the same way. For $y=\operatorname{arsinh}x$ the function is $\sinh$, whose slope is $\cosh y$. From $\cosh^2y-\sinh^2y=1$ we get $\cosh y=\sqrt{1+x^2}$, because $\sinh y$ is $x$ and $\cosh$ is always positive. So $(\operatorname{arsinh}x)'=1/\sqrt{x^2+1}$.
 
 <Label is="limit" />
 
 ## Where it can't be turned over
 
-If $f'(a)=0$, there is nothing to divide by. The curve $x^3$ is level at 0, so its inverse $\sqrt[3]{x}$ is vertical there and has no derivative.
+If $f'(a)=0$, there is nothing to divide by. The curve $x^3$ is level at 0, so its inverse $\sqrt[3]{x}$ is vertical there and has no derivative. In the mirror a level line becomes an upright one.
 
 A function also needs to have an inverse. $x^2$ takes 2 and −2 to the same number, so for $\sqrt x$ we keep only one half of it.
 

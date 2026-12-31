@@ -41,7 +41,13 @@ It has conditions:
 2. Near $a$, though not necessarily at $a$, both have derivatives, and $g'$ isn't zero.
 3. The limit of $f'/g'$ exists, or is infinite.
 
-For $0/0$ the reason is short. Let $f(a)=g(a)=0$. Then $f(x)$ and $g(x)$ are also the gains from $a$ to $x$. So by Cauchy's theorem $f(x)/g(x)$ is equal to $f'(c)/g'(c)$ for some $c$ between $a$ and $x$. When $x$ goes to $a$, so does $c$. The rule also holds from one side only, and for $x$ going to infinity. We state those cases and $\infty/\infty$ without proof.
+For $0/0$ the reason is short. Both functions go to 0 at $a$, so we may set $f(a)=g(a)=0$. That makes them continuous there, and it doesn't change the limit, which never asks about $a$ itself. Then $f(x)$ and $g(x)$ are also the gains from $a$ to $x$, and Cauchy's theorem applies to them:
+
+$$
+\frac{f(x)}{g(x)}=\frac{f(x)-f(a)}{g(x)-g(a)}=\frac{f'(c)}{g'(c)}
+$$
+
+for some $c$ between $a$ and $x$. When $x$ goes to $a$, $c$ is caught in between and goes there too. So the right side goes to the limit of $f'/g'$, and the left side goes with it. This is also why the conditions are there. The second is what Cauchy's theorem needs for the division, and the third says that there is a limit to go to. The rule also holds from one side only, and for $x$ going to infinity. We state those cases and $\infty/\infty$ without proof.
 
 <Label is="maths" />
 
@@ -61,7 +67,7 @@ $$
 \lim_{x\to\infty}\frac{x}{e^x}=\lim_{x\to\infty}\frac1{e^x}=0.
 $$
 
-The exponential wins. It wins against $x^{100}$ too, after a hundred steps.
+The exponential wins. It wins against $x^{100}$ too. Each step takes one off the power and leaves $e^x$ as it is. After a hundred steps the top is just a fixed number, and the bottom is still $e^x$.
 
 <Label is="maths" />
 
@@ -69,23 +75,27 @@ The exponential wins. It wins against $x^{100}$ too, after a hundred steps.
 
 Products, differences and powers can be undecided too. Turn them into a fraction first.
 
-- **Zero times infinity.** Near zero, for positive $x$, write $x\ln x$ as $\dfrac{\ln x}{1/x}$. The top goes to $-\infty$ and the bottom to $\infty$, so the rule applies. The rates give $\dfrac{1/x}{-1/x^2}=-x$, so the limit is 0.
+- **Zero times infinity.** Near zero, for positive $x$, write $x\ln x$ as $\dfrac{\ln x}{1/x}$. The top goes to $-\infty$ and the bottom to $\infty$, so the rule applies. The rates give $\dfrac{1/x}{-1/x^2}=-\dfrac{x^2}x=-x$, so the limit is 0.
 - **Infinity minus infinity.** Use one denominator. An example follows below.
-- **Powers** such as $1^\infty$, $0^0$ and $\infty^0$. In $1^\infty$ the base only comes near 1 while the power grows, and the two pull in opposite directions. Take the logarithm, find its limit, and undo the logarithm.
+- **Powers** such as $1^\infty$, $0^0$ and $\infty^0$. In $1^\infty$ the base only comes near 1 while the power grows, and the two pull in opposite directions. Take the logarithm, find its limit, and undo the logarithm. For example, $x^x$ near zero is $0^0$. Its logarithm is $x\ln x$, which goes to 0, as we just saw. So $x^x$ goes to $e^0=1$.
 
-Here is the second kind, as $x$ goes to zero. The first fraction is $0/0$, and after one step of the rule it is $0/0$ again. So take a second step:
+Here is the second kind, as $x$ goes to zero. The first fraction is $0/0$, and after one step of the rule it is $0/0$ again. So take a second step. Only the first line below is an equation. The next two are other fractions, which have the same limit. In them, $x\cos x$ needs the product rule, which gives $\cos x-x\sin x$, and $\sin x$ gives another $\cos x$:
 
 $$
 \begin{align*}
 \frac1x-\frac1{\sin x}&=\frac{\sin x-x}{x\sin x}\\
-\text{first step}&:\ \frac{\cos x-1}{\sin x+x\cos x}\\
-\text{second step}&:\ \frac{-\sin x}{2\cos x-x\sin x}.
+\text{then}&\quad\frac{\cos x-1}{\sin x+x\cos x}\\
+\text{then}&\quad\frac{-\sin x}{2\cos x-x\sin x}.
 \end{align*}
 $$
 
 Now the top goes to 0 and the bottom to 2, so the limit is 0.
 
-The third kind appears with interest. A bank pays 100 % a year. If it pays in two halves, your money grows by 50 % twice, and 1 becomes $1.5\times1.5=2.25$. In $n$ parts it becomes $(1+1/n)^n$. What if $n$ grows without end? Take the logarithm, which brings the power down: $n\ln(1+1/n)$. Put $x=1/n$, which goes to zero. The logarithm is then $\ln(1+x)/x$, and we know that this goes to 1. If the logarithm of the money goes to 1, the money goes to $e^1\approx2.72$. However often the bank pays, you never get more than that.
+The third kind appears with interest. A bank pays 100 % a year. If it pays in two halves, your money grows by 50 % twice, and 1 becomes $1.5\times1.5=2.25$. In $n$ parts it becomes $(1+1/n)^n$. What if $n$ grows without end? Take the logarithm, which brings the power down: $n\ln(1+1/n)$. Put $x=1/n$, which goes to zero. The logarithm is then $\ln(1+x)/x$. This is one of the [limits to know](/notes/limit-laws-and-evaluation#a-few-to-know-by-heart), and it goes to 1. (One step of the rule agrees: $\frac1{1+x}$ goes to 1.) If the logarithm of the money goes to 1, the money goes to $e^1\approx2.72$.
+
+Paid monthly, 1 becomes 2.61, and paid daily 2.71. However often the bank pays, you never get more than $e$. To see it, compare $\ln(1+x)$ with $x$. Both are 0 at $x=0$. For positive $x$ the first has the slope $1/(1+x)$, which is less than 1, and the second has the slope 1. So $\ln(1+x)$ stays below $x$. With $x=1/n$, the logarithm $n\ln(1+1/n)$ stays below $n\cdot\frac1n=1$.
+
+The form $\infty^0$ goes the same way. For $x^{1/x}$ with $x$ going to infinity, the logarithm is $\frac{\ln x}x$. The rule turns it into $\frac{1/x}1$, which goes to 0. So $x^{1/x}$ goes to 1.
 
 <Label is="limit" />
 

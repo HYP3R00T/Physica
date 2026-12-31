@@ -34,7 +34,7 @@ So look at how a function is built before you start to calculate.
 1. **Can I make it simpler?** Multiply out, divide, cancel, use an identity. $\frac{(x+1)^2}x$ is just $x+2+\frac1x$.
 2. **Is it in the table?** Perhaps up to a constant factor.
 3. **Is there an inside whose derivative stands beside it?** Then substitute.
-4. **Is it a product of two different kinds**, such as a power and a sine, or is there a logarithm? Then use parts.
+4. **Is it a product of two different kinds**, such as a power and a sine, or is there a logarithm that question 3 didn't settle? Then use parts.
 5. **Is it a fraction of polynomials, a power of sines, or a root of $a^2\pm x^2$ or $x^2-a^2$?** Each has its own method.
 6. **Is one awkward piece in the way**, such as $\sqrt x$? Name it $u$ even without its derivative beside it, and write everything with $u$, $\dd{x}$ too. It may get easier.
 
@@ -48,6 +48,17 @@ The same list tells apart three roots that look alike:
 | $\frac{x}{\sqrt{1-x^2}}$ | Substitution | $-\sqrt{1-x^2}$ |
 | $\sqrt{1-x^2}$ | An angle | $\frac{\arcsin x+x\sqrt{1-x^2}}2$ |
 
+In the second row the $x$ on top makes the difference. With $u=1-x^2$ we have $\dd{u}=-2x\dd{x}$, so $x\dd{x}=-\tfrac12\dd{u}$, and
+
+$$
+\begin{align*}
+-\tfrac12\int u^{-1/2}\dd{u}&=-\tfrac12\cdot2u^{1/2}\\
+&=-\sqrt{1-x^2}.
+\end{align*}
+$$
+
+In the third there is no $x$ to supply, so ordinary substitution fails and the [angle](/notes/trigonometric-substitution#back-to-x) is needed. The first has no $x$ on top either, but it is a row of the table.
+
 <Label is="maths" />
 
 ## Two methods in a row
@@ -58,7 +69,7 @@ $$
 \int e^{\sqrt x}\dd{x}=2\int u\,e^u\dd{u}.
 $$
 
-The root has gone, and a factor $u$ has come in. This is our second sister, so parts finishes it. At the end, put $\sqrt x$ back in for $u$:
+The root has gone, and a factor $u$ has come in. This is our second sister, with $u$ in the place of $x$. We found $(u-1)\,e^u$ for it with parts. At the end, put $\sqrt x$ back in for $u$:
 
 $$
 2(u-1)\,e^u+C=2\left(\sqrt x-1\right)e^{\sqrt x}+C.
@@ -76,7 +87,7 @@ $$
 A(x)=\int_0^xe^{t^2}\dd{t}.
 $$
 
-You can calculate it to any number of digits, plot it and give it a name. The one for $e^{-x^2}$, with a factor in front, is called the error function, and calculators for statistics know it. In fact you know such a name already. $\ln x$ has the slope $1/x$ and is zero at 1, so it is just the area under $1/x$ from 1 to $x$.
+You can calculate it to any number of digits, plot it and give it a name. The one for $e^{-x^2}$, with a factor in front, is called the error function, and calculators for statistics know it. In fact you know such a name already. $\ln x$ has the slope $1/x$ and is zero at 1, so it is just the integral of $1/t$ from 1 to $x$.
 
 <Label is="check" />
 

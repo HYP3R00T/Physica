@@ -19,21 +19,21 @@ in some unit. When is it highest? What happens after that?
 
 ## Rising or falling
 
-A function rises where its slope is positive and falls where it is negative. So find the slope, and ask where its sign changes. With the product rule,
+A function rises where its slope is positive and falls where it is negative. So find the slope, and ask where its sign changes. The rate of $t$ is 1 and the rate of $e^{-t}$ is $-e^{-t}$. With the product rule,
 
 $$
 f'(t)=e^{-t}-t\,e^{-t}=(1-t)\,e^{-t}.
 $$
 
-$e^{-t}$ is always positive, so the sign comes from $1-t$. Before 1 hour the slope is positive and $f$ increases. After it the slope is negative and $f$ decreases. You can test one time on each side: at half an hour $1-t$ is 0.5, and at 2 hours it is −1. So the amount is highest after 1 hour, at $1/e\approx0.37$.
+$e^{-t}$ is always positive, so the sign comes from $1-t$. Before 1 hour the slope is positive and $f$ increases. After it the slope is negative and $f$ decreases. You can test one time on each side: at half an hour $1-t$ is 0.5, and at 2 hours it is −1. So the amount is highest after 1 hour. It is then $f(1)=1\cdot e^{-1}\approx0.37$.
 
 <Drawing name="dose">The slope is zero at 1 hour. At 2 hours the curve starts to bend the other way.</Drawing>
 
 <Aside kind="concept" name="Critical point">The highest and lowest values are here or at the ends. Where a slope isn't zero, one side is higher still and the other lower.</Aside>
 
-A point where the slope is zero is a **stationary point**. Together with the points where the derivative doesn't exist, such as corners, these are the **critical points**.
+A point where the slope is zero is a **stationary point**. Together with the points where the derivative doesn't exist, such as corners, these are the **critical points**. A highest or lowest value inside an interval can only be at one of them. For if the slope at some point is positive, the function is a little higher just to the right and a little lower just to the left, so the point is neither. With a negative slope it is the other way round.
 
-A **local maximum** is higher than everything close by. The **absolute maximum** is the highest of all. To see what a critical point is, look at the sign of $f'$ around it. This is the **first derivative test**, for a place where the function is continuous:
+A **local maximum** is at least as high as everything close by. An **absolute maximum** is at least as high as everything there is. To see what a critical point is, look at the sign of $f'$ around it. This is the **first derivative test**, for a place where the function is continuous:
 
 - From plus to minus it is a local maximum.
 - From minus to plus it is a local minimum.
@@ -43,13 +43,17 @@ A **local maximum** is higher than everything close by. The **absolute maximum**
 
 ## Which way it bends
 
-The second derivative says how the slope changes. Use the product rule on $(1-t)\,e^{-t}$. The first factor has the rate $-1$ and the second $-e^{-t}$, which gives $-e^{-t}-(1-t)\,e^{-t}$. Take out $e^{-t}$. What is left is $-1-1+t$, and so
+The second derivative says how the slope changes. Use the product rule on $(1-t)\,e^{-t}$. The first factor has the rate $-1$ and the second $-e^{-t}$, so with $e^{-t}$ taken out at the end,
 
 $$
-f''(t)=(t-2)\,e^{-t}.
+\begin{align*}
+f''(t)&=-1\cdot e^{-t}+(1-t)\cdot(-e^{-t})\\
+&=(-1-1+t)\,e^{-t}\\
+&=(t-2)\,e^{-t}.
+\end{align*}
 $$
 
-Until 2 hours it is negative. The slope goes down all the time, and the curve is **concave down**, like a hill. After 2 hours it is positive and the curve is **concave up**, like a bowl. The point where this changes is an **inflection point**. For the medicine it is the moment when the amount falls fastest.
+Until 2 hours it is negative. The slope goes down all the time, and the curve is **concave down**, like a hill. After 2 hours it is positive and the curve is **concave up**, like a bowl. The point where this changes is an **inflection point**. For the medicine it is the moment when the amount falls fastest. The slope goes down until 2 hours and up again after that, so it is lowest at 2 hours. There $f'(2)=(1-2)\,e^{-2}\approx-0.14$, so the amount falls by about 0.14 per hour. At no other time does it fall faster.
 
 <Key role="result" says="The second derivative test, at a point c where the slope is zero.">
 
@@ -62,7 +66,7 @@ $$
 
 </Key>
 
-The first line may look the wrong way round. If the slope is zero at $c$ and going down, it was positive before and is negative after, which is a maximum. The medicine at 1 hour is one: $f''(1)=-1/e$.
+The first line may look the wrong way round. If the slope is zero at $c$ and going down, it was positive before and is negative after, which is a maximum. In the second line the slope is going up. It was negative before and is positive after, which is a minimum. The medicine at 1 hour is a maximum: $f''(1)=(1-2)\,e^{-1}=-1/e$, which is negative.
 
 If $f''(c)=0$, this test doesn't decide. $x^4$ has a minimum at 0, $-x^4$ has a maximum and $x^3$ has neither. Go back to the first test. For the same reason $f''=0$ alone doesn't make an inflection point. The sign must change.
 
@@ -74,7 +78,9 @@ After many hours $t\,e^{-t}$ goes to 0, because [the exponential wins](/notes/in
 
 <Aside drawing="leaning">The graph of $x+1/x$ for positive x. The vertical axis is one asymptote and the dashed line the other.</Aside>
 
-There are two other kinds. $x+1/x$ grows without end near 0, so the line $x=0$ is a **vertical asymptote**. For large $x$ the part $1/x$ fades and the curve follows the slanting line $y=x$, an **oblique asymptote**.
+There are two other kinds. $x+1/x$ grows without end when $x$ comes to 0 from the right, and falls without end from the left, so the line $x=0$ is a **vertical asymptote**. For large $x$ the part $1/x$ fades and the curve follows the slanting line $y=x$, an **oblique asymptote**. What makes it one is that the difference between the curve and the line, $(x+1/x)-x=1/x$, goes to zero.
+
+To find such a line for a fraction, divide it out. For $\frac{x^2+3x+1}x$ that gives $x+3+\frac1x$. The last part fades, so the line is $y=x+3$. It works when the power on top is one higher than the one below.
 
 <Label is="means" />
 
@@ -86,7 +92,15 @@ There are two other kinds. $x+1/x$ grows without end near 0, so the line $x=0$ i
 4. Where does $f''$ change sign?
 5. How high is the curve at the points you found?
 
-Mark those points and join them. A plotter draws faster. But it may miss a narrow peak, and it won't tell you why the peak is there.
+For the medicine the answers are these:
+
+1. Time starts at 0, so $t\ge0$. $f(0)=0$, and after that $t\,e^{-t}$ is always positive. So it meets the axis only at the start.
+2. There are no gaps, and far out it goes to 0.
+3. $f'$ is zero at 1, positive before and negative after.
+4. $f''$ changes sign at 2, from bending down to bending up.
+5. $f(1)\approx0.37$, and $f(2)=2\,e^{-2}\approx0.27$.
+
+So start at 0, climb to 0.37 at 1 hour, fall to 0.27 at 2 hours, with the curve still bent like a hill, and then run out along the axis. Mark the points and join them. A plotter draws faster. But it may miss a narrow peak, and it won't tell you why the peak is there.
 
 <Label is="check" />
 

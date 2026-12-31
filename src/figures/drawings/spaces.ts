@@ -127,7 +127,124 @@ const chances = () => {
   )
 }
 
+/** The area between x = y² and x = y + 2, with strips cut both ways. */
+const levelStrips = () => {
+  const at = plane(96, 194, 118, 70)
+  const back = through(range(0, 60).map((i) => at((2 - i / 20) ** 2, 2 - i / 20))).replace("M", "L")
+  return panel(
+    660,
+    300,
+    path(`${line(at(1, -1), at(4, 2))}${back}Z`, "wash"),
+    path(line(at(-0.4, 0), at(4.6, 0)) + line(at(0, -1.35), at(0, 2.3)), "faint"),
+    path(line(at(0.8, -1.2), at(4.25, 2.25)), "blue"),
+    path(through(range(0, 70).map((i) => at((2.15 - i / 20) ** 2, 2.15 - i / 20))), "strong"),
+    path(line(at(0.5, -sqrt(0.5)), at(0.5, sqrt(0.5))) + line(at(2.6, 0.6), at(2.6, sqrt(2.6))), "dash"),
+    path(line(at(0.09, 0.3), at(2.3, 0.3)), "red"),
+    dot(...at(1, -1)),
+    dot(...at(4, 2)),
+    word("x = y²", at(1.5, 0)[0], at(0, 1.5)[1], "i end"),
+    word("x = y + 2", at(3.3, 0)[0], at(0, 0.9)[1], "i b"),
+    word("1", at(1, 0)[0], at(0, 0)[1] + 26, "mid q"),
+    word("4", at(4, 0)[0] + 14, at(0, 0)[1] + 24, "mid q"),
+  )
+}
+
+/** The hill y = 4 − x² turned about its axis, with the shell at x = 1.2, whole and unrolled. */
+const oneShell = () => {
+  const at = plane(180, 236, 78, 46)
+  const x = 1.2
+  const top = 4 - x * x
+  const [wide, flat] = [78 * x, 15]
+  const ring = (height: number) => {
+    const [[left, y], [right]] = [at(-x, height), at(x, height)]
+    return `M${left} ${y}A${wide} ${flat} 0 0 0 ${right} ${y}A${wide} ${flat} 0 0 0 ${left} ${y}`
+  }
+  const [from, to, up, down] = [404, 606, at(0, top)[1], at(0, 0)[1]]
+  return panel(
+    660,
+    290,
+    path(
+      curve(at, (u) => 4 - u * u, -2, 2),
+      "strong",
+    ),
+    path(line(at(-2.1, 0), at(2.1, 0)), "faint"),
+    path(line(at(0, -0.3), at(0, 4.4)), "faint dash"),
+    path(ring(top) + ring(0) + line(at(-x, 0), at(-x, top)) + line(at(x, 0), at(x, top)), "red"),
+    path(`M${from} ${up}H${to}V${down}H${from}Z`, "red"),
+    path(`M${from} ${up}l8 -8H${to + 8}V${down - 8}l-8 8M${to} ${up}l8 -8`, "red"),
+    word("x", at(x / 2, 0)[0], at(0, top)[1] - 20, "i mid"),
+    word("2πx", (from + to) / 2, down + 30, "mid"),
+    word("4 − x²", from - 12, (up + down) / 2 + 6, "end"),
+    word("dx", to + 14, up - 12, "i"),
+  )
+}
+
+/** The circle r = 2 cos θ, with the points for four directions. */
+const backwards = () => {
+  const at = plane(270, 150, 104, 104)
+  const point = (angle: number) => at(2 * cos(angle) ** 2, 2 * cos(angle) * sin(angle))
+  const [first, late] = [point(PI / 4), point((3 * PI) / 4)]
+  return panel(
+    660,
+    300,
+    path(`${through(range(0, 90).map((i) => point((i * PI) / 90)))}Z`, "strong"),
+    path(line(at(-1.4, 0), at(2.5, 0)), "faint"),
+    path(line(at(0, 0), first), "blue"),
+    path(line(at(0, 0), at(-0.95, 0.95)), "faint dash"),
+    path(line(at(0, 0), late), "red"),
+    dot(...at(2, 0)),
+    dot(...first),
+    dot(...at(0, 0)),
+    dot(...late),
+    word("0", at(2, 0)[0] + 14, at(0, 0)[1] - 10),
+    word("π/4", first[0] + 8, first[1] - 10 + 4),
+    word("π/2", at(0, 0)[0] - 14, at(0, 0)[1] + 28, "end"),
+    word("3π/4", late[0] + 8, late[1] + 24, "r"),
+    word("direction 3π/4", at(-0.95, 0)[0] - 8, at(0, 0.95)[1] - 2, "q end"),
+  )
+}
+
+/** The curve 1/x, and bars of height 1/n from n to n + 1. */
+const barsOver = () => {
+  const at = plane(70, 236, 74, 340)
+  return panel(
+    660,
+    290,
+    under(at, (x) => 1 / x, 2, 7),
+    range(2, 6).map((n) => path(`${line(at(n, 0), at(n, 1 / n), at(n + 1, 1 / n), at(n + 1, 0))}`, "red")),
+    path(line(at(0, 0), at(7.7, 0)), "faint"),
+    path(
+      curve(at, (x) => 1 / x, 1.6, 7.6),
+      "strong",
+    ),
+    range(2, 7).map((n) => word(String(n), at(n, 0)[0], 264, "mid q")),
+    word("1/2", at(2.5, 0)[0], at(0, 0.5)[1] - 10, "mid r"),
+    word("1/3", at(3.5, 0)[0], at(0, 1 / 3)[1] - 10, "mid r"),
+    word("1/4", at(4.5, 0)[0], at(0, 1 / 4)[1] - 10, "mid r"),
+  )
+}
+
 export const spaces: Record<string, Drawing> = {
+  "level-strips": {
+    description:
+      "The curve x = y squared, which opens to the right, and the straight line x = y + 2. They meet at the points (1, −1) and (4, 2), and the area between them is filled. A dashed upright strip at the left runs from the lower half of the curve to its upper half. Another further right runs from the line up to the curve. A level strip runs from the curve on the left to the line on the right.",
+    panels: [levelStrips()],
+  },
+  "one-shell": {
+    description:
+      "A hill with an upright tube inside it, around the axis at a distance x. Beside it the tube is cut open and laid flat: a thin plate 2πx long, 4 − x squared high and dx thick.",
+    panels: [oneShell()],
+  },
+  "backwards-circle": {
+    description:
+      "A circle that touches the starting point on its right side. The points for the angles 0, π/4 and π/2 go along its upper half from the far right back to the starting point. For the angle 3π/4 a dashed line shows the direction, up to the left, and the point lies the opposite way, down to the right on the lower half of the circle.",
+    panels: [backwards()],
+  },
+  "bars-over-tail": {
+    description:
+      "The falling curve 1/x from 2 to 7, with the area under it filled. From each whole number n to the next stands a bar of height 1/n. Each bar reaches above the curve.",
+    panels: [barsOver()],
+  },
   "between-curves": {
     description:
       "The straight line y = x + 2 and the curve y = x squared. They meet at x = −1 and at x = 2, and the area between them is filled. One upright strip runs from the curve up to the line.",

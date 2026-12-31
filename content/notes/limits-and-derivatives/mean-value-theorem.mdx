@@ -17,7 +17,7 @@ The driver says: "You never saw me go faster than 90." Is that a good defence?
 
 Ten minutes is a sixth of an hour. $\qty{20}{km}$ in a sixth of an hour would be $6\cdot20=\qty{120}{km}$ in a whole one, so the average is $\qty{120}{km/h}$. Someone who never goes faster than 100 can't average 120. So the car was too fast at some moment.
 
-We can say more. At some moment the speedometer showed exactly 120. The reason comes below.
+We can say more. At some moment the speedometer showed exactly 120. The reason comes below. Here is the general statement. For the car, $f$ is the distance it has gone, and $a$ and $b$ are the times at the two cameras.
 
 <Drawing name="same-slope">The blue line has the average speed. At two moments here, the curve has just that slope. The bends are drawn stronger than this car's would be.</Drawing>
 
@@ -35,7 +35,7 @@ This is the **mean value theorem**. In the picture, somewhere the tangent is par
 
 ## Rolle's theorem, tilted
 
-Imagine a second car that starts together with the first and drives at the steady average speed $m$. Both reach the end together. Let $x$ be the time, and let $g$ say how far the first car is ahead. If it is behind, $g$ is negative:
+Imagine a second car that starts together with the first and drives at the steady average speed $m=\frac{f(b)-f(a)}{b-a}$. Both reach the end together. Let $x$ be the time, and let $g$ say how far the first car is ahead. If it is behind, $g$ is negative:
 
 $$
 g(x)=f(x)-f(a)-m(x-a).
@@ -43,7 +43,16 @@ $$
 
 Here $f(x)-f(a)$ is what the first car has covered, and $m(x-a)$ is what the steady one has.
 
-At the start both are zero, so $g(a)=0$. At the end the steady car has covered $m(b-a)$. As $m$ is the whole way divided by the whole time, that is just $f(b)-f(a)$. So $g(b)=0$ too. The heights at the two ends agree, and that is what Rolle's theorem asks for. So Rolle's theorem says that $g'(c)=0$ at some moment. As $g'=f'-m$, at that moment $f'(c)=m$. The two cars had the same speed.
+At the start both are zero, so $g(a)=0$. At the end the steady car has covered $m(b-a)$. As $m$ is the whole way divided by the whole time, that is just $f(b)-f(a)$. So
+
+$$
+\begin{align*}
+g(b)&=f(b)-f(a)-m\,(b-a)\\
+&=f(b)-f(a)-\big(f(b)-f(a)\big)=0
+\end{align*}
+$$
+
+too. The heights at the two ends agree, and that is what Rolle's theorem asks for. So Rolle's theorem says that $g'(c)=0$ at some moment. The derivative of $g$ is $f'-m$, because $f(a)$ is a constant and $m(x-a)$ grows at the rate $m$. So at that moment $f'(c)-m=0$, or $f'(c)=m$. The two cars had the same speed.
 
 <Label is="means" />
 
@@ -59,7 +68,7 @@ Take any two points $a$ and $b$ of an interval, with $b$ further right, so that 
 
 - **If $f'$ is positive everywhere between them**, then $f'(c)$ is positive, and so is the change. The function is higher at the second point: it is increasing. If $f'$ is negative, it is decreasing.
 - **If $f'$ is never more than $M$**, then $f$ can't rise by more than $M(b-a)$. A car that keeps to 100 can't cover more than $\qty{100}{km}$ in an hour.
-- **If $f'$ is zero everywhere**, the change is zero for any two points, so $f$ is constant. Now take two functions with the same derivative on an interval. Their difference has the derivative zero, so it is constant. The two functions differ by a constant.
+- **If $f'$ is zero everywhere**, the change is zero for any two points, so $f$ is constant. Now take two functions with the same derivative on an interval. The derivative of their difference is the difference of their derivatives, which is zero. So the difference is constant. The two functions differ by a constant.
 
 The last point sounds harmless, and it matters a great deal. If you know a velocity at every moment, you know the position, except for where the trip began.
 
@@ -79,7 +88,7 @@ Show that $\sin a$ and $\sin b$ never differ by more than $a$ and $b$ do. Then f
 
 The slope of the sine is a cosine, which is never larger than 1 in size. Between $a$ and $b$ there is a $c$ with $\sin b-\sin a=\cos c\cdot(b-a)$. So the size of the left side is at most $\abs{b-a}$.
 
-For $x^2$ the average rate is $(25-1)/4=6$. The slope is $2c$, so $c=3$. For $x^2$ it is always the middle of the interval.
+For $x^2$ the average rate is $(25-1)/4=6$. The slope at $c$ is $2c$. Set $2c=6$, and $c=3$. For $x^2$ it is always the middle of the interval: $\frac{b^2-a^2}{b-a}=a+b$, so $2c=a+b$.
 
 </Answer>
 

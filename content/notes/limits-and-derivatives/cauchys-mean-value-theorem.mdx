@@ -21,7 +21,7 @@ By the mean value theorem there is a moment when the first car goes 90 and a mom
 
 ## Draw one against the other
 
-<Aside drawing="path-chord">Across is the second car's distance, up is the first car's. Here they are $t^2$ and $t^3$, which keeps the numbers small.</Aside>
+<Aside drawing="path-chord">Across is the second car's distance, up is the first car's. Here they are $t^2$ and $t^3$ and not our two cars, which keeps the numbers small.</Aside>
 
 Put the second car's distance across and the first car's up. As time runs, the pair draws a path from corner to corner. The straight line between the ends has the slope $90/60=1.5$. The slope of the path at any moment is the first speed over the second.
 
@@ -37,7 +37,13 @@ $$
 k(t)=\Delta g\cdot f(t)-\Delta f\cdot g(t).
 $$
 
-From $a$ to $b$ the first term grows by $\Delta g\,\Delta f$ and the second by $\Delta f\,\Delta g$. These are equal, so $k$ ends where it began. [Rolle's theorem](/notes/rolles-theorem) then gives a moment $c$ with $k'(c)=0$. The gains are fixed numbers, so $k'=\Delta g\cdot f'-\Delta f\cdot g'$, and at $c$ the two terms are equal:
+How much does $k$ change from $a$ to $b$? In the first term only $f$ changes, by $\Delta f$. In the second only $g$ changes, by $\Delta g$:
+
+$$
+k(b)-k(a)=\Delta g\cdot\Delta f-\Delta f\cdot\Delta g=0.
+$$
+
+So $k$ ends where it began. As $f$ and $g$ are continuous and have derivatives in between, so does $k$. [Rolle's theorem](/notes/rolles-theorem) then gives a moment $c$ with $k'(c)=0$. The gains are fixed numbers, so $k'=\Delta g\cdot f'-\Delta f\cdot g'$, and at $c$ the two terms are equal. In the picture that is the parallel place, because $\frac{f'}{g'}$, the slope of the path, is then $\frac{\Delta f}{\Delta g}$, the slope of the straight line:
 
 <Key role="result" says="One c for both. Both functions are continuous from a to b and differentiable in between.">
 
@@ -47,7 +53,7 @@ $$
 
 </Key>
 
-If $g'$ is never zero in between, we may divide. Then $\Delta g$ isn't zero either. If it were, Rolle's theorem would make $g'$ zero somewhere. So
+If $g'$ is never zero in between, we may divide. For the cars this says that the second one never stops. Then $\Delta g$ isn't zero either. If it were, $g$ would end where it began, and Rolle's theorem would make $g'$ zero somewhere. So divide both sides by $\Delta g\cdot g'(c)$:
 
 $$
 \frac{f'(c)}{g'(c)}=\frac{f(b)-f(a)}{g(b)-g(a)}.
@@ -59,7 +65,7 @@ In words: at one moment the ratio of the speeds is the ratio of the distances. W
 
 ## If both stand still
 
-Without that condition the first form is still true, but it may say very little. Take $f=t^3$ and $g=t^2$ from $-1$ to 1. Then $\Delta f=2$ and $\Delta g=0$, so the theorem asks for $0=2g'(c)$. That gives $c=0$, where both rates are zero. It is true, and it tells us nothing about a ratio.
+If $g'$ may be zero, the first form is still true, but it may say very little. Take $f=t^3$ and $g=t^2$ from $-1$ to 1. Then $\Delta f=2$ and $\Delta g=0$, so the theorem asks for $0=2g'(c)$. That gives $c=0$, where both rates are zero. It is true, and it tells us nothing about a ratio.
 
 <Label is="check" />
 

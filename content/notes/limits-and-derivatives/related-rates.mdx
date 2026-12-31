@@ -21,11 +21,12 @@ $$
 x^2+y^2=25.
 $$
 
-Both sides stay equal, so their rates in time are equal too. Differentiate each term with respect to $t$. In $x^2$ the inside is $x$, which itself changes in time. So the chain rule gives $2x\,\dv{x}{t}$, and the same goes for $y$. The 25 doesn't change. Then solve for the rate we want:
+Both sides stay equal, so their rates in time are equal too. Differentiate each term with respect to $t$. In $x^2$ the inside is $x$, which itself changes in time. So the chain rule gives $2x\,\dv{x}{t}$, and the same goes for $y$. The 25 doesn't change. Then solve for the rate we want. Take the first term to the other side, and divide by $2y$:
 
 $$
 \begin{align*}
 2x\,\dv{x}{t}+2y\,\dv{y}{t}&=0\\
+2y\,\dv{y}{t}&=-2x\,\dv{x}{t}\\
 \dv{y}{t}&=-\frac xy\,\dv{x}{t}.
 \end{align*}
 $$
@@ -36,7 +37,7 @@ $$
 \dv{y}{t}=-\frac34\times0.5=\qty{-0.375}{m/s}.
 $$
 
-The minus sign says that it goes down. It is slower than the foot, although the ladder is stiff. A stiff ladder keeps its length, not the speed of its ends. While it stands steep, pulling the foot out a little hardly lowers the top.
+The minus sign says that it goes down. It is slower than the foot, although the ladder is stiff. A stiff ladder keeps its length, not the speed of its ends. While it stands steep, pulling the foot out a little hardly lowers the top. Try it with numbers. From $x=0$ to $x=1$ the foot moves a whole metre. The top goes from 5 to $\sqrt{25-1}\approx4.90$, which is only 10 centimetres.
 
 <Label is="means" />
 
@@ -69,13 +70,13 @@ You blow $\qty{100}{cm^3}$ of air per second into a round balloon. The air is ha
 
 <Answer>
 
-The equation between the quantities is $V=\tfrac43\pi r^3$. Differentiate it in time. The rate of $r^3$ is $3r^2\,\dv{r}{t}$, and the 3 cancels:
+The equation between the quantities is $V=\tfrac43\pi r^3$. Differentiate it in time. The radius changes in time, so $r^3$ needs the chain rule. Its rate is $3r^2\,\dv{r}{t}$, and the 3 cancels:
 
 $$
-\dv{V}{t}=4\pi r^2\,\dv{r}{t}.
+\dv{V}{t}=\tfrac43\pi\cdot3r^2\,\dv{r}{t}=4\pi r^2\,\dv{r}{t}.
 $$
 
-We know that $\dv{V}{t}=100$, so $\dv{r}{t}=\dfrac{100}{4\pi r^2}$.
+We know that $\dv{V}{t}=100$. Divide by $4\pi r^2$, so $\dv{r}{t}=\dfrac{100}{4\pi r^2}$.
 
 At $\qty{5}{cm}$ this is $1/\pi\approx\qty{0.32}{cm/s}$. At $\qty{10}{cm}$ it is a quarter of that, $\qty{0.08}{cm/s}$.
 

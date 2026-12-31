@@ -9,7 +9,7 @@ description: How much energy takes a stone away from the Earth for good? The way
 
 Lift a stone of $\qty{1}{kg}$, and you do work against the Earth's pull. Work is force times distance. If you want to take the stone away for good, the distance has no end. Does that take endless energy?
 
-The pull gets weaker as you go. At the distance $r$ from the centre of the Earth it is $mg\frac{R^2}{r^2}$, where $R=\qty{6370}{km}$ is the Earth's radius.
+The pull gets weaker as you go. At the distance $r$ from the centre of the Earth it is $mg\frac{R^2}{r^2}$, where $R=\qty{6370}{km}$ is the Earth's radius. At the ground, where $r=R$, that is the usual $mg$. At twice the distance it is a quarter of that. This is Newton's law of gravity, which we take as given here.
 
 <Label is="idea" />
 
@@ -30,7 +30,7 @@ $$
 \qty{1}{kg}\cdot\qty{9.8}{m/s^2}\cdot\qty{6.37e6}{m}\approx\qty{62}{MJ}.
 $$
 
-It is finite. In the units of an electricity bill, it is about 17 kilowatt hours. A heater of $\qty{1}{kW}$ uses that in 17 hours.
+It is finite. In the units of an electricity bill, one kilowatt hour is $\qty{3.6}{MJ}$, so it is about 17 kilowatt hours. A heater of $\qty{1}{kW}$ uses that in 17 hours.
 
 <Aside>This is only the work against the Earth's pull. A real rocket also has to lift its fuel, and needs far more.</Aside>
 
@@ -61,7 +61,9 @@ $$
 \end{align*}
 $$
 
-Both functions go to zero. But $\frac1x$ goes too slowly. Its area passes 10 near $x=\num{22000}$ and 20 near $x=\num{490000000}$. It takes its time, and it never stops.
+Both functions go to zero. But $\frac1x$ goes too slowly. Its area passes 10 when $\ln b=10$, so at $b=e^{10}\approx\num{22000}$. It passes 20 at $e^{20}\approx\num{490000000}$. It takes its time, and it never stops.
+
+For $\frac1{x^2}$ the area beyond $b$ is $\frac1b$, which can be made as small as we like. For $\frac1x$ the area from $b$ to $2b$ is $\ln2b-\ln b=\ln2$, wherever $b$ is. Each doubling of the distance adds the same amount again, about 0.69, and there are endlessly many doublings.
 
 If the Earth's pull fell only as $\frac1r$, no amount of energy would be enough to leave.
 
@@ -69,7 +71,7 @@ If the Earth's pull fell only as $\frac1r$, no amount of energy would be enough 
 
 ## In both directions
 
-For an integral from $-\infty$ to $\infty$, cut somewhere, for example at 0, and take each half by itself. Both must converge. Then the place of the cut makes no difference, because moving it only takes a finite piece from one half and gives it to the other.
+For an integral from $-\infty$ to $\infty$, cut somewhere, for example at 0, and take each half by itself. The left half is defined in the same way, as the limit of $\int_{-b}^0f(x)\dd{x}$ when $b$ grows. Both must converge. Then the place of the cut makes no difference, because moving it only takes a finite piece from one half and gives it to the other.
 
 Take $\frac1{1+x^2}$. An antiderivative is $\arctan x$. The right half is $\arctan b-\arctan0$. When $b$ grows, the angle whose tangent is $b$ goes to $\frac\pi2$. The left half is the mirror image and gives $\frac\pi2$ too. Both converge, so the whole integral is $\pi$.
 

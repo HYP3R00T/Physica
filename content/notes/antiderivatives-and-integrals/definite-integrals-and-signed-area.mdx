@@ -31,6 +31,8 @@ $$
 
 This is the **signed area**. It can be negative, and it can be zero although $f$ isn't.
 
+Take $f(x)=x$ from −1 to 2. Above the axis is a triangle with the sides 2 and 2, so its area is 2. Below is one with the sides 1 and 1, which has the area $\tfrac12$. The integral is $2-\tfrac12=\tfrac32$, and the total area is $2+\tfrac12=\tfrac52$.
+
 <Label is="maths" />
 
 ## Rules you can see
@@ -52,7 +54,7 @@ $$
 \int_a^c f\dd{x}+\int_c^b f\dd{x}=\int_a^b f\dd{x}.
 $$
 
-**Comparing.** If $f$ is never above $g$, its integral isn't either. So if $f$ stays between $m$ and $M$, then
+**Comparing.** Let $a$ be smaller than $b$. If $f$ is never above $g$, each bar of $f$ is at most as high as the bar of $g$ in the same place, so its integral isn't larger either. A constant $m$ is a single bar with the area $m(b-a)$. So if $f$ stays between $m$ and $M$, then
 
 $$
 m(b-a)\le\int_a^b f\dd{x}\le M(b-a).
@@ -70,7 +72,7 @@ $$
 \int_b^a f\dd{x}=-\int_a^b f\dd{x}.
 $$
 
-With that, the rule for one stretch after another holds for $a$, $b$ and $c$ in any order.
+With that, the rule for one stretch after another holds for $a$, $b$ and $c$ in any order. For example, go from 0 to 5 and back to 3. The way back takes away just what the last two units had added, and the integral from 0 to 3 is left. If both bounds are the same, there is no width, and the integral is 0.
 
 The letter inside makes no difference. $\int_0^3 2t\dd{t}$ and $\int_0^3 2u\dd{u}$ are both 9. The letter only runs over the interval and is gone at the end. It is called a **dummy variable**.
 
@@ -80,7 +82,7 @@ The letter inside makes no difference. $\int_0^3 2t\dd{t}$ and $\int_0^3 2u\dd{u
 
 Some graphs are symmetric about the vertical axis. An **even** function, like $x^2$ or $\cos x$, has $f(-x)=f(x)$. The two halves are equal, so from $-a$ to $a$ you can take twice the integral from 0 to $a$. For $x^2$ from 0 to 1 it is $\tfrac13$, so from −1 to 1 it is $\tfrac23$.
 
-An **odd** function, like $x^3$ or $\sin x$, has $f(-x)=-f(x)$. What lies above on one side lies below on the other, and the integral from $-a$ to $a$ is zero. You needn't find an antiderivative at all.
+An **odd** function, like $x^3$ or $\sin x$, has $f(-x)=-f(x)$. What lies above on one side lies below on the other, and the integral from $-a$ to $a$ is zero. You needn't add up any bars at all.
 
 <Label is="limit" />
 

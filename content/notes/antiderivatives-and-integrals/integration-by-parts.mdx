@@ -39,7 +39,13 @@ $$
 
 </Key>
 
-It doesn't finish the job. It swaps one integral for another, and we hope that the new one is easier.
+With bounds, every part gets them, the product too. The bounds stay as they are. This isn't a change of variable: $\dd{u}$ and $\dd{v}$ are only short for $u'\dd{x}$ and $v'\dd{x}$, so $a$ and $b$ are still values of $x$:
+
+$$
+\int_a^bu\dd{v}=\Big[uv\Big]_a^b-\int_a^bv\dd{u}.
+$$
+
+The rule doesn't finish the job. It swaps one integral for another, and we hope that the new one is easier.
 
 <Label is="try" />
 
@@ -88,6 +94,23 @@ I_2&=x^2e^x-2I_1\\
 \end{align*}
 $$
 
+Sometimes two rounds bring back the integral you began with, and that helps too. Call $J=\int e^x\cos x\dd{x}$. Take $u=\cos x$ and $\dd{v}=e^x\dd{x}$. Then $\dd{u}=-\sin x\dd{x}$ and $v=e^x$, and two minus signs make a plus. The second round is for $\int e^x\sin x\dd{x}$. Take $u=\sin x$, with the same $\dd{v}$. Then $\dd{u}=\cos x\dd{x}$, and this integral is $e^x\sin x-\int e^x\cos x\dd{x}$, which is $e^x\sin x-J$:
+
+$$
+\begin{align*}
+J&=e^x\cos x+\int e^x\sin x\dd{x}\\
+&=e^x\cos x+e^x\sin x-J.
+\end{align*}
+$$
+
+$J$ stands on both sides, so solve for it like any unknown. Add $J$ to both sides, divide by 2, and add the constant:
+
+$$
+J=\tfrac12\,e^x\,(\sin x+\cos x)+C.
+$$
+
+Choose the same kind of factor as $u$ in both rounds. If you change over, and take $u=e^x$ and $\dd{v}=\sin x\dd{x}$ in the second, you get $J=e^x\cos x-e^x\cos x+J$. That is true, and says nothing.
+
 <Label is="limit" />
 
 ## A proof that 0 = 1
@@ -120,7 +143,7 @@ $$
 \end{align*}
 $$
 
-For $x\ln x$, let $u=\ln x$, because the logarithm gets much simpler. Then $v=\tfrac12x^2$, and
+For $x\ln x$, let $u=\ln x$, because the logarithm gets much simpler. Then $\dd{u}=\frac1x\dd{x}$ and $v=\tfrac12x^2$. In the new integral $\tfrac12x^2\cdot\frac1x$ is $\tfrac12x$, so
 
 $$
 \frac{x^2}2\ln x-\int\frac{x}{2}\dd{x}=\frac{x^2}2\ln x-\frac{x^2}4+C.

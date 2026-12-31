@@ -39,7 +39,7 @@ With $h=\qty{10}{s}$ the bracket is $0+8.75+15+18.75+10=52.5$, so $T=\qty{525}{m
 
 The speed rises less and less, so its graph bends downwards. A straight line between two points of such a curve runs below it, and $T$ is too small.
 
-The flat bar in the middle is too large. To see why, tilt its top about its middle until it touches the curve. That doesn't change the area, and a tangent lies above this curve.
+The flat bar in the middle is too large. To see why, tilt its top about its middle until it has the direction of the curve there. One side goes up as much as the other goes down, so the area stays the same. The tilted top is now a tangent, and a tangent lies above a curve that bends downwards.
 
 For a curve that bends upwards it is the other way round. Either way, the true value lies between the two, as long as the curve doesn't change its bend.
 
@@ -47,13 +47,13 @@ For a curve that bends upwards it is the other way round. Either way, the true v
 
 ## Simpson's rule
 
-The two errors have opposite signs, so a mixture should do better. For equally wide bars, the midpoint rule is usually wrong by about half as much. The next note shows this in numbers. So count it twice:
+The two errors have opposite signs, so a mixture should do better. For equally wide bars, the midpoint rule is usually wrong by about half as much. The next note shows this in numbers. So let the midpoint result be too high by $e$, and the trapezoid result too low by $2e$. Then $2M+T$ is three times the true value, because the errors $+2e$ and $-2e$ cancel. So count $M$ twice, and divide by 3:
 
 $$
 S=\frac{2M+T}3.
 $$
 
-Our $T=525$ came from four narrow strips, and $M$ from two wide ones. For a fair mixture, $T$ must use the same two: $T=20\cdot(0+15+10)=\qty{500}{m}$. That gives $S=\frac{1100+500}3\approx\qty{533}{m}$.
+Our $T=525$ came from four narrow strips, and $M$ from two wide ones. For a fair mixture, the trapezoids must use the same two. That is a new and coarser $T$, namely $20\cdot(0+15+10)=\qty{500}{m}$. It gives $S=\frac{1100+500}3\approx\qty{533}{m}$.
 
 It helps to write this with the readings. The narrow strips are $h$ wide, so the two wide bars are $2h$ wide. Then $M=2h\,(v_1+v_3)$ and $T=2h\left(\tfrac12v_0+v_2+\tfrac12v_4\right)$. Put both into the formula. $2M$ brings 4 of each middle reading, and $T$ brings 1, 2 and 1 of the others:
 
@@ -67,7 +67,13 @@ $$
 
 With our readings the bracket is $0+35+30+75+20=160$. Times $\frac{10}3$ that is about $\qty{533}{m}$, as before.
 
-It has a picture of its own. It takes the strips in pairs. Through the three readings of each pair it lays a parabola, and takes the area under that.
+It has a picture of its own. It takes the strips in pairs. Through the three readings of each pair it lays a parabola, and takes the area under that. You can check it. Put the middle reading at $x=0$ and the other two at $-h$ and $h$, and let the parabola be $A+Bx+Cx^2$. The part $Bx$ is odd, so it adds nothing to the area:
+
+$$
+\int_{-h}^h(A+Bx+Cx^2)\dd{x}=2Ah+\tfrac23Ch^3.
+$$
+
+The readings are $A-Bh+Ch^2$, then $A$, then $A+Bh+Ch^2$. With the weights 1, 4, 1 they add up to $6A+2Ch^2$, and times $\frac h3$ that is the same area. At the place where two pairs meet, the reading belongs to both, so its weight is $1+1=2$. That is where the pattern 1, 4, 2, 4, 1 comes from.
 
 I made the readings of this train from a parabola, so here Simpson's rule is exact. For a real train it would only be close.
 

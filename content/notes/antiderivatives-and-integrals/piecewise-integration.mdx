@@ -21,6 +21,8 @@ $$
 v=\begin{cases}t&\text{from 0 to 2}\\2&\text{from 2 to 7}\\9-t&\text{from 7 to 9}\end{cases}
 $$
 
+At first the speed grows steadily from 0 to 2 in 2 seconds, so by 1 each second, and $v=t$. At the end it falls by 1 each second and has to be 0 at second 9, so $v=9-t$. At second 7 that gives 2, as it should.
+
 So integrate each part with its own formula, and add:
 
 $$
@@ -49,9 +51,9 @@ A speed may jump on paper. A position never does.
 
 ## Absolute values
 
-Bars mean two rules in one: $\abs{u}$ is $u$ where $u$ is positive, and $-u$ where it is negative. So find where the inside changes its sign, and cut there.
+The upright lines of an absolute value mean two rules in one: $\abs{u}$ is $u$ where $u$ is positive, and $-u$ where it is negative. So find where the inside changes its sign, and cut there.
 
-For $\int_0^2\abs{x^2-1}\dd{x}$ the sign changes at $x=1$. Before it $x^2-1$ is negative, so turn it round to $1-x^2$. After it $x^2-1$ is positive and stays as it is. The antiderivatives are $x-\tfrac13x^3$ and $\tfrac13x^3-x$:
+For $\int_0^2\abs{x^2-1}\dd{x}$ the sign changes at $x=1$. Before it $x^2-1$ is negative, so turn it round to $1-x^2$. After it $x^2-1$ is positive and stays as it is. The antiderivatives are $x-\tfrac13x^3$ and $\tfrac13x^3-x$. The first goes from 0 to $\tfrac23$. The second is $-\tfrac23$ at 1 and $\tfrac83-2=\tfrac23$ at 2, so it gains $\tfrac43$:
 
 $$
 \begin{align*}
@@ -61,7 +63,7 @@ $$
 \end{align*}
 $$
 
-Without the bars the answer would be $-\tfrac23+\tfrac43=\tfrac23$. The first part would count against the second.
+Without the absolute value the answer would be $-\tfrac23+\tfrac43=\tfrac23$. The first part would count against the second.
 
 <Label is="limit" />
 
@@ -81,7 +83,7 @@ An antiderivative of the velocity is $20t-5t^2$. The height is $\int_0^3(20-10t)
 
 For the distance, cut where the velocity changes its sign, at $t=2$. Until then the stone rises $40-20=\qty{20}{m}$. From second 2 to 3 the antiderivative goes from 20 to 15, so it falls $\qty{5}{m}$. It has flown $20+5=\qty{25}{m}$.
 
-$\sqrt{x^2}$ isn't $x$. A root is never negative, so it is $\abs{x}$. Cut at 0: $\tfrac12+2=\tfrac52$.
+$\sqrt{x^2}$ isn't $x$. A root is never negative, so it is $\abs{x}$. Cut at 0. From −1 to 0 it is $-x$, which gives $\tfrac12$. From 0 to 2 it is $x$, which gives $\tfrac12\cdot4=2$. Together that is $\tfrac52$.
 
 </Answer>
 

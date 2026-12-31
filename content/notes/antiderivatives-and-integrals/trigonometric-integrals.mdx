@@ -17,7 +17,7 @@ The heat doesn't care which way the current flows. The power goes with the squar
 
 <Aside drawing="sine-squared">The square of a sine, and its average.</Aside>
 
-Substitution with $u=\sin x$ needs a $\cos x$ beside it, and there is none. But one of the formulas for twice an angle is $\cos2x=1-2\sin^2x$. Solve it for the square: $2\sin^2x=1-\cos2x$, and divide by 2. A second one, $\cos2x=2\cos^2x-1$, gives the square of the cosine in the same way:
+Substitution with $u=\sin x$ needs a $\cos x$ beside it, and there is none. But there are formulas for twice an angle. The addition formula $\cos(a+b)=\cos a\cos b-\sin a\sin b$, with $x$ for both angles, gives $\cos2x=\cos^2x-\sin^2x$. Put $1-\sin^2x$ in the place of $\cos^2x$, and it is $\cos2x=1-2\sin^2x$. Solve it for the square: $2\sin^2x=1-\cos2x$, and divide by 2. Or put $1-\cos^2x$ in the place of $\sin^2x$. Then $\cos2x=2\cos^2x-1$, which gives the square of the cosine in the same way:
 
 <Key role="result" says="Squares of sine and cosine, without the square.">
 
@@ -67,13 +67,34 @@ So for a product of powers of sine and cosine, look at the powers first:
 | Cosine has an odd power | Split off one $\cos x$, then $u=\sin x$ |
 | Both even | Use the two formulas above, more than once if needed |
 
-For $\tan^2x$ use $\tan^2x=\frac1{\cos^2x}-1$. By the table, $\frac1{\cos^2x}$ comes from $\tan x$, and the 1 comes from $x$. So its antiderivative is $\tan x-x$.
+Here is the last row at work. For $\cos^4x$, square the formula for $\cos^2x$. That leaves a $\cos^22x$, so use the formula once more, with $2x$ in the place of $x$:
+
+$$
+\begin{align*}
+\cos^4x&=\tfrac14\left(1+2\cos2x+\cos^22x\right)\\
+&=\tfrac14\left(1+2\cos2x+\tfrac12+\tfrac12\cos4x\right)\\
+&=\tfrac38+\tfrac12\cos2x+\tfrac18\cos4x.
+\end{align*}
+$$
+
+No powers are left, so integrate term by term: $\tfrac38x+\tfrac14\sin2x+\tfrac1{32}\sin4x+C$.
+
+For $\tan^2x$, divide $\sin^2x+\cos^2x=1$ by $\cos^2x$. That gives $\tan^2x+1=\frac1{\cos^2x}$, so $\tan^2x=\frac1{\cos^2x}-1$. By the table, $\frac1{\cos^2x}$ comes from $\tan x$, and the 1 comes from $x$. So its antiderivative is $\tan x-x$.
 
 <Label is="idea" />
 
 ## Two different swings
 
-What about $\sin3x\,\sin2x$? A product of two sines is a difference of two cosines:
+What about $\sin3x\,\sin2x$? Write down the addition formulas for the cosine of $a-b$ and of $a+b$:
+
+$$
+\begin{align*}
+\cos(a-b)&=\cos a\cos b+\sin a\sin b\\
+\cos(a+b)&=\cos a\cos b-\sin a\sin b.
+\end{align*}
+$$
+
+Subtract the second from the first. The cosines on the right cancel, and $2\sin a\sin b$ is left. Divide by 2, and a product of two sines is a difference of two cosines:
 
 $$
 \begin{align*}
@@ -82,7 +103,9 @@ $$
 \end{align*}
 $$
 
-Here this gives $\tfrac12(\cos x-\cos5x)$. Over a full turn each of them has as much above the axis as below. So the integral from 0 to $2\pi$ is zero. That happens whenever the numbers in front of $x$ are two different positive whole numbers.
+With $a=3x$ and $b=2x$ this gives $\tfrac12(\cos x-\cos5x)$. Over a full turn each of them has as much above the axis as below. So the integral from 0 to $2\pi$ is zero. That happens whenever the numbers in front of $x$ are two different positive whole numbers.
+
+Other products go the same way. Add the two formulas instead, and $\cos a\cos b=\tfrac12\cos(a-b)+\tfrac12\cos(a+b)$. For a sine times a cosine, add $\sin(a+b)$ and $\sin(a-b)$, which gives $\sin a\cos b=\tfrac12\sin(a+b)+\tfrac12\sin(a-b)$.
 
 This small fact helps to find out how much of each pure tone is in a sound. A later unit on Fourier series does that.
 

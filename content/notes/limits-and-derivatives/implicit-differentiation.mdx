@@ -33,7 +33,7 @@ $$
 
 Here we can check it, because the upper half has a formula. The chain rule on $\sqrt{25-x^2}$ gives $\frac{-2x}{2\sqrt{25-x^2}}$. The 2 cancels and the root is $y$, so it is $-\frac xy$ again.
 
-At $(3,4)$ the slope is $-\tfrac34$. The stone was going clockwise, so it flies off to the right and down: 3 down for every 4 across.
+At $(3,4)$ the slope is $-\tfrac34$. The slope alone allows two directions along the line. The stone was going clockwise, so from $(3,4)$ it was on its way to $(5,0)$, to the right and down. It flies off that way: 3 down for every 4 across.
 
 This is called **implicit differentiation**. The equation holds $y$ without saying outright what it is, which is what implicit means.
 
@@ -47,19 +47,19 @@ $$
 y=4-\tfrac34(x-3).
 $$
 
-The line at a right angle to it is the **normal**. Its slope is $-1$ divided by the tangent's slope, so $\tfrac43$. The string runs from $(0,0)$ to $(3,4)$, which has just that slope. The stone leaves at a right angle to the string, whichever point we choose, because the string has the slope $y/x$ and the tangent has $-x/y$. (On the axes one of the two is vertical and the other level.)
+The line at a right angle to it is the **normal**. A line that goes $p$ across and $q$ up has the slope $q/p$. Turn it by a right angle, and it goes $-q$ across and $p$ up, so its slope is $-p/q$. That is $-1$ divided by the first slope. For the tangent's $-\tfrac34$ it gives $\tfrac43$. The string runs from $(0,0)$ to $(3,4)$, which has just that slope. The stone leaves at a right angle to the string, whichever point we choose, because the string has the slope $y/x$ and the tangent has $-x/y$, which is $-1$ divided by it. (On the axes one of the two is vertical and the other level.)
 
 <Label is="maths" />
 
 ## The second derivative
 
-The [second derivative](/notes/derivative-notation-and-order#again-and-again) $y''$ is the rate of the slope. It says which way the curve bends. Write $y'$ for $\dv{y}{x}$, which is shorter. Halve the second line above, and it is $x+y\,y'=0$. This too holds all along the curve, so we may differentiate it once more. The $x$ gives 1. The product $y\,y'$ needs the product rule, and gives $y'\cdot y'+y\cdot y''$:
+The [second derivative](/notes/derivative-notation-and-order#again-and-again) $y''$ is the rate of the slope. It says which way the curve bends. Write $y'$ for $\dv{y}{x}$, which is shorter. We had $2x+2y\,y'=0$ for the circle. Divide by 2, and it is $x+y\,y'=0$. This too holds all along the curve, so we may differentiate it once more. The $x$ gives 1. The product $y\,y'$ needs the product rule, and gives $y'\cdot y'+y\cdot y''$:
 
 $$
 1+(y')^2+y\,y''=0.
 $$
 
-At $(3,4)$ we know that $y'=-\tfrac34$, so this says $1+\tfrac9{16}+4y''=0$. The first two make $\tfrac{25}{16}$, and so $y''=-\tfrac{25}{64}$. It is negative, so the slope goes down as we move right. The upper half of a circle does bend downwards.
+At $(3,4)$ we know that $y'=-\tfrac34$, so this says $1+\tfrac9{16}+4y''=0$. The first two make $\tfrac{25}{16}$, so $4y''=-\tfrac{25}{16}$ and $y''=-\tfrac{25}{64}$. It is negative, so the slope goes down as we move right. The upper half of a circle does bend downwards.
 
 <Label is="limit" />
 
@@ -77,18 +77,19 @@ The curve $x^2+xy+y^2=7$ is an ellipse lying at an angle. Show that $(1,2)$ is o
 
 <Answer>
 
-$1+2+4=7$, so the point is on it. The middle term is a product, so its rate is $y+x\,y'$. Collect the terms with $y'$ on one side, $(x+2y)\,y'$, and divide:
+$1+2+4=7$, so the point is on it. The middle term is a product, so its rate is $1\cdot y+x\cdot y'$. Keep the terms with $y'$ on the left, take the others to the right, and divide:
 
 $$
 \begin{align*}
 2x+y+x\,y'+2y\,y'&=0\\
+(x+2y)\,y'&=-(2x+y)\\
 y'&=-\frac{2x+y}{x+2y}.
 \end{align*}
 $$
 
-At $(1,2)$ the slope is $-\tfrac45$.
+At $(1,2)$ the slope is $-\dfrac{2+2}{1+4}=-\tfrac45$.
 
-The tangent is level where $2x+y=0$. Put $y=-2x$ into the equation: $x^2-2x^2+4x^2=3x^2=7$. So $x=\pm\sqrt{7/3}\approx\pm1.53$, with $y\approx\mp3.06$.
+The tangent is level where the top is zero and the bottom isn't, so $2x+y=0$. These points also have to lie on the curve. With $y=-2x$ the bottom is $x-4x=-3x$, which isn't zero unless $x$ is. Put $y=-2x$ into the equation of the curve: $x^2-2x^2+4x^2=3x^2=7$. So $x=\pm\sqrt{7/3}\approx\pm1.53$, with $y\approx\mp3.06$.
 
 </Answer>
 

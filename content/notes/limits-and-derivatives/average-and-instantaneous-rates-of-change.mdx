@@ -37,11 +37,11 @@ $$
 \frac{(3+h)^2-3^2}{h}=\frac{6h+h^2}{h}=6+h.
 $$
 
-As $h$ approaches zero, this approaches 6. So the speedometer shows $\qty{6}{m/s}$, about $\qty{22}{km/h}$. A negative $h$, for a piece that ends at 3 s, leads to the same number.
+As $h$ approaches zero, this approaches 6. So the speedometer shows $\qty{6}{m/s}$, about $\qty{22}{km/h}$. The calculation is the same for a negative $h$, which means a piece that ends at 3 s. With $h=-0.1$ the average is $6-0.1=5.9$, as we found above. So both sides lead to the same number.
 
 <Aside kind="concept" name="Derivative">Its unit is the unit of f divided by the unit of x. Here that is metres per second.</Aside>
 
-Nothing here is special to cars. Take any function $f(x)$. Now $x$ is what we choose, as the time was before, and $f$ is what follows, as the distance was. The change in $f$ over the change in $x$ is the **difference quotient**, and its limit is the **derivative** of $f$ at $a$:
+Nothing here is special to cars. Take any function $f(x)$. The letters change their parts here. For the car $x$ was the distance, and it followed from the time $t$. From now on $x$ is what we choose, as the time was, and $f$ is what follows, as the distance was. When $x$ goes from $a$ to $a+h$, it changes by $h$, and $f$ changes by $f(a+h)-f(a)$. The change in $f$ over the change in $x$ is the **difference quotient**, and its limit is the **derivative** of $f$ at $a$. It is written $f'(a)$ and read "f prime of a":
 
 <Key role="definition" says="The average rate over a piece, as the piece shrinks to nothing.">
 
@@ -53,15 +53,24 @@ $$
 
 It is the **instantaneous rate of change** of $f$ at $a$, and the slope of the tangent there.
 
+You may also meet the quotient $\frac{f(x)-f(a)}{x-a}$, with $x$ going to $a$. That is the form we used for the falling stone. It is the same thing: call the second place $x$ instead of $a+h$, and then $h$ is $x-a$.
+
+With the slope we can write down the tangent itself. For the car at 3 s it goes through the point where $t=3$ and $x=9$, and it climbs by 6 for every second. So after $t$ seconds it is at $9+6(t-3)$. A car that stopped speeding up at 3 s, and kept its speed, would follow this line.
+
 <Label is="maths" />
 
 ## Every moment at once
 
-We needn't start again for each moment. Do the same steps with $t$ in the place of 3. Now $(t+h)^2=t^2+2th+h^2$, and the $t^2$ cancels:
+We needn't start again for each moment. Do the same steps with $t$ in the place of 3. Now $(t+h)^2=t^2+2th+h^2$. The $t^2$ cancels, and then we divide by $h$:
 
 $$
-\frac{(t+h)^2-t^2}{h}=2t+h\ \to\ 2t.
+\begin{align*}
+\frac{(t+h)^2-t^2}{h}&=\frac{2th+h^2}h\\
+&=2t+h\ \to\ 2t.
+\end{align*}
 $$
+
+Here $t$ stays fixed while $h$ goes to zero.
 
 So the speed after $t$ seconds is $2t$ metres per second: 2 after one second, 6 after three. Finding a derivative from its definition like this is called working **from first principles**.
 
@@ -69,7 +78,7 @@ So the speed after $t$ seconds is $2t$ metres per second: 2 after one second, 6 
 
 ## What a tangent isn't
 
-At school a tangent to a circle touches it at one point only. For other curves that doesn't work. A tangent may meet the curve again further on. It may even cross it where it touches, as the level line does with $x^3$ at 0. What makes it the tangent is that nearby secants settle on it.
+At school a tangent to a circle touches it at one point only. For other curves that doesn't work. A tangent may meet the curve again further on. It may even cross it where it touches, as the level line does with $x^3$ at 0. (There the quotient is $h^3/h=h^2$, which goes to 0, so the tangent is level. But $x^3$ is negative on the left and positive on the right.) What makes it the tangent is that nearby secants settle on it.
 
 We also never put $h=0$ into the quotient, because that would be zero over zero. We simplify first, while $h$ isn't zero, and then take the limit.
 

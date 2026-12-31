@@ -48,7 +48,13 @@ $$
 \int_1^b\frac{\dd{x}}{x^p}=\frac{b^{1-p}-1}{1-p}.
 $$
 
-If $p$ is more than 1, the power $1-p$ is negative. Then $b^{1-p}$ goes to zero as $b$ grows, and $\frac{-1}{1-p}=\frac1{p-1}$ is left. If $p$ is less than 1, $b^{1-p}$ grows without end. Near zero it is the other way round, because there $\varepsilon^{1-p}$ goes to zero only for $p$ below 1:
+If $p$ is more than 1, the power $1-p$ is negative. Then $b^{1-p}$ goes to zero as $b$ grows, and $\frac{-1}{1-p}=\frac1{p-1}$ is left. If $p$ is less than 1, $b^{1-p}$ grows without end. Near zero, start at a small $\varepsilon$:
+
+$$
+\int_\varepsilon^1\frac{\dd{x}}{x^p}=\frac{1-\varepsilon^{1-p}}{1-p}.
+$$
+
+Now it is the other way round. $\varepsilon^{1-p}$ goes to zero only if the power $1-p$ is positive, so for $p$ below 1. Then $\frac1{1-p}$ is left:
 
 | Integral | Converges for | Value |
 | --- | --- | --- |
@@ -75,9 +81,34 @@ So the integral from 1 onwards converges.
 
 ## When signs change
 
-All functions here are continuous on the interval, except at a bad end. The comparisons also need functions that aren't negative. For others, look at $\abs{f}$ first. If $\int\abs{f}$ converges, so does $\int f$. The plus parts and the minus parts are then finite each by itself. This is **absolute convergence**.
+The comparisons need functions that aren't negative. For others, look at $\abs{f}$ first. If $\int\abs{f}$ converges, so does $\int f$, for a function that is continuous except at the bad end. For the area above the axis and the area below it are both at most as large as the whole area under $\abs{f}$. So each is finite by itself, and so is their difference. This is **absolute convergence**.
 
-Sometimes only the cancelling saves it. $\int_1^\infty\frac{\sin x}x\dd{x}$ converges, because each hump takes back part of the one before, and the humps shrink to nothing. With bars around the sine nothing is taken back. The humps shrink only like $\frac1x$, and we know that such areas add up without end. This is **conditional convergence**.
+Sometimes only the cancelling saves it. Look at $\int_1^\infty\frac{\sin x}x\dd{x}$. Each hump takes back part of the one before, and the humps shrink to nothing. Integration by parts shows that this is enough. Take $u=\frac1x$ and $v=-\cos x$:
+
+$$
+\begin{align*}
+\int_1^b\frac{\sin x}x\dd{x}&=\Big[-\frac{\cos x}x\Big]_1^b\\
+&\quad-\int_1^b\frac{\cos x}{x^2}\dd{x}.
+\end{align*}
+$$
+
+The bracket has a limit, because $\frac{\cos b}b$ goes to zero. The last integral converges absolutely, because $\frac{\abs{\cos x}}{x^2}$ is at most $\frac1{x^2}$. So the integral converges.
+
+Now take $\frac{\abs{\sin x}}x$, where nothing is taken back. Go hump by hump.
+
+1. One hump of $\abs{\sin x}$, such as the one from $\pi$ to $2\pi$, has the area 2.
+2. The hump that ends at $x=n\pi$ is divided by $x$, which is at most $n\pi$ there. So its area is at least $\frac2{n\pi}$.
+3. Add the humps for $n=2,3,4$ and so on. Together they have at least the area
+
+$$
+\frac2\pi\left(\frac12+\frac13+\frac14+\dots\right).
+$$
+
+Does this sum have an end? Draw a bar of height $\frac1n$ from $n$ to $n+1$ for each term.
+
+<Drawing name="bars-over-tail">The bars have the areas 1/2, 1/3, 1/4 and so on. Together they cover the area under 1/x.</Drawing>
+
+The curve $\frac1x$ falls, so each bar reaches above it. The area under $\frac1x$ grows without end, and so does the sum. The factor $\frac2\pi$ in front can't change that. So $\int_1^\infty\frac{\abs{\sin x}}x\dd{x}$ diverges. A function that converges only thanks to its signs has **conditional convergence**.
 
 <Label is="limit" />
 
@@ -85,7 +116,7 @@ Sometimes only the cancelling saves it. $\int_1^\infty\frac{\sin x}x\dd{x}$ conv
 
 What is $\int_{-1}^1\frac{\dd{x}}x$? The function is odd, so one would like to say 0. Leave out a gap around zero, from $-\varepsilon$ to $\varepsilon$. The two sides cancel exactly, and the limit is 0.
 
-But leave out the gap from $-\varepsilon$ to $2\varepsilon$ instead. The left side gives $\ln\varepsilon$, the right side $-\ln2\varepsilon$, and together
+But leave out the gap from $-\varepsilon$ to $2\varepsilon$ instead. With the antiderivative $\ln\abs{x}$, the left side gives $\ln\varepsilon-\ln1=\ln\varepsilon$. The right side gives $\ln1-\ln2\varepsilon=-\ln2\varepsilon$. As $\ln2\varepsilon=\ln2+\ln\varepsilon$, together that is
 
 $$
 \ln\varepsilon-\ln2\varepsilon=-\ln2.

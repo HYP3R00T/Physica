@@ -48,7 +48,7 @@ $$
 
 </Key>
 
-There can be only one such number. The speeds can't all end up within 0.01 of 9.8 and also within 0.01 of 9.9.
+There can be only one such number. Suppose the speeds had two limits, 9.8 and 9.9. Then all speeds close enough to the moment would have to be within 0.01 of 9.8, so below 9.81. They would also have to be within 0.01 of 9.9, so above 9.89. No number is both. The same argument works for any two different numbers, because we can always ask for a distance smaller than half the gap between them.
 
 People often say that a function never reaches its limit. It may. The steady function $f(x)=5$ has the limit 5 everywhere, and equals it all the time.
 
@@ -60,7 +60,9 @@ Coming only from smaller numbers gives the **left-hand limit**, written $x\to a^
 
 <Drawing name="no-limit">In the first graph the two sides disagree. The second one is $\sin(1/x)$, which never settles near zero.</Drawing>
 
-Think of a lamp that lights up at once. It has brightness 0 on one side of the moment and full brightness on the other. The two sides disagree, so there is no limit. The function $\sin(1/x)$ swings between −1 and 1. As $x$ approaches zero, $1/x$ grows without end. A sine goes through one full swing each time its angle grows by $2\pi$, so there are endlessly many swings on the way to zero. They close in on nothing.
+Think of a lamp that lights up at once. It has brightness 0 on one side of the moment and full brightness on the other. The two sides disagree, so there is no limit. The function $\sin(1/x)$ swings between −1 and 1. As $x$ approaches zero, $1/x$ grows without end. Measure the angle in radians, where a full turn is $2\pi$. A sine goes through one full swing each time its angle grows by $2\pi$, so there are endlessly many swings on the way to zero.
+
+You can name the places. The sine is 0 when its angle is a multiple of $2\pi$, so $\sin(1/x)=0$ at $x=\frac1{2\pi}$, $\frac1{4\pi}$, $\frac1{6\pi}$ and so on. Let the angle grow by another quarter of a swing, which brings $x$ a little nearer to zero, and the sine is 1. So between any two of these places there is one where the function is 1. However close to zero you look, you find both values. A limit would have to be near 0 and near 1 at once, so there is none.
 
 A third way to fail is to grow without end. Near zero, $1/x^2$ passes every number you name: at 0.1 it is 100, and at 0.01 it is already $\num{10000}$. We write $\lim_{x\to0}1/x^2=\infty$. That describes how it fails: infinity isn't a number it gets close to.
 
@@ -74,7 +76,9 @@ $$
 \lim_{t\to\infty}T(t)=\qty{20}{\degreeCelsius}.
 $$
 
-This is a **limit at infinity**. On a graph the curve levels out along a straight line.
+This is a **limit at infinity**. It means that $T(t)$ gets as close to 20 as we like, once $t$ is large enough. On a graph the curve levels out along a straight line.
+
+Here is one you can work out. What does $\dfrac{3t+1}t$ do for large $t$? Divide each term on top by $t$, and it is $3+\dfrac1t$. For $t=100$ that is 3.01, and for $t=1000$ it is 3.001. The part $1/t$ becomes as small as we like, so the limit is 3.
 
 <Label is="maths" />
 
@@ -101,6 +105,10 @@ This is the formal definition of a limit. For every $\varepsilon>0$ there is a $
 $$
 0<\abs{x-a}<\delta\quad\text{gives}\quad\abs{f(x)-L}<\varepsilon.
 $$
+
+Read it piece by piece. $\abs{x-a}$ is the distance between $x$ and the place $a$. It has to be less than $\delta$, so $x$ is close to $a$. It also has to be more than 0, so $x$ isn't $a$ itself. $\abs{f(x)-L}$ is the distance between the value and the limit, and it then comes out less than $\varepsilon$. The order matters: $\varepsilon$ is chosen first, and $\delta$ may depend on it. Our graph was a straight line, so one simple formula gave $\delta$. For a curve you may have to look harder, but the question is the same.
+
+The definition also shows why the lamp has no limit. Call full brightness 1, and choose $\varepsilon=\frac14$. Whatever $\delta$ we answer with, there are moments within $\delta$ of the switch where the brightness is 0, and others where it is 1. No number $L$ is within $\frac14$ of both. So no $\delta$ works, whichever $L$ we try.
 
 <Label is="check" />
 

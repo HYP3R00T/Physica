@@ -15,7 +15,7 @@ The speed counts hours and the clock counts minutes. If you change the clock to 
 
 ## The width changes too
 
-An integral adds bars, height times width. If you measure along the axis with a new variable $u$, the bars get new widths. So $\dd{x}$ can't just be renamed $\dd{u}$. If $x$ is a time in hours and $u=60x$ the same time in minutes, each piece is 60 times as wide in $u$ as in $x$, and $\dd{u}=60\dd{x}$.
+An integral adds bars, height times width. If you measure along the axis with a new variable $u$, the bars get new widths. So $\dd{x}$ can't just be renamed $\dd{u}$. Say $x$ is a time in hours, and $u=60x$ is the same time in minutes. Half an hour is 0.5 wide in $x$ and 30 wide in $u$. In general each piece is 60 times as wide in $u$ as in $x$, and $\dd{u}=60\dd{x}$.
 
 In general the stretching differs from place to place. It is the rate of $u$:
 
@@ -65,6 +65,8 @@ $$
 
 </Key>
 
+Here is why it holds. Let $F$ be an antiderivative of $f$. The chain rule says that $F(g(x))$ has the derivative $f(g(x))\cdot g'(x)$, which is just what stands on the left. So the left side is $F(g(x))+C$. The right side is $F(u)+C$, and with $u=g(x)$ that is the same.
+
 A constant that is missing can be supplied. In $\int x\,e^{-x^2}\dd{x}$ take $u=x^2$. Then $\dd{u}=2x\dd{x}$, but there is only $x\dd{x}$, which is $\tfrac12\dd{u}$. The $\tfrac12$ is a constant and can go in front. So the integral is $\tfrac12\int e^{-u}\dd{u}=-\tfrac12e^{-u}+C$, which is $-\tfrac12e^{-x^2}+C$.
 
 If the inside is just $kx+c$, divide by $k$: an antiderivative of $\cos(3x+1)$ is $\tfrac13\sin(3x+1)$.
@@ -82,13 +84,19 @@ $$
 \end{align*}
 $$
 
-Then you never have to go back to $x$. Don't keep the old bounds with the new variable. Here that would give 0.43, which is wrong.
+In general, the bounds $a$ and $b$ for $x$ become $g(a)$ and $g(b)$ for $u$:
+
+$$
+\int_a^bf\big(g(x)\big)\,g'(x)\dd{x}=\int_{g(a)}^{g(b)}f(u)\dd{u}.
+$$
+
+Both sides are $F(g(b))-F(g(a))$. Then you never have to go back to $x$. Don't keep the old bounds with the new variable. Here that would give 0.43, which is wrong.
 
 <Label is="limit" />
 
 ## What can't be supplied
 
-In $\int e^{-x^2}\dd{x}$ there is no $x$ beside the exponential. An $x$ isn't a constant, so you can't supply it as we supplied the $\tfrac12$. For positive $x$ you can still write it with $u$, since $x=\sqrt u$. But that gives $\tfrac12\int\frac{e^{-u}}{\sqrt u}\dd{u}$, which is no easier. In fact [no formula](/notes/integration-strategy#no-formula-at-all) made of the usual functions exists.
+In $\int e^{-x^2}\dd{x}$ there is no $x$ beside the exponential. An $x$ isn't a constant, so you can't supply it as we supplied the $\tfrac12$. For positive $x$ you can still write it with $u$, since $x=\sqrt u$. From $\dd{u}=2x\dd{x}$ we get $\dd{x}=\frac{\dd{u}}{2x}=\frac{\dd{u}}{2\sqrt u}$. But that gives $\tfrac12\int\frac{e^{-u}}{\sqrt u}\dd{u}$, which is no easier. In fact [no formula](/notes/integration-strategy#no-formula-at-all) made of the usual functions exists.
 
 A second trap is quieter. Use $u=x^2$ on $\int_{-1}^1x^2\dd{x}$. Then $u$ runs from 1 to 1, and the answer seems to be 0. The right one is $\tfrac23$. See what happened. From $\dd{u}=2x\dd{x}$ we get $\dd{x}=\frac{\dd{u}}{2x}$, so
 
@@ -108,7 +116,7 @@ Find $\int\frac{x}{1+x^2}\dd{x}$, then $\int_0^{\pi/2}\sin^2x\cos x\dd{x}$, then
 
 - Take $u=1+x^2$, so $\dd{u}=2x\dd{x}$ and $x\dd{x}=\tfrac12\dd{u}$. The integral is $\tfrac12\int\frac{\dd{u}}u$, which gives $\tfrac12\ln(1+x^2)+C$. No absolute value is needed, because $1+x^2$ is always positive.
 - $u=\sin x$ and $\dd{u}=\cos x\dd{x}$. The bounds become 0 and 1: $\int_0^1u^2\dd{u}=\tfrac13$.
-- Write $\frac{\sin x}{\cos x}$ and take $u=\cos x$, so $\dd{u}=-\sin x\dd{x}$. That is $-\int\frac{\dd{u}}u$, so the result is $-\ln\abs{\cos x}+C$, where the cosine isn't zero.
+- Write $\frac{\sin x}{\cos x}$ and take $u=\cos x$, so $\dd{u}=-\sin x\dd{x}$. That is $-\int\frac{\dd{u}}u$, and $\frac1u$ has the antiderivative $\ln\abs{u}$. So the result is $-\ln\abs{\cos x}+C$, where the cosine isn't zero.
 
 </Answer>
 

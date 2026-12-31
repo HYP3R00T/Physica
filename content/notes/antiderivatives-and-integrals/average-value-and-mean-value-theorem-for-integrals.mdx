@@ -46,7 +46,8 @@ In a room at $\qty{20}{\degreeCelsius}$ our tea follows $T=20+60\,e^{-t/10}$, wi
 $$
 \begin{align*}
 \bar T&=\frac1{10}\Big[20t-600\,e^{-t/10}\Big]_0^{10}\\
-&=20+60\left(1-e^{-1}\right)\approx58.
+&=\frac{200-600\,e^{-1}+600}{10}\\
+&=80-60\,e^{-1}\approx58.
 \end{align*}
 $$
 
@@ -58,7 +59,13 @@ Halfway between start and end is right for a steady change, but not in general.
 
 ## Does the tea ever have it?
 
-Yes, at least once. The average can't lie above the highest value or below the lowest. A continuous function takes [every value between](/notes/continuity#what-you-get-for-it) those two. So it takes its average too:
+Yes, at least once. Let $m$ be the lowest value and $M$ the highest. We know [a bound for the integral](/notes/definite-integrals-and-signed-area#rules-you-can-see): it lies between $m(b-a)$ and $M(b-a)$. Divide by $b-a$:
+
+$$
+m\le\frac1{b-a}\int_a^bf(x)\dd{x}\le M.
+$$
+
+So the average can't lie above the highest value or below the lowest. A continuous function takes [every value between](/notes/continuity#what-you-get-for-it) those two. So it takes its average too:
 
 <Key role="result" says="At some c between a and b, the value is the average value. For continuous f.">
 
@@ -70,7 +77,7 @@ $$
 
 This is the **mean value theorem for integrals**. For the tea, solve $20+60\,e^{-c/10}=57.9$. Take away 20 and divide by 60, and $e^{-c/10}\approx0.632$. The logarithm of both sides says $-c/10\approx-0.459$. So $c\approx4.6$ minutes.
 
-It is the [mean value theorem](/notes/mean-value-theorem) again in other clothes. Let $f$ be the speed of a car. Then the integral is the distance, and the distance divided by the time is the average speed. At some moment the car has just that speed.
+It is the [mean value theorem](/notes/mean-value-theorem) again in other clothes. Let $f$ be the speed of a car. Its antiderivative $F$ is the position, so the average of $f$ is $\frac{F(b)-F(a)}{b-a}$, the average rate from that note. The integral is the distance, and the distance divided by the time is the average speed. At some moment the car has just that speed.
 
 <Label is="limit" />
 

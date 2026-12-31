@@ -33,6 +33,8 @@ Why two answers? The bars make a number positive. For positive $h$, $\abs{h}$ is
 
 ## Smooth enough for a slope
 
+What does "nearly a straight line" mean? Take $x^2$ at 1, where the slope is 2. The straight line there climbs by $2h$ over a step $h$. The curve climbs by $(1+h)^2-1=2h+h^2$. So the line misses by $h^2$. For a step of 0.1 that is 0.01, compared with a climb of about 0.2. For a step of 0.01 it is 0.0001, compared with 0.02. The miss shrinks much faster than the step. That is why the curve looks straight when you zoom in. At a corner no line can do this on both sides at once.
+
 <Aside kind="concept" name="Differentiable function">Near the point, a straight line is a good stand-in for it.</Aside>
 
 A function is **differentiable** at a point if its derivative exists there. The limits from the two sides are called the **one-sided derivatives**. The derivative exists when both exist and are the same number.
@@ -40,20 +42,20 @@ A function is **differentiable** at a point if its derivative exists there. The 
 There are three usual ways to fail on a curve without gaps:
 
 - A **corner**, where the two slopes differ, as in $\abs{x}$ at 0.
-- A **cusp**, where the curve gets steeper without end and comes back the other way. $\sqrt{\abs{x}}$ does this at 0. From 0 to a small positive $h$ its average slope is $\sqrt h/h=1/\sqrt h$. That is 10 for $h=0.01$ and 100 for $h=0.0001$, and it never settles.
-- A **vertical tangent**, where the slope grows without end and keeps its sign, as in $\sqrt[3]{x}$ at 0.
+- A **cusp**, where the curve gets steeper without end and comes back the other way. $\sqrt{\abs{x}}$ does this at 0. From 0 to a small positive $h$ its average slope is $\sqrt h/h=1/\sqrt h$. That is 10 for $h=0.01$ and 100 for $h=0.0001$, and it never settles. On the other side the step is negative and the curve is still above, so the slope is $-10$ and then $-100$.
+- A **vertical tangent**, where the slope grows without end and keeps its sign, as in $\sqrt[3]{x}$ at 0. For $h=0.001$ the root is 0.1, and the average slope is $0.1/0.001=100$. For $h=-0.001$ both numbers are negative, and it is 100 again.
 
 <Label is="maths" />
 
 ## Which one is stronger?
 
-All three examples are continuous. So continuous doesn't mean differentiable. The other way round it works. To see it, ask how much $f$ changes over a small step $h$. Divide that change by $h$ and multiply by $h$ again, which alters nothing as long as $h$ isn't zero:
+A function can be continuous, or differentiable, or both. Does one of these bring the other with it? All three examples are continuous: at 0, the values of $\abs{x}$, $\sqrt{\abs{x}}$ and $\sqrt[3]{x}$ go to 0, which is also their value there. But none has a derivative. So continuous doesn't mean differentiable. The other way round it works. To see it, ask how much $f$ changes over a small step $h$. Divide that change by $h$ and multiply by $h$ again, which alters nothing as long as $h$ isn't zero:
 
 $$
 f(a+h)-f(a)=\frac{f(a+h)-f(a)}{h}\cdot h.
 $$
 
-If $f$ is differentiable, the fraction approaches the number $f'(a)$, while $h$ approaches zero. Their product approaches zero. So $f(a+h)$ approaches $f(a)$, which is what continuous means.
+If $f$ is differentiable, the fraction approaches the number $f'(a)$, while $h$ approaches zero. By the limit law for products, the right side approaches $f'(a)\cdot0=0$. So the left side does too: $f(a+h)$ approaches $f(a)$, which is what continuous means. The argument needs a real number $f'(a)$. If the fraction grows without end, "endless times zero" decides nothing, and that is why the cusp and the vertical tangent can be continuous without a derivative.
 
 <Key role="result" says="A function with a derivative at a point has no jump there.">
 
@@ -81,7 +83,7 @@ A toy track follows the curve $y=x^2$ up to $x=1$. From there it goes on as a st
 
 <Answer>
 
-Without a gap the heights agree at $x=1$: $1=m+c$. Without a kink the slopes agree too. The slope of $x^2$ is $2x$, which is 2 there. So $m=2$. Put that into $1=m+c$, and $c=-1$.
+Without a gap the heights agree at $x=1$: $1=m+c$. Without a kink the slopes agree too. The slope of $x^2$ is $2x$, which is 2 there. From the right the slope is that of the straight piece, $m$. The one-sided derivatives have to be equal, so $m=2$. Put that into $1=m+c$, and $c=-1$.
 
 If the pieces meet but $m$ isn't 2, the track is continuous and not differentiable at the joint. The car gets a knock.
 

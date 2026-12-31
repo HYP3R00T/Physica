@@ -7,7 +7,7 @@ description: From how fast something changes to how much there is. A phone can f
 
 <Label is="question" />
 
-You fill a bath, but the plug leaks. The deeper the water, the faster it leaks. Say that for the first ten minutes the water gains $12-t$ litres per minute, after $t$ minutes.
+You fill a bath, but the plug leaks. The deeper the water, the faster it leaks, so the gain gets smaller. To keep the numbers simple, say that for the first ten minutes the water gains $12-t$ litres per minute, after $t$ minutes.
 
 How much water is in the bath after 10 minutes?
 
@@ -15,7 +15,7 @@ How much water is in the bath after 10 minutes?
 
 ## Start plus change
 
-You can't say yet. The rate tells you what is added, not what was there. Say the bath held 20 litres at the start. For what is added, an antiderivative of $12-t$ is $12t-\tfrac12t^2$. At 10 it is $120-50$, and at 0 it is 0:
+You can't say yet. If you found 70 litres, that is right for what is added. But the rate can't tell you what was there before. Say the bath held 20 litres at the start. For what is added, an antiderivative of $12-t$ is $12t-\tfrac12t^2$. At 10 it is $120-50$, and at 0 it is 0:
 
 $$
 \begin{align*}
@@ -24,7 +24,7 @@ V&=20+\int_0^{10}(12-t)\dd{t}\\
 \end{align*}
 $$
 
-This is the fundamental theorem, read as bookkeeping:
+This is the fundamental theorem, read as bookkeeping. Call the amount $Q$ and its rate $Q'$. Then $Q$ is an antiderivative of $Q'$, so the integral of $Q'$ from $a$ to $b$ is $Q(b)-Q(a)$. Take $Q(a)$ to the other side:
 
 <Key role="result" says="What there is now is what there was, plus everything the rate has added.">
 
@@ -57,7 +57,7 @@ If the unit comes out wrong, so did the integral.
 
 A phone in a train usually finds its place from satellites. In a tunnel it can't see them. But it has a sensor that feels its acceleration, say a steady $\qty{0.5}{m/s^2}$. When the tunnel begins, the train runs at $\qty{10}{m/s}$. Count time and distance from there.
 
-Integrate once for the velocity and once more for the position. Each time we need an initial value. The velocity starts at 10, and the acceleration adds to it. The position starts at 0, and the velocity adds to that. The upper bound is the time $t$, so inside we call the time $\tau$:
+Integrate once for the velocity and once more for the position. Each time we need an initial value. The velocity starts at 10, and the acceleration adds to it. The position starts at 0, and the velocity adds to that. The upper bound is the time $t$, so inside we call the time $\tau$. In the second integral 10 gives $10\tau$, and $0.5\,\tau$ gives $0.5\cdot\tfrac12\tau^2=0.25\,\tau^2$:
 
 $$
 \begin{align*}
@@ -75,7 +75,7 @@ After 20 seconds the train runs at $10+0.5\cdot20=\qty{20}{m/s}$. It is $10\cdot
 
 Say the sensor always reads $\qty{0.01}{m/s^2}$ too much. That is a thousandth of the pull of gravity. The first integral turns this into an error of $0.01\,t$ in the speed, and the second into $0.005\,t^2$ in the position.
 
-After one minute that is 18 metres. After ten minutes it is 1800 metres. An integral adds up everything, errors included. So a phone needs to see its satellites again before long.
+After one minute, 60 seconds, that is $0.005\cdot3600=18$ metres. After ten minutes the time is 10 times as long, and its square 100 times as large, so it is 1800 metres. An integral adds up everything, errors included. So a phone needs to see its satellites again before long.
 
 <Label is="check" />
 

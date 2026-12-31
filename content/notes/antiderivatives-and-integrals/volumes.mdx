@@ -17,7 +17,7 @@ How full is the bowl? Make a guess first.
 
 <Drawing name="bowl-slice">Lengths in centimetres. The height y is measured from the bottom of the bowl.</Drawing>
 
-Cut the water into thin level slices. Each is nearly a flat disc. Its volume is its area times its thickness $\dd{y}$. Add them all:
+Cut the water into thin level slices. Each is nearly a flat disc. The edge of the slice is slanted, so a disc isn't quite right. But every slice is larger than the disc at its lower face and smaller than the disc at its upper one. Those two differ by a ring as thin as the slice, and as the slices get thinner, all the rings together shrink to nothing. So the discs are good enough. The volume of a disc is its area times its thickness $\dd{y}$. Add them all:
 
 <Key role="result" says="The area of each slice, times its thickness, added up.">
 
@@ -42,7 +42,8 @@ The slice is a disc, so its area is $\pi$ times that. The water reaches from $y=
 $$
 \begin{align*}
 V&=\int_0^5\pi\,(20y-y^2)\dd{y}\\
-&=\pi\Big[10y^2-\frac{y^3}3\Big]_0^5\approx\qty{654}{cm^3}.
+&=\pi\Big[10y^2-\frac{y^3}3\Big]_0^5\\
+&=\pi\,(250-41.7)\approx\qty{654}{cm^3}.
 \end{align*}
 $$
 
@@ -72,7 +73,11 @@ If the shape is hollow, each slice is a **washer**, a disc with a hole. From the
 
 ## Peel it like an onion
 
-Take the hill under $y=4-x^2$, from $x=0$ to 2, and turn it about the y axis. Instead of slicing it, peel it into thin **shells**. Each is an upright tube around the axis. Cut one open and unroll it, like the label of a tin. (The inside is a little shorter than the outside, but for a very thin shell that makes no difference.) It is as long as the circle it came from, $2\pi x$. It is as high as the curve, $4-x^2$, and $\dd{x}$ thick. Multiply the three for its volume. Then $x\,(4-x^2)=4x-x^3$, with the antiderivative $2x^2-\tfrac14x^4$:
+Take the hill under $y=4-x^2$, from $x=0$ to 2, and turn it about the y axis. Instead of slicing it, peel it into thin **shells**. Each is an upright tube around the axis.
+
+<Drawing name="one-shell">One shell at the distance x from the axis, and the same shell cut open and laid flat.</Drawing>
+
+Cut one open and unroll it, like the label of a tin. (The inside is a little shorter than the outside, but for a very thin shell that makes no difference.) It is as long as the circle it came from, $2\pi x$. It is as high as the curve, $4-x^2$, and $\dd{x}$ thick. Multiply the three for its volume. Then $x\,(4-x^2)=4x-x^3$, with the antiderivative $2x^2-\tfrac14x^4$:
 
 $$
 \begin{align*}
@@ -81,7 +86,7 @@ V&=\int_0^22\pi x\,(4-x^2)\dd{x}\\
 \end{align*}
 $$
 
-Level discs give the same. There the radius squared is $4-y$, and $\int_0^4\pi\,(4-y)\dd{y}=8\pi$. Use whichever is easier to write down.
+Level discs give the same. Solve $y=4-x^2$ for $x^2$, and the radius squared is $4-y$. An antiderivative is $4y-\tfrac12y^2$, so $\int_0^4\pi\,(4-y)\dd{y}=8\pi$. Use whichever is easier to write down.
 
 <Label is="limit" />
 
@@ -89,7 +94,7 @@ Level discs give the same. There the radius squared is $4-y$, and $\int_0^4\pi\,
 
 Washers and shells need a shape that lies on one side of the axis. Take the whole hill under $y=4-x^2$, from $x=-2$ to 2, and turn it about the y axis. The right half alone already fills the whole solid, and the left half would only fill it again. Put $-2$ to 2 into the formula for shells, and it even gives 0, because $2\pi x$ is negative on the left. A distance from the axis can't be negative. So use one half only.
 
-If the two sides aren't mirror images, draw one slice of the solid first, and see from where to where it reaches.
+If the two sides aren't mirror images, draw one slice of the solid first, and see from where to where it reaches. Turn a rectangle that reaches from $x=-1$ to $x=2$ about the line $x=0$, for instance. A level slice then reaches out to 2, and the part from $-1$ to 0 falls inside it, so only the right side counts.
 
 <Label is="check" />
 
