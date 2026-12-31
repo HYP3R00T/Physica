@@ -1,0 +1,162 @@
+---
+title: Scope of the particle description
+description: Push yourself off a wall, and the wall does no work on you. When the work–energy theorem for a particle is enough, and what it can't tell.
+---
+
+<BuildsOn>Builds on [Net work and change in kinetic energy](/notes/net-work-and-change-in-kinetic-energy), [Particle model](/notes/particle-model) and [Translating reference frames](/notes/translating-reference-frames).</BuildsOn>
+
+<Label is="question" />
+
+You stand on skates with bent arms and your hands against a wall. You push, and you roll away backward. You had no kinetic energy before, and now you have some.
+
+The only horizontal force on you is the push of the wall. But while it acts, your hands stay where they are. The displacement at the place of the force is zero, so the wall does no work. (We look from the ground, where the wall is at rest.)
+
+Where does your kinetic energy come from?
+
+<Label is="idea" />
+
+## Translational, rotational and internal energy
+
+A particle has a mass and a place, and nothing else. It has no arms to stretch, no muscles and no temperature. The only energy it can have by itself is the **translational kinetic energy** $\tfrac12mv^2$. For a particle, net work has nowhere else to go, and this is why $W_\text{net}=\Delta E_\text{k}$ is exact.
+
+A real body has more places for energy:
+
+- **Translational kinetic energy**, $\tfrac12Mv_\text{cm}^2$, of the motion of the whole. Here $M$ is the total mass and $v_\text{cm}$ the speed of the [centre of mass](/notes/particle-model#which-point).
+- **Rotational kinetic energy**, when the body turns about its centre of mass. A spinning top has it, although it doesn't go anywhere.
+- **Internal energy**, everything that is hidden inside: the disordered motion of the molecules, which we notice as temperature, and the energy stored in chemical bonds, in a bent bow or in a wound-up spring.
+
+Your kinetic energy came from inside. Your muscles turned chemical energy from food into motion. The wall was needed to push against, because without an external force your centre of mass can't be accelerated. But the wall didn't supply the energy.
+
+So for the skater, two questions have two different answers. *What accelerates you?* The force of the wall. *Where does the energy come from?* Your muscles.
+
+<Label is="maths" />
+
+## What is still true for the centre of mass
+
+The particle calculation isn't useless here. For any body, the second law holds for the total mass and the centre of mass. The reason is that the parts of a body push and pull on each other only in pairs of equal and opposite forces, so in the sum over all parts [the internal forces cancel](/notes/newtons-third-law#why-internal-forces-cancel) and only the external ones are left. And the centre of mass is the average place of all the mass, so its acceleration is the average over all the mass:
+
+$$
+\sum\vb{F}_\text{ext}=M\,\vb{a}_\text{cm}.
+$$
+
+This looks exactly like the second law for a particle of the mass $M$ at the place of the centre of mass. So the same derivation as in the last note gives the same kind of result:
+
+<Key role="result" says="For any body. The external forces, multiplied by the displacement of the centre of mass, give the change in translational kinetic energy.">
+
+$$
+\int\Bigl(\sum\vb{F}_\text{ext}\Bigr)\cdot\dd{\vb{r}_\text{cm}}=\Delta\left(\tfrac12M\,v_\text{cm}^2\right)
+$$
+
+</Key>
+
+Say you have $\qty{60}{kg}$, your centre of mass moves $\qty{0.40}{m}$ until your arms are straight, and over this distance the wall pushes with an average of $\qty{120}{N}$:
+
+$$
+\begin{align*}
+120\cdot0.40&=\tfrac12\cdot60\cdot v_\text{cm}^2\\
+48&=30\,v_\text{cm}^2\\
+v_\text{cm}&=\sqrt{1.6}\approx\qty{1.3}{m/s}
+\end{align*}
+$$
+
+The speed is right. But the 48 joules on the left are *not the work of the wall*. To be work, the force has to be multiplied by the displacement of the place where it acts, and your hands didn't move. The left side is sometimes called **pseudowork**.
+
+Still, the number tells you something about energy. The wall gives you none, so all the kinetic energy you have at the end must come from inside you. If your arms were light and nothing were lost as heat, your muscles would supply exactly these 48 joules. In reality they use up more.
+
+ For a particle, work and pseudowork are the same, since a particle has only one place.
+
+<Label is="maths" />
+
+## One consistent frame for work and kinetic energy
+
+Kinetic energy depends on the reference frame, and so does work, because displacements do. Does the theorem survive when we change the frame?
+
+In a train at $V=\qty{30}{m/s}$ you push a suitcase of $\qty{10}{kg}$ forward with $\qty{20}{N}$ along a smooth floor, over $\qty{2.0}{m}$ of the train.
+
+**Seen from the train.** The work is $20\cdot2.0=\qty{40}{J}$. The suitcase starts at rest, so
+
+$$
+\tfrac12\cdot10\cdot v'^2=40\quad\Rightarrow\quad v'=\sqrt8\approx\qty{2.83}{m/s}.
+$$
+
+**Seen from the platform.** The force is the same, but the suitcase moves much further, because the train moves on. The acceleration is $20/10=\qty{2.0}{m/s^2}$, so the push lasts $t=v'/a=2.83/2.0\approx\qty{1.414}{s}$. In that time the train covers $30\cdot1.414\approx\qty{42.43}{m}$, and the suitcase covers $42.43+2.0=\qty{44.43}{m}$. The work is
+
+$$
+W=20\cdot44.43\approx\qty{889}{J}.
+$$
+
+And the change in kinetic energy, from 30 to $30+2.83=\qty{32.83}{m/s}$, is
+
+$$
+\Delta E_\text{k}=\tfrac12\cdot10\cdot(32.83^2-30^2)=5\cdot177.8\approx\qty{889}{J}.
+$$
+
+Both numbers are far larger than in the train, and again they agree. The theorem holds in every inertial frame. But you can't take the work from one frame and the kinetic energy from another: 40 isn't 889. So choose a frame at the start and measure *everything* in it.
+
+<Label is="means" />
+
+## Speed information and direction information
+
+The theorem gives you one equation between numbers. So it can tell you one number, the final *speed*. It says nothing about the direction.
+
+You stand on a balcony $\qty{5.0}{m}$ above the ground and throw a ball at $\qty{10}{m/s}$, once straight up, once horizontally and once straight down. Without air, only gravity does work, $+mg\cdot5.0$ each time:
+
+$$
+\begin{align*}
+m\,g\cdot5.0&=\tfrac12m\,v^2-\tfrac12m\cdot10^2\\
+v^2&=10^2+2\cdot9.8\cdot5.0&&\text{multiply by }\tfrac2m\\
+&=198\\
+v&\approx\qty{14}{m/s}
+\end{align*}
+$$
+
+All three hit the ground at the same speed. But they hit it at different times, and the one thrown horizontally comes in at a slant while the other two fall straight down. The theorem knows nothing of that. For the direction, you need the path or the components of the velocity. For the time, you need the second law. If the path is known beforehand, as for a sledge on a track, the direction comes from the track.
+
+<Label is="limit" />
+
+## When may you use the particle?
+
+Ask what happens inside. The particle description is safe when the body keeps its shape, doesn't turn, and nothing inside it supplies or takes up energy that you care about. A suitcase on a smooth floor is such a case.
+
+It is not enough by itself for
+
+- **a body that pushes itself off**: a jumper, a walker, a swimmer, a car. The energy comes from inside.
+- **a body that rolls or spins**: some of the work goes into rotation.
+- **a body that gets warm or is squashed**: some of the energy goes into it and doesn't come back as motion.
+
+Then you have to draw up an account that includes all of these forms of energy. The last notes of this unit begin with that.
+
+<Label is="check" />
+
+## A car drives off
+
+A car speeds up on a level road. The road pushes the tyres forward by static friction. While a piece of the tyre touches the road, it doesn't slip.
+
+1. How much work does the road do on the car, seen from the road?
+2. The car has $\qty{1200}{kg}$, and the forward force is $\qty{3000}{N}$ over a distance of $\qty{50}{m}$. How fast is it then, without air resistance?
+3. Where does the kinetic energy come from?
+
+<Answer>
+
+1. Zero. The piece of tyre that touches the road is at rest while it touches. The force acts on a place with no displacement.
+2. Use the equation for the centre of mass:
+
+$$
+\begin{align*}
+3000\cdot50&=\tfrac12\cdot1200\cdot v_\text{cm}^2\\
+150000&=600\,v_\text{cm}^2\\
+v_\text{cm}&=\sqrt{250}\approx\qty{16}{m/s}
+\end{align*}
+$$
+
+That is about 57 km/h.
+
+3. From the fuel or the battery, so from inside the car. The road supplies the force and the engine supplies the energy. (The engine has to supply a little more than $\qty{150}{kJ}$, because the wheels also turn.)
+
+</Answer>
+
+<Next>
+
+The theorem doesn't mention time. Whether you climb the stairs in ten seconds or in a minute, the work against gravity is the same. Your legs would disagree. What they notice is the [average power](/notes/average-power).
+
+</Next>

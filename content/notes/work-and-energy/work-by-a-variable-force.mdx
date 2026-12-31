@@ -1,0 +1,194 @@
+---
+title: Work by a variable force
+description: Drawing a bow gets harder the further you pull. How to add up the work when the force changes on the way, in magnitude or in direction.
+---
+
+<BuildsOn>Builds on [Work by a constant force](/notes/work-by-a-constant-force) and on [Definite integrals and signed area](/notes/definite-integrals-and-signed-area).</BuildsOn>
+
+<Label is="question" />
+
+You draw a bow. At first the string gives way easily. After half a metre you have to pull with $\qty{140}{N}$ to hold it.
+
+How much work have you done? $140\cdot0.50=\qty{70}{J}$ is too much, because you didn't pull with 140 newtons all the way. And $0\cdot0.50=0$, with the force at the start, is no better.
+
+<Label is="idea" />
+
+## Infinitesimal displacement and work
+
+The formula $W=\vb{F}\cdot\Delta\vb{r}$ needs a constant force. So cut the path into pieces so short that the force hardly changes on any one of them. On each piece the old formula works, nearly. Then add up the pieces.
+
+Make the pieces shorter and shorter, and the error goes to zero. A piece of the path that is as short as we like is called an **infinitesimal displacement**, $\dd{\vb{r}}$. The work on it is
+
+$$
+\dd{W}=\vb{F}\cdot\dd{\vb{r}}.
+$$
+
+The sum of all of them is an integral, as in [Riemann integration](/notes/riemann-integration):
+
+<Key role="definition" says="Work by any force along a path. Add up the scalar products of the force and each tiny displacement, from the start A to the end B.">
+
+$$
+W=\int_A^B\vb{F}\cdot\dd{\vb{r}}
+$$
+
+</Key>
+
+If $\vb{F}$ is constant, it can be taken out of the integral, and the $\dd{\vb{r}}$ add up to the whole displacement: $W=\vb{F}\cdot\Delta\vb{r}$. So this is the general definition of work, and the one in the last note is a special case.
+
+<Label is="maths" />
+
+## In one dimension: the bow
+
+If the body moves along a straight line, choose $x$ along it. Then $\dd{\vb{r}}$ has only an $x$ component, $\dd{x}$, and only the $x$ component of the force counts:
+
+<Key role="result" says="Work along a straight line, from position x₁ to x₂.">
+
+$$
+W=\int_{x_1}^{x_2}F_x\dd{x}
+$$
+
+</Key>
+
+Suppose the force of your hand on the string grows in proportion to the draw $x$, from 0 to $\qty{140}{N}$ at $\qty{0.50}{m}$. That is roughly true for a simple bow. The factor is
+
+$$
+\frac{\qty{140}{N}}{\qty{0.50}{m}}=\qty{280}{N/m},
+$$
+
+so $F_x=280\,x$ in newtons, with $x$ in metres. Then
+
+$$
+\begin{align*}
+W&=\int_0^{0.50}280\,x\dd{x}\\
+&=280\left[\tfrac12x^2\right]_0^{0.50}&&\text{an antiderivative of }x\text{ is }\tfrac12x^2\\
+&=280\cdot\left(\tfrac12\cdot0.50^2-0\right)\\
+&=280\cdot0.125\\
+&=\qty{35}{J}
+\end{align*}
+$$
+
+That is half of the 70 joules we would get with the final force. It makes sense: the force grows evenly from 0 to 140, so its average over the distance is 70 newtons, and $70\cdot0.50=35$.
+
+<Label is="maths" />
+
+## Signed area under a force–position graph
+
+An integral is an area. So the work is the area between the graph of $F_x$ against $x$ and the $x$ axis. For the bow it is a triangle with the base 0.50 and the height 140, and $\tfrac12\cdot0.50\cdot140=35$.
+
+It is a **signed area**. Where $F_x$ is negative and the body moves towards positive $x$, the force acts against the motion, and the area counts as negative work.
+
+<Drawing name="wagon-work">The force of the coupling on a railway wagon between two stations. The two areas are equal, one positive and one negative.</Drawing>
+
+A locomotive moves a wagon from one station to the next. Let $x$ be the position of the wagon along the track. Over the first $\qty{100}{m}$ the coupling between the two pulls the wagon forward with $\qty{20}{kN}$. Then both coast for $\qty{120}{m}$, and the coupling doesn't pull at all. We leave out the small resistance. Over the last $\qty{80}{m}$ the locomotive brakes and holds the wagon back, and the force is $\qty{-25}{kN}$. The force is constant on each part, so the integral is a sum of three rectangles:
+
+$$
+\begin{align*}
+W&=\int_0^{100}20\dd{x}+\int_{100}^{220}0\dd{x}+\int_{220}^{300}(-25)\dd{x}\\
+&=20\cdot100+0+(-25)\cdot80\\
+&=2000-2000=0
+\end{align*}
+$$
+
+in kilonewtons times metres, which are kilojoules. The first part does $+\qty{2000}{kJ}$ and the last does $\qty{-2000}{kJ}$. Over the whole trip the work is zero. It is no accident that the wagon stands still at both ends, and a later note explains the connection.
+
+If the body moves back, towards negative $x$, the bounds of the integral are swapped and the sign changes with them. When you let the string come back slowly from 0.50 to 0, your hand still pulls the same way but moves the other way, and its work is $\int_{0.50}^0280\,x\dd{x}=\qty{-35}{J}$.
+
+<Label is="maths" />
+
+## Integration along a trajectory
+
+The direction of the force can change as well. You pull a child on a sledge round a bend, a quarter of a circle with the radius $R=\qty{20}{m}$. The rope is level, and it always points along the path. You pull with a steady $\qty{50}{N}$. How much work is that?
+
+The magnitude of the force is constant, but the force isn't. At the start it points one way, and at the end it points at a right angle to that. So we integrate along the path, the **trajectory**. Such an integral is called a **line integral**, and there is a method for it: describe the path with one variable, and turn everything into that variable.
+
+**1. Describe the path.** Put the origin at the centre of the circle, and let $\varphi$ be the angle from the $x$ axis. (The letter $\theta$ is taken: it is the angle between force and displacement.) The sledge is at
+
+$$
+\vb{r}=(R\cos\varphi,\;R\sin\varphi),
+$$
+
+and $\varphi$ runs from 0 to $\tfrac\pi2$.
+
+**2. Find the infinitesimal displacement.** When $\varphi$ changes by $\dd{\varphi}$, each component changes by its derivative times $\dd{\varphi}$:
+
+$$
+\dd{\vb{r}}=(-R\sin\varphi,\;R\cos\varphi)\dd{\varphi}.
+$$
+
+**3. Write the force in the same variable.** It has the magnitude $F$ and points along the path. The vector $(-\sin\varphi,\;\cos\varphi)$ points along $\dd{\vb{r}}$ and has the length 1, so
+
+$$
+\vb{F}=F\,(-\sin\varphi,\;\cos\varphi).
+$$
+
+**4. Take the scalar product.**
+
+$$
+\begin{align*}
+\vb{F}\cdot\dd{\vb{r}}&=F\,(-\sin\varphi)(-R\sin\varphi)\dd{\varphi}+F\cos\varphi\cdot R\cos\varphi\dd{\varphi}\\
+&=F\,R\,(\sin^2\varphi+\cos^2\varphi)\dd{\varphi}\\
+&=F\,R\dd{\varphi}&&\text{because }\sin^2\varphi+\cos^2\varphi=1
+\end{align*}
+$$
+
+**5. Integrate.**
+
+$$
+\begin{align*}
+W&=\int_0^{\pi/2}F\,R\dd{\varphi}=F\,R\cdot\tfrac\pi2\\
+&=50\cdot20\cdot1.571\approx\qty{1570}{J}
+\end{align*}
+$$
+
+Look at $R\cdot\tfrac\pi2$. It is the length of the quarter circle, $\qty{31.4}{m}$. So when a force of constant magnitude always points along the path, the work is force times *path length*. The straight line from start to end is only $20\sqrt2\approx\qty{28.3}{m}$ long, and with that you would have found too little.
+
+This gives a useful way to think about any path. On each piece only the **tangential component** $F_t$ counts, the component along the path. If $\dd{s}$ is the length of the piece, then $\vb{F}\cdot\dd{\vb{r}}=F_t\dd{s}$. In components, the same thing reads
+
+$$
+W=\int_A^B\left(F_x\dd{x}+F_y\dd{y}+F_z\dd{z}\right).
+$$
+
+<Label is="limit" />
+
+## You have to know the force on the way
+
+To integrate, you need the force at every place that the body passes. Sometimes it is given by the place, as for the bow. Sometimes it depends on more: the drag of the air depends on the speed, so you must know the motion first. And in general the work depends on *which* path is taken, not only on its ends. That matters so much that it has its own note, [Conservative forces](/notes/conservative-forces).
+
+Real bows aren't quite proportional either. For a measured curve you would take the readings and add up strips, as in [Midpoint, trapezoidal and Simpson's rules](/notes/midpoint-trapezoidal-and-simpsons-rules).
+
+<Label is="check" />
+
+## Half a draw, and a rough floor
+
+1. How much work does the first half of the draw take, from 0 to $\qty{0.25}{m}$? And the second half?
+2. You push a chest $\qty{6.0}{m}$ across a floor. The floor gets rougher as you go, and you need the force $40+10x$ in newtons, with $x$ in metres. How much work do you do?
+
+<Answer>
+
+1. First half:
+
+$$
+W=280\cdot\tfrac12\cdot0.25^2=280\cdot0.03125=\qty{8.75}{J}.
+$$
+
+The whole draw takes 35 joules, so the second half takes $35-8.75=\qty{26.25}{J}$, three times as much. The distance is the same, but the force is larger all the way.
+
+2. Integrate:
+
+$$
+\begin{align*}
+W&=\int_0^{6.0}(40+10x)\dd{x}\\
+&=\left[40x+5x^2\right]_0^{6.0}\\
+&=240+180=\qty{420}{J}
+\end{align*}
+$$
+
+As an area it is a rectangle, $40\cdot6=240$, with a triangle on top, $\tfrac12\cdot6\cdot60=180$.
+
+</Answer>
+
+<Next>
+
+The sledge isn't only pulled by you. The snow rubs, the Earth pulls down, the ground pushes up. Each of these forces does its own work. How do they add up? [Work by multiple forces](/notes/work-by-multiple-forces) counts them.
+
+</Next>

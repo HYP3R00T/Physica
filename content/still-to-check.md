@@ -546,6 +546,129 @@ What somebody should look at before a note is called reviewed. Readers never see
 
 - The wrong idea this note works on is that friction on the upper box points against its motion.
 
+## [Work by a constant force](notes/work-and-energy/work-by-a-constant-force.mdx)
+
+- The wrong idea this note works on is that every effort is work, such as holding a suitcase still.
+- That muscles use energy while they hold something has no source beside it.
+
+## [Work by a variable force](notes/work-and-energy/work-by-a-variable-force.mdx)
+
+- The wrong idea this note works on is that work is the largest force times the distance.
+- A bow whose force grows evenly is a simplification. Real bows differ. The forces on the railway wagon are made up.
+
+## [Work by multiple forces](notes/work-and-energy/work-by-multiple-forces.mdx)
+
+- The wrong idea this note works on is that no net work means that nobody did any work.
+
+## [Elementary work models](notes/work-and-energy/elementary-work-models.mdx)
+
+- The wrong idea this note works on is that a longer way down means more work by gravity.
+- The coefficients of friction are made up.
+
+## [Translational kinetic energy of a particle](notes/work-and-energy/translational-kinetic-energy-of-a-particle.mdx)
+
+- The wrong idea this note works on is that twice the speed means twice the kinetic energy.
+
+## [Changes in kinetic energy](notes/work-and-energy/changes-in-kinetic-energy.mdx)
+
+- The wrong idea this note works on is that you may subtract the speeds first and square the difference.
+
+## [Net work and change in kinetic energy](notes/work-and-energy/net-work-and-change-in-kinetic-energy.mdx)
+
+- The wrong idea this note works on is that a little more speed means a little more braking distance.
+- The box on the work–energy theorem is labelled a result, and its margin note a principle, because there is no label for a theorem.
+- An agent read only the abstract of the paper by Lawson and McDermott.
+
+## [Scope of the particle description](notes/work-and-energy/scope-of-the-particle-description.mdx)
+
+- The wrong idea this note works on is that the force that speeds a body up must also do work on it.
+- What the net force times the displacement of the centre of mass is called differs from book to book.
+
+## [Average power](notes/work-and-energy/average-power.mdx)
+
+- The wrong idea this note works on is that more power means more work.
+
+## [Instantaneous power](notes/work-and-energy/instantaneous-power.mdx)
+
+- The wrong idea this note works on is that a steady speed takes no power.
+- The resistance on the cyclist is a typical value without a source.
+
+## [Units and dimensions of power](notes/work-and-energy/units-and-dimensions-of-power.mdx)
+
+- The wrong idea this note works on is that a kilowatt hour is a power.
+- The typical powers and the daily energy from food have no source beside them.
+
+## [Conservative forces](notes/work-and-energy/conservative-forces.mdx)
+
+- The wrong idea this note works on is that a force that depends only on the place is always conservative.
+
+## [Potential energy](notes/work-and-energy/potential-energy.mdx)
+
+- The wrong ideas this note works on are that potential energy sits in one body, and that it isn't real until it is used.
+
+## [Force and potential energy in one dimension](notes/work-and-energy/force-and-potential-energy-in-one-dimension.mdx)
+
+- The wrong idea this note works on is that the force is large where the potential energy is large.
+
+## [Uniform gravity near Earth's surface](notes/work-and-energy/uniform-gravity-near-earths-surface.mdx)
+
+- The wrong idea this note works on is that mgh is the potential energy of a body, whatever the zero level.
+- The energy in chocolate and the efficiency of muscles have no source beside them.
+
+## [Newton's law of universal gravitation](notes/work-and-energy/newtons-law-of-universal-gravitation.mdx)
+
+- The wrong idea this note works on is that the heavier of two bodies pulls harder.
+- The story of Cavendish rests on an article of the American Physical Society. An agent read that and the opening pages of his paper of 1798.
+
+## [Gravitational field](notes/work-and-energy/gravitational-field.mdx)
+
+- The wrong idea this note works on is that there is no gravity where the field is zero, or where astronauts float.
+- The distance from the Sun to the Earth is a rounded value.
+
+## [Potential energy of two gravitating masses](notes/work-and-energy/potential-energy-of-two-gravitating-masses.mdx)
+
+- The wrong idea this note works on is that the potential energy goes to zero at the centre and grows without end further out.
+
+## [Gravitational potential](notes/work-and-energy/gravitational-potential.mdx)
+
+- The wrong idea this note works on is that the potential is another word for the potential energy.
+- The potential has the letter Φ here. The page on notation has no rule for it. Rajesh hasn't chosen.
+- The Moon is treated as if it stood still beside the Earth.
+- The proof for a spherical shell is in this note. The later unit on gravitation lists the shell theorem as a topic, so that note should link here or take the proof over.
+
+## [Ideal linear springs](notes/work-and-energy/ideal-linear-springs.mdx)
+
+- The wrong idea this note works on is that a stretch from 5 to 10 centimetres takes as much work as one from 0 to 5.
+
+## [Mechanical energy](notes/work-and-energy/mechanical-energy.mdx)
+
+- The wrong idea this note works on is that the mechanical energy is always the same.
+
+## [Energy of interacting particles](notes/work-and-energy/energy-of-interacting-particles.mdx)
+
+- The wrong idea this note works on is that each of two bodies has the whole potential energy of the pair.
+
+## [Conservation of mechanical energy](notes/work-and-energy/conservation-of-mechanical-energy.mdx)
+
+- The wrong idea this note works on is that equal speeds at the end mean equal times.
+
+## [Changes in mechanical energy](notes/work-and-energy/changes-in-mechanical-energy.mdx)
+
+- The wrong idea this note works on is that friction destroys energy.
+
+## [One-dimensional energy curves](notes/work-and-energy/one-dimensional-energy-curves.mdx)
+
+- The wrong idea this note works on is that the curve is a track, or a graph of position against time.
+- An agent read the paper by Stephanik and Shaffer.
+
+## [Equilibrium and stability](notes/work-and-energy/equilibrium-and-stability.mdx)
+
+- The wrong idea this note works on is that a body where no force acts always comes back after a push.
+
+## Force and potential energy in several dimensions
+
+- This topic of Work and energy has no note yet. It needs multivariable calculus, which comes first.
+
 ## Hidden drafts on vectors
 
 - Old short drafts in `notes/vectors-and-vector-operations`, kept as raw material. Every topic of the unit now has a note of its own, so they may go once Rajesh agrees. Their order: coordinate vectors, vector operations, span and coefficients, dot products and norms, angles and projections, lines and planes, real vector spaces, independence and bases, cross and triple products.

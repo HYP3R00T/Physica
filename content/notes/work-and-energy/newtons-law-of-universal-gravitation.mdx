@@ -1,0 +1,201 @@
+---
+title: Newton's law of universal gravitation
+description: You attract the person beside you, and the same rule holds the Moon on its orbit. How strong gravity is between any two bodies.
+---
+
+<BuildsOn>Builds on [Newton's third law](/notes/newtons-third-law), [Weight near Earth's surface](/notes/weight-near-earths-surface) and [Uniform circular motion](/notes/uniform-circular-motion).</BuildsOn>
+
+<Label is="question" />
+
+The Earth pulls on you. Does the person sitting next to you pull on you as well? If so, why don't you notice?
+
+And what does it have to do with the Moon?
+
+<Label is="idea" />
+
+## The apple and the Moon
+
+Near the ground, everything falls with $\qty{9.8}{m/s^2}$. The Moon is about 60 times as far from the Earth's centre as we are. (Why we count from the centre comes further down.) In the exercise of [Uniform circular motion](/notes/uniform-circular-motion#the-moon) we found its acceleration towards the Earth from its orbit: $\qty{0.0027}{m/s^2}$. Compare the two:
+
+$$
+\frac{9.8}{0.0027}\approx3600=60^2.
+$$
+
+At 60 times the distance, the acceleration is $60^2$ times smaller. So one and the same pull can explain the apple and the Moon, if it gets weaker with the *square* of the distance. This is called an **inverse-square dependence**: the force is proportional to $1/r^2$.
+
+What about the masses? The pull of the Earth on a stone is proportional to the mass of the stone, since all stones fall alike. So we have a rule: *the pull on a body is proportional to the mass of that body*.
+
+Now look at it from the other side. By the third law, the stone also pulls the Earth. Here the Earth is the body that is pulled. If the rule holds for every body, it holds for the Earth too: the pull on the Earth is proportional to the mass of the *Earth*.
+
+And the third law says that these two pulls are equally strong. It is one and the same number. So this number is proportional to the mass of the stone, and also to the mass of the Earth. Proportional to both masses means proportional to their product, $m_1m_2$.
+
+Newton claimed that this holds not only for the Earth, but for every body in the universe[^newton-seven]. That is why the law is called *universal*.
+
+<Label is="maths" />
+
+## The law
+
+<Aside kind="law" name="Law of gravitation">For point masses and spheres. It fails for very strong gravity, where general relativity is needed.</Aside>
+
+<Key role="law" says="Newton's law of universal gravitation. Any two point masses attract each other along the line that joins them.">
+
+$$
+F=G\,\frac{m_1\,m_2}{r^2}
+$$
+
+</Key>
+
+Here $F$ is the magnitude of the force on each of the two, $m_1$ and $m_2$ are the masses, and $r$ is the distance between them. $G$ is the **gravitational constant**. It is the same for all bodies, and its value is[^codata-g]
+
+$$
+G=\qty{6.674e-11}{N.m^2/kg^2}.
+$$
+
+Its unit is just what is needed to turn $\unit{kg^2/m^2}$ into newtons.
+
+As a vector equation, let $\vu{r}$ be the unit vector that points from body 1 to body 2. The force on 2 points back towards 1:
+
+$$
+\vb{F}_{\text{on 2 by 1}}=-G\,\frac{m_1\,m_2}{r^2}\,\vu{r}.
+$$
+
+<Label is="means" />
+
+## Mutual attraction between masses
+
+The formula contains $m_1$ and $m_2$ in the same way. Swap them, and nothing changes. So the force on 1 by 2 has the same magnitude as the force on 2 by 1, and it points the opposite way. This is Newton's third law. You pull the Earth up as hard as it pulls you down.
+
+Now your neighbour. Two people of $\qty{70}{kg}$ sit $\qty{1.0}{m}$ apart. People aren't points, so this gives only a rough value:
+
+$$
+\begin{align*}
+F&=\num{6.674e-11}\cdot\frac{70\cdot70}{1.0^2}\\
+&=\num{6.674e-11}\cdot4900\\
+&\approx\qty{3.3e-7}{N}
+\end{align*}
+$$
+
+That is a third of a millionth of a newton. A grain of sand one millimetre wide weighs forty times as much. The attraction is there, but it can't move you. The static friction of your chair matches it, and it could hold you against a pull a billion times as strong.
+
+Gravity is weak because $G$ is so small. It takes a whole planet to make a force that you can feel.
+
+<Label is="means" />
+
+## What the square does
+
+Because the distance is squared, small changes in distance have a large effect:
+
+| Distance | Force |
+| --- | --- |
+| $r$ | $F$ |
+| $2r$ | $\tfrac14F$ |
+| $3r$ | $\tfrac19F$ |
+| $10r$ | $\tfrac1{100}F$ |
+
+The force gets small quickly, but it never becomes zero. Gravity has no edge beyond which it stops.
+
+<Label is="idea" />
+
+## Point masses and centre-to-centre separation
+
+What is "the distance" between you and the Earth? Some of the Earth is right under your feet, and some is 12 700 kilometres away, on the other side. Each piece pulls with its own force, in its own direction. The law speaks about **point masses**, bodies so small compared with their separation that there is only one distance. For large bodies, all these small pulls would have to be added up as vectors.
+
+For a sphere the result is astonishingly simple, and Newton proved it[^newton-spheres]:
+
+<Key role="result" says="A spherically symmetric mass distribution, seen from outside. (This is also called its exterior field.)">
+
+Outside a sphere whose density depends only on the distance from its centre, gravity is exactly as if the whole mass were a point at the centre.
+
+</Key>
+
+So for planets, moons and balls, $r$ is the **centre-to-centre separation**. For you on the ground, it is the radius of the Earth, 6371 kilometres, and not zero. The Earth may have a heavy core and a light crust. That doesn't matter, as long as each shell is the same all the way round.
+
+We use this result for now. The proof comes in [Gravitational potential](/notes/gravitational-potential#proof-for-a-spherical-shell), where it is much easier.
+
+*Inside* a sphere it is different. A hollow shell doesn't pull at all on a body inside it: the near side pulls more strongly but there is less of it, and the two effects cancel. So when you go down a deep mine, think of the Earth as cut in two: a ball below your depth, and round it a shell that goes all the way round the globe. You are inside that shell, so it no longer pulls you. Only the ball counts.
+
+<Label is="maths" />
+
+## Weighing the Earth
+
+At the ground, two expressions describe the same force on a body of mass $m$: its weight $mg$ and the law of gravitation with the mass $M$ of the Earth and its radius $R$. Set them equal:
+
+$$
+\begin{align*}
+m\,g&=G\,\frac{M\,m}{R^2}\\
+g&=\frac{G\,M}{R^2}&&\text{divide by }m\\
+M&=\frac{g\,R^2}{G}&&\text{multiply by }R^2\text{, divide by }G
+\end{align*}
+$$
+
+The first two lines show once more why all bodies fall alike: $m$ cancels. The third gives the mass of the Earth:
+
+$$
+\begin{align*}
+M&=\frac{9.8\cdot(\num{6.371e6})^2}{\num{6.674e-11}}\\
+&=\frac{\num{3.98e14}}{\num{6.674e-11}}\approx\qty{6.0e24}{kg}
+\end{align*}
+$$
+
+To know the mass of the Earth, one has to know $G$, and for that one has to measure the tiny attraction between two bodies in a laboratory. Henry Cavendish measured this attraction in 1798, with lead balls and a thin wire that twists. He used it to find the density of the Earth[^cavendish]. The value of $G$ follows from the same measurement, but he didn't write it down. Even today $G$ is known only to about 22 parts in a million[^codata-g].
+
+<Label is="limit" />
+
+## Where it stops
+
+**Near an irregular body.** For a potato-shaped asteroid, the centre-to-centre formula is good only from far away.
+
+**Very strong gravity or very high precision.** Near neutron stars and black holes, and in the finest details of Mercury's orbit, Einstein's general relativity is needed.
+
+**No reason given.** The law says how strong gravity is. It doesn't say how two bodies can pull on each other through empty space. The next note takes a step towards that.
+
+<Label is="check" />
+
+## The Moon, and a place between
+
+The Moon has a mass of $\qty{7.35e22}{kg}$, the Earth $\qty{5.97e24}{kg}$, and their centres are $\qty{3.84e8}{m}$ apart.
+
+1. With what force does the Earth pull the Moon? And the Moon the Earth?
+2. On the straight line between them there is a place where a spacecraft is pulled equally hard by both. Is it halfway? Find how far it is from the centre of the Earth.
+
+<Answer>
+
+1. Both forces have the same magnitude:
+
+$$
+\begin{align*}
+F&=\num{6.674e-11}\cdot\frac{\num{5.97e24}\cdot\num{7.35e22}}{(\num{3.84e8})^2}\\
+&=\num{6.674e-11}\cdot\frac{\num{4.39e47}}{\num{1.475e17}}\\
+&\approx\qty{2.0e20}{N}
+\end{align*}
+$$
+
+2. Not halfway. The Earth has the larger mass, so the place has to be closer to the Moon. Let $x$ be its distance from the Earth and $d-x$ its distance from the Moon, with $d=\qty{3.84e8}{m}$. The mass $m$ of the spacecraft is on both sides, and so is $G$:
+
+$$
+\begin{align*}
+\frac{G\,M_\text{E}\,m}{x^2}&=\frac{G\,M_\text{M}\,m}{(d-x)^2}\\
+\frac{(d-x)^2}{x^2}&=\frac{M_\text{M}}{M_\text{E}}=\frac{\num{7.35e22}}{\num{5.97e24}}\approx0.0123\\
+\frac{d-x}{x}&=\sqrt{0.0123}\approx0.111&&\text{both sides are positive}\\
+d-x&=0.111\,x\\
+x&=\frac{d}{1.111}\approx\qty{3.46e8}{m}
+\end{align*}
+$$
+
+That is nine tenths of the way to the Moon.
+
+</Answer>
+
+<Next>
+
+To find the pull on you, on an apple and on a satellite at the same place, we would do the same calculation three times, with only the last mass different. There is a better way, which describes what the Earth does to the space around it: the [gravitational field](/notes/gravitational-field).
+
+</Next>
+
+[^newton-seven]: Isaac Newton, [Mathematical Principles of Natural Philosophy, translated by Andrew Motte, Book III, Propositions VII and VIII](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1846)/BookIII-Prop1). Gravity belongs to all bodies in proportion to their matter, and for spheres it follows the inverse square of the distance between the centres.
+
+[^codata-g]: NIST, [CODATA value: Newtonian constant of gravitation](https://physics.nist.gov/cgi-bin/cuu/Value?bg). The 2022 value and its uncertainty.
+
+[^newton-spheres]: Isaac Newton, [Mathematical Principles of Natural Philosophy, translated by Andrew Motte, Book I, Section XII, Propositions LXX to LXXVI](https://en.wikisource.org/wiki/The_Mathematical_Principles_of_Natural_Philosophy_(1846)/BookI-XII). Attraction inside and outside spherical shells and spheres, also when the density changes with the distance from the centre.
+
+[^cavendish]: American Physical Society, [June 1798: Cavendish weighs the world](https://aps.org/apsnews/2008/06/1798-cavendish-weighs-world), APS News (2008). The apparatus, and what he used it for.

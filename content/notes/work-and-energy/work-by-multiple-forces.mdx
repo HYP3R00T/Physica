@@ -1,0 +1,144 @@
+---
+title: Work by multiple forces
+description: Four forces act on a sledge at once. You can add up their work, or add up the forces first, and for a particle both give the same net work.
+---
+
+<BuildsOn>Builds on [Work by a variable force](/notes/work-by-a-variable-force) and on the sledge from [Free-body diagrams](/notes/free-body-diagrams).</BuildsOn>
+
+<Label is="question" />
+
+A child sits on a sledge, $\qty{30}{kg}$ together. You pull with $\qty{100}{N}$ on a rope that rises at 30°, and the snow rubs with $\qty{40}{N}$. The Earth pulls down with $\qty{294}{N}$ and the ground pushes up with $\qty{244}{N}$.
+
+The sledge moves $\qty{12}{m}$ forward. How much work is done on it? There are four answers, one for each force. Is there also one for all of them together?
+
+<Label is="maths" />
+
+## Work by individual forces
+
+Each force does its own work, as if the others weren't there. Use $W=Fd\cos\theta$ for each, with the angle between that force and the displacement:
+
+| Force on the sledge | Magnitude | Angle | Work |
+| --- | --- | --- | --- |
+| Tension of the rope | $\qty{100}{N}$ | $30^\circ$ | $100\cdot12\cdot\cos30^\circ\approx\qty{+1039}{J}$ |
+| Kinetic friction | $\qty{40}{N}$ | $180^\circ$ | $40\cdot12\cdot(-1)=\qty{-480}{J}$ |
+| Normal force | $\qty{244}{N}$ | $90^\circ$ | $0$ |
+| Weight | $\qty{294}{N}$ | $90^\circ$ | $0$ |
+
+The two vertical forces are the largest on the list, and they do no work at all.
+
+<Label is="idea" />
+
+## Net work
+
+The sum of the work of all the forces on a body is called the **net work**, or total work. Work is a scalar, so we simply add numbers with their signs:
+
+$$
+\begin{align*}
+W_\text{net}&=W_\text{tension}+W_\text{friction}+W_\text{normal}+W_\text{weight}\\
+&=1039-480+0+0=\qty{559}{J}
+\end{align*}
+$$
+
+You put in more than a thousand joules, and friction takes nearly half of it away.
+
+<Label is="maths" />
+
+## Net work and the resultant force
+
+There is a second way. First add the forces as vectors to get the resultant. Then find the work of the resultant.
+
+$$
+\begin{align*}
+\sum F_x&=100\cos30^\circ-40=86.6-40=\qty{46.6}{N}\\
+\sum F_y&=100\sin30^\circ+244-294=50+244-294=0
+\end{align*}
+$$
+
+The resultant points straight forward, along the displacement:
+
+$$
+W_\text{net}=46.6\cdot12\approx\qty{559}{J}.
+$$
+
+It is the same number. Must it be? Take $n$ constant forces on one body, which has one displacement $\Delta\vb{r}$:
+
+$$
+\begin{align*}
+W_\text{net}&=\vb{F}_1\cdot\Delta\vb{r}+\vb{F}_2\cdot\Delta\vb{r}+\dots+\vb{F}_n\cdot\Delta\vb{r}\\
+&=(\vb{F}_1+\vb{F}_2+\dots+\vb{F}_n)\cdot\Delta\vb{r}\\
+&=\Bigl(\sum\vb{F}\Bigr)\cdot\Delta\vb{r}
+\end{align*}
+$$
+
+The second line uses that [brackets open as usual](/notes/scalar-product#without-an-angle) in a scalar product. If the forces change on the way, do the same for each infinitesimal displacement and then integrate. The integral of a sum is the sum of the integrals, so again
+
+<Key role="result" says="For a particle, the sum of the works is the work of the resultant force.">
+
+$$
+W_\text{net}=\sum_iW_i=\int_A^B\Bigl(\sum\vb{F}\Bigr)\cdot\dd{\vb{r}}
+$$
+
+</Key>
+
+Which way should you choose? If you want to know where the work comes from and where it goes, find each work by itself. If you only need the total and already have the resultant, use the resultant.
+
+<Label is="means" />
+
+## Zero net work doesn't mean no work
+
+A crane lifts a load of $\qty{500}{kg}$ by $\qty{10}{m}$ at a steady speed. The velocity is constant, so the resultant is zero, and so is the net work. But look at the forces one by one. The weight is $500\cdot9.8=\qty{4900}{N}$:
+
+$$
+\begin{align*}
+W_\text{crane}&=4900\cdot10=\qty{+49000}{J}\\
+W_\text{weight}&=-4900\cdot10=\qty{-49000}{J}
+\end{align*}
+$$
+
+The motor of the crane has to be paid for its 49 kilojoules, although the net work on the load is zero. So say which work you mean. "The work done on the load" is unclear, while "the work done by the crane" and "the net work" are not.
+
+<Label is="limit" />
+
+## Only if everything has the same displacement
+
+In the proof we took out *one* $\Delta\vb{r}$, the same for every force. That is right for a [particle](/notes/particle-model), and for a body that moves without turning or changing its shape. It fails when the forces act at places that move differently.
+
+Hold a rubber band and stretch it, with your left hand moving left and your right hand moving right. Each hand pulls with $\qty{10}{N}$ at the end, in opposite directions. The resultant force on the band is zero, and the middle of the band stays where it is. If you used the resultant, you would find no work.
+
+But your right hand pulls to the right and moves to the right, so its work is positive. Your left hand pulls to the left and moves to the left, so its work is positive too. Both add up, and nothing cancels. You can feel that it takes work to stretch a rubber band.
+
+So for a body that changes shape or turns, find the work of each force with the displacement of *the place where that force acts*, and then add.
+
+<Label is="check" />
+
+## Two people and a wardrobe
+
+Two people move a wardrobe $\qty{3.0}{m}$ along a level floor. One pushes from behind with $\qty{180}{N}$. The other pulls from the front with $\qty{150}{N}$, both horizontally. Kinetic friction is $\qty{235}{N}$. Find the work of each force, and the net work in both ways.
+
+Is it possible that the net work on a body is negative although it moves forward all the time?
+
+<Answer>
+
+The works are
+
+$$
+\begin{align*}
+W_\text{push}&=180\cdot3.0=\qty{540}{J}\\
+W_\text{pull}&=150\cdot3.0=\qty{450}{J}\\
+W_\text{friction}&=-235\cdot3.0=\qty{-705}{J}
+\end{align*}
+$$
+
+The weight and the normal force are perpendicular to the displacement and do no work. The net work is $540+450-705=\qty{285}{J}$.
+
+With the resultant: $180+150-235=\qty{95}{N}$ forward, and $95\cdot3.0=\qty{285}{J}$.
+
+Yes, it is possible. If the two stop pushing while the wardrobe is still sliding, only friction does work, and the net work is negative while the wardrobe still moves forward. It slows down.
+
+</Answer>
+
+<Next>
+
+The same few forces turn up again and again: gravity, springs, friction, a steady push. It pays to work out the work of each of them once and for all. [Elementary work models](/notes/elementary-work-models) does it on a playground slide.
+
+</Next>

@@ -1,0 +1,187 @@
+---
+title: Potential energy of two gravitating masses
+description: Why the energy that binds you to the Earth is negative, why the formula has 1/r and not 1/r², and how mgh is hidden in it.
+---
+
+<BuildsOn>Builds on [Newton's law of universal gravitation](/notes/newtons-law-of-universal-gravitation), [Conservative forces](/notes/conservative-forces) and [Potential energy](/notes/potential-energy).</BuildsOn>
+
+<Label is="question" />
+
+A rocket carries a satellite of $\qty{1000}{kg}$ up to a height of $\qty{400}{km}$. By $mgh$, its potential energy would grow by $1000\cdot9.8\cdot400000=\qty{3.9e9}{J}$.
+
+But the pull gets weaker on the way up. So the true value must be smaller. How much smaller, and what is the right formula?
+
+<Label is="maths" />
+
+## Work between radial separations
+
+Take two bodies, the Earth with the mass $M$ and a satellite with the mass $m$. Keep the Earth fixed. Let $r$ be the distance between their centres, the **radial separation**. The force on the satellite points inwards, towards smaller $r$, so its component along the outward direction is negative:
+
+$$
+F_r=-\frac{G\,M\,m}{r^2}.
+$$
+
+**A path straight outwards**, from $r_1$ to $r_2$. The work by gravity is
+
+$$
+\begin{align*}
+W&=\int_{r_1}^{r_2}F_r\dd{r}\\
+&=-G\,M\,m\int_{r_1}^{r_2}\frac{1}{r^2}\dd{r}&&\text{constants in front}\\
+&=-G\,M\,m\left[-\frac1r\right]_{r_1}^{r_2}&&\text{an antiderivative of }\frac{1}{r^2}\text{ is }-\frac1r\\
+&=-G\,M\,m\left(-\frac{1}{r_2}+\frac{1}{r_1}\right)\\
+&=G\,M\,m\left(\frac{1}{r_2}-\frac{1}{r_1}\right)
+\end{align*}
+$$
+
+On the way out $r_2$ is larger than $r_1$, so the bracket is negative and gravity does negative work, as expected.
+
+**Any other path.** Split each tiny displacement into a part along the radius, $\dd{r}$, and a part perpendicular to it, sideways. Gravity points along the radius, so the sideways part does no work. What remains is $F_r\dd{r}$ again, and the sum depends only on $r_1$ and $r_2$. So the gravitational force between two bodies is a [conservative force](/notes/conservative-forces), and it has a potential energy.
+
+<Label is="maths" />
+
+## Inverse-distance potential energy
+
+By definition, the change in potential energy is minus the work:
+
+$$
+U(r_2)-U(r_1)=-W=G\,M\,m\left(\frac{1}{r_1}-\frac{1}{r_2}\right).
+$$
+
+Now choose where $U$ is zero. The ground would be possible, but every planet has a different ground. There is one place that suits all bodies: infinitely far away, where the pull has faded away to nothing. Let $r_1$ grow without end. Then $1/r_1\to0$, and we set $U(r_1)\to0$:
+
+$$
+U(r_2)-0=G\,M\,m\left(0-\frac{1}{r_2}\right).
+$$
+
+Write $r$ for $r_2$:
+
+<Key role="result" says="Gravitational potential energy of two point masses or spheres, with the zero at infinite separation.">
+
+$$
+U(r)=-\frac{G\,M\,m}{r}
+$$
+
+</Key>
+
+Notice the $1/r$. The *force* goes with $1/r^2$, and the potential energy goes with $1/r$. Check them against each other with $F_r=-\dv{U}{r}$. The derivative of $-\frac1r$ is $+\frac{1}{r^2}$, so $\dv{U}{r}=+\frac{GMm}{r^2}$ and $F_r=-\frac{GMm}{r^2}$, as it should be.
+
+<Label is="means" />
+
+## Negative gravitational potential energy
+
+With the zero at infinity, $U$ is negative at every finite distance. It means that the two bodies have less energy when they are close together than when they are far apart. To separate them completely, somebody has to supply the missing amount.
+
+<Drawing name="gravity-well">The potential energy of one kilogram and the Earth against the distance from the centre. The dashed line is mgh, drawn from the same starting point at the ground.</Drawing>
+
+For $\qty{1}{kg}$ at the ground, with $GM=\qty{3.986e14}{m^3/s^2}$ and $R=\qty{6.371e6}{m}$:
+
+$$
+U(R)=-\frac{\num{3.986e14}\cdot1}{\num{6.371e6}}\approx\qty{-6.26e7}{J}.
+$$
+
+It takes $\qty{62.6}{MJ}$ to carry one kilogram away from the Earth for good.
+
+Can you do it with one throw, without air? On the way out only gravity acts, and it slows the body down all the time. Take the *smallest* speed that is enough. Then the body gets slower and slower, and its speed goes to zero as the distance grows without end. So all of its kinetic energy is used up on the way. The work of gravity is minus the change in potential energy. The potential energy goes from $U(R)$ to 0, so it changes by $0-U(R)$, and the work is $W=U(R)=-\frac{GMm}{R}$. By the work–energy theorem, this is the change in kinetic energy:
+
+$$
+\begin{align*}
+0-\tfrac12m\,v^2&=-\frac{G\,M\,m}{R}\\
+\tfrac12m\,v^2&=\frac{G\,M\,m}{R}\\
+v&=\sqrt{\frac{2\,G\,M}{R}}&&\text{multiply by }\tfrac2m\text{, take the root}\\
+&=\sqrt{2\cdot\num{6.26e7}}\approx\qty{11200}{m/s}
+\end{align*}
+$$
+
+This is the **escape speed** of the Earth, $\qty{11.2}{km/s}$[^nasa-earth]. The mass $m$ has cancelled, so it is the same for a stone and a spacecraft. With a larger speed at the start, it still has some left far away. We found this speed once before, by [integrating the force to infinity](/notes/infinite-integration-intervals#a-leak-and-a-speed). What is new is the potential energy: now the answer is one line, for any place and any body.
+
+As $r$ grows, $U$ *rises* towards zero, just as $mgh$ rises with the height. Things still fall towards smaller $U$. A negative number that gets closer to zero is a number that grows.
+
+<Label is="maths" />
+
+## Near-surface approximation of the general expression
+
+Where is $mgh$ in all this? Take the difference between the height $h$ and the ground:
+
+$$
+\begin{align*}
+\Delta U&=U(R+h)-U(R)\\
+&=-\frac{G\,M\,m}{R+h}+\frac{G\,M\,m}{R}\\
+&=G\,M\,m\left(\frac1R-\frac{1}{R+h}\right)\\
+&=G\,M\,m\cdot\frac{(R+h)-R}{R\,(R+h)}&&\text{common denominator}\\
+&=\frac{G\,M\,m\,h}{R\,(R+h)}
+\end{align*}
+$$
+
+At the ground $g=\frac{GM}{R^2}$, so $GM=g\,R^2$. Put this in:
+
+$$
+\Delta U=\frac{g\,R^2\,m\,h}{R\,(R+h)}=m\,g\,h\cdot\frac{R}{R+h}.
+$$
+
+<Key role="approximation" says="For heights far below the radius of the Earth, the last factor is nearly 1.">
+
+$$
+\Delta U=m\,g\,h\,\frac{R}{R+h}\approx m\,g\,h\qquad(h\ll R)
+$$
+
+</Key>
+
+So $mgh$ was no separate law. It is the general formula, looked at from close by. In the drawing it is the tangent to the curve at the ground.
+
+For the satellite, the factor is $6371/6771\approx0.941$:
+
+$$
+\Delta U=\num{3.92e9}\cdot0.941\approx\qty{3.69e9}{J}.
+$$
+
+$mgh$ was too large by about 6%.
+
+<Label is="limit" />
+
+## One energy for two bodies
+
+$U$ belongs to the *pair*. There aren't two energies, one for the Earth and one for the satellite. If you count $-GMm/r$ once for each, you get twice too much. With more than two bodies, there is one such term for each pair, as [Energy of interacting particles](/notes/energy-of-interacting-particles) shows.
+
+We kept the Earth fixed. That is right for a satellite, whose mass is tiny in comparison. For two stars of similar mass, both move. $U=-Gm_1m_2/r$ still holds, because for the work of the two forces together only the change in the *distance* counts, whichever star moves. [Energy of interacting particles](/notes/energy-of-interacting-particles#internal-and-external-work) shows this. But then both have kinetic energy.
+
+And the formula is for outside. *Inside* the Earth, the pull doesn't follow $1/r^2$, so $U$ isn't $-GMm/r$ there. It doesn't go to minus infinity at the centre.
+
+<Label is="check" />
+
+## A meteorite and the Moon
+
+1. A piece of rock starts almost at rest, very far away from the Earth, and falls straight towards it. Leave out the air and the Sun. At what speed does it reach the ground?
+2. Find the escape speed of the Moon, with $GM=\qty{4.903e12}{m^3/s^2}$ and $R=\qty{1.737e6}{m}$[^nasa-moon].
+3. At which distance from the centre of the Earth is the potential energy half of its value at the ground?
+
+<Answer>
+
+1. Far away $U=0$. At the ground $U=-GMm/R$. The change is $-GMm/R$, so gravity has done the work $+GMm/R$, and
+
+$$
+\tfrac12m\,v^2=\frac{G\,M\,m}{R}\quad\Rightarrow\quad v\approx\qty{11.2}{km/s}.
+$$
+
+It is the escape speed once more. Escaping is falling, played backwards.
+
+2. With the formula from above:
+
+$$
+v=\sqrt{\frac{2\cdot\num{4.903e12}}{\num{1.737e6}}}\approx\qty{2380}{m/s}.
+$$
+
+That is about a fifth of the value for the Earth.
+
+3. $-\frac{GMm}{r}=\tfrac12\cdot\left(-\frac{GMm}{R}\right)$ gives $r=2R$. So one Earth radius above the ground, half of the climb out of the Earth's gravity is already done.
+
+</Answer>
+
+<Next>
+
+For the force, we divided by the test mass and got the field. The same trick works for the energy, and it gives something even handier, because energies are plain numbers: the [gravitational potential](/notes/gravitational-potential).
+
+</Next>
+
+[^nasa-earth]: NASA, [Earth Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html). The mass, mean radius, GM and escape velocity of the Earth.
+
+[^nasa-moon]: NASA, [Moon Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html). GM, mean radius and escape velocity of the Moon.

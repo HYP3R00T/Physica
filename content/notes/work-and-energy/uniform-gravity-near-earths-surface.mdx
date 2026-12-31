@@ -1,0 +1,143 @@
+---
+title: Uniform gravity near Earth's surface
+description: You climb a kilometre up a mountain. How much chocolate is that worth? Potential energy from height, and how far the formula reaches.
+---
+
+<BuildsOn>Builds on [Potential energy](/notes/potential-energy), [Net work and change in kinetic energy](/notes/net-work-and-change-in-kinetic-energy) and [Weight near Earth's surface](/notes/weight-near-earths-surface).</BuildsOn>
+
+<Label is="question" />
+
+You climb a mountain. After some hours, the top is $\qty{1000}{m}$ above the car park. Your legs hurt.
+
+How much potential energy have you gained? And how much chocolate is that?
+
+<Label is="maths" />
+
+## Weight and vertical displacement
+
+Near the ground, the weight of a body is the constant force $mg$, straight down. Let $y$ point up. On any path, from the height $y_1$ to the height $y_2$, the **work by gravity** is
+
+$$
+W_\text{gravity}=-m\,g\,(y_2-y_1).
+$$
+
+Each step forward adds nothing, because the weight has no horizontal component. Only the **vertical displacement** counts. The change in potential energy is minus this work:
+
+<Key role="result" says="Height-dependent potential-energy difference in uniform gravity. The h is the vertical displacement, positive upwards.">
+
+$$
+\Delta U=m\,g\,(y_2-y_1)=m\,g\,h
+$$
+
+</Key>
+
+If you have $\qty{70}{kg}$ and climb 1000 metres, then
+
+$$
+\Delta U=70\cdot9.8\cdot1000=\qty{686000}{J}=\qty{686}{kJ}.
+$$
+
+A kilocalorie is about $\qty{4.184}{kJ}$, so this is
+
+$$
+\frac{686}{4.184}\approx\qty{164}{kcal},
+$$
+
+about as much as in 30 grams of chocolate. The zigzags of the path, its length and your speed make no difference to this number.
+
+Your body needs more than that. Muscles turn only about a quarter of the energy they use into work, so you burn something like $4\cdot164\approx\qty{660}{kcal}$ for the climb. That is some 120 grams of chocolate. The rest makes you warm.
+
+<Label is="idea" />
+
+## Choice of reference height
+
+$mgh$ is a *difference*. To speak of the potential energy at one place, choose a **reference height** where $U=0$, and count $y$ from there:
+
+$$
+U(y)=m\,g\,y.
+$$
+
+You could take sea level, the car park or the top. With the zero at the car park, you have $+\qty{686}{kJ}$ at the top. With the zero at the top, you have 0 there and $\qty{-686}{kJ}$ at the car park. The climb is $\qty{686}{kJ}$ either way.
+
+There is one common mistake. The $h$ in $mgh$ isn't "the height above the ground", unless you chose the ground as the reference. A stone that falls into a well simply reaches negative values of $y$.
+
+<Label is="maths" />
+
+## Falling, step by step
+
+Drop a stone from a bridge, $\qty{10}{m}$ above the water, and leave out the air. How fast does it arrive? Only gravity does work, so by the work–energy theorem
+
+$$
+\begin{align*}
+\Delta E_\text{k}&=W_\text{gravity}\\
+\tfrac12m\,v^2-0&=-m\,g\,(0-10)\\
+\tfrac12m\,v^2&=m\,g\cdot10\\
+v^2&=2\,g\cdot10&&\text{multiply by }\tfrac2m\\
+v&=\sqrt{2\cdot9.8\cdot10}=\qty{14}{m/s}
+\end{align*}
+$$
+
+The mass cancels. Potential energy grows in proportion to the mass, and so does kinetic energy, so all stones arrive equally fast. For a drop from rest by the height $h$, the same steps give $v=\sqrt{2gh}$.
+
+<Label is="limit" />
+
+## The uniform-field approximation and its limitations
+
+All this rests on one assumption: that the weight is the same force at every height. In truth the pull gets weaker as you go up. A pull that is the same everywhere is called a **uniform field**, and here it is only an approximation. How far can you trust $mgh$?
+
+We take a result from a [later note](/notes/potential-energy-of-two-gravitating-masses), where it is derived. With $R=\qty{6371}{km}$, the radius of the Earth, the exact difference between the ground and the height $h$ is
+
+$$
+\Delta U=m\,g\,h\cdot\frac{R}{R+h}.
+$$
+
+The last factor is the correction, and it is always a little less than 1:
+
+| Height $h$ | $R/(R+h)$ | $mgh$ is too large by |
+| --- | --- | --- |
+| Mountain, $\qty{1}{km}$ | 0.99984 | 0.016% |
+| Airliner, $\qty{11}{km}$ | 0.9983 | 0.17% |
+| Space station, $\qty{400}{km}$ | 0.941 | 6.3% |
+| One Earth radius, $\qty{6371}{km}$ | 0.5 | 100% |
+
+In the last row the true value is only half of $mgh$, so $mgh$ is twice as large as it should be, 100% too much.
+
+On a mountain the error is far smaller than that of the value of $g$ itself. For satellites the formula is no good.
+
+The direction of gravity is assumed to be the same everywhere too, so the formula is for places that are close together compared with the size of the Earth. And the value of $g$ varies from place to place by up to half a per cent. For precise work you need the local value.
+
+<Label is="check" />
+
+## Water in the mountains
+
+A pumped-storage power station pumps water into a lake $\qty{300}{m}$ higher up when electricity is cheap, and lets it run down through turbines when it is needed.
+
+1. How much potential energy does one cubic metre of water, $\qty{1000}{kg}$, gain? Give it in kilowatt hours too.
+2. The upper lake holds a million cubic metres. How long could it supply a power of $\qty{200}{MW}$, if nothing were lost?
+3. In the summer, the water level in the upper lake is $\qty{5}{m}$ lower. By which percentage does the energy of each cubic metre change?
+
+<Answer>
+
+1. The energy is
+
+$$
+\Delta U=1000\cdot9.8\cdot300=\qty{2.94e6}{J}=\frac{\num{2.94e6}}{\num{3.6e6}}\,\unit{kW.h}\approx\qty{0.82}{kW.h}.
+$$
+
+A tonne of water, lifted as high as a skyscraper, stores less than one kilowatt hour.
+
+2. A million cubic metres store $\qty{2.94e12}{J}$:
+
+$$
+t=\frac{E}{P}=\frac{\num{2.94e12}}{\num{2.00e8}}=\qty{14700}{s}\approx\qty{4}{h}.
+$$
+
+3. The energy is proportional to the height, so it falls by $5/300\approx1.7\%$.
+
+</Answer>
+
+<Next>
+
+We have used "the pull gets weaker as you go up" without saying why or how. The rule behind it covers apples, satellites and planets alike: [Newton's law of universal gravitation](/notes/newtons-law-of-universal-gravitation).
+
+</Next>

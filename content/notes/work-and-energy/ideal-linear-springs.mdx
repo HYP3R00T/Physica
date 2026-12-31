@@ -1,0 +1,167 @@
+---
+title: Ideal linear springs
+description: Push a spring in twice as far. How much more energy does it store? Elastic potential energy, from a toy dart gun to a hanging weight.
+---
+
+<BuildsOn>Builds on [Elastic spring force](/notes/elastic-spring-force), [Elementary work models](/notes/elementary-work-models) and [Potential energy](/notes/potential-energy).</BuildsOn>
+
+<Label is="question" />
+
+A toy gun shoots foam darts with a spring. You push the spring in by $\qty{5}{cm}$, and the dart flies up to a certain height. Then you push it in by $\qty{10}{cm}$.
+
+How much higher does the dart fly the second time?
+
+<Label is="idea" />
+
+## Displacement from the natural length
+
+<Aside kind="model" name="Ideal linear spring">Follows Hooke's law exactly, for stretching and squeezing. It has no mass, and nothing in it turns into heat.</Aside>
+
+For an **ideal linear spring**, only the **displacement from the natural length** counts, and not the length itself. Call it $x$. It is zero for the relaxed spring, positive for an **extension** and negative for a **compression**. The force by the spring is
+
+$$
+F_x=-k\,x.
+$$
+
+It always points back to $x=0$, so it is a **restoring force**. The constant $k$ says how stiff the spring is.
+
+<Label is="maths" />
+
+## Work by the restoring force
+
+The end of the spring moves from $x_1$ to $x_2$. The force changes on the way, so its work is an integral. We worked it out step by step in [Elementary work models](/notes/elementary-work-models#linear-spring-force):
+
+$$
+W=\int_{x_1}^{x_2}(-k\,x)\dd{x}=-\left(\tfrac12k\,x_2^2-\tfrac12k\,x_1^2\right).
+$$
+
+It depends only on the two ends, so the spring force is conservative and has a potential energy. The change is minus the work:
+
+$$
+U(x_2)-U(x_1)=\tfrac12k\,x_2^2-\tfrac12k\,x_1^2.
+$$
+
+<Label is="maths" />
+
+## Reference energy at the undeformed configuration
+
+We may choose the zero. The natural choice is the relaxed spring: the **undeformed configuration** $x=0$ has $U=0$. Put $x_1=0$ and write $x$ for $x_2$:
+
+<Key role="result" says="Elastic potential energy of an ideal linear spring, with the zero at its natural length.">
+
+$$
+U=\tfrac12k\,x^2
+$$
+
+</Key>
+
+This is the **elastic potential energy**. It belongs to the spring, and it is there whether the other end is held by a hand, a block or a wall.
+
+<Drawing name="spring-parabola">Elastic potential energy against the displacement. Twice as far from zero, on either side, means four times the energy.</Drawing>
+
+<Label is="means" />
+
+## Quadratic dependence on the deformation
+
+The energy goes with the *square* of the deformation. For the toy gun, say $k=\qty{400}{N/m}$:
+
+$$
+\begin{align*}
+\text{5 cm:}\quad U&=\tfrac12\cdot400\cdot0.05^2=\qty{0.50}{J}\\
+\text{10 cm:}\quad U&=\tfrac12\cdot400\cdot0.10^2=\qty{2.0}{J}
+\end{align*}
+$$
+
+Four times as much. The second five centimetres are pushed against a larger force than the first five, so they take more work: 1.5 joules instead of 0.5.
+
+If the dart, of $\qty{10}{g}$, gets all of this energy and turns it into height, then $mgh=U$:
+
+$$
+\begin{align*}
+h&=\frac{U}{m\,g}\\
+\text{5 cm:}\quad h&=\frac{0.50}{0.010\cdot9.8}\approx\qty{5.1}{m}\\
+\text{10 cm:}\quad h&=\frac{2.0}{0.010\cdot9.8}\approx\qty{20}{m}
+\end{align*}
+$$
+
+So without air it flies four times as high, and not twice. (With air it stays well below 20 metres, because a foam dart is light and wide.)
+
+**Extension and compression** give the same energy for the same distance, because $(-x)^2=x^2$. The elastic potential energy is never negative with this choice of zero: from the relaxed state, any deformation takes work.
+
+And check the force with the negative slope: $-\dv{x}\left(\tfrac12k\,x^2\right)=-k\,x$.
+
+<Label is="means" />
+
+## Don't square the difference
+
+If a spring is already stretched and you stretch it further, the change in energy is $\tfrac12k\,x_2^2-\tfrac12k\,x_1^2$. It is *not* $\tfrac12k\,(x_2-x_1)^2$. From 5 to 10 centimetres, the first gives $2.0-0.5=\qty{1.5}{J}$, which is right. The second gives $\tfrac12\cdot400\cdot0.05^2=\qty{0.5}{J}$, which is wrong. It is the same mistake as [squaring a change in speed](/notes/changes-in-kinetic-energy#square-first-then-subtract).
+
+<Label is="maths" />
+
+## A spring with a weight on it
+
+Hang a block of mass $m$ on a spring. Now there are two potential energies, elastic and gravitational. Let $x$ point *down*, from the natural length. Going down by $x$ means a height of $-x$, so with the zero of both at $x=0$
+
+$$
+U(x)=\tfrac12k\,x^2-m\,g\,x.
+$$
+
+The block can rest where the two forces balance, at $x_0=\frac{mg}{k}$. Write $x=x_0+d$, so that $d$ is the displacement from this resting place. Use $mg=k\,x_0$:
+
+$$
+\begin{align*}
+U&=\tfrac12k\,(x_0+d)^2-k\,x_0\,(x_0+d)\\
+&=\tfrac12k\,x_0^2+k\,x_0\,d+\tfrac12k\,d^2-k\,x_0^2-k\,x_0\,d&&\text{multiply out}\\
+&=\tfrac12k\,d^2-\tfrac12k\,x_0^2&&k\,x_0\,d\text{ cancels}
+\end{align*}
+$$
+
+The last term is a constant, and a constant in $U$ makes no difference. So, measured from the resting place, a spring with a weight has the potential energy $\tfrac12k\,d^2$, as if there were no gravity. We found the same with [forces](/notes/elastic-spring-force#hang-something-on-it-and-let-go). This makes hanging springs as easy to treat as lying ones. But you have to use *one* description: either $x$ from the natural length together with $-mgx$, or $d$ from the resting place without it. If you mix them, you count gravity twice or not at all.
+
+<Label is="limit" />
+
+## Limits of the Hooke's-law model
+
+- **Too far.** Beyond the elastic limit, the spring stays bent. A part of your work has gone into changing the metal, and it doesn't come back.
+- **Too close.** When the coils touch, the force rises steeply, and $\tfrac12kx^2$ is far too small.
+- **Not linear.** A rubber band doesn't follow a straight line, and it doesn't quite give back what you put in. If you stretch and release it many times, it gets warm. For a force $F(x)$ that isn't linear but still conservative, use $U=-\int F_x\dd{x}$ with the real curve.
+- **The mass of the spring.** When a real spring shoots something, its own coils move too, and some of the energy stays with them.
+
+<Label is="check" />
+
+## A car, and two springs
+
+1. Each of the four springs of a car carries $\qty{3000}{N}$ and is compressed by $\qty{10}{cm}$ when the car stands. Find $k$ and the elastic energy of one spring. The wheel then hits a bump that compresses the spring by $\qty{5}{cm}$ more. By how much does its energy grow?
+2. A soft spring and a stiff spring, twice as stiff, are pulled with the *same force*. Which one stores more energy?
+
+<Answer>
+
+1. The stiffness is $k=3000/0.10=\qty{30000}{N/m}$. The energy is
+
+$$
+U=\tfrac12\cdot30000\cdot0.10^2=\qty{150}{J}.
+$$
+
+With the bump, the compression is $\qty{0.15}{m}$:
+
+$$
+\Delta U=\tfrac12\cdot30000\cdot(0.15^2-0.10^2)=15000\cdot0.0125\approx\qty{188}{J}.
+$$
+
+Half the distance on top has more than doubled the energy.
+
+2. With the same force $F$, the stretch is $x=F/k$. Put this into the energy:
+
+$$
+U=\tfrac12k\left(\frac Fk\right)^2=\frac{F^2}{2k}.
+$$
+
+A larger $k$ means less energy. The soft spring stores twice as much, because it gives way twice as far.
+
+</Answer>
+
+<Next>
+
+The dart had elastic energy, then kinetic energy, then energy of height. To follow such a chain, put the kinetic and the potential energy into one account: [Mechanical energy](/notes/mechanical-energy).
+
+</Next>

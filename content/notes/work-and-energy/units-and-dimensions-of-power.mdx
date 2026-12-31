@@ -1,0 +1,158 @@
+---
+title: Units and dimensions of power
+description: Kilowatts and kilowatt hours are different things. A small lamp that burns all night can use as much energy as a powerful kettle.
+---
+
+<BuildsOn>Builds on [Instantaneous power](/notes/instantaneous-power) and [Dimensions](/notes/dimensions).</BuildsOn>
+
+<Label is="question" />
+
+A kettle has a power of $\qty{2000}{W}$, and you boil water in it for 3 minutes. A small LED lamp has $\qty{10}{W}$, and somebody leaves it on for 10 hours.
+
+Which of the two costs you more?
+
+<Label is="idea" />
+
+## The watt
+
+Power is energy or work divided by time, so its unit is the joule per second. It is called the **watt**[^si-watt]:
+
+$$
+\begin{align*}
+\qty{1}{W}&=\qty{1}{J/s}\\
+&=\frac{\qty{1}{kg.m^2/s^2}}{\qty{1}{s}}&&\text{the joule in base units}\\
+&=\qty{1}{kg.m^2/s^3}
+\end{align*}
+$$
+
+The **dimension of power** follows in the same way. Energy has the dimension $\text{M}\,\text{L}^2\,\text{T}^{-2}$, and dividing by a time takes one more power of T away:
+
+<Key role="result" says="The dimension of power: mass, length squared, one over time cubed.">
+
+$$
+[P]=\frac{\text{M}\,\text{L}^2\,\text{T}^{-2}}{\text{T}}=\text{M}\,\text{L}^2\,\text{T}^{-3}
+$$
+
+</Key>
+
+Check it with $P=F\,v$. A force has $\text{M}\,\text{L}\,\text{T}^{-2}$ and a speed has $\text{L}\,\text{T}^{-1}$. Multiplied, they give $\text{M}\,\text{L}^2\,\text{T}^{-3}$ again.
+
+(The letter W is used twice in physics. An upright W after a number is the unit watt. An italic $W$ is a quantity, work. "$W=\qty{5}{W}$" would be nonsense.)
+
+Some orders of magnitude:
+
+| What | Power |
+| --- | --- |
+| LED lamp | $\qty{10}{W}$ |
+| Person at rest, given off as heat | about $\qty{100}{W}$ |
+| Kettle | $\qty{2}{kW}$ |
+| Engine of a small car, at most | about $\qty{60}{kW}$ |
+| Large wind turbine in a strong wind | several $\unit{MW}$ |
+| Large power station | about $\qty{1}{GW}$ |
+
+<Label is="maths" />
+
+## Energy and power distinctions
+
+Energy is an amount. Power is how fast that amount is transferred. The two are related like distance and speed, or like litres of water and litres per minute. To go from power to energy, multiply by the time:
+
+$$
+E=P\,\Delta t\qquad\text{if the power is constant}.
+$$
+
+For the kettle and the lamp, with the times in seconds:
+
+$$
+\begin{align*}
+\text{kettle:}\quad E&=\qty{2000}{W}\cdot\qty{180}{s}=\qty{360000}{J}\\
+\text{lamp:}\quad E&=\qty{10}{W}\cdot\qty{36000}{s}=\qty{360000}{J}
+\end{align*}
+$$
+
+They cost the same. The kettle has 200 times the power, and the lamp burns 200 times as long.
+
+If the power changes, multiply on short intervals and add up. The energy is the area under the graph of power against time:
+
+$$
+E=\int_{t_1}^{t_2}P\dd{t}.
+$$
+
+<Label is="maths" />
+
+## The kilowatt hour is an energy
+
+Electricity is sold in **kilowatt hours**. The name contains "watt" and "hour", and it is a power *times* a time:
+
+$$
+\begin{align*}
+\qty{1}{kW.h}&=\qty{1000}{W}\cdot\qty{3600}{s}\\
+&=\qty{3600000}{J}=\qty{3.6}{MJ}
+\end{align*}
+$$
+
+It is the energy that a device of one kilowatt transfers in one hour. The kettle used $\qty{2}{kW}\cdot\qty{0.05}{h}=\qty{0.1}{kW.h}$, and so did the lamp, $\qty{0.01}{kW}\cdot\qty{10}{h}$.
+
+It isn't "kilowatts per hour". A kilowatt *per* hour would say how quickly a power changes, for example that of a power station that is being started.
+
+<Label is="means" />
+
+## Food as power
+
+An adult eats about 2000 kilocalories a day. One kilocalorie is about $\qty{4184}{J}$[^nist-units], so in a day of $\qty{86400}{s}$
+
+$$
+P_\text{av}=\frac{2000\cdot4184}{86400}\approx\qty{97}{W}.
+$$
+
+You run on about a hundred watts, day and night, and almost all of it leaves you as heat. Twenty people in a closed room heat it like a two-kilowatt heater.
+
+<Label is="limit" />
+
+## What a power rating doesn't tell
+
+The number on a kettle or a lamp is the power it takes in when it runs at full strength. For engines and motors it is usually the power they give out. It doesn't say how long the device runs. A fridge may be rated at $\qty{100}{W}$ and be switched on only a third of the time.
+
+It also doesn't say how much of the power is useful. A motor that takes in $\qty{1000}{W}$ may do $\qty{800}{W}$ of mechanical work and lose 200 as heat. The useful fraction is called the **efficiency**, here 0.80.
+
+And you may still meet the **metric horsepower** in car advertisements. It is defined as lifting 75 kilograms by one metre in each second, with the standard value of $g$:
+
+$$
+75\cdot9.80665\cdot1\approx\qty{735.5}{W}.
+$$
+
+<Label is="check" />
+
+## A phone and a solar panel
+
+1. The battery of a phone holds about $\qty{15}{W.h}$. How many joules is that? How high could this energy lift a person of $\qty{70}{kg}$?
+2. A newspaper writes: "The new solar park produces 5 megawatts per year." What is wrong with that sentence?
+3. A solar panel gives $\qty{1.6}{kW.h}$ on a certain day. What is its average power over the 24 hours?
+
+<Answer>
+
+1. An hour has 3600 seconds, so $15\cdot3600=\qty{54000}{J}$. From $mgh=54000$:
+
+$$
+h=\frac{54000}{70\cdot9.8}\approx\qty{79}{m}.
+$$
+
+That is more than twenty floors, from a battery that fits in your hand.
+
+2. A megawatt is already a rate. "Megawatts per year" would say that the power *grows* by 5 megawatts every year, and the newspaper doesn't mean that. The park could have a power of 5 megawatts, or it could produce so many megawatt *hours* per year.
+3. Divide by the time:
+
+$$
+P_\text{av}=\frac{\qty{1.6}{kW.h}}{\qty{24}{h}}\approx\qty{0.067}{kW}=\qty{67}{W}.
+$$
+
+</Answer>
+
+<Next>
+
+Push a box across the room and back, and all your work is gone. Lift it up and let it down again, and gravity has given back everything it took. What makes these two forces so different? [Conservative forces](/notes/conservative-forces) finds the dividing line.
+
+</Next>
+
+[^si-watt]: NIST, [Special Publication 330, section 2, table 4](https://www.nist.gov/pml/special-publication-330/sp-330-section-2). The watt as joule per second and in base units.
+
+[^nist-units]: NIST, [Special Publication 811, appendix B.8](https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8). The kilocalorie, the kilowatt hour and the metric horsepower in SI units.

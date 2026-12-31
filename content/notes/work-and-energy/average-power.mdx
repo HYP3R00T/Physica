@@ -1,0 +1,128 @@
+---
+title: Average power
+description: Walk up the stairs or run up. The work against gravity is the same, and the difference that you feel is power.
+---
+
+<BuildsOn>Builds on [Elementary work models](/notes/elementary-work-models) and [Translational kinetic energy of a particle](/notes/translational-kinetic-energy-of-a-particle).</BuildsOn>
+
+<Label is="question" />
+
+You live on the third floor, $\qty{9.0}{m}$ above the street. Sometimes you walk up in a minute. Today you are late and run up in 15 seconds.
+
+At the top you are out of breath. Have you done more work against gravity?
+
+<Label is="idea" />
+
+## The same work, in less time
+
+Your mass is $\qty{70}{kg}$. Gravity does the work $-mg\,\Delta y$ on you, however fast you go. To lift your body, that much work has to be supplied against gravity:
+
+$$
+W=m\,g\,\Delta y=70\cdot9.8\cdot9.0\approx\qty{6170}{J}.
+$$
+
+It is the same for walking and running, because there is no time in it. What differs is how much work was done *in each second*:
+
+<Aside kind="quantity" name="Power">Symbol $P$, unit watt (W). How fast work is done. More generally, how fast energy passes from one body or form to another.</Aside>
+
+<Key role="definition" says="Average power: the work done during a time interval, divided by the length of the interval.">
+
+$$
+P_\text{av}=\frac{W}{\Delta t}
+$$
+
+</Key>
+
+The unit is a joule per second, which is called a **watt**.
+
+<Label is="maths" />
+
+## Work over a time interval
+
+For the stairs:
+
+$$
+\begin{align*}
+\text{walking:}\quad P_\text{av}&=\frac{\qty{6170}{J}}{\qty{60}{s}}\approx\qty{103}{W}\\
+\text{running:}\quad P_\text{av}&=\frac{\qty{6170}{J}}{\qty{15}{s}}\approx\qty{412}{W}
+\end{align*}
+$$
+
+A quarter of the time means four times the power. A body can deliver a hundred watts for hours. Four hundred is something that most people can keep up only for a short while, and that is why you are out of breath.
+
+Turn the definition round, and you get the work from the power and the time:
+
+$$
+W=P_\text{av}\,\Delta t.
+$$
+
+An electric kettle with a power of $\qty{2000}{W}$ transfers 6170 joules in $6170/2000\approx\qty{3.1}{s}$. The energy that carries you up to the third floor heats a kettle for three seconds.
+
+<Label is="maths" />
+
+## An average over time
+
+A water pump runs at $\qty{500}{W}$ for 10 minutes and then at $\qty{100}{W}$ for 50 minutes. What is its average power over the hour? It isn't the middle of 500 and 100. Go back to the definition, and find the whole work first:
+
+$$
+\begin{align*}
+W&=500\cdot(10\cdot60)+100\cdot(50\cdot60)\\
+&=300000+300000=\qty{600000}{J}\\
+P_\text{av}&=\frac{\qty{600000}{J}}{\qty{3600}{s}}\approx\qty{167}{W}
+\end{align*}
+$$
+
+The pump spends much more time at the low power, so that counts for more. It is the same as with the [average speed](/notes/speed-and-velocity#not-twenty) of a journey: total divided by total.
+
+<Label is="means" />
+
+## Whose power, and with which sign?
+
+Work belongs to a certain force, so power does too. Say which one you mean: the power of the motor, of gravity, or of all forces together.
+
+Work can be negative, and then the average power is negative as well. While you climb the stairs in 60 seconds, the average power of gravity on you is $-6170/60\approx\qty{-103}{W}$. It takes away as much as is supplied.
+
+And an average power can be zero although a lot has happened. The [railway wagon](/notes/work-by-a-variable-force#signed-area-under-a-forceposition-graph) gets $+\qty{2000}{kJ}$ while it speeds up and $\qty{-2000}{kJ}$ while it brakes. Averaged over the whole trip, the power of the coupling is zero.
+
+<Label is="limit" />
+
+## What an average hides
+
+An average power tells you nothing about the moments in between. The pump never ran at 167 watts at all. When you run up the stairs, each step has a strong push and a pause. If you want to know whether a motor or a cable can cope, the average isn't enough. You need the largest power that occurs at any moment, and for that we have to make the time interval short.
+
+We have also counted only the work against gravity. Your body uses several times more energy than that, and most of it turns into heat. That is why running upstairs makes you warm.
+
+<Label is="check" />
+
+## A well and a car
+
+1. A pump lifts $\qty{200}{L}$ of water from a well, $\qty{12}{m}$ up, in 5 minutes. What average power does it need at least? (One litre of water has a mass of one kilogram.)
+2. A car of $\qty{1200}{kg}$ goes from 0 to 100 km/h in $\qty{10}{s}$. How much energy of motion does it gain per second, on average?
+
+<Answer>
+
+1. The work and the time are
+
+$$
+\begin{align*}
+W&=200\cdot9.8\cdot12=\qty{23520}{J}\\
+\Delta t&=5\cdot60=\qty{300}{s}\\
+P_\text{av}&=\frac{23520}{300}\approx\qty{78}{W}
+\end{align*}
+$$
+
+"At least", because a real pump also has to overcome friction.
+
+2. At 100 km/h this car has a kinetic energy of [463 kilojoules](/notes/translational-kinetic-energy-of-a-particle#mass-and-speed-dependence), and at the start it had none. That much energy is transferred to its motion in ten seconds:
+
+$$
+P_\text{av}=\frac{\qty{463000}{J}}{\qty{10}{s}}\approx\qty{46}{kW}.
+$$
+
+</Answer>
+
+<Next>
+
+A cyclist needs more and more power to go faster, even at a perfectly steady speed. To see why, we need the power at one moment: [Instantaneous power](/notes/instantaneous-power).
+
+</Next>

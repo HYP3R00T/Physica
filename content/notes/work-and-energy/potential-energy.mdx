@@ -1,0 +1,136 @@
+---
+title: Potential energy
+description: Lift a book onto a shelf, and your work seems to have vanished. Where it is stored, who owns it, and why its zero is up to you.
+---
+
+<BuildsOn>Builds on [Conservative forces](/notes/conservative-forces) and [Net work and change in kinetic energy](/notes/net-work-and-change-in-kinetic-energy).</BuildsOn>
+
+<Label is="question" />
+
+You lift a book of $\qty{2.0}{kg}$ from the floor onto a shelf $\qty{2.0}{m}$ up. You have done about 39 joules of work.
+
+Before, the book was at rest. Now it is at rest again. Its kinetic energy is zero both times. Where have your 39 joules gone?
+
+<Label is="idea" />
+
+## Energy of an arrangement
+
+They aren't lost. Push the book off the shelf, and it arrives at the floor with 39 joules of kinetic energy. So while it was up there, something was stored.
+
+What has changed by lifting is not the book itself. A book on a shelf is the same as a book on the floor. What has changed is the *arrangement*: the book and the Earth are further apart. The energy is stored in the arrangement, or **configuration**, of the two bodies that pull on each other. It is called **potential energy**, with the symbol $U$.
+
+<Aside kind="quantity" name="Potential energy">Symbol $U$, unit joule. The energy that a system has because of how its parts are arranged. It exists only for conservative forces.</Aside>
+
+So potential energy is an **interaction energy**. It belongs to a **system** of at least two bodies, here the book and the Earth, and not to one of them. We often say "the potential energy of the book", because the Earth hardly moves. That is a short way of speaking, and it does no harm as long as you remember what it stands for. A stretched spring is another example. There, the arrangement is that of the parts of the spring.
+
+<Label is="maths" />
+
+## Potential-energy change as negative work
+
+Now make it precise. A conservative force does work $W_\text{c}$ that depends only on the start and the end. We define the change in potential energy as
+
+<Key role="definition" says="The change in potential energy is minus the work done by the conservative force.">
+
+$$
+\Delta U=U_B-U_A=-W_\text{c}=-\int_A^B\vb{F}\cdot\dd{\vb{r}}
+$$
+
+</Key>
+
+Why the minus sign? While you lift the book, gravity does *negative* work on it, $-mg\,\Delta y$. We want the stored energy to *grow* then. When the book falls, gravity does positive work, and the store is emptied. So the sign has to be turned round:
+
+$$
+\begin{align*}
+\Delta U&=-W_\text{gravity}\\
+&=-(-m\,g\,\Delta y)\\
+&=+m\,g\,\Delta y=2.0\cdot9.8\cdot2.0\approx\qty{39}{J}
+\end{align*}
+$$
+
+Here you see why the force must be conservative. If the work depended on the path, then $U_B-U_A$ would be different for each path, and "the potential energy at B" would have no meaning. This is why there is no potential energy of friction.
+
+What about your own work? You lifted the book slowly, from rest to rest, so the net work was zero: $W_\text{you}+W_\text{gravity}=0$. So $W_\text{you}=-W_\text{gravity}=\Delta U$. Your 39 joules are now potential energy of the book and the Earth.
+
+<Label is="idea" />
+
+## Reference configurations and arbitrary zero levels
+
+The definition speaks only of *changes*. To give each place a number, choose one configuration and say that the potential energy there is zero. This is the **reference configuration**. For a height, it is a **zero level**. Then
+
+$$
+U(P)=-\int_{\text{ref}}^{P}\vb{F}\cdot\dd{\vb{r}}.
+$$
+
+The choice is up to you. Take the floor as the zero level, or the top of a table that is $\qty{0.80}{m}$ high. With $mg=\qty{19.6}{N}$:
+
+| Place of the book | Zero at the floor | Zero at the table |
+| --- | --- | --- |
+| Shelf, $\qty{2.0}{m}$ | $19.6\cdot2.0=\qty{39.2}{J}$ | $19.6\cdot1.2=\qty{23.5}{J}$ |
+| Table, $\qty{0.80}{m}$ | $19.6\cdot0.80=\qty{15.7}{J}$ | $0$ |
+| Floor | $0$ | $19.6\cdot(-0.80)=\qty{-15.7}{J}$ |
+
+<Drawing name="two-zeros">One book in three places, with two choices for the zero of the potential energy. The numbers differ, and the steps between them don't.</Drawing>
+
+The numbers in the two columns are different. Now look at the differences. From the table to the shelf, the first column gives $39.2-15.7=\qty{23.5}{J}$, and the second gives $23.5-0=\qty{23.5}{J}$. From the floor to the shelf both give $\qty{39.2}{J}$.
+
+It must be so. Another zero level adds the same constant $C$ to every value, and it cancels in a difference:
+
+$$
+(U_B+C)-(U_A+C)=U_B-U_A.
+$$
+
+Only differences have consequences that you can measure. So the zero level is **arbitrary**. Pick the one that makes your calculation easy, say which one it is, and don't change it halfway.
+
+<Label is="means" />
+
+## Positive and negative potential energy
+
+In the last row there is a negative energy. That isn't a mistake. **Negative potential energy** means that the arrangement has less potential energy than the reference configuration. The book on the floor has 15.7 joules *less* than on the table, and you would have to do that much work to bring it up to the zero level.
+
+This is different from kinetic energy, which can never be negative and has a natural zero, a body at rest. For the potential energy of planets we will even choose the zero so that all values are negative, because that turns out to be the simplest.
+
+The **units and dimensions** are those of work, since it is defined as a work: joules, and $\text{M}\,\text{L}^2\,\text{T}^{-2}$.
+
+<Label is="limit" />
+
+## Potential doesn't mean "not real yet"
+
+The word *potential* sounds as if the energy were only a possibility. But the energy is as real as any other. It can be measured and paid for. Whole power stations store it by pumping water uphill at night.
+
+Two limits do belong here. A potential energy exists only for conservative forces. And it depends on the configuration alone. It doesn't tell you how fast anything moves or which way it will go.
+
+There is one more thing it can't tell: where exactly the energy sits. It is neither in the book nor in the Earth. If you want to give it a place, later theories put it into the [field](/notes/force#with-and-without-touching) between them.
+
+<Label is="check" />
+
+## A bucket in a well
+
+A bucket of $\qty{5.0}{kg}$ hangs in a well, $\qty{6.0}{m}$ below the edge. Take the edge as the zero level.
+
+1. What is the potential energy of the bucket and the Earth?
+2. You pull the bucket up to $\qty{1.0}{m}$ above the edge. By how much does the potential energy change?
+3. How do the answers change if you take the surface of the water, $\qty{10}{m}$ below the edge, as the zero level?
+
+<Answer>
+
+1. The height is $\qty{-6.0}{m}$:
+
+$$
+U=5.0\cdot9.8\cdot(-6.0)=\qty{-294}{J}.
+$$
+
+2. After minus before:
+
+$$
+\Delta U=5.0\cdot9.8\cdot1.0-(-294)=49+294=\qty{343}{J}.
+$$
+
+3. Now the bucket is first at $+4.0$ and then at $\qty{+11}{m}$. The potential energies are $5.0\cdot9.8\cdot4.0=\qty{196}{J}$ and $5.0\cdot9.8\cdot11=\qty{539}{J}$. The change is $539-196=\qty{343}{J}$, the same as before.
+
+</Answer>
+
+<Next>
+
+We went from the force to the potential energy by integrating. Then we should be able to go back by differentiating. A road sign that warns of a steep hill does just that: [Force and potential energy in one dimension](/notes/force-and-potential-energy-in-one-dimension).
+
+</Next>

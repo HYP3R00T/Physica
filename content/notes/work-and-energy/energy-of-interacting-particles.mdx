@@ -1,0 +1,179 @@
+---
+title: Energy of interacting particles
+description: Two trolleys are pushed apart by a spring, and only internal forces act. Where their kinetic energy comes from, and how to count the energy of three stars.
+---
+
+<BuildsOn>Builds on [Mechanical energy](/notes/mechanical-energy), [Newton's third law](/notes/newtons-third-law), [Net work and change in kinetic energy](/notes/net-work-and-change-in-kinetic-energy) and [Potential energy of two gravitating masses](/notes/potential-energy-of-two-gravitating-masses).</BuildsOn>
+
+<Label is="question" />
+
+Two trolleys stand on a level track with a light, squeezed spring between them, as in [Mass and inertia](/notes/mass-and-inertia#weigh-without-weight). You release the spring. One trolley, of $\qty{1.0}{kg}$, rolls to the left at $\qty{0.60}{m/s}$. The other, of $\qty{2.5}{kg}$, rolls to the right at $\qty{0.24}{m/s}$.
+
+No external force pushed them along the track. Their total momentum was zero before and is zero after. And yet they now have kinetic energy. How can internal forces give energy to a system, if they can't give it momentum?
+
+<Label is="maths" />
+
+## Total kinetic energy
+
+The **total kinetic energy** of a system of particles is the sum over all of them:
+
+$$
+E_\text{k}=\tfrac12m_1v_1^2+\tfrac12m_2v_2^2+\dots
+$$
+
+For the trolleys:
+
+$$
+\begin{align*}
+E_\text{k}&=\tfrac12\cdot1.0\cdot0.60^2+\tfrac12\cdot2.5\cdot0.24^2\\
+&=0.180+0.072=\qty{0.252}{J}
+\end{align*}
+$$
+
+The momenta, $\qty{-0.60}{kg.m/s}$ and $\qty{+0.60}{kg.m/s}$, cancel. The kinetic energies don't, because neither of them can be negative.
+
+<Label is="idea" />
+
+## Internal and external work
+
+The trolleys push each other apart through the spring. The spring has almost no mass, so the forces on it must add up to almost zero: both trolleys press on it equally hard. By the third law, it then pushes both trolleys equally hard, in opposite directions. So we can treat it as one force between the two trolleys, with $\vb{F}_{\text{on 1 by 2}}=-\vb{F}_{\text{on 2 by 1}}$ at every moment. That is why they cancel in the total momentum. Do their *works* cancel too?
+
+In a short time, trolley 1 moves by $\dd{\vb{r}_1}$ and trolley 2 by $\dd{\vb{r}_2}$. Write $\vb{F}$ for the force on 1 by 2. It lies along the line that joins the two. The work of the two internal forces together is
+
+$$
+\begin{align*}
+\dd{W_\text{int}}&=\vb{F}\cdot\dd{\vb{r}_1}+(-\vb{F})\cdot\dd{\vb{r}_2}\\
+&=\vb{F}\cdot(\dd{\vb{r}_1}-\dd{\vb{r}_2})
+\end{align*}
+$$
+
+This is zero only if both move by the same amount, or if the difference is perpendicular to the force. Here trolley 1 is pushed to the left and moves left, and trolley 2 is pushed to the right and moves right. Both works are positive.
+
+The bracket is the change in the position of 1 *relative to* 2. Split this change into two parts. The part *along* the line that joins them makes the distance longer or shorter. The part *perpendicular* to that line only turns one particle round the other, and because it is perpendicular to the force, it gives no work. So internal forces do work only when the distance between the particles changes. In a **rigid body** all distances stay the same, and there the internal forces do no work in total.
+
+<Label is="maths" />
+
+## The interaction potential energy
+
+If the internal force is conservative and depends on the distance $r_{12}$ between the two, it has a potential energy $U(r_{12})$. It is called the **interaction potential energy**, or **pair potential**. (That is the usual name, although it is an energy and not an energy per kilogram.) For two bodies of which one is held still, its change was minus the work of the force on the other. Now both may move. But we have just seen that the work of the two forces together depends only on how the distance changes. So it is the same as if one of them were held still, and the same potential energy serves for both:
+
+$$
+W_\text{int}=-\Delta U.
+$$
+
+Now apply the work–energy theorem to each particle and add the results. The change in the total kinetic energy is the work of *all* forces, internal and external:
+
+$$
+\begin{align*}
+\Delta E_\text{k}&=W_\text{ext}+W_\text{int}&&\text{add the theorem for all particles}\\
+\Delta E_\text{k}&=W_\text{ext}-\Delta U&&\text{replace }W_\text{int}\\
+\Delta E_\text{k}+\Delta U&=W_\text{ext}&&\text{add }\Delta U
+\end{align*}
+$$
+
+<Key role="result" says="For a system whose internal forces are conservative: the work of the external forces changes the mechanical energy.">
+
+$$
+\Delta(E_\text{k}+U)=W_\text{ext}
+$$
+
+</Key>
+
+For the trolleys, the external forces are the weight and the normal force. Both are perpendicular to the track, so $W_\text{ext}=0$. The kinetic energy they gain is the energy that the spring loses, $\qty{0.252}{J}$. So the spring held $\qty{0.252}{J}$ before you released it, if it gave all of it away.
+
+This also answers the question of who shares how much. The light trolley got $\qty{0.180}{J}$ and the heavy one $\qty{0.072}{J}$. The forces and the times are the same for both, but the light one covers more distance under the same force, so more work is done on it.
+
+<Label is="maths" />
+
+## Pair potentials: don't count twice
+
+With more than two particles there is one interaction energy for each *pair*. Three particles make three pairs: 1 with 2, 1 with 3, and 2 with 3.
+
+<Drawing name="pairs">Three particles have three pairs, and four have six. Each line is one interaction energy.</Drawing>
+
+Let three stars, each of mass $m$, stand at the corners of a triangle with the sides $a$. Bring them there one after the other, from far away, and count the potential energy as you go:
+
+1. The first star comes to an empty place. Nothing pulls on it: $0$.
+2. The second one comes to the distance $a$ from the first: $-\dfrac{G\,m^2}{a}$.
+3. The third one comes to the distance $a$ from *both*: $-\dfrac{G\,m^2}{a}-\dfrac{G\,m^2}{a}$.
+
+Together that is
+
+$$
+U=-\frac{3\,G\,m^2}{a}.
+$$
+
+Here is the trap. You might say: each star has two neighbours, so each has the energy $-\frac{2Gm^2}{a}$, and three stars have $-\frac{6Gm^2}{a}$. That is **double counting**. The energy between 1 and 2 has been counted once for star 1 and once for star 2, but it is one energy.
+
+For $n$ particles, each has $n-1$ partners. That would make $n(n-1)$, but every pair is counted twice in it. So the number of pairs is
+
+$$
+\frac{n\,(n-1)}{2}.
+$$
+
+For 3 particles that is 3, for 4 it is 6, and for 10 it is 45. In general the total interaction energy is
+
+<Key role="result" says="Add over the pairs, each once. The condition i < j makes sure that a pair isn't counted a second time in the other order.">
+
+$$
+U=\sum_{i<j}U_{ij}(r_{ij})
+$$
+
+</Key>
+
+For three particles, this is $U=U_{12}(r_{12})+U_{13}(r_{13})+U_{23}(r_{23})$.
+
+<Label is="means" />
+
+## Two ways to treat gravity
+
+A ball falls from a tower. You can describe it in two ways.
+
+**System: the ball alone.** The Earth is outside. Its pull is an external force and does work $+mgh$ on the ball. The ball has no potential energy by itself. $\Delta E_\text{k}=W_\text{ext}=mgh$.
+
+**System: the ball and the Earth.** Now the pull is internal. There is no external work, and the potential energy falls by $mgh$. $\Delta E_\text{k}+\Delta U=0$, so $\Delta E_\text{k}=mgh$.
+
+Both are right, and both give the same speed. What you may *not* do is mix them: count the work of gravity *and* the change in potential energy. Then you'd have $mgh$ twice. Either a force does work, or it has its potential energy in the account, but never both.
+
+<Label is="limit" />
+
+## When pairs aren't enough
+
+We have assumed that the interaction of two particles depends only on their distance and isn't changed by a third one. For gravity between planets and stars that is an excellent model. For atoms in a solid or in a liquid, it is often only an approximation, because a third atom changes the way in which the other two attract each other.
+
+And the internal forces have to be conservative. If parts of the system rub against each other, their work can't be written as $-\Delta U$. [Changes in mechanical energy](/notes/changes-in-mechanical-energy) includes that case.
+
+<Label is="check" />
+
+## A square of stars
+
+Four stars, each of mass $m$, stand at the corners of a square with the side $a$.
+
+1. What is the interaction potential energy?
+2. How much energy would it take to carry all four far apart?
+3. You take only one star away and leave the other three where they are. How much energy does that take?
+
+<Answer>
+
+1. There are $4\cdot3/2=6$ pairs. Four of them are sides, at the distance $a$. Two are diagonals, at $\sqrt2\,a$:
+
+$$
+U=-\frac{4\,G\,m^2}{a}-\frac{2\,G\,m^2}{\sqrt2\,a}=-\frac{G\,m^2}{a}\,(4+\sqrt2)\approx-5.41\,\frac{G\,m^2}{a}.
+$$
+
+2. Far apart, $U=0$. So it takes $+5.41\,\frac{Gm^2}{a}$, if they end at rest.
+3. Only the pairs that contain this star disappear: two sides and one diagonal.
+
+$$
+\frac{G\,m^2}{a}\left(2+\frac{1}{\sqrt2}\right)\approx2.71\,\frac{G\,m^2}{a}.
+$$
+
+That is just half of the total here. It is no surprise: over all four stars this sum counts every pair twice.
+
+</Answer>
+
+<Next>
+
+If no external force does work and all internal forces are conservative, the last equation says that $E_\text{k}+U$ doesn't change at all. This is one of the most useful facts in mechanics: [Conservation of mechanical energy](/notes/conservation-of-mechanical-energy).
+
+</Next>

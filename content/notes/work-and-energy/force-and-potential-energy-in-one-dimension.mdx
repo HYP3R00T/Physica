@@ -1,0 +1,165 @@
+---
+title: Force and potential energy in one dimension
+description: The steeper the potential energy, the stronger the force, and it always points downhill. How to get one from the other.
+---
+
+<BuildsOn>Builds on [Potential energy](/notes/potential-energy) and [Fundamental theorem of calculus](/notes/fundamental-theorem-of-calculus).</BuildsOn>
+
+<Label is="question" />
+
+A road sign warns of a slope of 8%. That means that the road rises by $\qty{8}{m}$ for every $\qty{100}{m}$ forward. A car of $\qty{1200}{kg}$ stands there with its brakes on.
+
+With what force does gravity pull the car down along the road? The sign speaks only about heights. Can you find a force from that?
+
+<Label is="try" />
+
+## One metre at a time
+
+How much does the potential energy grow when the car moves one metre up the road? Work it out before you read on.
+
+Let $s$ be the distance along the road, counted uphill. For such a gentle slope, 100 metres along the road are nearly the same as 100 metres forward. (The difference is a third of a metre.) So with each metre along the road, the car gets $\qty{0.08}{m}$ higher, and its potential energy grows by
+
+$$
+m\,g\cdot0.08=1200\cdot9.8\cdot0.08\approx\qty{941}{J}.
+$$
+
+If you pushed the car up this metre slowly, you would have to do 941 joules of work over one metre. So you would push with 941 newtons, against a pull of 941 newtons down the road.
+
+The force is the potential energy *per metre*. That is a slope, and a slope is a derivative.
+
+<Label is="maths" />
+
+## Potential-energy differences from force integrals
+
+Now in general. A body moves along a line with the coordinate $x$. A conservative force has the component $F_x(x)$ along it. In one dimension, the definition of the last note reads
+
+<Key role="definition" says="From the force to the potential energy: integrate, and turn the sign.">
+
+$$
+U(x_2)-U(x_1)=-\int_{x_1}^{x_2}F_x\dd{x}
+$$
+
+</Key>
+
+So the potential-energy difference is minus the signed area under the force–position graph.
+
+**Gravity.** Let $y$ point up. Then $F_y=-mg$ is constant, and
+
+$$
+\begin{align*}
+U(y)-U(0)&=-\int_0^y(-m\,g)\dd{y'}\\
+&=m\,g\,y.
+\end{align*}
+$$
+
+($y'$ is only a name for the heights between 0 and $y$.)
+
+**A spring.** With $F_x=-k\,x$,
+
+$$
+\begin{align*}
+U(x)-U(0)&=-\int_0^x(-k\,x')\dd{x'}\\
+&=k\left[\tfrac12x'^2\right]_0^x\\
+&=\tfrac12k\,x^2.
+\end{align*}
+$$
+
+<Label is="maths" />
+
+## Force from the negative slope of potential energy
+
+Now go backwards. We know $U(x)$ and look for $F_x$. Fix the start $x_1$ and let the end be any place $x$:
+
+$$
+U(x)=U(x_1)-\int_{x_1}^{x}F_x(x')\dd{x'}.
+$$
+
+Differentiate both sides with respect to $x$. $U(x_1)$ is a constant and gives zero. The derivative of an integral with respect to its upper bound is the function itself, by the [fundamental theorem of calculus](/notes/fundamental-theorem-of-calculus):
+
+$$
+\dv{U}{x}=0-F_x(x).
+$$
+
+<Key role="result" says="From the potential energy to the force: the negative slope.">
+
+$$
+F_x=-\dv{U}{x}
+$$
+
+</Key>
+
+Check it on the two we know. For gravity $U=mgy$, so $F_y=-mg$. For the spring $U=\tfrac12kx^2$, so $F_x=-\tfrac12k\cdot2x=-kx$. Both come out right.
+
+A constant that you add to $U$ disappears when you differentiate. So the choice of the zero level has no influence on the force, as it should be.
+
+The unit fits as well: a joule per metre is a newton, since $\qty{1}{J}=\qty{1}{N.m}$.
+
+<Label is="means" />
+
+## Direction of force and decreasing potential energy
+
+<Drawing name="slope-and-force">A potential-energy curve. At four places the red arrow shows the force along x. It points to where U gets smaller, and it is long where the curve is steep.</Drawing>
+
+Read the minus sign:
+
+- Where $U$ rises to the right, the slope is positive, so $F_x$ is negative. The force points to the left.
+- Where $U$ falls to the right, the slope is negative, and the force points to the right.
+- Where the curve is level, the force is zero.
+
+In every case the force points towards **decreasing potential energy**. A stone falls down, a stretched spring pulls itself together, a car rolls downhill.
+
+And the steeper the curve, the stronger the force. The *height* of the curve says nothing about the force. A body can have a large potential energy and feel no force at all, on a high plateau for example.
+
+This doesn't mean that a body always *moves* towards lower potential energy. A ball that you throw upwards goes to higher $U$ for a while. The force gives the direction of the acceleration and not that of the velocity.
+
+<Label is="limit" />
+
+## What this needs
+
+**A conservative force.** Friction has no $U$, so no slope gives it. If there is friction as well, $-\dv{U}{x}$ is only a part of the resultant.
+
+**A smooth curve.** At a sharp corner of $U$ there is no derivative, and the force would jump there. Real potential energies have rounded corners.
+
+**The right coordinate.** For the car, $x$ has to run *along the road*, because $F_x$ is the component along the line on which you measure the distance. If you differentiated with respect to the height instead, you would get $mg$ straight down, which is another component of the same force.
+
+**One dimension.** In a plane or in space, there is a slope in each direction. Then the force is a vector that has to be put together from several slopes. This needs multivariable calculus, which we haven't met yet.
+
+<Label is="check" />
+
+## From one to the other
+
+1. Between two points of a mountain railway, $\qty{500}{m}$ apart along the track, the potential energy of a carriage of $\qty{20000}{kg}$ grows evenly by $\qty{9.8}{MJ}$. How large is the force of gravity along the track, and how much higher is the second point?
+2. A particle on a line has the potential energy $U(x)=3x^2-x^3$, in joules, with $x$ in metres. Find the force. Where is it zero? Which way does it point at $x=\qty{1}{m}$ and at $x=\qty{3}{m}$?
+
+<Answer>
+
+1. The slope is constant:
+
+$$
+F=-\frac{\Delta U}{\Delta s}=-\frac{\qty{9.8e6}{J}}{\qty{500}{m}}=\qty{-19600}{N}.
+$$
+
+It points down along the track. The height follows from $\Delta U=mg\,\Delta y$:
+
+$$
+\Delta y=\frac{\num{9.8e6}}{20000\cdot9.8}=\qty{50}{m}.
+$$
+
+2. Differentiate and turn the sign:
+
+$$
+\begin{align*}
+F_x&=-\dv{x}\left(3x^2-x^3\right)=-6x+3x^2\\
+&=3x\,(x-2)
+\end{align*}
+$$
+
+It is zero at $x=0$ and at $x=\qty{2}{m}$. At $x=1$ it is $3\cdot(-1)=\qty{-3}{N}$, to the left. At $x=3$ it is $9\cdot1=\qty{+9}{N}$, to the right. We will meet this curve again at the end of the unit.
+
+</Answer>
+
+<Next>
+
+Now use this for the potential energy that you deal with every day, that of heights. How much energy does it take to climb a mountain? Less than you would hope. [Uniform gravity near Earth's surface](/notes/uniform-gravity-near-earths-surface) works it out.
+
+</Next>

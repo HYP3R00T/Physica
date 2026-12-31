@@ -1,0 +1,157 @@
+---
+title: Conservative forces
+description: Gravity gives back everything it takes, and friction never does. How to tell the two kinds of force apart, with paths and round trips.
+---
+
+<BuildsOn>Builds on [Elementary work models](/notes/elementary-work-models) and [Work by a variable force](/notes/work-by-a-variable-force).</BuildsOn>
+
+<Label is="question" />
+
+You carry a rucksack from the valley to a hut. There is a short, steep path and a long, gentle one. For the work that gravity does on the rucksack, it makes no difference which one you take.
+
+Now you drag a heavy crate from one corner of a hall to another. You can go straight, or round by the wall. For the work of friction, this makes a big difference.
+
+What does gravity have that friction hasn't?
+
+<Label is="maths" />
+
+## Path independence of work
+
+Start with gravity near the ground. We found that its work is
+
+$$
+W_\text{gravity}=-m\,g\,(y_B-y_A)
+$$
+
+for *any* path from A to B. Only the heights of the two ends appear. The rucksack has $\qty{10}{kg}$ and the hut is $\qty{300}{m}$ above the valley, so on either path
+
+$$
+W_\text{gravity}=-10\cdot9.8\cdot300=\qty{-29400}{J}.
+$$
+
+A force like this is called **conservative**:
+
+<Aside kind="concept" name="Conservative force">Its work depends only on the two ends of the path. The name comes from the *conservation* of energy, as later notes show.</Aside>
+
+<Key role="definition" says="A force is conservative if its work from A to B is the same along every path, for every choice of A and B.">
+
+$$
+W_{A\to B}\text{ (path 1)}=W_{A\to B}\text{ (path 2)}
+$$
+
+</Key>
+
+Friction isn't like this. Its work is $-f_\text{k}\,s$, where $s$ is the length of the path. If the crate rubs with $\qty{200}{N}$, the straight way of 15 metres costs $\qty{3000}{J}$, and the way round by the wall, 21 metres, costs $\qty{4200}{J}$. It is the same start and the same end with a different work, so kinetic friction is a **nonconservative force**.
+
+<Label is="maths" />
+
+## Zero net work around a closed path
+
+There is a second way to say the same thing. Go from A to B and come back to A. Such a round trip is called a **closed path**.
+
+<Drawing name="two-paths">Two paths from A to B. Out along the first and back along the second makes a closed path.</Drawing>
+
+First we need to know what happens when we walk a path backwards. The force at each place is the same as before, but every $\dd{\vb{r}}$ points the other way. So every small work $\vb{F}\cdot\dd{\vb{r}}$ changes its sign, and so does the sum:
+
+$$
+W_{B\to A}=-W_{A\to B}\qquad\text{on the same path}.
+$$
+
+Now go out along path 1 and back along path 2:
+
+$$
+\begin{align*}
+W_\text{closed}&=W_{A\to B}\text{ (path 1)}+W_{B\to A}\text{ (path 2)}\\
+&=W_{A\to B}\text{ (path 1)}-W_{A\to B}\text{ (path 2)}
+\end{align*}
+$$
+
+If the force is conservative, the two works on the right are equal, and the difference is zero. It works in the other direction too. If the work around every closed path is zero, then the difference is zero for any two paths, so the two works are equal. The two statements say the same thing:
+
+<Key role="result" says="The circle on the integral sign means a closed path. A force is conservative exactly when this holds for every closed path.">
+
+$$
+\oint\vb{F}\cdot\dd{\vb{r}}=0
+$$
+
+</Key>
+
+This is what "giving back" means. When you lift the rucksack, gravity does negative work on it. When you bring it down again, gravity does just as much positive work. Over the round trip nothing is lost.
+
+For friction there is no giving back. Drag the crate 15 metres out and 15 metres back, and friction does $-200\cdot30=\qty{-6000}{J}$. The step "walk it backwards and the sign changes" fails, because friction isn't the same force on the way back. It turns round when you turn round, and it is against you both times.
+
+<Label is="idea" />
+
+## Conservative and nonconservative force distinctions
+
+| Force | Conservative? | Why |
+| --- | --- | --- |
+| Uniform gravity | yes | $W=-mg\,\Delta y$, only the ends |
+| Spring | yes | $W=\tfrac12kx_1^2-\tfrac12kx_2^2$, only the ends |
+| Gravity between two bodies far apart | yes | shown [later in this unit](/notes/potential-energy-of-two-gravitating-masses) |
+| Kinetic friction on a surface at rest, drag of still air or water | no | against the motion on the way out and on the way back, so a round trip costs work |
+| Push of a hand, pull of a motor | no | it can differ from one trip to the next, whatever the place |
+
+A push that really was the same at every place, at every moment and in both directions would be conservative, just like uniform gravity. Hands and motors don't keep to that. You push forward on the way out, and if you push forward again on the way back, you have turned the force round.
+
+To be conservative, a force that does work must at least depend *only on the place* of the body. It may not depend on the velocity, as drag does, or on the direction of motion, as friction does, or on the time.
+
+**Along a straight line, that is enough.** If $F_x$ depends only on $x$, then its work from $x_1$ to $x_2$ is $\int_{x_1}^{x_2}F_x\dd{x}$. Go beyond $x_2$ and come back, and the extra piece is added once and taken away once. So the integral depends only on the ends.
+
+**In a plane or in space, it isn't enough.** The next section has an example.
+
+<Label is="happens" />
+
+## A force that depends only on the place and still isn't conservative
+
+Stir a cup of tea so that it goes round. Hold a small spoon still at some place in the cup, and the tea pushes it along the flow. For a simple model, let the push grow with the distance $r$ from the centre: its magnitude is $c\,r$, with a constant $c$, and it always points along the circle, anticlockwise.
+
+Now move the spoon very slowly once round a circle of radius $r$, with the flow. The force points along the path all the way and has the constant magnitude $c\,r$. So the work is the force times the path length:
+
+$$
+W=c\,r\cdot2\pi r=2\pi c\,r^2.
+$$
+
+It isn't zero, although the spoon is back where it started and the force depended only on the place. Go round again, and you get the same amount again. Such a force can't be conservative. The energy comes from the moving tea, and whoever keeps it stirred has to supply it.
+
+<Label is="limit" />
+
+## A few warnings
+
+**"Nonconservative" doesn't mean that energy disappears.** It means that the work of this force can't be got back by returning to the start. Where the energy goes is another question, and a later note takes it up.
+
+**A force that does no work needs no label.** The normal force of a slide at rest and the pull of a swing's ropes are perpendicular to the velocity. They do zero work on every path they allow, so for our accounts it doesn't matter what we call them.
+
+**One pair of paths proves nothing.** If two paths give the same work, it may be chance. One pair with *different* works is enough to show that a force isn't conservative. To show that it is, you need an argument for all paths, as we had for gravity.
+
+<Label is="check" />
+
+## Test a force
+
+A force in a plane has the components $F_x=y$ and $F_y=0$, in newtons, with $y$ in metres. A particle goes from $(0,0)$ to $(1,1)$, once first along $x$ and then along $y$, and once first along $y$ and then along $x$. Find the work on both paths. Is the force conservative?
+
+<Answer>
+
+The work on each piece is $\int F_x\dd{x}+\int F_y\dd{y}$, and $F_y$ is zero everywhere.
+
+**First $x$, then $y$.** On the way along $x$ the particle is at $y=0$, so $F_x=0$, and the work is zero. On the way along $y$ there is no $\dd{x}$, so the work is zero again:
+
+$$
+W=0+0=0.
+$$
+
+**First $y$, then $x$.** On the way up, again no $\dd{x}$ and no work. Then it moves along $x$ at the height $y=1$, where $F_x=\qty{1}{N}$:
+
+$$
+W=0+\int_0^11\dd{x}=\qty{1}{J}.
+$$
+
+The works are different, so the force isn't conservative, although it depends only on the place.
+
+</Answer>
+
+<Next>
+
+If the work of a force depends only on two places, we can give each place a number and never think about paths again. That number is the [potential energy](/notes/potential-energy).
+
+</Next>

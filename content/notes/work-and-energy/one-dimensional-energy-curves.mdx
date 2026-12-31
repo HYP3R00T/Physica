@@ -1,0 +1,175 @@
+---
+title: One-dimensional energy curves
+description: Draw the potential energy and one level line, and you can see where a body can go, where it turns round and whether it ever escapes.
+---
+
+<BuildsOn>Builds on [Conservation of mechanical energy](/notes/conservation-of-mechanical-energy) and [Force and potential energy in one dimension](/notes/force-and-potential-energy-in-one-dimension).</BuildsOn>
+
+<Label is="question" />
+
+A small cart runs without friction on a track. The track has a dip, then a hill, and behind the hill it goes down for a long way. You give the cart a push in the dip.
+
+Will it get over the hill? Can you tell without solving a single equation of motion?
+
+<Label is="idea" />
+
+## One curve and one line
+
+Let $x$ be the position along the track. The potential energy of the cart is $U(x)$. We take a curve that has the right shape and gives simple numbers, with $x$ in metres and $U$ in joules:
+
+$$
+U(x)=3x^2-x^3.
+$$
+
+It has a dip at $x=0$, where $U=0$, and a hill at $x=2$, where $U=12-8=\qty{4}{J}$. Beyond that it falls for a long way.
+
+Now draw the total mechanical energy $E$ into the same graph. It is conserved, so it is the same at every $x$: a level line. Together the two make an **energy diagram**.
+
+<Drawing name="energy-curve">An energy diagram. The black curve is U(x), and the red level line is a total energy of 2 joules. The blue arrow is the kinetic energy at the bottom of the dip. Where the curve is above the line, the cart can't be.</Drawing>
+
+Suppose your push gives the cart $E=\qty{2}{J}$.
+
+<Label is="maths" />
+
+## Kinetic energy from total mechanical energy
+
+From $E=E_\text{k}+U$ we get
+
+<Key role="result" says="The kinetic energy is the height of the level line above the curve.">
+
+$$
+E_\text{k}(x)=E-U(x)
+$$
+
+</Key>
+
+At the bottom of the dip, $U=0$, so $E_\text{k}=\qty{2}{J}$. The gap is largest there, so the cart is fastest there. If it has a mass of $\qty{2.0}{kg}$, then
+
+$$
+v=\sqrt{\frac{2\,(E-U)}{m}}=\sqrt{\frac{2\cdot2}{2.0}}\approx\qty{1.4}{m/s}.
+$$
+
+At $x=\qty{0.5}{m}$ the curve is at $3\cdot0.25-0.125=\qty{0.625}{J}$, so $E_\text{k}=\qty{1.375}{J}$ and $v=\sqrt{1.375}\approx\qty{1.2}{m/s}$.
+
+<Label is="idea" />
+
+## Allowed and forbidden regions
+
+Kinetic energy can't be negative. So the cart can only be where $E-U\ge0$:
+
+- Where $U(x)\le E$, the region is **classically allowed**. (*Classically* means in Newton's mechanics. In quantum mechanics it is different, as the end of this note says.)
+- Where $U(x)>E$, it is **classically forbidden**. The cart would need a negative kinetic energy to be there.
+
+<Label is="maths" />
+
+## Turning points
+
+At the edge of an allowed region $U(x)=E$, so $E_\text{k}=0$ and the cart stops for an instant. The force there isn't zero, unless the curve is level, so it is pushed back. (If the curve is level there, as on the hilltop for $E=\qty{4}{J}$, the body gets slower and slower and never quite arrives.) Such a place is a **turning point**.
+
+Find the turning points for $E=\qty{2}{J}$:
+
+$$
+\begin{align*}
+3x^2-x^3&=2\\
+x^3-3x^2+2&=0&&\text{bring everything to one side}
+\end{align*}
+$$
+
+One solution can be guessed: at $x=1$ the left side is $1-3+2=0$. So $(x-1)$ is a factor. Divide it out:
+
+$$
+x^3-3x^2+2=(x-1)(x^2-2x-2).
+$$
+
+You can check it by multiplying out. The second bracket is zero when
+
+$$
+x=1\pm\sqrt{1+2}=1\pm\sqrt3,
+$$
+
+so at $x\approx-0.73$ and $x\approx2.73$. That makes three turning points:
+
+$$
+x\approx\qty{-0.73}{m},\qquad x=\qty{1}{m},\qquad x\approx\qty{2.73}{m}.
+$$
+
+Between the first two the line is above the curve, so this region is allowed. From 1 to 2.73, below the top of the hill, it is forbidden. From 2.73 on it is allowed again.
+
+<Label is="means" />
+
+## Bound and unbound motion
+
+Your cart started in the dip. It can move between $-0.73$ and $\qty{1}{m}$, and it can't leave. It goes back and forth for ever. This is **bound motion**: the allowed region has an end on both sides.
+
+A cart with the same energy that starts to the right of 2.73 is free to go. If it first moves left, it slows down, turns round at 2.73 and then runs off to the right and never returns. This is **unbound motion**.
+
+So the answer to the opening question can be read from the graph. With $\qty{2}{J}$ the cart doesn't get over the hill. It needs more than $\qty{4}{J}$, the height of the hilltop. Say it has $E=\qty{5}{J}$ and first moves left. The line then cuts the curve only once, far on the left. By trying values one finds $x\approx-1.1$, because $3\cdot1.21+1.33\approx5$. The cart turns round there, runs through the dip, over the top with the $5-4=\qty{1}{J}$ of kinetic energy that is left, and away.
+
+The same picture holds for a stone that is thrown *straight up* from the Earth. With $U=-GMm/r$, a total energy below zero gives a turning point at some distance $r$. There the stone stops and falls back, so it is bound to the Earth. With $E\ge0$ there is no turning point, and it escapes. (A satellite also moves sideways, so it never stops. But it can't get further out than the place where $U=E$ either, and so it is bound too if $E<0$.) That is the [escape speed](/notes/potential-energy-of-two-gravitating-masses#negative-gravitational-potential-energy) in another form.
+
+<Label is="maths" />
+
+## Force from the slope
+
+The curve also shows the force, by $F_x=-\dv{U}{x}$:
+
+$$
+F_x=-(6x-3x^2)=-6x+3x^2.
+$$
+
+At the turning point $x=1$ this is $-6+3=\qty{-3}{N}$. It points to the left, back into the dip. At $x\approx-0.73$ it is $-6\cdot(-0.732)+3\cdot0.536\approx\qty{+6.0}{N}$, to the right. The curve is steeper on that side, so the cart is turned round more quickly there.
+
+At the dip and at the hilltop the slope is zero, and so is the force. The next note is about these two places.
+
+<Label is="limit" />
+
+## How not to read it
+
+**It isn't a picture of a landscape.** For a cart on a track the two look alike, because $U=mg\cdot\text{height}$. But energy diagrams are used for springs, molecules and planets too, and there is no hill anywhere. When students were asked about such graphs, many had trouble connecting them with a real motion, and some read them as graphs of position against time[^stephanik]. The horizontal axis is a position, and there is no time in the picture.
+
+**It doesn't give the direction.** At each allowed place, the body may move to the left or to the right with the same speed. The diagram doesn't say which.
+
+**It needs a conserved $E$.** With friction, the level line sinks as time goes by. The allowed region gets narrower, and the cart comes to rest in the dip, at the bottom or close to it. Close to it is possible, because static friction can hold it on a gentle slope.
+
+**It is classical.** An electron can be found in a region that is classically forbidden, and it can even get through a hill that is too high for it. This is called tunnelling, and quantum mechanics describes it.
+
+<Label is="check" />
+
+## Let go on the slope
+
+You hold the same cart, of $\qty{2.0}{kg}$, at rest at $x=\qty{1.5}{m}$ and let go.
+
+1. What is its total energy, and which way does it start to move?
+2. How fast is it when it passes the dip?
+3. Where does it turn round? (Use that $x=1.5$ is one solution.)
+4. How could you let it go from rest so that it runs away to the right?
+
+<Answer>
+
+1. At rest $E=U(1.5)=3\cdot2.25-3.375=\qty{3.375}{J}$. The force is $-6\cdot1.5+3\cdot2.25=\qty{-2.25}{N}$, so it starts to the left, into the dip.
+2. At $x=0$ all of it is kinetic: $v=\sqrt{2\cdot3.375/2.0}\approx\qty{1.8}{m/s}$.
+3. Solve $3x^2-x^3=3.375$, or $x^3-3x^2+3.375=0$. Divide out the known factor:
+
+$$
+x^3-3x^2+3.375=(x-1.5)(x^2-1.5x-2.25).
+$$
+
+The bracket is zero at
+
+$$
+x=\frac{1.5\pm\sqrt{2.25+9}}{2}=\frac{1.5\pm3.354}{2},
+$$
+
+so at $\qty{-0.93}{m}$ and $\qty{2.43}{m}$. The second lies behind the hill, and the cart never gets there. It moves between $-0.93$ and $\qty{1.5}{m}$.
+
+4. Let it go anywhere beyond the hilltop, at $x>\qty{2}{m}$. There the force is positive.
+
+</Answer>
+
+<Next>
+
+At the bottom of the dip and on top of the hill, the force is zero. A cart could rest at both places. But you would trust only one of them. [Equilibrium and stability](/notes/equilibrium-and-stability) says why.
+
+</Next>
+
+[^stephanik]: B. M. Stephanik and P. S. Shaffer, [Examining student ability to interpret and use potential energy diagrams for classical systems](https://arxiv.org/abs/1109.2074), Physics Education Research Conference Proceedings (2011). Students had difficulty relating graphs of U(x) to real systems, and some read them as x(t).

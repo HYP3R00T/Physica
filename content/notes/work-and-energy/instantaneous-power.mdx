@@ -1,0 +1,184 @@
+---
+title: Instantaneous power
+description: Why a car with a constant engine power speeds up less and less, and why cycling twice as fast can take eight times the power.
+---
+
+<BuildsOn>Builds on [Average power](/notes/average-power), [Scope of the particle description](/notes/scope-of-the-particle-description) and [Average and instantaneous rates of change](/notes/average-and-instantaneous-rates-of-change).</BuildsOn>
+
+<Label is="question" />
+
+You press the accelerator of a car to the floor. At low speed you are pushed back into the seat. At 100 km/h, with the same engine running at the same power, there is only a gentle push left.
+
+If the engine delivers the same power, why does it accelerate the car less?
+
+<Label is="idea" />
+
+## The rate of doing work
+
+An average power covers a time interval. Make the interval shorter and shorter, and you get the power at one moment. That is a derivative:
+
+<Key role="definition" says="Instantaneous power: the rate at which work is done at one moment.">
+
+$$
+P=\dv{W}{t}
+$$
+
+</Key>
+
+On a graph of the work done so far against time, the average power is the slope of a chord, and the instantaneous power is the slope of the tangent.
+
+<Label is="maths" />
+
+## Force and velocity scalar product
+
+In a short time $\dd{t}$ a force $\vb{F}$ acts on a particle that moves by $\dd{\vb{r}}$. The work is $\dd{W}=\vb{F}\cdot\dd{\vb{r}}$. Divide by the time:
+
+$$
+\begin{align*}
+P&=\frac{\dd{W}}{\dd{t}}=\frac{\vb{F}\cdot\dd{\vb{r}}}{\dd{t}}\\
+&=\vb{F}\cdot\dv{\vb{r}}{t}&&\text{the force is the same during }\dd{t}\\
+&=\vb{F}\cdot\vb{v}&&\text{definition of velocity}
+\end{align*}
+$$
+
+<Key role="result" says="Power of a force on a particle that moves with the velocity v. The angle θ lies between the two.">
+
+$$
+P=\vb{F}\cdot\vb{v}=F\,v\cos\theta
+$$
+
+</Key>
+
+This holds for forces that change, because it uses only the force and the velocity at one moment.
+
+<Label is="means" />
+
+## The car at constant power
+
+Which force pushes a car forward? The friction of the road on the tyres. But the piece of tyre that touches the road is at rest at that moment, so the road does [no work on the car](/notes/scope-of-the-particle-description#a-car-drives-off). The energy comes from the engine.
+
+We can still find out how much energy it has to supply. For the car as a whole, the forward force times the distance that the car covers is the gain in $\tfrac12mv^2$. In each second, that is the forward force times the speed of the car. Leave out the little that goes into the spin of the wheels, and the engine has to supply exactly this power at the wheels:
+
+$$
+P=F\,v.
+$$
+
+So here $P$ is the power of the *engine*, $F$ is the forward force of the road, and $v$ is the speed of the car. Solve for the force:
+
+$$
+F=\frac Pv.
+$$
+
+At a constant power, a larger speed means a smaller force. Take $\qty{60}{kW}$ at the wheels and a car of $\qty{1200}{kg}$, and leave out the air:
+
+| Speed | Force $P/v$ | Acceleration $F/m$ |
+| --- | --- | --- |
+| $\qty{10}{m/s}$ | $\qty{6000}{N}$ | $\qty{5.0}{m/s^2}$ |
+| $\qty{20}{m/s}$ | $\qty{3000}{N}$ | $\qty{2.5}{m/s^2}$ |
+| $\qty{30}{m/s}$ | $\qty{2000}{N}$ | $\qty{1.7}{m/s^2}$ |
+
+At a higher speed the car covers more metres in each second. The same number of joules is spread over more metres, so there is less force for each of them. That is what you feel.
+
+How does the speed grow with time? The energy supplied in the time $t$ is $P\,t$, and here all of it becomes kinetic energy of the car:
+
+$$
+\begin{align*}
+P\,t&=\tfrac12m\,v^2\\
+v&=\sqrt{\frac{2\,P\,t}{m}}
+\end{align*}
+$$
+
+The speed grows with the square root of the time. For $\qty{30}{m/s}$ it takes
+
+$$
+t=\frac{m\,v^2}{2P}=\frac{1200\cdot30^2}{2\cdot60000}=\qty{9.0}{s}.
+$$
+
+For the first $\qty{15}{m/s}$ it takes only a quarter of that, $\qty{2.25}{s}$.
+
+<Label is="maths" />
+
+## Steady speed takes power too
+
+At a steady speed the kinetic energy doesn't change. But if something holds the body back, energy still has to be supplied all the time.
+
+On a level road, a cyclist has to push against the drag of the air. At not too low a speed the drag grows with the square of the speed: twice as fast means four times the drag. Say that it is $\qty{5}{N}$ at 20 km/h, which is $\qty{5.6}{m/s}$. Leave out wind and the rolling resistance of the tyres. The forward force has to match the drag, and as for the car, the power that the legs have to supply is this force times the speed:
+
+$$
+\begin{align*}
+\text{at 20 km/h:}\quad P&=5\cdot5.6\approx\qty{28}{W}\\
+\text{at 40 km/h:}\quad P&=20\cdot11.1\approx\qty{222}{W}
+\end{align*}
+$$
+
+Twice the speed takes *eight* times the power: four times from the drag, and two times from the speed in $P=Fv$. This is why it is so much harder to ride at 40.
+
+<Label is="means" />
+
+## Positive, negative and zero power
+
+The sign works as for work. It comes from the angle between the force and the velocity at that moment.
+
+Throw a ball of $\qty{0.15}{kg}$ straight up at $\qty{10}{m/s}$. Its weight is $0.15\cdot9.8=\qty{1.47}{N}$, downwards all the time. The power of gravity on the ball is
+
+- **negative on the way up**, at the start $1.47\cdot10\cdot\cos180^\circ=\qty{-14.7}{W}$. Gravity takes kinetic energy away.
+- **zero at the top**, because $v=0$ there, although the force is as large as ever.
+- **positive on the way down**, at the end $\qty{+14.7}{W}$. Gravity gives the kinetic energy back.
+
+The power is also zero when the force is perpendicular to the velocity. The ropes of a swing pull hard on you at the lowest point, where you are fastest, and their power is still zero.
+
+For all forces together, $\bigl(\sum\vb{F}\bigr)\cdot\vb{v}$ is the rate at which the kinetic energy changes. We met this in the derivation of the work–energy theorem:
+
+$$
+P_\text{net}=\dv{E_\text{k}}{t}.
+$$
+
+<Label is="limit" />
+
+## At the very start
+
+At $v=0$, the formula $F=P/v$ would give an infinite force. No car has that. When you start, the force is limited by the gears and by how well the tyres hold on to the road, and not by the power. So a car can't have a constant power from the first moment on. At the very start the power that goes into its motion is zero, because it doesn't move yet, however large the force is. The time of 9.0 seconds is therefore a little too short, but not by much, because a car reaches a speed where the power is the limit quite soon.
+
+Also remember that the velocity depends on the frame, so the power of a force does too. Take the road as the frame for cars. And $P=\vb{F}\cdot\vb{v}$ needs the velocity of the place where the force acts, just as work needs its displacement. For the car we used the speed of the whole car, and that is why the result is the power of the engine and not that of the road.
+
+<Label is="check" />
+
+## A lift, and a falling stone
+
+1. A lift of $\qty{800}{kg}$ goes up at a steady $\qty{1.5}{m/s}$. What is the power of the cable? The next time, it starts upwards with an acceleration of $\qty{1.0}{m/s^2}$. What is the power of the cable at the moment when the speed is $\qty{0.50}{m/s}$?
+2. A stone of mass $m$ falls from rest. How does the power of gravity on it grow with time?
+
+<Answer>
+
+1. At a steady speed the cable pulls with the weight, $800\cdot9.8=\qty{7840}{N}$:
+
+$$
+P=7840\cdot1.5\approx\qty{11.8}{kW}.
+$$
+
+When it speeds up, the cable has to pull harder:
+
+$$
+\begin{align*}
+F&=m\,(g+a)=800\cdot(9.8+1.0)=\qty{8640}{N}\\
+P&=8640\cdot0.50\approx\qty{4.3}{kW}
+\end{align*}
+$$
+
+The force is larger and the power still smaller, because the lift moves slowly.
+
+2. From rest, $v=g\,t$. The force $mg$ and the velocity both point down:
+
+$$
+P=m\,g\cdot g\,t=m\,g^2\,t.
+$$
+
+The power grows in proportion to the time, although the force is constant.
+
+</Answer>
+
+<Next>
+
+Your electricity bill counts kilowatt hours, and the kettle says two kilowatts. The two are often mixed up. [Units and dimensions of power](/notes/units-and-dimensions-of-power) sorts them out.
+
+</Next>

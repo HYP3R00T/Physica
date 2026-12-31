@@ -1,0 +1,208 @@
+---
+title: Translational kinetic energy of a particle
+description: A car at 100 km/h has four times the energy of motion it has at 50. What kinetic energy is, why the speed is squared, and who measures it.
+---
+
+<BuildsOn>Builds on [Work by a constant force](/notes/work-by-a-constant-force), [Newton's second law](/notes/newtons-second-law) and [Constant-acceleration motion](/notes/constant-acceleration-motion).</BuildsOn>
+
+<Label is="question" />
+
+A car of $\qty{1200}{kg}$ speeds up from rest to 50 km/h. Then it speeds up again, from 50 to 100 km/h.
+
+The gain in speed is the same both times. Is the work the same?
+
+<Label is="maths" />
+
+## The work that brings a body up to speed
+
+Take a body of mass $m$ at rest, and push it with a constant resultant force $F$ until it has the speed $v$. We look for the work $W=F\,d$, but we want it in terms of $m$ and $v$ alone.
+
+The second law gives the force, $F=ma$. For the distance, use the equation of constant acceleration [without the time](/notes/constant-acceleration-motion#without-the-time), $v^2=v_0^2+2a\,d$, with $v_0=0$:
+
+$$
+\begin{align*}
+v^2&=2a\,d\\
+d&=\frac{v^2}{2a}&&\text{divide by }2a
+\end{align*}
+$$
+
+Put both into the work:
+
+$$
+\begin{align*}
+W&=F\,d\\
+&=m\,a\cdot\frac{v^2}{2a}&&F=ma\text{ and }d=\frac{v^2}{2a}\\
+&=\tfrac12m\,v^2&&a\text{ cancels}
+\end{align*}
+$$
+
+The acceleration has dropped out. A hard push over a short distance or a gentle push over a long one, the work is the same as long as the final speed is the same. So this number belongs to the moving body and not to the way it was set in motion. It gets a name.
+
+<Aside kind="quantity" name="Kinetic energy">Symbol $E_\text{k}$, unit joule. The energy of a body because it moves. Many books write $K$ or $T$.</Aside>
+
+<Key role="definition" says="Translational kinetic energy of a particle with the mass m and the speed v.">
+
+$$
+E_\text{k}=\tfrac12m\,v^2
+$$
+
+</Key>
+
+What is **energy**? It is a quantity that you can calculate for a body, or for several bodies together. When work is done, energy passes from one body to another or changes its form, and in all the exchanges ever measured, the total has stayed the same. For the moving car it says something simple. It took $\tfrac12mv^2$ of work to bring the car up to speed, and the car can do that much work on whatever stops it. ([Net work and change in kinetic energy](/notes/net-work-and-change-in-kinetic-energy) shows this too.)
+
+*Kinetic* means "to do with motion". *Translational* means that the body moves from place to place, in contrast to spinning on the spot.
+
+We found it for a constant force. [Net work and change in kinetic energy](/notes/net-work-and-change-in-kinetic-energy) shows that it holds for every force.
+
+<Label is="maths" />
+
+## Mass and speed dependence
+
+Back to the car. First change the speeds into metres per second by dividing by 3.6:
+
+$$
+\begin{align*}
+50\text{ km/h}&=\qty{13.9}{m/s}\\
+100\text{ km/h}&=\qty{27.8}{m/s}
+\end{align*}
+$$
+
+Then
+
+$$
+\begin{align*}
+E_\text{k}(50)&=\tfrac12\cdot1200\cdot13.9^2\approx\qty{116000}{J}\\
+E_\text{k}(100)&=\tfrac12\cdot1200\cdot27.8^2\approx\qty{463000}{J}
+\end{align*}
+$$
+
+Going from 0 to 50 takes 116 kilojoules. Going from 50 to 100 takes $463-116=\qty{347}{kJ}$, three times as much. So the answer to the opening question is no.
+
+You can see why if you push with the same force both times. Then both steps take the same *time*, because the gain in speed is the same. But in the second step the car is already fast, and in that time it covers three times the distance. Work is force times distance, so it is three times as much.
+
+<Drawing name="kinetic-parabola">Kinetic energy of the car against its speed. Equal steps in speed are not equal steps in energy.</Drawing>
+
+The kinetic energy is proportional to the mass and to the *square* of the speed:
+
+- Twice the mass at the same speed gives twice the kinetic energy.
+- Twice the speed at the same mass gives $2^2=4$ times the kinetic energy.
+
+A few examples:
+
+| Body | Mass | Speed | Kinetic energy |
+| --- | --- | --- | --- |
+| Tennis ball, fast serve | $\qty{0.058}{kg}$ | $\qty{50}{m/s}$ | $\qty{73}{J}$ |
+| Runner | $\qty{70}{kg}$ | $\qty{4}{m/s}$ | $\qty{560}{J}$ |
+| Car at 50 km/h | $\qty{1200}{kg}$ | $\qty{13.9}{m/s}$ | $\qty{116}{kJ}$ |
+| Lorry at 80 km/h | $\qty{40000}{kg}$ | $\qty{22.2}{m/s}$ | $\qty{9.9}{MJ}$ |
+
+<Label is="means" />
+
+## A scalar that is never negative
+
+Speed is the magnitude of the velocity, and $v^2=\vb{v}\cdot\vb{v}$. So we can also write
+
+$$
+E_\text{k}=\tfrac12m\,\vb{v}\cdot\vb{v}=\tfrac12m\,(v_x^2+v_y^2+v_z^2).
+$$
+
+This tells us two things.
+
+**Kinetic energy is a scalar.** It has no direction. A car that drives north and one that drives south at the same speed have the same kinetic energy. Their momenta are opposite and add up to zero, while their kinetic energies add up to twice that of one car. The three terms in the bracket aren't components of a vector either. They are three parts of one number.
+
+**Kinetic energy is nonnegative.** The mass is positive and a square is never negative. The smallest value is zero, for a body at rest. If a calculation ever gives you a negative kinetic energy, the body can't be there. We will use that later.
+
+Kinetic energy and [momentum](/notes/linear-momentum) $p=mv$ are both about "how much motion", and they are connected. Solve $p=mv$ for the speed and put it in:
+
+$$
+\begin{align*}
+v&=\frac pm\\
+E_\text{k}&=\tfrac12m\left(\frac pm\right)^2=\tfrac12m\cdot\frac{p^2}{m^2}\\
+&=\frac{p^2}{2m}
+\end{align*}
+$$
+
+For the same momentum, the *lighter* body has more kinetic energy.
+
+<Label is="maths" />
+
+## Units and dimensions of energy
+
+A mass times the square of a speed:
+
+$$
+\unit{kg}\cdot\left(\unit{m/s}\right)^2=\unit{kg.m^2/s^2}=\unit{J}.
+$$
+
+It is the same unit as that of work, and the same dimension, $\text{M}\,\text{L}^2\,\text{T}^{-2}$. It had to be, because we found it by calculating a work. The factor $\tfrac12$ has no unit, and no check of the units would tell you if you forgot it.
+
+<Label is="idea" />
+
+## Reference-frame dependence
+
+You sit in a train at $\qty{30}{m/s}$ with a suitcase of $\qty{10}{kg}$ beside you. How large is its kinetic energy?
+
+$$
+\begin{align*}
+\text{seen from the train:}\quad&\tfrac12\cdot10\cdot0^2=0\\
+\text{seen from the platform:}\quad&\tfrac12\cdot10\cdot30^2=\qty{4500}{J}
+\end{align*}
+$$
+
+Both are right. Velocity depends on the [reference frame](/notes/translating-reference-frames), so kinetic energy does too. There is no "true" kinetic energy of the suitcase. This isn't a problem as long as you stay in one frame through a whole calculation.
+
+<Label is="limit" />
+
+## A classical, nonrelativistic expression
+
+$\tfrac12mv^2$ belongs to Newtonian mechanics. It is accurate as long as $v$ is far below the speed of light $c$. Special relativity has another formula, which we only borrow here:
+
+$$
+E_\text{k}=(\gamma-1)\,m\,c^2,\qquad\gamma=\frac{1}{\sqrt{1-v^2/c^2}}.
+$$
+
+For small speeds it gives $\tfrac12mv^2$ back. In [Scope of Newtonian mechanics](/notes/scope-of-newtonian-mechanics#the-speed-is-it-far-below-that-of-light) we found $\gamma\approx1+\frac{v^2}{2c^2}$, so
+
+$$
+(\gamma-1)\,m\,c^2\approx\frac{v^2}{2c^2}\cdot m\,c^2=\tfrac12m\,v^2.
+$$
+
+For an electron at $0.9\,c$ it doesn't. There $\gamma\approx2.29$, so the true value is $1.29\,mc^2$, while $\tfrac12mv^2$ gives $\tfrac12\cdot0.81\,mc^2\approx0.41\,mc^2$, less than a third of it.
+
+The formula also covers only the motion of the body as a whole. A spinning top that stays in one place has $v=0$ and no translational kinetic energy, and yet its parts move. That energy of rotation gets its own treatment in the unit on rotational motion.
+
+<Label is="check" />
+
+## A cyclist and two skaters
+
+1. A cyclist with a bicycle, $\qty{80}{kg}$ together, rides at $\qty{5.0}{m/s}$. How large is the kinetic energy? At which speed would it be twice as large?
+2. After pushing off from each other on smooth ice, two skaters have momenta of the same magnitude, $\qty{45}{kg.m/s}$. One has $\qty{60}{kg}$ and the other $\qty{40}{kg}$. Who has more kinetic energy?
+
+<Answer>
+
+1. $E_\text{k}=\tfrac12\cdot80\cdot5.0^2=\qty{1000}{J}$. For twice the energy the square of the speed must double:
+
+$$
+v=\sqrt2\cdot5.0\approx\qty{7.1}{m/s}.
+$$
+
+It takes only 41% more speed.
+
+2. With $E_\text{k}=p^2/2m$:
+
+$$
+\begin{align*}
+\text{60 kg:}\quad E_\text{k}&=\frac{45^2}{2\cdot60}\approx\qty{16.9}{J}\\
+\text{40 kg:}\quad E_\text{k}&=\frac{45^2}{2\cdot40}\approx\qty{25.3}{J}
+\end{align*}
+$$
+
+The lighter one. The momenta are equal in magnitude, and the kinetic energies aren't.
+
+</Answer>
+
+<Next>
+
+A tennis racket turns a ball round, and it flies back exactly as fast as it came. Its velocity has changed a lot. What about its kinetic energy? [Changes in kinetic energy](/notes/changes-in-kinetic-energy) looks at the difference between the two.
+
+</Next>

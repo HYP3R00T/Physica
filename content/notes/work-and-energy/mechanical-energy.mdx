@@ -1,0 +1,147 @@
+---
+title: Mechanical energy
+description: Follow a ball up and down with an energy account. Kinetic and potential energy change all the time, and their sum doesn't.
+---
+
+<BuildsOn>Builds on [Translational kinetic energy of a particle](/notes/translational-kinetic-energy-of-a-particle), [Potential energy](/notes/potential-energy) and [Uniform gravity near Earth's surface](/notes/uniform-gravity-near-earths-surface).</BuildsOn>
+
+<Label is="question" />
+
+You throw a ball of $\qty{0.15}{kg}$ straight up at $\qty{14}{m/s}$. It gets slower and slower, stops for an instant, and comes down again. When you catch it, it is as fast as when it left your hand.
+
+On the way up its motion disappears, and on the way down it comes back. What was it in the meantime?
+
+<Label is="idea" />
+
+## Kinetic and potential energy
+
+At every moment the system of ball and Earth has two kinds of energy: kinetic energy, because the ball moves, and potential energy, because the ball is up. Their sum has a name:
+
+<Aside kind="quantity" name="Mechanical energy">Symbol $E$, unit joule. It belongs to a system. Other forms, such as [internal energy](/notes/scope-of-the-particle-description#translational-rotational-and-internal-energy) or chemical energy, aren't part of it.</Aside>
+
+<Key role="definition" says="Mechanical energy: all the kinetic energy of a system plus all its potential energy.">
+
+$$
+E=E_\text{k}+U
+$$
+
+</Key>
+
+If there are several potential energies, for example gravity *and* a spring, then $U$ is the sum of them all.
+
+<Label is="maths" />
+
+## Conversion between kinetic and potential energy
+
+Let us follow the ball. Take $y$ upwards from your hand, with $U=0$ there. Without air, the ball has a constant acceleration $-g$, so by the equation [without the time](/notes/constant-acceleration-motion#without-the-time)
+
+$$
+v^2=v_0^2-2\,g\,y.
+$$
+
+Work out both energies at the height $y$:
+
+$$
+\begin{align*}
+E_\text{k}&=\tfrac12m\,v^2\\
+&=\tfrac12m\,(v_0^2-2\,g\,y)\\
+&=\tfrac12m\,v_0^2-m\,g\,y\\
+U&=m\,g\,y
+\end{align*}
+$$
+
+Add them, and $mgy$ cancels:
+
+$$
+E=E_\text{k}+U=\tfrac12m\,v_0^2.
+$$
+
+The height $y$ has dropped out. The mechanical energy is the same at every height, and it is the kinetic energy at the start. In numbers, $\tfrac12\cdot0.15\cdot14^2=\qty{14.7}{J}$, and $mg=\qty{1.47}{N}$:
+
+| Height | $U$ | $E_\text{k}$ | $E$ | Speed |
+| --- | --- | --- | --- | --- |
+| $\qty{0}{m}$ | $\qty{0}{J}$ | $\qty{14.7}{J}$ | $\qty{14.7}{J}$ | $\qty{14.0}{m/s}$ |
+| $\qty{2.5}{m}$ | $\qty{3.7}{J}$ | $\qty{11.0}{J}$ | $\qty{14.7}{J}$ | $\qty{12.1}{m/s}$ |
+| $\qty{5.0}{m}$ | $\qty{7.35}{J}$ | $\qty{7.35}{J}$ | $\qty{14.7}{J}$ | $\qty{9.9}{m/s}$ |
+| $\qty{7.5}{m}$ | $\qty{11.0}{J}$ | $\qty{3.7}{J}$ | $\qty{14.7}{J}$ | $\qty{7.0}{m/s}$ |
+| $\qty{10}{m}$ | $\qty{14.7}{J}$ | $\qty{0}{J}$ | $\qty{14.7}{J}$ | $\qty{0}{m/s}$ |
+
+<Drawing name="energy-bars">The energy account of the ball at five heights. The grey part is potential energy and the red part is kinetic energy. All the bars are equally long.</Drawing>
+
+On the way up, kinetic energy is **converted** into potential energy. On the way down it is converted back. Nothing gets lost at the top. The ball has $\qty{14.7}{J}$ there as well, all of it stored in the arrangement.
+
+Halfway up, the ball has given away half of its kinetic energy. But it still has 71% of its speed, because the energy goes with the square of the speed.
+
+<Label is="means" />
+
+## Where you have seen it
+
+Many machines and games are built on such conversions:
+
+- **A swing:** potential energy at the ends, kinetic energy in the middle, and back again.
+- **A roller coaster:** it is pulled up once and then lives on the energy of that height.
+- **A trampoline:** three kinds take turns, kinetic energy, energy of height, and elastic energy in the springs.
+- **A comet:** far from the Sun it is slow, and the potential energy is high. Close to the Sun it is fast, and the potential energy is low.
+
+<Label is="idea" />
+
+## A consistent reference frame and potential-energy reference
+
+The value of $E$ isn't fixed by nature. Two choices go into it.
+
+**The reference frame.** Kinetic energy depends on who looks. For a ball that lies in the luggage rack of a moving train, $E_\text{k}$ is zero in the train and large from the platform.
+
+**The potential-energy reference.** A different zero level adds a constant to $U$, and so to $E$. If you take the ground as the zero, and your hand is $\qty{1.5}{m}$ above it, every $U$ and every $E$ in the table grows by $1.47\cdot1.5\approx\qty{2.2}{J}$.
+
+Neither is a problem, as long as you are **consistent**: choose one inertial frame and one zero for each kind of potential energy, and use them for every row of the account. Then differences and comparisons make sense. An $E$ from one choice and an $E$ from another can't be compared.
+
+With a suitable zero level, $E$ can even be negative. For a satellite, with the zero at infinity, it always is. If it were zero or more, the satellite would have [enough kinetic energy to escape](/notes/potential-energy-of-two-gravitating-masses#negative-gravitational-potential-energy), and it wouldn't stay near the Earth.
+
+<Label is="limit" />
+
+## When the sum doesn't stay the same
+
+For the ball, we left out the air. A real ball of this kind comes back a little slower than it left, so $E$ gets smaller on the way. That $E$ is constant isn't part of its definition. It is a statement that is true under certain conditions, and the note on [conservation of mechanical energy](/notes/conservation-of-mechanical-energy) says which.
+
+We also left out the motion of the Earth. When the ball falls, the Earth falls a tiny bit towards it. Both have momenta of the same magnitude, and $E_\text{k}=p^2/2m$, so the kinetic energy of the Earth is smaller by the ratio of the masses, a factor of about $4\cdot10^{25}$. We may forget it.
+
+<Label is="check" />
+
+## A car on a hill
+
+A car of $\qty{1200}{kg}$ drives at $\qty{20}{m/s}$ on top of a hill, $\qty{30}{m}$ above the valley.
+
+1. Find its mechanical energy with the zero level in the valley, and then with the zero level on the hilltop.
+2. It rolls down without its engine and without friction, and $E$ stays the same. Find its speed in the valley with both choices.
+
+<Answer>
+
+1. The kinetic energy is $\tfrac12\cdot1200\cdot20^2=\qty{240}{kJ}$. The potential energy on the hill is $1200\cdot9.8\cdot30\approx\qty{353}{kJ}$ with the zero in the valley, and 0 with the zero on the hill. So $E\approx\qty{593}{kJ}$ or $E=\qty{240}{kJ}$.
+
+2. **Zero in the valley.** There $U=0$, so all of it is kinetic:
+
+$$
+\begin{align*}
+\tfrac12\cdot1200\cdot v^2&=593000\\
+v&=\sqrt{\frac{2\cdot593000}{1200}}\approx\qty{31}{m/s}
+\end{align*}
+$$
+
+**Zero on the hill.** In the valley $U=\qty{-353}{kJ}$, so
+
+$$
+\begin{align*}
+\tfrac12\cdot1200\cdot v^2-353000&=240000\\
+\tfrac12\cdot1200\cdot v^2&=593000
+\end{align*}
+$$
+
+and that gives the same speed. The value of $E$ depends on your choice, and the speed doesn't.
+
+</Answer>
+
+<Next>
+
+So far one body moved and the other, the Earth, stood still. Two trolleys that are pushed apart by a spring both move, and so do the three stars of a triple system. How do you draw up an account for them? [Energy of interacting particles](/notes/energy-of-interacting-particles) counts each part once.
+
+</Next>

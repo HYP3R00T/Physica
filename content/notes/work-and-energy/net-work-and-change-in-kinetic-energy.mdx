@@ -1,0 +1,184 @@
+---
+title: Net work and change in kinetic energy
+description: The work–energy theorem. It tells how fast a car still is at the place where a slightly slower one has already stopped.
+---
+
+<BuildsOn>Builds on [Work by multiple forces](/notes/work-by-multiple-forces), [Newton's second law](/notes/newtons-second-law) and [Changes in kinetic energy](/notes/changes-in-kinetic-energy).</BuildsOn>
+
+<Label is="question" />
+
+A ball rolls onto the road. A driver at 50 km/h brakes as hard as possible and stops just in front of it.
+
+Another driver, in the same car and at the same place, brakes just as hard but was going at 60 km/h. How fast is this car when it reaches the ball?
+
+<Label is="try" />
+
+## Guess first
+
+Ten kilometres per hour, perhaps? Hold on to your guess.
+
+<Label is="maths" />
+
+## Connection to Newton's second law
+
+In the last note we found how fast the kinetic energy of a particle changes:
+
+$$
+\dv{E_\text{k}}{t}=m\,\vb{v}\cdot\vb{a}.
+$$
+
+Newton's second law says that $m\,\vb{a}$ is the resultant force, $\sum\vb{F}$. Put it in:
+
+$$
+\dv{E_\text{k}}{t}=\Bigl(\sum\vb{F}\Bigr)\cdot\vb{v}.
+$$
+
+Now integrate both sides from the time $t_1$ to the time $t_2$. On the left, the integral of a rate is the total change:
+
+$$
+\int_{t_1}^{t_2}\dv{E_\text{k}}{t}\dd{t}=E_\text{k}(t_2)-E_\text{k}(t_1)=\Delta E_\text{k}.
+$$
+
+On the right, $\vb{v}\dd{t}$ is the displacement in the short time $\dd{t}$, because $\vb{v}=\dv{\vb{r}}{t}$. Write $\dd{\vb{r}}$ for it:
+
+$$
+\begin{align*}
+\int_{t_1}^{t_2}\Bigl(\sum\vb{F}\Bigr)\cdot\vb{v}\dd{t}&=\int_A^B\Bigl(\sum\vb{F}\Bigr)\cdot\dd{\vb{r}}\\
+&=W_\text{net}
+\end{align*}
+$$
+
+Here A and B are the places of the particle at the two times. The two sides are equal, so
+
+<Aside kind="principle" name="Work–energy theorem">It follows from Newton's second law, so it holds where that law holds. It contains nothing new, but it asks a different question.</Aside>
+
+<Key role="result" says="The work–energy theorem. The net work on a particle equals the change in its kinetic energy.">
+
+$$
+W_\text{net}=\Delta E_\text{k}=\tfrac12m\,v_2^2-\tfrac12m\,v_1^2
+$$
+
+</Key>
+
+The second law links force and *time*: it says what happens from one moment to the next. The theorem links force and *distance*: it says what has happened between two places. If you know the forces along the path and want a speed, you no longer need the acceleration or the time.
+
+<Label is="means" />
+
+## The two cars
+
+The braking force and the distance are the same for both cars, so the work is the same. (We treat each car as a particle that is held back by one force. The next note says what this leaves out.) Call the work $-W_\text{b}$. It is negative, because the force points against the motion.
+
+**The first car** goes from 50 to 0:
+
+$$
+-W_\text{b}=\tfrac12m\cdot0^2-\tfrac12m\cdot50^2\quad\Rightarrow\quad W_\text{b}=\tfrac12m\cdot50^2.
+$$
+
+**The second car** goes from 60 to an unknown speed $v$:
+
+$$
+\begin{align*}
+-W_\text{b}&=\tfrac12m\,v^2-\tfrac12m\cdot60^2\\
+-\tfrac12m\cdot50^2&=\tfrac12m\,v^2-\tfrac12m\cdot60^2&&\text{put in }W_\text{b}\\
+-50^2&=v^2-60^2&&\text{divide by }\tfrac12m\\
+v^2&=60^2-50^2&&\text{add }60^2\\
+&=3600-2500=1100\\
+v&=\sqrt{1100}\approx33
+\end{align*}
+$$
+
+The second car is still going at 33 km/h. (We may keep km/h here, because every term has the same unit.) It isn't 10, although 60 minus 50 is 10: the brakes take away equal amounts of *energy*, and those aren't equal amounts of speed. Fast cars lose their speed late. Most of the kinetic energy is gone when the car has still more than half of its speed.
+
+<Drawing name="braking-distance">Speed against distance for the two cars, with the same braking force. The faster one still has 33 km/h where the slower one stands.</Drawing>
+
+And this leaves out the reaction time. The faster driver also gets closer to the ball before the brakes begin to act.
+
+<Label is="maths" />
+
+## Constant and variable forces
+
+Nothing in the derivation asked for a constant force. The theorem holds for any force, if you find its work with the integral.
+
+**Constant forces.** The sledge from [Work by multiple forces](/notes/work-by-multiple-forces) had a net work of $\qty{559}{J}$ over 12 metres. It has $\qty{30}{kg}$ and starts from rest:
+
+$$
+\begin{align*}
+559&=\tfrac12\cdot30\cdot v^2-0\\
+v^2&=\frac{2\cdot559}{30}\approx37.3\\
+v&\approx\qty{6.1}{m/s}
+\end{align*}
+$$
+
+**A variable force.** Drawing [the bow](/notes/work-by-a-variable-force) took $\qty{35}{J}$. Suppose that the string gives all of that back to an arrow of $\qty{0.020}{kg}$ when you let go. Then
+
+$$
+v=\sqrt{\frac{2\cdot35}{0.020}}=\sqrt{3500}\approx\qty{59}{m/s}.
+$$
+
+With forces and accelerations this would be hard, because the acceleration changes all the way. (A real arrow is slower, since the bow and the string have to be moved as well.)
+
+<Label is="means" />
+
+## Positive, negative and zero net work
+
+- **Positive net work:** the kinetic energy grows, and the body is faster at the end.
+- **Negative net work:** the kinetic energy gets smaller, and the body is slower at the end.
+- **Zero net work:** the speed at the end is the speed at the start.
+
+Zero net work can come about in different ways. The [railway wagon](/notes/work-by-a-variable-force#signed-area-under-a-forceposition-graph) between two stations has positive work first and then as much negative work. A satellite in a circular orbit has zero work at every moment. The load on the crane has two works that cancel all the time. For the satellite the velocity isn't constant, because it turns. So zero net work means the same *speed*, and doesn't mean the same velocity or zero force.
+
+<Label is="limit" />
+
+## Constant mass, a particle, an inertial frame
+
+The derivation used three assumptions.
+
+**A constant mass.** We took $m$ as fixed when we differentiated $\tfrac12mv^2$. A rocket that burns its fuel needs more care.
+
+**A particle.** All forces act on one point with one displacement. For a person who jumps or a car that drives off, this fails in a surprising way. The next note is about it.
+
+**An inertial frame.** We used Newton's second law, which holds only in [inertial frames](/notes/newtons-first-law#a-bus-in-which-the-law-fails). In a braking bus, a bag on a smooth floor starts to slide although no force does any work on it.
+
+And *all* forces count. If you leave out friction, the theorem gives you a wrong speed. It is the net work, and not the work of the force you find most interesting.
+
+<Label is="check" />
+
+## Two pucks, one force
+
+Two pucks lie at rest on smooth ice, one with $\qty{0.50}{kg}$ and one with $\qty{2.0}{kg}$. Each is pushed with the same constant force of $\qty{2.0}{N}$ over the same distance of $\qty{1.0}{m}$. At the end of that distance, which one has more kinetic energy? Which one has more momentum? Decide before you calculate.
+
+If you hesitate, you are in good company. In a real demonstration with two pucks and one constant force, most students of introductory physics courses couldn't connect the formulas they had learned with what they saw[^lawson].
+
+<Answer>
+
+**Kinetic energy.** The net work on each is $2.0\cdot1.0=\qty{2.0}{J}$. Both start at rest, so both end with $\qty{2.0}{J}$. The mass doesn't matter.
+
+**Speed.** From $\tfrac12mv^2=2.0$:
+
+$$
+\begin{align*}
+\text{light:}\quad v&=\sqrt{\frac{2\cdot2.0}{0.50}}=\sqrt8\approx\qty{2.83}{m/s}\\
+\text{heavy:}\quad v&=\sqrt{\frac{2\cdot2.0}{2.0}}=\sqrt2\approx\qty{1.41}{m/s}
+\end{align*}
+$$
+
+**Momentum.**
+
+$$
+\begin{align*}
+\text{light:}\quad p&=0.50\cdot2.83\approx\qty{1.4}{kg.m/s}\\
+\text{heavy:}\quad p&=2.0\cdot1.41\approx\qty{2.8}{kg.m/s}
+\end{align*}
+$$
+
+The heavy puck has twice the momentum. It is accelerated more slowly, so it takes longer to cover the metre, and the force acts on it for a longer time. Force times distance gives the kinetic energy, and force times time gives the momentum. The distances were equal, and the times weren't.
+
+</Answer>
+
+<Next>
+
+Stand on skates in front of a wall and push yourself off. The force of the wall sets you in motion. But your hands rest on a wall that never moves. Which work gave you your kinetic energy? [Scope of the particle description](/notes/scope-of-the-particle-description) has to answer that.
+
+</Next>
+
+[^lawson]: R. A. Lawson and L. C. McDermott, [Student understanding of the work-energy and impulse-momentum theorems](https://www.compadre.org/portal/items/detail.cfm?ID=2746), American Journal of Physics 55, 811 (1987), doi 10.1119/1.14994. Students compared the momentum and kinetic energy of two dry-ice pucks under the same constant force.

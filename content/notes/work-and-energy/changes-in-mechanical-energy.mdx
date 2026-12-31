@@ -1,0 +1,201 @@
+---
+title: Changes in mechanical energy
+description: A child arrives at the bottom of a slide slower than the height would allow. Where the missing energy goes, and why the total never changes.
+---
+
+<BuildsOn>Builds on [Conservation of mechanical energy](/notes/conservation-of-mechanical-energy), [Net work and change in kinetic energy](/notes/net-work-and-change-in-kinetic-energy) and on the slide in [Elementary work models](/notes/elementary-work-models).</BuildsOn>
+
+<Label is="question" />
+
+A child of $\qty{20}{kg}$ goes down a playground slide, $\qty{2.0}{m}$ high. By conservation of mechanical energy, the speed at the bottom should be $\sqrt{2\cdot9.8\cdot2.0}\approx\qty{6.3}{m/s}$. It is only $\qty{4.3}{m/s}$.
+
+More than half of the 392 joules is missing. Has the energy been destroyed?
+
+<Label is="maths" />
+
+## Work by forces not represented in the potential energy
+
+Go back to the work–energy theorem, and sort the forces into two groups. The first group are conservative forces that have their potential energy in our account. Their work is $-\Delta U$. The second group is everything else: friction, drag, pushes by hand, motors. Call the work of these forces $W_\text{other}$. Then
+
+$$
+\begin{align*}
+\Delta E_\text{k}&=W_\text{net}\\
+&=-\Delta U+W_\text{other}\\
+\Delta E_\text{k}+\Delta U&=W_\text{other}&&\text{add }\Delta U
+\end{align*}
+$$
+
+<Key role="result" says="The mechanical energy changes by the work of all forces that aren't represented in the potential energy.">
+
+$$
+\Delta E=\Delta(E_\text{k}+U)=W_\text{other}
+$$
+
+</Key>
+
+If $W_\text{other}=0$, mechanical energy is conserved. So the last note is a special case of this one.
+
+For the slide, the other forces are the normal force, with no work, and friction. In [Elementary work models](/notes/elementary-work-models#kinetic-friction-on-a-stationary-surface) we found the work of friction, $\qty{-204}{J}$. Take the zero level at the bottom:
+
+$$
+\begin{align*}
+\left(\tfrac12m\,v^2+0\right)-(0+m\,g\,h)&=\qty{-204}{J}\\
+\tfrac12m\,v^2&=392-204=\qty{188}{J}\\
+v&=\sqrt{\frac{2\cdot188}{20}}\approx\qty{4.3}{m/s}
+\end{align*}
+$$
+
+That is the speed at the bottom.
+
+<Label is="idea" />
+
+## Friction and conversion to internal energy
+
+The 204 joules haven't been destroyed. Touch the slide, or the child's trousers, and you may feel it: both have become a little warmer. When two surfaces rub, their molecules are shaken, and they move about faster, in all directions. This disordered energy of the molecules belongs to the **internal energy** of a body.
+
+So friction **converts** mechanical energy into internal energy. How much? Take the child, the slide and the Earth together as the system, with nothing else around. No energy comes in or goes out. So what the mechanical energy loses, the internal energy gains:
+
+$$
+\Delta E_\text{int}=-\Delta E=f_\text{k}\,s.
+$$
+
+<Key role="result" says="Internal energy produced by kinetic friction of constant magnitude, in both surfaces together. The s is the distance over which they slide on each other.">
+
+$$
+\Delta E_\text{int}=f_\text{k}\,s
+$$
+
+</Key>
+
+This energy is shared between *both* surfaces, the trousers and the slide. That is why it is safer to speak of the whole system. If you ask how much of it went into the child alone, the simple friction model can't tell you.
+
+You can use this. Rub your hands: with a friction of $\qty{20}{N}$, and $\qty{0.10}{m}$ for each stroke, 50 strokes give $20\cdot0.10\cdot50=\qty{100}{J}$ of internal energy, and you feel it.
+
+Why does it never go the other way? Nobody has seen a warm slide push a child back up and get colder. It wouldn't break the conservation of energy. The second law of thermodynamics, in a later unit, explains why the disordered motion of so many molecules doesn't turn into ordered motion by itself.
+
+<Label is="idea" />
+
+## External energy transfer
+
+$W_\text{other}$ can be positive too. Then the mechanical energy grows. Often the energy comes from outside:
+
+- A parent pushes the child up the slide.
+- A motor pulls a roller coaster to the top.
+- A crane lifts a load.
+
+If a crane lifts $\qty{500}{kg}$ by $\qty{10}{m}$ at a steady speed, then $\Delta E_\text{k}=0$ and $\Delta U=\qty{49}{kJ}$, so $W_\text{other}=\qty{49}{kJ}$. That is the work of the crane. The energy came from the power grid.
+
+If you count two bodies as one system, the transfer between them isn't external any more. When the parent and the child are one system, the parent's muscles lose chemical energy and the child gains mechanical energy, and the total of the two stays the same.
+
+<Label is="maths" />
+
+## Explicitly time-dependent potentials and energy exchange
+
+There is a second way for mechanical energy to change, without any friction. Hold a light spring with a ball at its lower end and move your hand. The potential energy then depends not only on where the ball is, but also on where your hand is, and that changes with time. We say that the potential energy is **explicitly time-dependent**.
+
+In this way you can set a ball moving by moving only the other end of its spring. The calculation shows where the energy comes from. If you only want the result, go on to the sentence after it.
+
+To keep it simple, put the ball on a smooth table, with the spring lying along $x$. Measure the ball's position $x$ and the hand's position $q$ in such a way that the spring is relaxed when $x=q$. Then its stretch is $x-q$, and
+
+$$
+E=\tfrac12m\,v^2+\tfrac12k\,(x-q)^2.
+$$
+
+Both $x$ and $q$ depend on time. Differentiate with the chain rule. The inner derivative of $x-q$ is $v-\dv{q}{t}$:
+
+$$
+\begin{align*}
+\dv{E}{t}&=m\,v\dv{v}{t}+k\,(x-q)\left(v-\dv{q}{t}\right)\\
+&=v\,\bigl[m\,a+k\,(x-q)\bigr]-k\,(x-q)\dv{q}{t}
+\end{align*}
+$$
+
+The second law for the ball is $m\,a=-k\,(x-q)$. So the square bracket is zero, and what remains is
+
+$$
+\dv{E}{t}=-k\,(x-q)\dv{q}{t}.
+$$
+
+**If the hand is at rest**, $\dv{q}{t}=0$, and $E$ is conserved. **If the hand moves**, $E$ changes. And we can say what the right side is. When the spring is stretched by $x-q$, it pulls the hand towards the ball with $+k\,(x-q)$, so the hand pulls the spring with $-k\,(x-q)$. Multiplied by the velocity of the hand, that is a power, force times velocity. It is the power of your hand.
+
+So a time-dependent potential energy is a sign that something outside is exchanging energy with the system. If you include that something in the system, here you with your muscles, the account balances again. A swing is another case where muscles do this. You gain energy by moving your legs at the right moments, and it comes from your food.
+
+<Label is="idea" />
+
+## Mechanical energy and total energy distinctions
+
+| | Mechanical energy | Total energy |
+| --- | --- | --- |
+| What it contains | Kinetic energy of bodies that move as a whole, and potential energy | Everything: mechanical, internal, chemical, electrical, light, … |
+| When it is conserved | Only under the conditions of the last note | Always, in an isolated system |
+
+An **isolated system** exchanges neither energy nor matter with its surroundings. For it we have
+
+<Key role="principle" says="Conservation of total energy. In an isolated system energy changes its form, and the total stays the same.">
+
+$$
+E_\text{total}=E_\text{k}+U+E_\text{int}+\dots=\text{constant}
+$$
+
+</Key>
+
+This goes beyond Newton's laws, which know nothing of heat or chemistry. It is a principle that has been found by experience, in more and more fields of physics. Whenever energy seemed to be missing, people looked for a new form, and up to now they have always found one.
+
+So "energy is lost" always means "lost for our purpose". When a car of $\qty{1200}{kg}$ brakes from 100 km/h to a stop, 463 kilojoules go into the brake discs and pads. If they have 30 kilograms of iron, and each kilogram takes about 450 joules for each degree, they get hotter by
+
+$$
+\Delta T=\frac{463000}{30\cdot450}\approx34\text{ degrees}.
+$$
+
+An electric car can do better: its motor works as a generator while braking and brings a large part of the energy back into the battery.
+
+<Label is="limit" />
+
+## Two cautions
+
+**Friction isn't always a loss.** Static friction, where nothing slips, produces no internal energy at the surface. The friction that pushes a car forward is of this kind.
+
+**The model of friction is crude.** We took $-f_\text{k}s$ as the work on the child, as if the child were a particle. In reality the two surfaces touch at tiny spots that bend and tear, and the true work on each body is hard to find. The energy balance for the whole system, $\Delta E_\text{int}=f_\text{k}\,s$, doesn't depend on these details, and here is why. The second law for the centre of mass is exact, and [force times the displacement of the centre of mass](/notes/scope-of-the-particle-description#what-is-still-true-for-the-centre-of-mass) gives the right change in the child's motion. So the loss of mechanical energy really is $f_\text{k}\,s$, whatever the tiny spots do. And since the total energy stays the same, exactly this amount must have become internal energy. What we don't know is only how the two surfaces share it.
+
+<Label is="check" />
+
+## A sledge and a bouncing ball
+
+1. A sledge with a rider, $\qty{60}{kg}$ together, starts from rest on a hill, $\qty{20}{m}$ high. At the bottom it has $\qty{12}{m/s}$. The track is $\qty{100}{m}$ long. How much mechanical energy was converted, and how large was the average force of friction and drag?
+2. A ball is dropped from $\qty{1.0}{m}$ and bounces back to $\qty{0.64}{m}$. Which part of its mechanical energy is lost in the bounce? How fast is it just before and just after it hits the floor?
+
+<Answer>
+
+1. Zero level at the bottom:
+
+$$
+\begin{align*}
+\Delta E&=\tfrac12\cdot60\cdot12^2-60\cdot9.8\cdot20\\
+&=4320-11760=\qty{-7440}{J}
+\end{align*}
+$$
+
+So $\qty{7440}{J}$ have become internal energy of the sledge, the snow and the air. From $\Delta E=-f\,s$:
+
+$$
+f=\frac{7440}{100}\approx\qty{74}{N}.
+$$
+
+2. At the highest points all of it is potential energy, and it is proportional to the height. So 64% is left and 36% is lost. The speeds follow from $v=\sqrt{2gh}$:
+
+$$
+\begin{align*}
+\text{before:}\quad v&=\sqrt{2\cdot9.8\cdot1.0}\approx\qty{4.4}{m/s}\\
+\text{after:}\quad v&=\sqrt{2\cdot9.8\cdot0.64}\approx\qty{3.5}{m/s}
+\end{align*}
+$$
+
+The speed falls to $\sqrt{0.64}=0.8$ of its value, so by only 20%. The lost energy has warmed the ball and the floor a little, and some of it was the sound that you heard.
+
+</Answer>
+
+<Next>
+
+If mechanical energy is conserved, a single picture tells you nearly everything about a motion: where a body can go, where it turns round and whether it can escape. [One-dimensional energy curves](/notes/one-dimensional-energy-curves) shows how to read it.
+
+</Next>

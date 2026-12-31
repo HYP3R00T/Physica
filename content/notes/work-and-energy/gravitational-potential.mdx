@@ -1,0 +1,236 @@
+---
+title: Gravitational potential
+description: The energy per kilogram at each place. It adds up without arrows, tells how fast you must leave the Earth to reach the Moon, and proves Newton's result for spheres.
+---
+
+<BuildsOn>Builds on [Potential energy of two gravitating masses](/notes/potential-energy-of-two-gravitating-masses) and [Gravitational field](/notes/gravitational-field).</BuildsOn>
+
+<Label is="question" />
+
+You want to shoot a probe from the Earth to the Moon with a single push at the start. It has to climb away from the Earth, until the Moon pulls harder than the Earth does. From there on it falls by itself.
+
+How fast must it be? Two bodies pull on it all the way, in opposite directions and with changing strength.
+
+<Label is="idea" />
+
+## Potential energy per unit test mass
+
+The potential energy of a body near the Earth is proportional to its mass $m$. So divide by the mass. What is left belongs to the place and not to the body:
+
+<Aside kind="quantity" name="Gravitational potential">Symbol $\Phi$ (capital phi), unit J/kg. A scalar at every place. Other books write $V$ or $\varphi$.</Aside>
+
+<Key role="definition" says="Gravitational potential: the potential energy of a test mass at a place, divided by the test mass.">
+
+$$
+\Phi=\frac Um
+$$
+
+</Key>
+
+For a point mass or outside a sphere of mass $M$, with the zero at infinity,
+
+$$
+\Phi(r)=\frac1m\cdot\left(-\frac{G\,M\,m}{r}\right)=-\frac{G\,M}{r}.
+$$
+
+At the ground, the potential of the Earth is $-\num{3.986e14}/\num{6.371e6}\approx\qty{-6.26e7}{J/kg}$. Each kilogram that you bring there, of whatever kind, has the potential energy $\qty{-62.6}{MJ}$.
+
+<Label is="means" />
+
+## Potential and potential-energy distinctions
+
+The two names sound alike. They are related as field and force are:
+
+| | For a certain body | For a place |
+| --- | --- | --- |
+| Vector | Force $\vb{F}=m\,\vb{g}$, in N | Field $\vb{g}$, in N/kg |
+| Scalar | Potential energy $U=m\,\Phi$, in J | Potential $\Phi$, in J/kg |
+
+The potential exists at a place even when no body is there. If a body moves from A to B, the change in its potential energy is
+
+$$
+\Delta U=m\,(\Phi_B-\Phi_A).
+$$
+
+Near the ground, $\Delta U=mgh$, so the potential difference is $\Delta\Phi=g\,h$. A place one metre up has a potential that is $\qty{9.8}{J/kg}$ higher.
+
+There is also a link between $\Phi$ and $\vb{g}$. Divide $F_r=-\dv{U}{r}$ by $m$:
+
+$$
+g_r=-\dv{\Phi}{r}.
+$$
+
+The field is the negative slope of the potential.
+
+<Label is="maths" />
+
+## Superposition of gravitational potentials
+
+With several bodies, the forces on a test mass add up. So do their works, and so do the potential energies. After dividing by $m$:
+
+<Key role="result" says="The potentials of several bodies add up as plain numbers. Here each rᵢ is the distance to body i.">
+
+$$
+\Phi=\Phi_1+\Phi_2+\dots=-\frac{G\,M_1}{r_1}-\frac{G\,M_2}{r_2}-\dots
+$$
+
+</Key>
+
+This is the great advantage over the field. Fields are vectors, and you have to split them into components. Potentials are scalars, and you just add them.
+
+<Label is="maths" />
+
+## From the Earth to the Moon
+
+Treat the Earth and the Moon as fixed. The centres are $d=\qty{3.844e8}{m}$ apart. In [the exercise on gravitation](/notes/newtons-law-of-universal-gravitation#the-moon-and-a-place-between) we found the place where both pull equally hard, at $\qty{3.460e8}{m}$ from the Earth, which leaves $\qty{3.84e7}{m}$ to the Moon. Up to there the probe is pulled back. If it gets just past this place, it falls to the Moon.
+
+**The potential at the ground**, on the side facing the Moon. The radius of the Earth is $\qty{0.064e8}{m}$, so the centre of the Moon is $\num{3.844e8}-\num{0.064e8}=\qty{3.780e8}{m}$ away. With $GM=\num{3.986e14}$ for the Earth and $\num{4.903e12}$ for the Moon, in $\unit{m^3/s^2}$:
+
+$$
+\begin{align*}
+\Phi_\text{ground}&=-\frac{\num{3.986e14}}{\num{6.371e6}}-\frac{\num{4.903e12}}{\num{3.780e8}}\\
+&=-\num{6.257e7}-\num{0.001e7}\\
+&=\qty{-6.258e7}{J/kg}
+\end{align*}
+$$
+
+**The potential at the place between.**
+
+$$
+\begin{align*}
+\Phi_\text{between}&=-\frac{\num{3.986e14}}{\num{3.460e8}}-\frac{\num{4.903e12}}{\num{3.84e7}}\\
+&=-\num{0.115e7}-\num{0.013e7}\\
+&=\qty{-0.128e7}{J/kg}
+\end{align*}
+$$
+
+**The speed.** Each kilogram has to climb by
+
+$$
+\Delta\Phi=-\num{0.128e7}-(-\num{6.258e7})=\qty{6.130e7}{J/kg}.
+$$
+
+The kinetic energy at the start has to pay for it:
+
+$$
+\begin{align*}
+\tfrac12m\,v^2&=m\,\Delta\Phi\\
+v&=\sqrt{2\,\Delta\Phi}=\sqrt{2\cdot\num{6.130e7}}\approx\qty{11070}{m/s}
+\end{align*}
+$$
+
+That is about 1% less than the escape speed of $\qty{11190}{m/s}$. To reach the Moon, you nearly have to leave the Earth for good.
+
+Look at the place between once more. The *field* there is zero, because the two pulls cancel. The *potential* isn't zero. It has a definite value, and along the line from the Earth to the Moon this is its highest point, because the probe is pulled back before it and forward behind it. Zero slope doesn't mean zero height.
+
+<Label is="maths" />
+
+## Proof for a spherical shell
+
+In the note on gravitation we took over from Newton that a sphere pulls as if its mass were at the centre. With the potential, we can prove it. Nothing later in this unit needs the proof, so you may skip it. But it is a rare case in which you can check with a few lines of calculus something that Newton needed long geometry for. It uses the [law of cosines](/notes/component-operations#a-sum-at-any-angle) and a [substitution](/notes/substitution).
+
+Take a thin **spherical shell** with the radius $a$ and the mass $M$, spread evenly. We want the potential at a point P outside, at the distance $r$ from the centre.
+
+<Drawing name="shell-ring">A thin shell cut into rings. All points of one ring are at the same distance s from P.</Drawing>
+
+**1. Cut the shell into rings.** Measure the angle $\theta$ at the centre of the shell, from the line to P. All points at the same angle form a ring, and this ring has all its points at the same distance $s$ from P. Call the small mass of this ring $\dd{M}$. Its potential at P is $-G\dd{M}/s$.
+
+**2. Find the mass of a ring.** Its width is $a\dd{\theta}$, and its radius is $a\sin\theta$, so its length is $2\pi a\sin\theta$. The area is $2\pi a\sin\theta\cdot a\dd{\theta}$. The whole shell has the area $4\pi a^2$, so the ring has the part
+
+$$
+\dd{M}=M\cdot\frac{2\pi a^2\sin\theta\dd{\theta}}{4\pi a^2}=\frac M2\sin\theta\dd{\theta}.
+$$
+
+**3. Find the distance.** The triangle of the centre, the ring and P has the sides $a$, $r$ and $s$. The law of cosines says
+
+$$
+s^2=r^2+a^2-2\,a\,r\cos\theta.
+$$
+
+As $\theta$ changes, $s$ changes. Differentiate both sides, with $a$ and $r$ fixed. The derivative of $-\cos\theta$ is $\sin\theta$:
+
+$$
+\begin{align*}
+2s\dd{s}&=2\,a\,r\sin\theta\dd{\theta}\\
+\sin\theta\dd{\theta}&=\frac{s\dd{s}}{a\,r}
+\end{align*}
+$$
+
+**4. Add up the potentials.** Put the mass and then the last line into the sum over all rings:
+
+$$
+\begin{align*}
+\Phi&=-\int\frac{G\dd{M}}{s}=-\frac{G\,M}{2}\int\frac{\sin\theta\dd{\theta}}{s}\\
+&=-\frac{G\,M}{2}\int\frac1s\cdot\frac{s\dd{s}}{a\,r}\\
+&=-\frac{G\,M}{2\,a\,r}\int\dd{s}&&s\text{ cancels}
+\end{align*}
+$$
+
+**5. Put in the bounds.** The nearest ring is at $s=r-a$ and the farthest at $s=r+a$:
+
+$$
+\int_{r-a}^{r+a}\dd{s}=(r+a)-(r-a)=2a.
+$$
+
+So
+
+<Key role="result" says="Outside a uniform spherical shell, the potential is that of a point mass at the centre.">
+
+$$
+\Phi=-\frac{G\,M}{2\,a\,r}\cdot2a=-\frac{G\,M}{r}
+$$
+
+</Key>
+
+The radius $a$ of the shell has dropped out. The field is the negative slope of the potential, so it is that of a point mass as well. (It has no sideways component, because the shell looks the same from all sides.) A planet whose density depends only on the depth is a stack of such shells, one inside the other. The potentials add up, and each one acts from the same centre. That is the result for spheres.
+
+**Inside the shell**, at $r<a$, only the bounds change. The nearest ring is now at $s=a-r$:
+
+$$
+\Phi=-\frac{G\,M}{2\,a\,r}\,\bigl[(a+r)-(a-r)\bigr]=-\frac{G\,M}{2\,a\,r}\cdot2r=-\frac{G\,M}{a}.
+$$
+
+There is no $r$ in it. (At the centre itself we can't divide by $r$. But there every piece of the shell is at the distance $a$, and that gives $-GM/a$ at once.) The potential is the same everywhere inside, so its slope is zero, and the shell doesn't pull at all.
+
+<Label is="limit" />
+
+## What we left out
+
+The Moon moves while the probe is on its way, and both bodies move round their common centre. A real flight has to be calculated with that. The energy we found is a good estimate and not a flight plan.
+
+The potential, like every potential energy, has an arbitrary zero. With $-GM/r$ we have chosen infinity. If somebody gives you a potential, ask where its zero is.
+
+<Label is="check" />
+
+## Two stars
+
+Two stars, each of mass $M$, are held at the distance $2d$ from each other. Find the potential in the middle, and compare it with the field there. What speed does a small body need in the middle to escape from both?
+
+<Answer>
+
+The distance to each star is $d$, so
+
+$$
+\Phi=-\frac{G\,M}{d}-\frac{G\,M}{d}=-\frac{2\,G\,M}{d}.
+$$
+
+The fields of the two stars are equal and opposite there and cancel. The potentials have the same sign and add up.
+
+To escape, the kinetic energy has to raise the potential energy from $m\Phi$ to zero:
+
+$$
+\begin{align*}
+\tfrac12m\,v^2&=m\cdot\frac{2\,G\,M}{d}\\
+v&=\sqrt{\frac{4\,G\,M}{d}}=2\sqrt{\frac{G\,M}{d}}
+\end{align*}
+$$
+
+In the middle nothing pulls on the body, and still it needs this speed to get away.
+
+</Answer>
+
+<Next>
+
+Not all energy is stored between planets. A toy dart gun stores it in a few centimetres of wire. [Ideal linear springs](/notes/ideal-linear-springs) shows how much, and why pushing twice as far pays off four times.
+
+</Next>

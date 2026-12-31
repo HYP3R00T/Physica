@@ -1,0 +1,180 @@
+---
+title: Work by a constant force
+description: Pull a suitcase through an airport, or carry it. One of the two takes work in the sense of physics, and you can calculate how much.
+---
+
+<BuildsOn>Builds on [Scalar product](/notes/scalar-product), which multiplies two vectors into a number, and on [Force](/notes/force).</BuildsOn>
+
+<Label is="question" />
+
+You pull a wheeled suitcase through an airport. The strap slants up at 40° from the floor, and you pull along it with $\qty{30}{N}$. The gate is $\qty{200}{m}$ away.
+
+A friend walks beside you and carries the same suitcase by its handle. Your friend is far more tired at the gate. Has your friend done more work on the suitcase than you?
+
+<Label is="idea" />
+
+## Work needs a force and a displacement
+
+You can push a wall for a long time, or push a trolley for a long way. **Work** is about the second. It measures how much a force acts along the path of a body. It is the magnitude of the force, times the length of the displacement, times a factor for how well the two agree in direction.
+
+<Aside kind="quantity" name="Work">Symbol $W$, unit joule (J). Always the work *of a certain force* on *a certain body*, during a certain displacement.</Aside>
+
+Take a constant force $\vb{F}$, one that keeps its magnitude and its direction, on a body with the displacement $\Delta\vb{r}$. Then the work is the scalar product of the two:
+
+<Key role="definition" says="Work by a constant force: magnitude of the force, times magnitude of the displacement, times the cosine of the angle between them.">
+
+$$
+W=\vb{F}\cdot\Delta\vb{r}=F\,d\,\cos\theta
+$$
+
+</Key>
+
+Here $F$ is the magnitude of the force, $d$ is the magnitude of the displacement, and $\theta$ is the angle between the two arrows when they start at one point. The result is a scalar: a number with a unit, and without a direction.
+
+(In the unit on forces, $\vb{W}$ stood for the weight of a body. From here on $W$ is work, and we write the weight as $mg$.)
+
+<Label is="maths" />
+
+## The force component along the displacement
+
+<Drawing name="suitcase-pull">The pull split into a component along the displacement and a component perpendicular to it. Only the first does work.</Drawing>
+
+For your suitcase, $F=\qty{30}{N}$, $d=\qty{200}{m}$ and $\theta=40^\circ$:
+
+$$
+\begin{align*}
+W&=F\,d\,\cos\theta\\
+&=\qty{30}{N}\cdot\qty{200}{m}\cdot\cos40^\circ\\
+&=\qty{6000}{N.m}\cdot0.766\\
+&\approx\qty{4600}{N.m}=\qty{4600}{J}
+\end{align*}
+$$
+
+Why the cosine? Split the pull into two components, as in [Vector resolution](/notes/vector-resolution). Let $x$ point forward and $y$ up:
+
+$$
+\begin{align*}
+F_x&=F\cos\theta=30\cdot0.766\approx\qty{23.0}{N}\\
+F_y&=F\sin\theta=30\cdot0.643\approx\qty{19.3}{N}
+\end{align*}
+$$
+
+The displacement is $\Delta\vb{r}=(200,\,0)$ in metres. Now write the scalar product with components:
+
+$$
+\begin{align*}
+W&=F_x\,\Delta x+F_y\,\Delta y\\
+&=23.0\cdot200+19.3\cdot0\\
+&=\qty{4600}{J}
+\end{align*}
+$$
+
+The upward component $F_y$ is multiplied by zero, because the suitcase doesn't rise. So the factor $\cos\theta$ picks out the **force component along the displacement**, $F\cos\theta$, and only that component does work. The perpendicular component makes the suitcase press less hard on the floor, but it does no work.
+
+<Label is="means" />
+
+## Positive, negative and zero work
+
+$F$ and $d$ are magnitudes and never negative. So the sign of the work comes from $\cos\theta$, and it tells you whether the force acts with the motion or against it.
+
+| Angle | Work | Example |
+| --- | --- | --- |
+| $0^\circ\le\theta<90^\circ$ | positive | You pull the suitcase forward |
+| $\theta=90^\circ$ | zero | You hold it up while it moves horizontally |
+| $90^\circ<\theta\le180^\circ$ | negative | Friction acts backward while it moves forward |
+
+**Positive work.** The force has a component along the displacement. It helps the motion.
+
+**Negative work.** The force has a component against the displacement. Suppose the wheels are stuck, so that the suitcase slides and the friction of the floor on it is $\qty{23}{N}$. It points backward, so $\theta=180^\circ$ and $\cos180^\circ=-1$:
+
+$$
+W_\text{friction}=23\cdot200\cdot(-1)=\qty{-4600}{J}.
+$$
+
+The minus sign doesn't mean that this work points backward. Work has no direction. It means that the force acts against the motion. Here it takes away as much as you supply, and the suitcase moves at a steady speed.
+
+**Zero work.** This happens when the force is perpendicular to the displacement, and also when there is no displacement at all. Push a wall for an hour, and you do no work on it.
+
+Now look at your friend, who carries the suitcase at a steady speed on level ground. The hand pushes straight up, and the displacement is horizontal. The angle is 90°, so the work on the suitcase is *zero*. You did 4600 joules.
+
+Then why is your friend tired? A muscle that holds a load isn't at rest inside. Its fibres keep tightening and letting go, and each tiny contraction uses up energy from food, which ends up as heat. That is a cost to the body. It isn't work done on the suitcase. A shelf holds the suitcase just as well and never gets tired.
+
+<Label is="maths" />
+
+## Units and dimensions of work
+
+Work is a force times a length, so its unit is the newton times the metre. It has a name of its own, the **joule**[^si-joule]:
+
+$$
+\begin{align*}
+\qty{1}{J}&=\qty{1}{N.m}\\
+&=\qty{1}{kg.m/s^2}\cdot\qty{1}{m}&&\text{because }\qty{1}{N}=\qty{1}{kg.m/s^2}\\
+&=\qty{1}{kg.m^2/s^2}
+\end{align*}
+$$
+
+In [dimensions](/notes/dimensions), with M for mass, L for length and T for time, that is $\text{M}\,\text{L}^2\,\text{T}^{-2}$.
+
+To get a feeling for it, lift an apple of $\qty{0.10}{kg}$ by one metre. Its weight is $0.10\cdot9.8=\qty{0.98}{N}$. You push up with about that force, along the displacement, so you do about one joule of work.
+
+<Label is="maths" />
+
+## The path may bend, if the force doesn't change
+
+Your way to the gate has a corner in it. Can you still use one displacement? Let the first part be $\Delta\vb{r}_1$ and the second $\Delta\vb{r}_2$. If $\vb{F}$ is the same vector on both parts, then
+
+$$
+\begin{align*}
+W&=\vb{F}\cdot\Delta\vb{r}_1+\vb{F}\cdot\Delta\vb{r}_2&&\text{add the work of each part}\\
+&=\vb{F}\cdot(\Delta\vb{r}_1+\Delta\vb{r}_2)&&\text{take out the common factor}\\
+&=\vb{F}\cdot\Delta\vb{r}&&\text{the parts add up to the whole displacement}
+\end{align*}
+$$
+
+The same works for any number of parts, and so for a curved path. A truly constant force does work that depends only on where the body starts and where it ends. Gravity near the ground is such a force.
+
+<Label is="limit" />
+
+## When this formula isn't enough
+
+At the corner you turn, and the strap turns with you. Then the direction of the pull changes, so it isn't a constant force any more, even if you always pull with $\qty{30}{N}$. You may use $W=Fd\cos\theta$ on each straight part, with the displacement of that part, and add the results. You may not use it once for the whole way. If the force changes all the time, you need smaller and smaller parts. The next note does that.
+
+The formula also takes the suitcase as a [particle](/notes/particle-model): every part of it has the same displacement. And a displacement depends on the reference frame, so work does too. We measured both from the floor of the airport.
+
+<Label is="check" />
+
+## A box up the stairs
+
+You carry a box of $\qty{12}{kg}$ up a flight of stairs at a steady velocity. The stairs go $\qty{4.0}{m}$ forward and $\qty{3.0}{m}$ up. How much work do you do on the box? How much does gravity do? What changes if you carry it down again?
+
+<Answer>
+
+At a steady velocity the forces on the box add up to zero, so you push up with its weight:
+
+$$
+F=mg=12\cdot9.8=\qty{117.6}{N}.
+$$
+
+With $x$ forward and $y$ up, your force is $(0,\,117.6)$ and the displacement is $(4.0,\,3.0)$:
+
+$$
+W_\text{you}=0\cdot4.0+117.6\cdot3.0\approx\qty{353}{J}.
+$$
+
+The four metres forward don't count. Gravity is $(0,\,-117.6)$, so
+
+$$
+W_\text{gravity}=0\cdot4.0+(-117.6)\cdot3.0\approx\qty{-353}{J}.
+$$
+
+On the way down the displacement is $(-4.0,\,-3.0)$. You still push up with $\qty{117.6}{N}$, so your work is $117.6\cdot(-3.0)\approx\qty{-353}{J}$. It is negative, because you hold the box back while it moves down. Gravity now does $+\qty{353}{J}$.
+
+</Answer>
+
+<Next>
+
+Draw a bow, and the string pulls back harder the further you draw it. There is no single force to put into the formula. [Work by a variable force](/notes/work-by-a-variable-force) adds up the work bit by bit.
+
+</Next>
+
+[^si-joule]: NIST, [Special Publication 330, section 2, table 4](https://www.nist.gov/pml/special-publication-330/sp-330-section-2). The joule as newton metre and in base units.

@@ -1,0 +1,151 @@
+---
+title: Equilibrium and stability
+description: A pencil can hang from your fingers or stand on its tip. The forces balance in both cases, and only one of them lasts.
+---
+
+<BuildsOn>Builds on [One-dimensional energy curves](/notes/one-dimensional-energy-curves) and on the second derivative in [Function behaviour and curve sketching](/notes/function-behaviour-and-curve-sketching).</BuildsOn>
+
+<Label is="question" />
+
+Hold a pencil at its upper end and let it hang. It stays. Now try to balance it on its tip. In principle the forces can balance there too. Still, nobody manages it.
+
+And if you lay the pencil on a table, you can roll it to another place, and it stays there as well.
+
+In all three positions the forces add up to zero. What is the difference?
+
+<Label is="idea" />
+
+## Zero force and stationary potential energy
+
+A body is in **equilibrium** at a place if the resultant force on it there is zero. Put it there at rest, and it stays at rest. In one dimension, $F_x=-\dv{U}{x}$, so
+
+<Key role="result" says="Equilibrium in one dimension: the potential energy is stationary, so its graph is level.">
+
+$$
+F_x=0\quad\Longleftrightarrow\quad\dv{U}{x}=0
+$$
+
+</Key>
+
+We say that the potential energy is **stationary** at such a place. The tangent to the curve is level. A level tangent can belong to a valley, to a hilltop or to a plain, and these are the three pencils.
+
+<Drawing name="three-equilibria">The same ball in three places where the curve is level. The red arrows show the force when it is moved a little to the side.</Drawing>
+
+To tell them apart, don't ask what happens *at* the place. Ask what happens *a little beside it*.
+
+<Label is="maths" />
+
+## Stable equilibrium and local minima
+
+At a **local minimum** of $U$, the curve rises on both sides. A little to the right the slope is positive, so the force is negative and points to the left, back to the minimum. A little to the left it is the other way round, and the force points to the right, back again. A small push makes the body move back and forth around the place, and it doesn't run away. This is a **stable equilibrium**.
+
+The hanging pencil is one. For the pencil, use the *angle* by which it is tilted in place of $x$. The slope of $U$ then stands for a turning effect instead of a force, but the reasoning is the same. For a whole body, the height in $mgy$ is the height of its [centre of mass](/notes/particle-model#which-point), and for a pencil that is the middle. The pencil hangs from its upper end, so whichever way you tilt it, its middle goes up. Its potential energy is lowest when it hangs straight down.
+
+If the second derivative $U''(x_0)$ isn't zero, it says how strongly the body is driven back. Let $d$ be a small displacement from the equilibrium $x_0$. Use the [linear approximation](/notes/linear-approximation-and-differentials) for the slope $U'$:
+
+$$
+\begin{align*}
+U'(x_0+d)&\approx U'(x_0)+U''(x_0)\,d\\
+&=0+U''(x_0)\,d&&\text{equilibrium}\\
+F_x&\approx-U''(x_0)\,d
+\end{align*}
+$$
+
+Compare this with Hooke's law, $F_x=-k\,x$. Near a stable equilibrium with $U''(x_0)>0$, every body behaves as if it hung on a spring with the constant
+
+<Key role="approximation" says="For small displacements from a stable equilibrium.">
+
+$$
+k=U''(x_0)
+$$
+
+</Key>
+
+This is why springs are so important in physics. A pendulum, a ball in a bowl and an atom in a crystal all act like springs if you disturb them only a little.
+
+<Label is="maths" />
+
+## Unstable equilibrium and local maxima
+
+At a **local maximum** the curve falls on both sides. A little to the right, the slope is negative and the force points to the right, *away* from the maximum. A little to the left it points further to the left. Even the smallest push grows. This is an **unstable equilibrium**. The pencil on its tip is one. Whichever way it tilts, its middle goes *down*.
+
+The balance is real. If the pencil stood exactly upright and nothing touched it, it would stay. But a breath of air, a tremor of the table or a tilt that you can't see is enough, and the force drives it further and further from its place. That is why nobody manages it.
+
+<Label is="maths" />
+
+## Neutral equilibrium and constant potential energy
+
+If the potential energy is **locally constant**, the curve is level not only at one point but in a whole neighbourhood. Then there is no force beside the place either. Move the body a little, and it is in equilibrium again at the new place. Nothing drives it back, and nothing drives it away. This is a **neutral equilibrium**. The pencil on the level table is one, if you roll it. A ball on a level floor is another.
+
+| Kind | $U$ near the place | Second derivative | Moved a little and let go |
+| --- | --- | --- | --- |
+| Stable | local minimum | often $U''>0$ | comes back |
+| Unstable | local maximum | often $U''<0$ | runs away |
+| Neutral | constant | $U''=0$ | stays at the new place |
+
+<Label is="means" />
+
+## The dip and the hill again
+
+For the cart in the last note, $U(x)=3x^2-x^3$ in joules, with $x$ in metres. Find the places of equilibrium:
+
+$$
+\begin{align*}
+U'(x)&=6x-3x^2=0\\
+3x\,(2-x)&=0\quad\Rightarrow\quad x=0\ \text{ or }\ x=2
+\end{align*}
+$$
+
+The second derivative is $U''(x)=6-6x$:
+
+- At $x=0$, $U''=6>0$. It is a minimum, and stable. For small displacements the cart acts as if on a spring with $k=\qty{6}{N/m}$.
+- At $x=2$, $U''=6-12=-6<0$. It is a maximum, and unstable.
+
+Stable doesn't mean safe against everything. A push of more than $\qty{4}{J}$ takes the cart out of the dip and over the hill. The equilibrium at $x=0$ is stable against *small* disturbances only. A bottle standing upright is of the same kind: tilt it a little and it comes back, tilt it too far and it falls.
+
+<Label is="limit" />
+
+## When the second derivative doesn't decide
+
+If $U''=0$ at an equilibrium, the test says nothing, and you have to look at the curve itself. Three cases, each at $x=0$:
+
+- $U=x^4$ has $U''=0$ and is a minimum, so it is **stable**. It rises on both sides, only very gently at first.
+- $U=-x^4$ has $U''=0$ and is a maximum, so it is **unstable**.
+- $U=x^3$ has $U''=0$ and is neither. The force $-3x^2$ points to the left on both sides. Let the body go a little to the left, and it runs away. Let it go a little to the right, and it is driven back, but it arrives at 0 with some speed, rolls through and then runs away to the left as well. So this is **unstable**.
+
+So the real criterion isn't the second derivative but the question whether $U$ rises on both sides.
+
+Equilibrium also isn't the same as rest. A cart that rolls through the bottom of the dip is at a place of equilibrium, and it doesn't stay, because it arrives with a velocity. And if there is friction, a body finally comes to rest near a stable equilibrium. This is how most things around you have found their places.
+
+This note was about one dimension. In more dimensions a place can be a valley in one direction and a hilltop in another, like a mountain pass. A body there isn't stable, because it needs only one way out.
+
+<Label is="check" />
+
+## Two dips
+
+A particle on a line has the potential energy $U(x)=x^4-2x^2$, in joules, with $x$ in metres.
+
+1. Find all places of equilibrium, and say of which kind they are.
+2. The particle rests at $x=\qty{1}{m}$. How much energy does it need to get to the other side, at $x=\qty{-1}{m}$?
+3. How stiff is the equilibrium at $x=\qty{1}{m}$, as a spring constant?
+
+<Answer>
+
+1. Set the first derivative to zero:
+
+$$
+U'(x)=4x^3-4x=4x\,(x^2-1)=0\quad\Rightarrow\quad x=-1,\ 0,\ 1.
+$$
+
+The second derivative is $U''(x)=12x^2-4$. At $x=0$ it is $-4$, so this is a maximum, unstable. At $x=\pm1$ it is $12-4=8$, so these are minima, stable.
+
+2. The way leads over the hill at $x=0$. There $U(0)=0$, and at the start $U(1)=1-2=\qty{-1}{J}$. So it needs a little more than $0-(-1)=\qty{1}{J}$.
+3. $k=U''(1)=\qty{8}{N/m}$.
+
+</Answer>
+
+<Next>
+
+You can now follow the energy of one body, or of a few, through a whole motion. In a collision two bodies change their velocities within a few thousandths of a second, and nobody knows the forces in detail. Still, conservation laws say a great deal about what comes out. The unit [Impulse, momentum and collisions](/roadmap/classical-mechanics/impulse-momentum-and-collisions) begins there.
+
+</Next>

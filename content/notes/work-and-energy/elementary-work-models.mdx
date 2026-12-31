@@ -1,0 +1,201 @@
+---
+title: Elementary work models
+description: The work of a steady push, of gravity, of a spring, of friction and of a force that only steers. Five results that you will use all the time.
+---
+
+<BuildsOn>Builds on [Work by a variable force](/notes/work-by-a-variable-force), [Dry friction](/notes/dry-friction) and [Elastic spring force](/notes/elastic-spring-force).</BuildsOn>
+
+<Label is="question" />
+
+A playground has two slides that start on the same platform, $\qty{2.0}{m}$ above the ground. One is short and steep. The other is long and winds round in a spiral.
+
+A child of $\qty{20}{kg}$ goes down each of them. On which one does gravity do more work? And friction?
+
+<Label is="maths" />
+
+## Constant applied force
+
+A constant applied force $\vb{F}$, such as a steady push, is the simplest case, and we have it already. For the displacement $\Delta\vb{r}$,
+
+$$
+W=\vb{F}\cdot\Delta\vb{r}=F\,d\cos\theta.
+$$
+
+The path doesn't matter, only the displacement, as long as the force keeps both its magnitude and its direction.
+
+<Label is="maths" />
+
+## Uniform gravitational force
+
+Near the ground the weight is such a constant force. Let $y$ point up. The weight has no horizontal component, and its vertical component is $-mg$. For any displacement $(\Delta x,\,\Delta y)$,
+
+$$
+\begin{align*}
+W_\text{gravity}&=F_x\,\Delta x+F_y\,\Delta y\\
+&=0\cdot\Delta x+(-mg)\,\Delta y
+\end{align*}
+$$
+
+<Key role="result" says="Work by uniform gravity. Only the change in height counts. It is positive on the way down and negative on the way up.">
+
+$$
+W_\text{gravity}=-m\,g\,\Delta y
+$$
+
+</Key>
+
+On both slides the child goes down by two metres, so $\Delta y=\qty{-2.0}{m}$:
+
+$$
+W_\text{gravity}=-20\cdot9.8\cdot(-2.0)=\qty{+392}{J}.
+$$
+
+It is the same for the steep slide, the spiral, and for a child who jumps off the platform. The spiral gives gravity a longer path to work on, but along it gravity has a smaller component. The two effects cancel exactly.
+
+<Label is="maths" />
+
+## Linear spring force
+
+A spring pulls or pushes with $F_x=-k\,x$, where $x$ is the displacement of its end from the natural length. This force changes with $x$, so we integrate. For a movement from $x_1$ to $x_2$,
+
+$$
+\begin{align*}
+W_\text{spring}&=\int_{x_1}^{x_2}(-k\,x)\dd{x}\\
+&=-k\left[\tfrac12x^2\right]_{x_1}^{x_2}\\
+&=-\tfrac12k\,x_2^2+\tfrac12k\,x_1^2
+\end{align*}
+$$
+
+<Key role="result" says="Work by a linear spring on the body at its end, between the displacements x₁ and x₂.">
+
+$$
+W_\text{spring}=\tfrac12k\,x_1^2-\tfrac12k\,x_2^2
+$$
+
+</Key>
+
+A spring door closer has $k=\qty{200}{N/m}$. When the door is opened, the spring is stretched from 0 to $\qty{0.30}{m}$:
+
+$$
+W_\text{spring}=0-\tfrac12\cdot200\cdot0.30^2=\qty{-9.0}{J}.
+$$
+
+It is negative, because the spring pulls against the motion. When the door closes, $x$ goes from 0.30 back to 0, and the spring does $\tfrac12\cdot200\cdot0.30^2-0=\qty{+9.0}{J}$. Stretched or compressed makes no difference, since $x$ is squared.
+
+This is the work *by the spring*. Someone who pulls the end of the spring out slowly needs the force $+kx$ at every place, and does the work $+\qty{9.0}{J}$.
+
+<Label is="maths" />
+
+## Kinetic friction on a stationary surface
+
+When a body slides over a surface that is at rest, kinetic friction has the magnitude $f_\text{k}=\mu_\text{k}N$ and points against the velocity at every moment. On a tiny piece of the path with the length $\dd{s}$, the angle between friction and displacement is always 180°:
+
+$$
+\begin{align*}
+\dd{W}&=\vb{f}_\text{k}\cdot\dd{\vb{r}}\\
+&=f_\text{k}\dd{s}\cos180^\circ\\
+&=-f_\text{k}\dd{s}
+\end{align*}
+$$
+
+If $f_\text{k}$ has the same magnitude all the way, it can be taken out of the integral. The pieces $\dd{s}$ add up to the **path length** $s$:
+
+<Key role="result" says="Work by kinetic friction of constant magnitude on a surface at rest. Here s is the length of the path, not the displacement.">
+
+$$
+W_\text{friction}=-f_\text{k}\,s=-\mu_\text{k}\,N\,s
+$$
+
+</Key>
+
+Push a chair three metres across the room and back again, with a friction of $\qty{40}{N}$. The displacement is zero. But friction pointed against you on both ways, so its work is $-40\cdot6.0=\qty{-240}{J}$.
+
+Now the slides. Say that the steep one is straight and tilted by 30°, with $\mu_\text{k}=0.30$. Its length $s$ is the hypotenuse of a triangle with the height 2.0 metres:
+
+$$
+\begin{align*}
+s&=\frac{2.0}{\sin30^\circ}=\qty{4.0}{m}\\
+N&=mg\cos30^\circ=20\cdot9.8\cdot0.866\approx\qty{170}{N}\\
+f_\text{k}&=0.30\cdot170\approx\qty{51}{N}\\
+W_\text{friction}&=-51\cdot4.0\approx\qty{-204}{J}
+\end{align*}
+$$
+
+The spiral is longer and flatter. (We leave out the bends, where the slide also has to push you sideways and friction is larger still.) On a flatter slide the normal force is larger, and the path is longer too, so friction takes more away. This is why a slide that starts steep and then runs almost level can bring you to a stop before its end.
+
+<Label is="idea" />
+
+## A force perpendicular to the instantaneous velocity
+
+On each infinitesimal piece, the displacement $\dd{\vb{r}}=\vb{v}\dd{t}$ points along the velocity at that moment. If a force is perpendicular to the **instantaneous velocity** all the time, then
+
+$$
+\dd{W}=\vb{F}\cdot\vb{v}\dd{t}=F\,v\cos90^\circ\dd{t}=0
+$$
+
+on every piece, and the sum of zeros is zero. Such a force can steer a body but does no work on it. Some examples:
+
+- **The normal force of a slide at rest.** You move along the surface, and it pushes perpendicular to it. This holds for the spiral as well, although the direction of the normal force changes all the time.
+- **The tension of a swing's ropes.** You move on a circle, and the ropes pull towards its centre.
+- **Gravity on a satellite in a circular orbit.** The pull points to the centre of the Earth, perpendicular to the path.
+
+So a force can be large, act for years, bend a path into a circle, and still do no work.
+
+<Drawing name="two-slides">Two slides with the same drop. Gravity does the same work on both, friction does more on the longer one, and the normal force does none.</Drawing>
+
+<Label is="means" />
+
+## The five side by side
+
+| Force | Work | What it depends on |
+| --- | --- | --- |
+| Constant applied force | $\vb{F}\cdot\Delta\vb{r}$ | Displacement |
+| Uniform gravity | $-mg\,\Delta y$ | Change in height |
+| Linear spring | $\tfrac12kx_1^2-\tfrac12kx_2^2$ | First and last stretch |
+| Kinetic friction, surface at rest | $-f_\text{k}\,s$ | Length of the path |
+| Perpendicular to the velocity | $0$ | Nothing |
+
+For gravity and the spring, only the start and the end count. For friction, every metre counts. Later in this unit this difference decides which forces can store energy.
+
+<Label is="limit" />
+
+## The surface has to be at rest
+
+In the last two models the words "at rest" matter. Stand in a lift that goes up. The normal force of the floor points up, and so does your displacement. The floor moves, and it does positive work on you.
+
+Friction can do positive work too. A crate on the back of a lorry that speeds up is [pushed forward by friction](/notes/dry-friction#which-way-does-it-point) and moves forward. The rule $-f_\text{k}s$ is only for a surface that stays where it is, as seen from the frame you use.
+
+Friction also warms both surfaces, and that isn't visible when we treat the child as a particle. [Changes in mechanical energy](/notes/changes-in-mechanical-energy) comes back to it.
+
+<Label is="check" />
+
+## A swing and a slide
+
+1. A child of $\qty{25}{kg}$ swings from the highest point down to the lowest, which is $\qty{0.80}{m}$ lower. How much work do gravity and the ropes do?
+2. For the straight slide above, find the net work on the child of $\qty{20}{kg}$.
+3. A slide is tilted by the angle $\theta$ and has the height $h$. Show that the work of friction depends only on $\mu_\text{k}$, on the weight and on how far the slide reaches *horizontally*.
+
+<Answer>
+
+1. Gravity: $-25\cdot9.8\cdot(-0.80)=\qty{+196}{J}$. The ropes do no work, because their pull is perpendicular to the velocity.
+2. $W_\text{net}=392-204+0=\qty{188}{J}$.
+3. The slide has the length $s$, and it reaches horizontally over $b=s\cos\theta$:
+
+$$
+\begin{align*}
+W_\text{friction}&=-\mu_\text{k}\,N\,s\\
+&=-\mu_\text{k}\,(mg\cos\theta)\,s\\
+&=-\mu_\text{k}\,mg\,(s\cos\theta)\\
+&=-\mu_\text{k}\,mg\,b
+\end{align*}
+$$
+
+A slide twice as long horizontally costs twice as much, whatever its slope. For the slide above, $b=4.0\cdot0.866\approx\qty{3.46}{m}$, and $0.30\cdot196\cdot3.46\approx204$, as before.
+
+</Answer>
+
+<Next>
+
+You can now find the work of any force. But what is it good for? The child at the bottom of the slide has a certain speed, and so far work and speed have nothing to do with each other. The link is a new quantity, the [translational kinetic energy of a particle](/notes/translational-kinetic-energy-of-a-particle).
+
+</Next>

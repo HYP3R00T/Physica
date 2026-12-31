@@ -1,0 +1,188 @@
+---
+title: Conservation of mechanical energy
+description: Two water slides of the same height but different shape. Who is faster at the end, and who is there first? When mechanical energy is conserved, and what it can't tell.
+---
+
+<BuildsOn>Builds on [Mechanical energy](/notes/mechanical-energy), [Conservative forces](/notes/conservative-forces), [Net work and change in kinetic energy](/notes/net-work-and-change-in-kinetic-energy) and [Energy of interacting particles](/notes/energy-of-interacting-particles).</BuildsOn>
+
+<Label is="question" />
+
+A water park has two slides that start on the same platform, $\qty{5.0}{m}$ up, and end in the same pool. One is straight. The other drops steeply at first and then runs level to the pool. The water makes both so slippery that we can leave out friction.
+
+You take one and your friend the other, at the same moment. Who is faster at the end? And who gets there first?
+
+<Label is="maths" />
+
+## Where it comes from
+
+The [last note](/notes/energy-of-interacting-particles#the-interaction-potential-energy) found that $E_\text{k}+U$ of a system doesn't change if the external forces do no work. Let us see this once more for one body, you on the slide. Two forces act on you: gravity and the normal force of the slide. By the work–energy theorem,
+
+$$
+\Delta E_\text{k}=W_\text{gravity}+W_\text{normal}.
+$$
+
+The normal force is perpendicular to your velocity, so its work is zero. Gravity is conservative, so its work is $-\Delta U$:
+
+$$
+\begin{align*}
+\Delta E_\text{k}&=-\Delta U+0\\
+\Delta E_\text{k}+\Delta U&=0\\
+(E_\text{k,2}-E_\text{k,1})+(U_2-U_1)&=0\\
+E_\text{k,2}+U_2&=E_\text{k,1}+U_1
+\end{align*}
+$$
+
+<Aside kind="principle" name="Conservation of mechanical energy">In classical mechanics it follows from Newton's laws, under conditions. Conservation of *total* energy reaches further, to heat, light and chemistry.</Aside>
+
+<Key role="result" says="Conservation of mechanical energy. It holds if only conservative forces do work and their potential energies don't depend on time, as explained further down.">
+
+$$
+E_\text{k,1}+U_1=E_\text{k,2}+U_2
+$$
+
+</Key>
+
+A quantity is **conserved** if its value stays the same while the system changes. Kinetic energy alone isn't conserved here, and neither is potential energy. Their sum is.
+
+<Label is="maths" />
+
+## Initial and final configurations
+
+This law compares two configurations, an **initial** and a **final** one, and skips everything in between. Use it in four steps.
+
+**1. Choose the system and check the conditions.** You and the Earth. Gravity is conservative, the normal force does no work, friction is left out.
+
+**2. Choose the two configurations.** Initial: on the platform, at rest. Final: at the end of the slide.
+
+**3. Choose the zero level.** The end of the slide.
+
+**4. Write down both sides and solve.** With $h=\qty{5.0}{m}$:
+
+$$
+\begin{align*}
+0+m\,g\,h&=\tfrac12m\,v^2+0\\
+v^2&=2\,g\,h&&\text{multiply by }\tfrac2m\\
+v&=\sqrt{2\,g\,h}\\
+&=\sqrt{2\cdot9.8\cdot5.0}\approx\qty{9.9}{m/s}
+\end{align*}
+$$
+
+The shape of the slide doesn't appear, and neither does your mass. So you and your friend are equally fast at the end. Even someone who falls straight down from the platform has that speed.
+
+<Label is="means" />
+
+## Energy conservation and the time taken
+
+Now, who arrives first? The equation has no time in it. It can't tell. For that we have to look at the motion itself.
+
+<Drawing name="slide-race">Two slides with the same start and the same end. The dots show the riders every quarter of a second.</Drawing>
+
+**The straight slide** is tilted by 30°, so it is $5.0/\sin30^\circ=\qty{10}{m}$ long. The acceleration along it is $g\sin30^\circ=\qty{4.9}{m/s^2}$. From rest to $\qty{9.9}{m/s}$ it takes
+
+$$
+t=\frac va=\frac{9.9}{4.9}\approx\qty{2.0}{s}.
+$$
+
+**The other slide** drops the five metres at 60°. That part is $5.0/\sin60^\circ\approx\qty{5.8}{m}$ long, with the acceleration $g\sin60^\circ\approx\qty{8.5}{m/s^2}$. At its end the rider already has the full $\qty{9.9}{m/s}$:
+
+$$
+t_1=\frac{9.9}{8.5}\approx\qty{1.17}{s}.
+$$
+
+What is left is level. The straight slide reaches $10\cos30^\circ\approx\qty{8.7}{m}$ horizontally, and the steep part covers $5.8\cos60^\circ\approx\qty{2.9}{m}$ of it. So $\qty{5.8}{m}$ remain, at a steady $\qty{9.9}{m/s}$:
+
+$$
+t_2=\frac{5.8}{9.9}\approx\qty{0.58}{s}.
+$$
+
+Together that is about $\qty{1.75}{s}$. The second slide is longer, and still it wins by a quarter of a second, because its rider is fast early on. That isn't a general rule. If the level part were very long, the detour would cost more time than the early speed saves. You have to work it out for each pair of slides. (We have assumed that the bend at the bottom is smooth and costs no speed.)
+
+So the same initial and final configurations, with the same speeds, can take different times. Conservation of energy tells you *how fast* at a place. It doesn't tell you *when*.
+
+<Label is="maths" />
+
+## A swing
+
+You sit on a swing with ropes of $\ell=\qty{2.5}{m}$. A friend pulls you back until the ropes make an angle of 40° with the vertical, and lets go. How fast are you at the lowest point?
+
+The pull of the ropes is perpendicular to your velocity and does no work. So mechanical energy is conserved, if we leave out the air.
+
+How high were you at the start? The vertical part of the ropes is $\ell\cos40^\circ$ then, and $\ell$ at the lowest point. The difference is the height:
+
+$$
+\begin{align*}
+h&=\ell-\ell\cos40^\circ=\ell\,(1-\cos40^\circ)\\
+&=2.5\cdot(1-0.766)\approx\qty{0.585}{m}\\
+v&=\sqrt{2\,g\,h}=\sqrt{2\cdot9.8\cdot0.585}\approx\qty{3.4}{m/s}
+\end{align*}
+$$
+
+With forces alone this would be hard, because the acceleration changes all the way.
+
+<Label is="idea" />
+
+## Conservative interactions and system boundaries
+
+Whether mechanical energy is conserved depends on what you put into the system.
+
+For a falling ball and the Earth together, the sum is conserved. For the ball alone it isn't, because the Earth does work on it from outside. We saw both in [Two ways to treat gravity](/notes/energy-of-interacting-particles#two-ways-to-treat-gravity). The physics is the same, and only the **system boundary** has moved.
+
+So before you say "energy is conserved", say of which system. All interacting bodies whose energy you count must be inside, and no external force may do work.
+
+<Label is="limit" />
+
+## Time-independent potential energy
+
+One condition is easy to overlook. The potential energy may change only because the bodies *in the system* move. It may not also change because something outside the system is moved.
+
+Hang a ball on a spring and hold the upper end with your hand. As long as your hand is still, $E_\text{k}+U$ is conserved. Now move your hand up and down in the right rhythm, and the ball swings more and more. Friction plays no part in it. But your hand isn't part of the system of ball, spring and Earth. For one and the same place of the ball, the spring is now stretched more at one moment and less at another, depending on where your hand is. So the potential energy depends on the place of the ball *and* on the time. Your hand does work, and the mechanical energy grows.
+
+So the conditions are:
+
+1. All forces that do work are conservative, and they are in the account with their potential energies.
+2. These potential energies don't depend explicitly on time.
+
+If either fails, use [changes in mechanical energy](/notes/changes-in-mechanical-energy) instead. A little friction doesn't make the law useless. Then it is an approximation, and it is a good one if friction does much less work than the other forces.
+
+<Label is="check" />
+
+## A roller coaster and a rubber cord
+
+1. A roller-coaster car goes over the top of a hill at $\qty{10}{m/s}$, $\qty{15}{m}$ above the ground. Without friction and air, how fast is it when the track reaches the ground?
+2. A bungee jumper of $\qty{60}{kg}$ steps off a bridge. The cord is $\qty{10}{m}$ long when relaxed, and we treat it as an ideal spring with $k=\qty{100}{N/m}$ that acts only when it is stretched. How far below the bridge is the lowest point?
+
+<Answer>
+
+1. Zero level at the ground:
+
+$$
+\begin{align*}
+\tfrac12m\cdot10^2+m\cdot9.8\cdot15&=\tfrac12m\,v^2\\
+v^2&=100+294=394\\
+v&\approx\qty{20}{m/s}
+\end{align*}
+$$
+
+The shape of the track doesn't matter for the speed.
+
+2. Choose two configurations in which the jumper is at rest: on the bridge, and at the lowest point. The kinetic energy is zero in both. Let the cord be stretched by $x$ at the bottom, so the jumper has fallen $10+x$. The height has its zero on the bridge, and the energy of the cord is zero while the cord is relaxed:
+
+$$
+\begin{align*}
+0&=-m\,g\,(10+x)+\tfrac12k\,x^2\\
+0&=-588\,(10+x)+50\,x^2\\
+0&=x^2-11.76\,x-117.6&&\text{divide by 50 and sort}\\
+x&=5.88\pm\sqrt{5.88^2+117.6}\\
+&=5.88\pm12.34
+\end{align*}
+$$
+
+Only the positive solution is a stretched cord: $x\approx\qty{18.2}{m}$. The lowest point is about $\qty{28}{m}$ below the bridge. (The other solution would be a compressed cord, and a cord can't push.)
+
+</Answer>
+
+<Next>
+
+A real slide in a playground has friction, and you arrive slower than $\sqrt{2gh}$. Where has the missing energy gone? [Changes in mechanical energy](/notes/changes-in-mechanical-energy) follows it.
+
+</Next>

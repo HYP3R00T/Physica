@@ -1,0 +1,180 @@
+---
+title: Gravitational field
+description: Which pulls the Moon harder, the Earth or the Sun? A field gives every place its own pull per kilogram, and the pulls of several bodies add up.
+---
+
+<BuildsOn>Builds on [Newton's law of universal gravitation](/notes/newtons-law-of-universal-gravitation) and [Vector addition](/notes/vector-addition).</BuildsOn>
+
+<Label is="question" />
+
+The Moon goes round the Earth. So the Earth must have the strongest hold on it, you might think.
+
+Which pulls harder on the Moon, the Earth or the Sun?
+
+<Label is="idea" />
+
+## Force per unit test mass
+
+Take a small body of mass $m$, a **test mass**, to some place near the Earth, and measure the force of gravity on it. With twice the mass, the force is twice as large. So divide by the mass, and you get something that doesn't depend on the body you used. It belongs to the *place*:
+
+<Aside kind="quantity" name="Gravitational field">Symbol $\vb{g}$, unit N/kg, which is the same as m/s². A vector at every place in space.</Aside>
+
+<Key role="definition" says="The gravitational field at a place: the gravitational force on a test mass there, divided by the test mass.">
+
+$$
+\vb{g}=\frac{\vb{F}}{m}
+$$
+
+</Key>
+
+This is the **gravitational field**, also called the gravitational field strength. We met the idea in [Force](/notes/force#with-and-without-touching). Its unit is that of an acceleration, because $\qty{1}{N}=\qty{1}{kg.m/s^2}$, and divided by a kilogram that leaves $\qty{1}{m/s^2}$. Once you know it, the force on any body at that place is $\vb{F}=m\,\vb{g}$. We have used this all along with $g=\qty{9.8}{N/kg}$ near the ground.
+
+It has a second meaning. If only gravity acts, the acceleration of the body is $\vb{a}=\vb{F}/m=\vb{g}$. So the field at a place is the acceleration with which anything there would fall.
+
+We say that the field is there even if no body is there to feel it. The Earth fills the space around it with a field, and a body reacts to the field *at its own place*. The test mass should be small, so that it doesn't move the bodies that make the field.
+
+<Label is="maths" />
+
+## Field direction and distance dependence
+
+For a point mass or a sphere of mass $M$, put the law of gravitation into the definition:
+
+$$
+g=\frac Fm=\frac{1}{m}\cdot\frac{G\,M\,m}{r^2}=\frac{G\,M}{r^2}.
+$$
+
+The test mass cancels, as it should. The field points towards the centre of $M$. With $\vu{r}$ as the unit vector from the centre outwards,
+
+<Key role="result" says="The field of a point mass, or outside a sphere, at the distance r from the centre. The minus sign says that it points inwards.">
+
+$$
+\vb{g}=-\frac{G\,M}{r^2}\,\vu{r}
+$$
+
+</Key>
+
+<Drawing name="earth-field">The gravitational field around the Earth. All arrows point to the centre. At twice the distance they are a quarter as long.</Drawing>
+
+For the Earth, with $G\,M=\qty{3.986e14}{m^3/s^2}$:
+
+| Place | Distance from the centre | Field |
+| --- | --- | --- |
+| Ground | $\qty{6371}{km}$ | $\qty{9.8}{N/kg}$ |
+| Space station | $\qty{6771}{km}$ | $\qty{8.7}{N/kg}$ |
+| Twice the Earth's radius | $\qty{12742}{km}$ | $\qty{2.5}{N/kg}$ |
+| The Moon's orbit | $\qty{384400}{km}$ | $\qty{0.0027}{N/kg}$ |
+
+The last value is just the acceleration that we found from the motion of the Moon.
+
+<Label is="maths" />
+
+## Surface gravitational acceleration
+
+At the surface of a planet with the radius $R$, set $r=R$:
+
+$$
+g_\text{surface}=\frac{G\,M}{R^2}.
+$$
+
+For the Moon, with $M=\qty{7.346e22}{kg}$ and $R=\qty{1.737e6}{m}$[^nasa-moon]:
+
+$$
+\begin{align*}
+g&=\frac{\num{6.674e-11}\cdot\num{7.346e22}}{(\num{1.737e6})^2}\\
+&=\frac{\num{4.903e12}}{\num{3.017e12}}\approx\qty{1.62}{N/kg}
+\end{align*}
+$$
+
+The Moon has only $1/81$ of the Earth's mass, but its field at the surface is $1/6$ of ours, not $1/81$. On the Moon you stand much closer to the centre, and that makes up for a part of it.
+
+Measured values of $g$ on a turning planet also contain a small effect of the rotation, as described in [Weight near Earth's surface](/notes/weight-near-earths-surface#is-g-the-same-everywhere).
+
+<Label is="idea" />
+
+## Superposition of gravitational fields
+
+If several bodies are around, each makes its own field as if the others weren't there. The forces on a test mass add up as vectors, so the fields do too:
+
+<Key role="law" says="Superposition: the total field at a place is the vector sum of the fields of all bodies.">
+
+$$
+\vb{g}=\vb{g}_1+\vb{g}_2+\vb{g}_3+\dots
+$$
+
+</Key>
+
+Now the question about the Moon. The field of the Earth at the Moon's place is $\qty{0.0027}{N/kg}$. For the Sun we need its mass, $\qty{1.99e30}{kg}$[^nasa-sun], and its distance, about $\qty{1.50e11}{m}$:
+
+$$
+\begin{align*}
+g_\text{Sun}&=\frac{\num{6.674e-11}\cdot\num{1.99e30}}{(\num{1.50e11})^2}\\
+&=\frac{\num{1.328e20}}{\num{2.25e22}}\approx\qty{0.0059}{N/kg}
+\end{align*}
+$$
+
+The Sun pulls the Moon more than *twice* as hard as the Earth does.
+
+At half moon you see one half of the Moon lit and the other half dark. So the Sun shines on it exactly from the side, and the directions from the Moon to the Earth and to the Sun are perpendicular. Then the two fields add up by Pythagoras:
+
+$$
+g=\sqrt{0.0027^2+0.0059^2}\approx\qty{0.0065}{N/kg}.
+$$
+
+<Drawing name="two-fields">The fields of the Earth and the Sun at the place of the Moon, at half moon, and their sum. The arrows are to scale, the distances aren't.</Drawing>
+
+So why doesn't the Sun take the Moon away? Because it pulls the Earth as well. The Earth is nearly as far from the Sun, so the Sun gives the Earth almost the same acceleration, $\qty{0.0059}{m/s^2}$. The two fall round the Sun together. [Relative to the Earth](/notes/relative-position-velocity-and-acceleration), this common part drops out, and what is left is mainly the pull of the Earth.
+
+<Label is="limit" />
+
+## Zero field doesn't mean no gravity
+
+Between the Earth and the Moon there is a place where their two fields are equal and opposite, and their sum is zero. A test mass there isn't pulled either way by the two. But both bodies are still pulling. Their pulls cancel at that one place only.
+
+Fields add as vectors, so never just add their magnitudes. That is right only when they point the same way.
+
+The field picture is more than a way of saving work. If the Sun suddenly moved, the field here would change only about eight minutes later, because changes of gravity travel as fast as light[^waves]. Newton's law, with its instant pull at any distance, can't describe that. General relativity can. For planets, moons and spacecraft at ordinary precision, Newton's field is good enough.
+
+<Label is="check" />
+
+## A small planet, and two stars
+
+1. A planet has the same density as the Earth and half its radius. What is $g$ at its surface?
+2. Two stars of equal mass $M$ are the distance $2d$ apart. What is the field exactly in the middle? What is it at a place that is at the distance $d$ from the middle, on the line perpendicular to the one that joins the stars?
+
+<Answer>
+
+1. The mass is density times volume, and the volume goes with the cube of the radius. With half the radius, the mass is $\left(\tfrac12\right)^3=\tfrac18$ of the Earth's. Then
+
+$$
+g=\frac{G\cdot\tfrac18M}{\left(\tfrac12R\right)^2}=\frac{\tfrac18}{\tfrac14}\cdot\frac{G\,M}{R^2}=\tfrac12\cdot9.8=\qty{4.9}{N/kg}.
+$$
+
+2. In the middle the two fields are equal and opposite, so the sum is zero.
+
+At the other place, the distance to each star is $\sqrt{d^2+d^2}=\sqrt2\,d$. Each star makes a field of the magnitude
+
+$$
+g_1=\frac{G\,M}{(\sqrt2\,d)^2}=\frac{G\,M}{2d^2},
+$$
+
+at 45° to the line back to the middle. The components along the line that joins the stars cancel. The components towards the middle add up:
+
+$$
+g=2\,g_1\cos45^\circ=2\cdot\frac{G\,M}{2d^2}\cdot\frac{1}{\sqrt2}=\frac{G\,M}{\sqrt2\,d^2}\approx0.71\,\frac{G\,M}{d^2}.
+$$
+
+It points to the middle.
+
+</Answer>
+
+<Next>
+
+If the pull changes with the distance, $mgh$ can't be right all the way to the Moon. What replaces it? [Potential energy of two gravitating masses](/notes/potential-energy-of-two-gravitating-masses) works it out.
+
+</Next>
+
+[^nasa-moon]: NASA, [Moon Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html). Mass, mean radius and surface gravity of the Moon, and its mean distance.
+
+[^nasa-sun]: NASA, [Sun Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html). The mass of the Sun and its mean distance from the Earth.
+
+[^waves]: B. P. Abbott and others, [Gravitational waves and gamma rays from a binary neutron star merger](https://arxiv.org/abs/1710.05834), Astrophysical Journal Letters 848, L13 (2017). The speeds of gravity and light agree to about one part in a thousand million million.

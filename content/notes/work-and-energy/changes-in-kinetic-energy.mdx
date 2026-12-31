@@ -1,0 +1,145 @@
+---
+title: Changes in kinetic energy
+description: A racket turns a ball round at the same speed. The velocity changes a lot and the kinetic energy not at all. What changes it, and what doesn't.
+---
+
+<BuildsOn>Builds on [Translational kinetic energy of a particle](/notes/translational-kinetic-energy-of-a-particle), [Change in momentum](/notes/change-in-momentum) and [Acceleration](/notes/acceleration).</BuildsOn>
+
+<Label is="question" />
+
+A tennis ball of $\qty{0.058}{kg}$ comes at you with $\qty{30}{m/s}$. You block it with your racket, and it flies straight back at $\qty{30}{m/s}$.
+
+Its velocity has changed by 60 metres per second. By how much has its kinetic energy changed?
+
+<Label is="maths" />
+
+## Initial and final speed
+
+A change is always the value after minus the value before. Call the **initial speed** $v_1$ and the **final speed** $v_2$. Then
+
+<Key role="result" says="The change in kinetic energy: final value minus initial value.">
+
+$$
+\Delta E_\text{k}=\tfrac12m\,v_2^2-\tfrac12m\,v_1^2=\tfrac12m\,(v_2^2-v_1^2)
+$$
+
+</Key>
+
+For the ball, both speeds are $\qty{30}{m/s}$:
+
+$$
+\Delta E_\text{k}=\tfrac12\cdot0.058\cdot(30^2-30^2)=0.
+$$
+
+Nothing has changed. The momentum has. Momentum has a direction, so here we need the components and not the speeds. Let the direction in which the ball flies back be positive:
+
+$$
+\Delta p_x=m\,v_{2x}-m\,v_{1x}=0.058\cdot30-0.058\cdot(-30)=\qty{+3.48}{kg.m/s}.
+$$
+
+If you hit the ball harder, so that it leaves at $\qty{40}{m/s}$, then
+
+$$
+\begin{align*}
+\Delta E_\text{k}&=\tfrac12\cdot0.058\cdot(40^2-30^2)\\
+&=0.029\cdot(1600-900)\\
+&=0.029\cdot700\approx\qty{+20}{J}.
+\end{align*}
+$$
+
+The change is positive when the body gets faster, negative when it gets slower, and zero when the speed at the end is the speed at the start.
+
+<Label is="means" />
+
+## Square first, then subtract
+
+It is tempting to take the change in speed and put it into the formula: $\tfrac12m\,(\Delta v)^2$. That is wrong. To see how wrong, factor the difference of two squares:
+
+$$
+v_2^2-v_1^2=(v_2-v_1)(v_2+v_1).
+$$
+
+You can check it by multiplying out the right side: $v_2^2+v_2v_1-v_1v_2-v_1^2$, and the two terms in the middle cancel. So
+
+$$
+\Delta E_\text{k}=\tfrac12m\,\blue{(v_2-v_1)}\,\plum{(v_2+v_1)}.
+$$
+
+<Term color="blue">The first bracket</Term> is the change in speed. <Term color="plum">The second bracket</Term> is the sum of the two speeds, and it is large when the body is already fast. So the same gain in speed changes the kinetic energy more, the faster the body is. For a car of $\qty{1200}{kg}$ that gains $\qty{10}{m/s}$ three times in a row:
+
+| From | To | $\Delta E_\text{k}$ |
+| --- | --- | --- |
+| $\qty{0}{m/s}$ | $\qty{10}{m/s}$ | $600\cdot10\cdot10=\qty{60}{kJ}$ |
+| $\qty{10}{m/s}$ | $\qty{20}{m/s}$ | $600\cdot10\cdot30=\qty{180}{kJ}$ |
+| $\qty{20}{m/s}$ | $\qty{30}{m/s}$ | $600\cdot10\cdot50=\qty{300}{kJ}$ |
+
+With $\tfrac12m\,(\Delta v)^2$ you would get 60 kilojoules each time.
+
+<Label is="idea" />
+
+## Speed changes and changes in velocity direction
+
+A velocity can change in two ways: in its magnitude, which is the speed, and in its direction. Kinetic energy contains only the speed. So a change of direction alone doesn't touch it.
+
+A car drives round a bend at a steady $\qty{10}{m/s}$, first east and then north. Its velocity goes from $(10,0)$ to $(0,10)$, so the change is $\Delta\vb{v}=(-10,\,10)$ with the magnitude $\qty{14.1}{m/s}$. Its kinetic energy is the same before and after, because $10^2+0^2=0^2+10^2$.
+
+We can say exactly which part of an acceleration changes the kinetic energy. Differentiate $E_\text{k}=\tfrac12m\,(v_x^2+v_y^2+v_z^2)$ with respect to time. By the chain rule, the derivative of $v_x^2$ is $2v_x\dv{v_x}{t}$, and $\dv{v_x}{t}$ is $a_x$:
+
+$$
+\begin{align*}
+\dv{E_\text{k}}{t}&=\tfrac12m\left(2v_x\dv{v_x}{t}+2v_y\dv{v_y}{t}+2v_z\dv{v_z}{t}\right)\\
+&=m\,(v_xa_x+v_ya_y+v_za_z)&&\text{cancel the 2}\\
+&=m\,\vb{v}\cdot\vb{a}&&\text{scalar product in components}
+\end{align*}
+$$
+
+<Key role="result" says="How fast the kinetic energy of a particle of constant mass changes, at every moment.">
+
+$$
+\dv{E_\text{k}}{t}=m\,\vb{v}\cdot\vb{a}
+$$
+
+</Key>
+
+Only the [component of the acceleration along the path](/notes/acceleration#along-the-path-and-across-it), the tangential one, survives in the scalar product. The normal component is perpendicular to the velocity and gives zero. It bends the path and leaves the kinetic energy alone. In [uniform circular motion](/notes/uniform-circular-motion) the whole acceleration is of this kind, so the kinetic energy stays constant, turn after turn.
+
+<Label is="limit" />
+
+## Between two moments, anything may have happened
+
+$\Delta E_\text{k}=0$ says that the speeds at the two moments are equal. It doesn't say that nothing happened in between. While the ball touches the racket, it is slowed down, stops for an instant and is thrown back. Its kinetic energy falls from 26 joules to almost zero and rises to 26 again. In that instant the energy is stored in the stretched strings and in the squashed ball, as in a drawn bow. [Potential energy](/notes/potential-energy) takes this up.
+
+A change also needs one reference frame. If you measure the initial speed from the ground and the final speed from a moving train, their difference means nothing.
+
+<Label is="check" />
+
+## Braking, and a puck
+
+1. A car brakes from 60 to 50 km/h. Another brakes from 10 km/h to a stop. Both have $\qty{1200}{kg}$, and both lose 10 km/h. Which loses more kinetic energy, and how many times as much?
+2. A puck of $\qty{0.50}{kg}$ has the velocity $(3,\,4)$ in metres per second. Later it is $(0,\,6)$. By how much has its kinetic energy changed?
+
+<Answer>
+
+1. Use the factored form. The mass and the change in speed are the same for both, so only the sums of the speeds matter:
+
+$$
+\frac{60+50}{10+0}=11.
+$$
+
+The first car loses 11 times as much. In numbers, with 60, 50 and 10 km/h as 16.7, 13.9 and $\qty{2.78}{m/s}$, the first loses about $\qty{51}{kJ}$ and the second $\qty{4.6}{kJ}$.
+
+2. The squares of the speeds are $3^2+4^2=25$ and $0^2+6^2=36$:
+
+$$
+\Delta E_\text{k}=\tfrac12\cdot0.50\cdot(36-25)=\qty{+2.75}{J}.
+$$
+
+The $x$ component has become smaller and the $y$ component larger. What counts is the sum of their squares.
+
+</Answer>
+
+<Next>
+
+We have work on one side, and a change in kinetic energy on the other. Both are in joules, and both ignore whatever is perpendicular to the motion. [Net work and change in kinetic energy](/notes/net-work-and-change-in-kinetic-energy) shows that they are equal.
+
+</Next>
