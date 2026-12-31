@@ -17,7 +17,7 @@ It falls for about half a second. In that time the train moves on by some 15 met
 
 Try it in a train, or think of a glass you put down on a table there. The ball lands below your hand, as it would at home. It doesn't stay behind.
 
-When you let go, the ball was already moving at $\qty{30}{m/s}$, together with you and the train. Letting go doesn't take that away. While it falls, it keeps moving forward with the train.
+When you let go, the ball was already moving at $\qty{30}{m/s}$, together with you and the train. Letting go doesn't take that away. Gravity pulls it down, and nothing pushes it forwards or backwards. (The air moves along with the train too.) So its velocity forward has no reason to change. While it falls, it keeps moving forward with the train.
 
 <Drawing name="carriage">One fall, in two frames, at equal steps of time. The way forward on the right is drawn at a tenth of the scale of the height.</Drawing>
 
@@ -33,7 +33,16 @@ $$
 \vb{r}=\vb{V}t+\vb{r}'.
 $$
 
-Solve for $\vb{r}'$ and then differentiate twice. $\vb{V}$ is constant, so $\vb{V}t$ gives $\vb{V}$ the first time and nothing the second time:
+Solve for $\vb{r}'$: it is $\vb{r}-\vb{V}t$. Then differentiate twice:
+
+$$
+\begin{align*}
+\vb{v}'&=\dv{t}\left(\vb{r}-\vb{V}t\right)=\vb{v}-\vb{V}\\
+\vb{a}'&=\dv{t}\left(\vb{v}-\vb{V}\right)=\vb{a}-0
+\end{align*}
+$$
+
+$\vb{V}$ is constant, so $\vb{V}t$ gives $\vb{V}$ the first time and nothing the second time. Put the three lines together:
 
 <Key role="result" says="The Galilean transformation, for a frame that moves steadily without turning.">
 
@@ -53,7 +62,7 @@ One more line belongs to it, so ordinary that it is easy to miss: $t'=t$. A seco
 
 ## The ball again
 
-Let $x$ point forward and $y$ up. On the train, the ball starts at rest at a height of 1.2 metres and falls $\tfrac12g\,t^2=4.9\,t^2$. ([Vertical free fall](/notes/vertical-free-fall) shows where this comes from.)
+Let $x$ point forward and $y$ up. On the train, the ball starts at rest at a height of 1.2 metres and falls $\tfrac12g\,t^2=4.9\,t^2$, with $g=\qty{9.8}{m/s^2}$. ([Vertical free fall](/notes/vertical-free-fall) shows where this comes from.)
 
 $$
 x'=0,\qquad y'=1.2-4.9\,t^2.
@@ -65,25 +74,31 @@ $$
 x=30\,t,\qquad y=1.2-4.9\,t^2.
 $$
 
-The height is the same in both. So the ball reaches the floor at the same moment, when $4.9\,t^2=1.2$, which gives $t\approx\qty{0.49}{s}$. By then it has gone $30\cdot0.49\approx\qty{15}{m}$ forward along the platform, just as far as the train.
+The height is the same in both. So the ball reaches the floor at the same moment, when $4.9\,t^2=1.2$. Then $t=\sqrt{1.2/4.9}$, which gives $t\approx\qty{0.49}{s}$. By then it has gone $30\cdot0.49\approx\qty{15}{m}$ forward along the platform, just as far as the train.
 
-The path isn't the same. For you it is a straight line down. For your friend outside, put $t=x/30$ into the second equation, and it is a parabola. Asking which path the ball *really* follows makes no sense until you name a frame.
+The path isn't the same. For you it is a straight line down. For your friend outside, put $t=x/30$ into the second equation:
+
+$$
+y=1.2-4.9\left(\frac{x}{30}\right)^2.
+$$
+
+The height falls with the square of the distance, and that is a parabola. Asking which path the ball *really* follows makes no sense until you name a frame.
 
 <Label is="means" />
 
 ## What everyone agrees on
 
-The two frames disagree about position, velocity and even the shape of the path. They agree about the acceleration. In both it is $\qty{9.8}{m/s^2}$ downwards.
+The two frames disagree about position, velocity and even the shape of the path. They agree about the acceleration. In the train $y'=1.2-4.9\,t^2$, and its second derivative is $-9.8$. On the platform $x=30\,t$ has the second derivative zero, and $y$ gives $-9.8$ again. In both it is $\qty{9.8}{m/s^2}$ downwards.
 
-This is why a smooth train feels like a room. Pour water, play ball, walk about: nothing gives away how fast you go, as long as the train neither speeds up, slows down nor turns. The laws of motion speak about acceleration, and that is the same for all such frames. Galileo made this point with a ship.
+This is why a smooth train feels like a room. Pour water, play ball, walk about: nothing gives away how fast you go, as long as the train neither speeds up, slows down nor turns. The reason lies in the laws of motion, which come in the next unit. They tie the acceleration of a thing to the forces on it. The acceleration is the same in all such frames, as we just saw, and so are the forces. So the same laws hold in each of them, and no experiment inside the train can tell them apart. Galileo made this point with a ship.
 
 <Label is="limit" />
 
 ## When it stops being true
 
-**The train brakes.** Then its velocity isn't constant, and $\vb{V}t$ is wrong. If the train has the acceleration $\vb{A}$, the second derivative no longer vanishes, and $\vb{a}'=\vb{a}-\vb{A}$. In a braking train $\vb{A}$ points backwards, so $-\vb{A}$ points forward. Things that you let go of drift towards the front.
+**The train brakes.** Then its velocity isn't constant, and $\vb{V}t$ is wrong. Write $\vb{R}(t)$ for the place of the train's origin instead. Then $\vb{r}'=\vb{r}-\vb{R}$. Differentiate once, and the velocity is $\vb{v}'=\vb{v}-\dv{\vb{R}}{t}$. Differentiate again. The second derivative of $\vb{R}$ is the acceleration $\vb{A}$ of the train, and it no longer vanishes, so $\vb{a}'=\vb{a}-\vb{A}$. In a braking train $\vb{A}$ points backwards, so $-\vb{A}$ points forward. Things that you let go of drift towards the front.
 
-**The speeds are huge.** That $t'=t$ is an assumption, and so is adding velocities. For light it fails: its speed is the same measured from the train and from the platform. For clocks and balls in a train at $\qty{30}{m/s}$ the error is tiny, about $V^2/c^2=(10^{-7})^2$, one part in $10^{14}$. Near the speed of light, relativity puts another transformation in the place of this one.
+**The speeds are huge.** That $t'=t$ is an assumption, and so is adding velocities. For light it fails: its speed is the same measured from the train and from the platform. For clocks and balls in a train at $\qty{30}{m/s}$ the error is tiny. Relativity gives its size, and here we just take it over: about $V^2/c^2$, where $c=\qty{3e8}{m/s}$ is the speed of light. With $V/c=30/(3\times10^8)=10^{-7}$ that is $(10^{-7})^2$, one part in $10^{14}$. Near the speed of light, relativity puts another transformation in the place of this one.
 
 <Label is="check" />
 
@@ -95,9 +110,9 @@ Then the train brakes at a steady $\qty{2}{m/s^2}$, and at that moment you drop 
 
 <Answer>
 
-Forward, $v=v'+V=5+30=\qty{35}{m/s}$. Backwards, $-5+30=\qty{25}{m/s}$, still in the direction of the train.
+We know the velocity in the train, $v'$, and look for $v$. From $v'=v-V$ we get $v=v'+V$. Forward, $v=5+30=\qty{35}{m/s}$. Backwards, $-5+30=\qty{25}{m/s}$, still in the direction of the train.
 
-While it falls, nothing brakes the ball. Relative to the train it has a forward acceleration of $\qty{2}{m/s^2}$, starting from rest. Integrate twice: the velocity is $2t$, and the distance is $\tfrac12\cdot2\cdot t^2$. With $t=\qty{0.49}{s}$ that is about $\qty{0.24}{m}$. It lands 24 centimetres towards the front.
+While it falls, nothing brakes the ball, so along the track $a=0$. The train brakes, so $A=-2$. Relative to the train the ball has the acceleration $a'=0-(-2)=\qty{+2}{m/s^2}$, forward, starting from rest. The fall takes as long as before, because the braking changes nothing up or down. Integrate twice: the velocity is $2t$, and the distance is $\tfrac12\cdot2\cdot t^2$. With $t=\qty{0.49}{s}$ that is about $\qty{0.24}{m}$. It lands 24 centimetres towards the front.
 
 </Answer>
 

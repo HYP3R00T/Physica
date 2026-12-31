@@ -33,7 +33,7 @@ $$
 
 ## From acceleration to position
 
-Integration undoes differentiation, and it also works one component at a time:
+In a short time $\dd{\tau}$ the velocity changes by $\vb{a}\dd{\tau}$, the acceleration times the time. Add up all these small changes from the start until the time $t$, and you have the whole change of the velocity. That sum is an integral. In the same way, $\vb{v}\dd{\tau}$ is a small displacement, and all of them together are the whole displacement. So add each to what was there at the start:
 
 <Key role="result" says="What it was at the start, plus everything that was added since.">
 
@@ -46,29 +46,61 @@ $$
 
 </Key>
 
-**Velocity.** East: $1.2$ gives $1.2\,t$, and $0.3\,t$ gives $0.15\,t^2$. It starts at 0. North: nothing is added, so it stays 3.
+Why two letters for the time? $t$ is the moment we ask about, and it stays put while we add. $\tau$ runs through all the moments from 0 up to $t$. It is used up in the adding, and doesn't appear in the result.
+
+Integration undoes differentiation, so we look for functions whose derivative we know. And since vectors are added one component at a time, we can do each component by itself. We need one rule: $\tau^n$ gives $\frac{t^{n+1}}{n+1}$.
+
+**Velocity.** East, the boat starts with 0:
+
+$$
+\begin{align*}
+v_x&=0+\int_0^t(1.2-0.3\,\tau)\dd{\tau}\\
+&=1.2\,t-0.3\cdot\tfrac12t^2\\
+&=1.2\,t-0.15\,t^2.
+\end{align*}
+$$
+
+North, the acceleration is zero. Nothing is added, so it stays 3. Together:
 
 $$
 \vb{v}(t)=(1.2\,t-0.15\,t^2,\ 3)
 $$
 
-**Position.** East: $1.2\,t$ gives $0.6\,t^2$, and $0.15\,t^2$ gives $0.05\,t^3$. It starts at 5. North: 3 gives $3t$, starting at 0.
+Test it by going back: the derivative of $1.2\,t-0.15\,t^2$ is $1.2-0.3\,t$, the acceleration we began with.
+
+**Position.** East, the boat starts at 5:
+
+$$
+\begin{align*}
+x&=5+\int_0^t(1.2\,\tau-0.15\,\tau^2)\dd{\tau}\\
+&=5+1.2\cdot\tfrac12t^2-0.15\cdot\tfrac13t^3\\
+&=5+0.6\,t^2-0.05\,t^3.
+\end{align*}
+$$
+
+North, it starts at 0 and the velocity is always 3, which gives $3t$. Together:
 
 $$
 \vb{r}(t)=(5+0.6\,t^2-0.05\,t^3,\ 3t)
 $$
 
-Now put in 4 seconds. The velocity is $(4.8-2.4,\ 3)=(2.4,\ 3)$ in metres per second. The position is $(5+9.6-3.2,\ 12)=(11.4,\ 12)$ in metres.
+Now put in 4 seconds, with $4^2=16$ and $4^3=64$. The velocity is $(4.8-2.4,\ 3)=(2.4,\ 3)$ in metres per second. The position is $(5+9.6-3.2,\ 12)=(11.4,\ 12)$ in metres.
 
 <Drawing name="gust">Seen from above, north is up. The blue arrow is the velocity at the start, and the red one the velocity after the gust.</Drawing>
 
-The gust is gone, but the boat keeps the velocity it was given, for as long as the water doesn't slow it. It now goes $\qty{3.8}{m/s}$, since $\sqrt{2.4^2+3^2}\approx3.8$, in a direction between north and east.
+The gust is gone, but the boat keeps the velocity it was given, for as long as the water doesn't slow it. It now goes $\qty{3.8}{m/s}$, since $\sqrt{2.4^2+3^2}\approx3.8$, in a direction between north and east. The angle from north has the tangent $2.4/3=0.8$, so it is about 39°.
+
+After the gust our formulas no longer hold, because the acceleration isn't $1.2-0.3\,t$ any more. It is zero. For the time after 4 seconds, begin again with the values we have just found as the new start:
+
+$$
+\vb{r}(t)=(11.4,\ 12)+(2.4,\ 3)\,(t-4).
+$$
 
 <Label is="means" />
 
 ## Constants with a meaning
 
-If you work with indefinite integrals, a constant appears each time. For the eastward part, $v_x=1.2\,t-0.15\,t^2+C$. Put in $t=0$, and everything but $C$ is gone. So $C$ is the velocity at the start. The constant of the second integral is the position at the start in the same way. (This needs a formula that gives 0 at $t=0$ without its constant. $\cos t$ gives 1 there, for example. When in doubt, put in the time you know and solve for $C$.)
+If you work with indefinite integrals, a constant appears each time. For the eastward part, $v_x=1.2\,t-0.15\,t^2+C$. Put in $t=0$, and everything but $C$ is gone: $v_x(0)=C$. So $C$ is the velocity at the start, which was 0 for our boat. The constant of the second integral is the position at the start in the same way, and that was 5. (This needs a formula that gives 0 at $t=0$ without its constant. Say $v_x=-\cos t+C$, and the start is at rest. Then $0=-1+C$, so $C=1$, although the velocity at the start is 0. When in doubt, put in the time you know and solve for $C$.)
 
 Two integrations, and in a plane two components: four numbers have to be known. In space it is six.
 
@@ -76,13 +108,21 @@ Two integrations, and in a plane two components: four numbers have to be known. 
 
 ## Distance needs the speed
 
-How far did the boat travel? The displacement is $(11.4-5,\ 12)=(6.4,\ 12)$, with a size of $\sqrt{6.4^2+12^2}=\qty{13.6}{m}$. The path is bent, so it must be longer. The distance is the integral of the speed:
+How far did the boat travel? The displacement is $(11.4-5,\ 12)=(6.4,\ 12)$, with a size of $\sqrt{6.4^2+12^2}=\qty{13.6}{m}$. The path is bent, so it must be longer. The distance is the integral of the speed, from the start until the 4 seconds are over:
 
 $$
-s=\int_0^t\abs{\vb{v}}\dd{\tau}=\int_0^4\sqrt{v_x^2+3^2}\dd{\tau}.
+s=\int_0^4\abs{\vb{v}}\dd{\tau}=\int_0^4\sqrt{v_x^2+3^2}\dd{\tau}.
 $$
 
-Here we can't take one component at a time, because the root mixes them. It also has no simple antiderivative. [Simpson's rule](/notes/midpoint-trapezoidal-and-simpsons-rules) does it with three speeds: the total time divided by 6, times the sum of the first, four times the middle and the last. In the middle, at 2 seconds, $v_x=2.4-0.6=1.8$.
+Here we can't take one component at a time, because the root mixes them. It also has no simple antiderivative, so we add up with numbers. [Simpson's rule](/notes/midpoint-trapezoidal-and-simpsons-rules) does it with three speeds, at the start, in the middle and at the end. It lays a parabola through the three points and takes the area under it. For any parabola the average height is
+
+$$
+\tfrac16\,(\text{first}+4\cdot\text{middle}+\text{last}),
+$$
+
+and the area is the width times that. The linked note works out why the weights have to be 1, 4 and 1. You can test them with $t^2$ from 0 to 2. The integral is $\tfrac83$, and the rule gives $2\cdot\tfrac16(0+4\cdot1+4)=\tfrac83$.
+
+For the boat the width is 4 seconds. In the middle, at 2 seconds, $v_x=1.2\cdot2-0.15\cdot4=1.8$, and the speed is $\sqrt{1.8^2+3^2}\approx3.50$.
 
 | Time | $v_x$ | Speed |
 | --- | --- | --- |
@@ -93,6 +133,7 @@ Here we can't take one component at a time, because the root mixes them. It also
 $$
 \begin{align*}
 s&\approx\tfrac46\,(3.00+4\cdot3.50+3.84)\\
+&=\tfrac46\cdot20.84\\
 &\approx\qty{13.9}{m}.
 \end{align*}
 $$
@@ -103,7 +144,7 @@ It is a little more than 13.6, as it should be.
 
 ## The acceleration has to be known as a function of time
 
-We could integrate because we knew $\vb{a}$ at every moment in advance. Often we don't. The drag of the water depends on how fast the boat goes, and the pull of a planet depends on where you are. Then the acceleration depends on the answer we are looking for, and it takes a differential equation to find it.
+We could integrate because we knew $\vb{a}$ at every moment in advance. Often we don't. The drag of the water depends on how fast the boat goes, and the pull of a planet depends on where you are. Then the acceleration depends on the answer we are looking for, and it takes a differential equation to find it. That is an equation that ties a function to its own derivatives, and a later unit solves some.
 
 <Label is="check" />
 
@@ -113,7 +154,7 @@ A skater is at $(2,0)$ and moves with $\vb{v}_0=(0,4)$, in metres and seconds. F
 
 <Answer>
 
-Integrate each component and add what was there at the start:
+Integrate each component and add what was there at the start. For the velocity, the 2 gives $2t$, and $-0.6\,t$ gives $-0.6\cdot\tfrac12t^2=-0.3\,t^2$. For the position, $2t$ gives $t^2$, 4 gives $4t$, and $-0.3\,t^2$ gives $-0.3\cdot\tfrac13t^3=-0.1\,t^3$:
 
 $$
 \begin{align*}
@@ -122,9 +163,9 @@ $$
 \end{align*}
 $$
 
-After 2 seconds, $\vb{v}=(4,\ 2.8)$ and $\vb{r}=(6,\ 7.2)$.
+After 2 seconds, $\vb{v}=(4,\ 4-1.2)=(4,\ 2.8)$ and $\vb{r}=(2+4,\ 8-0.8)=(6,\ 7.2)$.
 
-The motion is parallel to the x axis when $4-0.3\,t^2=0$. So $t=\sqrt{4/0.3}\approx\qty{3.7}{s}$, if the acceleration lasts that long.
+The motion is parallel to the x axis when the other component of the velocity is zero, $4-0.3\,t^2=0$. So $t=\sqrt{4/0.3}\approx\qty{3.7}{s}$, if the acceleration lasts that long.
 
 </Answer>
 

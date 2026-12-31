@@ -16,7 +16,7 @@ How do they draw a slanting line? And could they draw a circle?
 
 ## Both at once
 
-Say the line goes from the corner $(0,0)$ to $(30,40)$, in millimetres, and the pen should move at $\qty{50}{mm/s}$. The line is $\sqrt{30^2+40^2}=\qty{50}{mm}$ long, so it takes 1 second. In that second the first motor has to cover 30 mm and the second 40 mm. If both run steadily, the pen is always on the line.
+Say the line goes from the corner $(0,0)$ to $(30,40)$, in millimetres, and the pen should move at $\qty{50}{mm/s}$. The line is $\sqrt{30^2+40^2}=\qty{50}{mm}$ long, so it takes 1 second. In that second the first motor has to cover 30 mm and the second 40 mm. If both run steadily, then after any part of the second each has done the same part of its way. After half a second the pen is at $(15,20)$, half of the way along the line. So it is always on the line.
 
 <Drawing name="plotter">Each motor gives one component of the pen's velocity.</Drawing>
 
@@ -26,7 +26,7 @@ $$
 x=30\,t,\qquad y=40\,t.
 $$
 
-These are the **component equations** of the motion. To see which line the pen draws, get rid of the time. The first says $t=x/30$. Put that into the second, and $y=\tfrac{40}{30}x=\tfrac43x$. This is the equation of the **trajectory**. It has lost the time, so it no longer says how fast the pen went.
+These are the **component equations** of the motion. To see which line the pen draws, get rid of the time. The first says $t=x/30$. Put that into the second, and $y=40\cdot\tfrac{x}{30}=\tfrac43x$. This is the equation of the **trajectory**. It has lost the time, so it no longer says how fast the pen went.
 
 <Label is="maths" />
 
@@ -44,7 +44,7 @@ $$
 \dv{t}(x\,\vu{x})=\dv{x}{t}\,\vu{x}+x\,\dv{\vu{x}}{t}.
 $$
 
-The arrow $\vu{x}$ always has length 1 and always points to the right. It never changes, so its derivative is zero, and the second part is gone. The same holds for $\vu{y}$, and for a third direction $\vu{z}$ if the pen can also be lifted. What is left is simple:
+The arrow $\vu{x}$ always has length 1 and always points to the right. It never changes, so its derivative is zero, and the second part is gone. The same holds for $\vu{y}$, and for a third direction $\vu{z}$ if the pen can also be lifted. What is left is simple. For the acceleration, do the same once more. The unit vectors still don't change, so again only the first part is left:
 
 <Key role="result" says="In Cartesian coordinates the basis vectors stay fixed, so each direction has equations of its own.">
 
@@ -63,21 +63,48 @@ Unit vectors like these, one along each axis, are called the **basis vectors** o
 
 ## Two motors make a circle
 
-Now the pen should go round a circle of radius $\qty{20}{mm}$ around the origin. Let $\omega$ say how fast its angle grows, in radians per second. After the time $t$ the angle is $\omega t$, so let the motors do
+Now the pen should go round a circle of radius $\qty{20}{mm}$ around the origin. Let $\omega$ say how fast its angle grows, in radians per second. After the time $t$ the angle is $\omega t$, and a point on the circle at that angle has the coordinates $20\cos\omega t$ and $20\sin\omega t$. So let the motors do
 
 $$
 x=20\cos\omega t,\qquad y=20\sin\omega t.
 $$
 
-Is it a circle? Square both and add: $x^2+y^2=400$ at every moment, so the pen stays 20 mm from the middle. If it should go round once in 4 seconds, $\omega t$ has to grow by $2\pi$ in 4 seconds, so $\omega=2\pi/4\approx\qty{1.57}{rad/s}$.
+Is it a circle? Square both and add, and use $\cos^2\alpha+\sin^2\alpha=1$, which holds for every angle $\alpha$:
 
-Each motor only goes back and forth, and slows down before it turns. When one of them stands still for an instant, the other is at its fastest. Differentiate each: $v_x=-20\,\omega\sin\omega t$ and $v_y=20\,\omega\cos\omega t$. Squared and added they give $(20\,\omega)^2$, so the pen keeps a steady $20\,\omega\approx\qty{31}{mm/s}$.
+$$
+\begin{align*}
+x^2+y^2&=400\,(\cos^2\omega t+\sin^2\omega t)\\
+&=400.
+\end{align*}
+$$
+
+This holds at every moment, so the pen stays $\sqrt{400}=20$ mm from the middle. If it should go round once in 4 seconds, $\omega t$ has to grow by $2\pi$ in 4 seconds, so $\omega=2\pi/4\approx\qty{1.57}{rad/s}$.
+
+Each motor only goes back and forth, and slows down before it turns. To see how fast the pen goes, differentiate each, with the chain rule bringing out an $\omega$: $v_x=-20\,\omega\sin\omega t$ and $v_y=20\,\omega\cos\omega t$. At the start, $\sin0=0$ and $\cos0=1$. The first motor stands still for an instant, and the second is at its fastest. A quarter of a turn later it is the other way round. Square both velocities and add:
+
+$$
+\begin{align*}
+v^2&=(20\,\omega)^2(\sin^2\omega t+\cos^2\omega t)\\
+&=(20\,\omega)^2.
+\end{align*}
+$$
+
+So the pen keeps a steady $20\,\omega=20\cdot1.57\approx\qty{31}{mm/s}$, although neither motor is ever steady.
 
 <Label is="idea" />
 
 ## You choose the axes
 
-Nobody forces the axes to follow the edges of the sheet. Lay the first axis along the slanting line instead, and call the new coordinates $x'$ and $y'$. Then the same motion is
+Nobody forces the axes to follow the edges of the sheet. Lay the first axis along the slanting line instead, and call the new coordinates $x'$ and $y'$. (The dash marks the new axes. The frame is the same: both sets of axes lie still on the sheet.) How do we get them from the old ones? The slanting line goes 30 across and 40 up in 50. So the unit vector along it is $(\tfrac35,\tfrac45)$, and the one at a right angle to it is $(-\tfrac45,\tfrac35)$. (Their scalar product is $-\tfrac{12}{25}+\tfrac{12}{25}=0$.) A coordinate says how far the position reaches along its axis. The [scalar product](/notes/scalar-product) with a unit vector measures just that, because it is the length of the arrow times the cosine of the angle between them. So multiply the position $(30\,t,\ 40\,t)$ with each unit vector:
+
+$$
+\begin{align*}
+x'&=\tfrac35\cdot30\,t+\tfrac45\cdot40\,t=18\,t+32\,t\\
+y'&=-\tfrac45\cdot30\,t+\tfrac35\cdot40\,t=-24\,t+24\,t
+\end{align*}
+$$
+
+So the same motion is
 
 $$
 x'=50\,t,\qquad y'=0.
@@ -101,9 +128,9 @@ The motors do $x=20\,t$ and $y=5\,t^2$, in millimetres and seconds. Find the tra
 
 <Answer>
 
-From the first equation, $t=x/20$. Then $y=5\,(x/20)^2=x^2/80$, a parabola.
+From the first equation, $t=x/20$. Then $y=5\,(x/20)^2=5x^2/400=x^2/80$, a parabola.
 
-The components of the velocity are $20$ and $10\,t$. After 2 seconds they are both 20, so the speed is $\sqrt{20^2+20^2}\approx\qty{28}{mm/s}$.
+Differentiate: the components of the velocity are $20$ and $5\cdot2t=10\,t$. After 2 seconds they are both 20, so the speed is $\sqrt{20^2+20^2}\approx\qty{28}{mm/s}$.
 
 With the lift there is one more component: $\sqrt{20^2+20^2+15^2}=\sqrt{1025}\approx\qty{32}{mm/s}$. The other two motors don't notice.
 

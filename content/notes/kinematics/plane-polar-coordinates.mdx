@@ -25,7 +25,7 @@ Close to the middle the second part is small, and further out it grows. Let's wr
 
 ## A distance and an angle
 
-Two numbers fix a place: the distance $r$ from the origin, and the angle $\theta$ from a fixed direction, counted counterclockwise. These are **plane polar coordinates**. For the child, $r=t$ and $\theta=0.5\,t$.
+Two numbers fix a place: the distance $r$ from the origin, and the angle $\theta$ from a fixed direction, counted counterclockwise. These are **plane polar coordinates**. For the child, $r=t$ and $\theta=0.5\,t$. To go back to Cartesian coordinates, look at the right-angled triangle with the long side $r$: $x=r\cos\theta$ and $y=r\sin\theta$.
 
 We also need two directions to go with them. The unit vector $\vu{r}$ points **radially** outwards, away from the origin. The unit vector $\vu{\theta}$ is at a right angle to it and points round, the way $\theta$ grows. This is the **transverse** direction. The position itself needs only the first one:
 
@@ -33,7 +33,7 @@ $$
 \vb{r}=r\,\vu{r}.
 $$
 
-Where is the angle? It hides in $\vu{r}$, because that arrow points in a different direction for every $\theta$.
+This says: go the distance $r$ in the outward direction. Where is the angle? It hides in $\vu{r}$, because that arrow points in a different direction for every $\theta$.
 
 <Label is="maths" />
 
@@ -47,11 +47,22 @@ $$
 \dv{\vu{r}}{t}=\omega\,\vu{\theta},\qquad \dv{\vu{\theta}}{t}=-\omega\,\vu{r}.
 $$
 
+You can check this without a picture. An arrow of length 1 at the angle $\theta$ has the Cartesian components $\vu{r}=(\cos\theta,\ \sin\theta)$, and the one a quarter turn further is $\vu{\theta}=(-\sin\theta,\ \cos\theta)$. (Test it at $\theta=0$: the first points to the right, $(1,0)$, and the second straight up, $(0,1)$.) Differentiate with the chain rule, where $\theta$ depends on the time:
+
+$$
+\begin{align*}
+\dv{\vu{r}}{t}&=(-\sin\theta,\ \cos\theta)\,\omega=\omega\,\vu{\theta}\\
+\dv{\vu{\theta}}{t}&=(-\cos\theta,\ -\sin\theta)\,\omega=-\omega\,\vu{r}.
+\end{align*}
+$$
+
 Now the velocity follows from the product rule. In Cartesian coordinates the second part vanished. Here it stays:
 
 $$
 \vb{v}=\dv{t}(r\,\vu{r})=\dv{r}{t}\,\vu{r}+r\,\dv{\vu{r}}{t}.
 $$
+
+Put in what we found for the arrow that turns, $\dv{\vu{r}}{t}=\omega\,\vu{\theta}$:
 
 <Key role="result" says="Outwards at the rate the distance grows, and round at distance times angular rate.">
 
@@ -61,13 +72,15 @@ $$
 
 </Key>
 
-For the child that is $1$ outwards and $0.5\,r$ round, as we found.
+For the child $\dv{r}{t}=1$ and $\omega=0.5$. That is $1$ outwards and $0.5\,r$ round, which makes 1 at 2 metres, as we found.
 
 <Label is="maths" />
 
 ## Once more for the acceleration
 
-Differentiate each of the two terms again. The first is a product of two things and gives two parts. The second is a product of three, $r$, $\omega$ and $\vu{\theta}$, and gives three. The last one comes from the arrow that turns, $\dv{\vu{\theta}}{t}=-\omega\,\vu{r}$:
+Differentiate each of the two terms again. The first, $\dv{r}{t}\,\vu{r}$, is a product of two things and gives two parts. In the second part the arrow is differentiated, and we know that $\dv{\vu{r}}{t}=\omega\,\vu{\theta}$.
+
+The second term is a product of three things, $r$, $\omega$ and $\vu{\theta}$. The product rule then gives three parts, and in each of them one of the three is differentiated. In the last part it is the arrow, $\dv{\vu{\theta}}{t}=-\omega\,\vu{r}$, so that part is $r\,\omega\cdot(-\omega\,\vu{r})=-r\,\omega^2\,\vu{r}$. Together:
 
 $$
 \begin{align*}
@@ -77,7 +90,7 @@ $$
 \end{align*}
 $$
 
-Collect what points outwards and what points round:
+Collect what points outwards, along $\vu{r}$, and what points round, along $\vu{\theta}$. The part $\dv{r}{t}\,\omega\,\vu{\theta}$, in blue, appears in both lines, so it counts twice:
 
 <Key role="result" says="Radial and transverse components of the acceleration.">
 
@@ -94,11 +107,11 @@ $$
 
 ## What each part does
 
-The term $-r\omega^2$ points inwards. It is the acceleration of anything that goes round, even at a fixed distance.
+The term $-r\omega^2$ points inwards. Anything that goes round has this part, even at a fixed distance. You have met it before. On a circle the speed is $v=r\omega$, so $r\omega^2=\frac{(r\omega)^2}{r}=\frac{v^2}{r}$, the normal component from [Acceleration](/notes/acceleration#along-the-path-and-across-it).
 
-<Term color="blue">The term with the 2</Term> appears only when something moves outwards or inwards while it goes round. It came twice, for two reasons. The outward velocity gets turned. And the further out the child is, the faster the floor carries them round, so they have to gain speed in that direction. Each reason gives the same amount.
+<Term color="blue">The term with the 2</Term> appears only when something moves outwards or inwards while it goes round. It came twice, for two reasons. The outward velocity gets turned. That is the last part of the first line above. And the further out the child is, the faster the floor carries them round, so they have to gain speed in that direction. That is the first part of the second line. Each reason gives the same amount.
 
-For the child, $\dv{r}{t}=1$ and $\omega=0.5$ are both constant. At 2 metres, $a_r=-2\cdot0.25=\qty{-0.5}{m/s^2}$ and $a_\theta=2\cdot1\cdot0.5=\qty{1}{m/s^2}$. The child feels the second as a push from the floor, sideways on their shoes. They walk steadily along a straight painted line, and still have to brace themselves against being left behind.
+For the child, $\dv{r}{t}=1$ and $\omega=0.5$ are both constant, so $\dv[2]{r}{t}=0$ and $\dv{\omega}{t}=0$. What is left is $a_r=-r\,\omega^2$ and $a_\theta=2\,\dv{r}{t}\,\omega$. At 2 metres, $a_r=-2\cdot0.5^2=\qty{-0.5}{m/s^2}$ and $a_\theta=2\cdot1\cdot0.5=\qty{1}{m/s^2}$. The child feels both as pushes from the floor on their shoes, the first towards the middle and the second sideways. They walk steadily along a straight painted line, and still have to brace themselves against being left behind.
 
 <Label is="limit" />
 
@@ -106,7 +119,7 @@ For the child, $\dv{r}{t}=1$ and $\omega=0.5$ are both constant. At 2 metres, $a
 
 It is tempting to think that the radial acceleration is just $\dv[2]{r}{t}$. On a circle $r$ never changes, so that would be zero, and we know that it isn't. As long as something goes round the origin, $r\omega^2$ has to be there.
 
-At the origin itself the angle has no value, and the two directions aren't defined. If a path goes right through it, use Cartesian coordinates there.
+At the origin itself the angle has no value, and the two directions aren't defined. If a path goes right through it, use Cartesian coordinates there. Our child started at the origin, and there we used the direction of the painted line for $\theta$.
 
 <Label is="check" />
 
@@ -114,19 +127,19 @@ At the origin itself the angle has no value, and the two directions aren't defin
 
 Someone walks past you in a straight line at a steady $\qty{2}{m/s}$. At the closest point they are $\qty{3}{m}$ away. You are the origin. Their acceleration is zero. Check that the radial formula says so at the closest point.
 
-The distance is $r=\sqrt{9+4t^2}$, with $t=0$ at the closest point.
+Count the time from the closest point. After $t$ seconds the person has gone $2t$ metres along the line, at a right angle to the 3 metres. So by Pythagoras the distance is $r=\sqrt{9+4t^2}$.
 
 <Answer>
 
-First the angle. At the closest point all of the velocity is transverse, so $r\,\omega=2$ and $\omega=\tfrac23$, or $-\tfrac23$ if they walk the other way round. The square is the same. So $r\,\omega^2=3\cdot\tfrac49=\tfrac43$.
+First the angle. At the closest point the walk is at a right angle to the line from you to the person. So all of the velocity is transverse, $r\,\omega=2$ and $\omega=\tfrac23$, or $-\tfrac23$ if they walk the other way round. The square is the same. So $r\,\omega^2=3\cdot\tfrac49=\tfrac43$.
 
-Now the distance. The chain rule gives $\dv{r}{t}=\frac{4t}{\sqrt{9+4t^2}}=\frac{4t}{r}$, which is 0 at $t=0$. For the second derivative use the quotient rule:
+Now the distance. The derivative of $9+4t^2$ is $8t$, and a root brings $\frac{1}{2r}$. So the chain rule gives $\dv{r}{t}=\frac{8t}{2r}=\frac{4t}{r}$, which is 0 at $t=0$. For the second derivative use the quotient rule:
 
 $$
 \dv[2]{r}{t}=\frac{4r-4t\,\dv{r}{t}}{r^2}.
 $$
 
-At $t=0$ this is $4/r=\tfrac43$. So $a_r=\tfrac43-\tfrac43=0$.
+At $t=0$ the second term on top is zero, and $r=3$. What is left is $4r/r^2=4/r=\tfrac43$. So $a_r=\tfrac43-\tfrac43=0$.
 
 The distance has a second derivative although nothing accelerates. The person comes nearer and then goes away, so the distance alone looks like a motion that turns back.
 

@@ -21,7 +21,7 @@ $$
 \vb{v}=\vb{v}_0+\vb{a}\,t.
 $$
 
-This is also what integrating a constant $\vb{a}$ gives. It holds for vectors, and so for each component by itself. For motion along a line we need just one: $v=v_0+a\,t$.
+In a second you gain $\vb{a}$, in two seconds $2\vb{a}$, and in $t$ seconds $\vb{a}\,t$. This is also what integrating a constant $\vb{a}$ gives, $\int_0^t\vb{a}\dd{\tau}=\vb{a}\,t$. It holds for vectors, and so for each component by itself. For motion along a line we need just one: $v=v_0+a\,t$.
 
 <Label is="maths" />
 
@@ -29,7 +29,15 @@ This is also what integrating a constant $\vb{a}$ gives. It holds for vectors, a
 
 <Aside drawing="under-speed">The displacement is the area under the line.</Aside>
 
-Now integrate the velocity. $\vb{v}_0$ gives $\vb{v}_0t$, and $\vb{a}\,t$ gives $\tfrac12\vb{a}\,t^2$:
+Now integrate the velocity. $\vb{v}_0$ and $\vb{a}$ are constant and come out of the integral. The integral of $\tau$ is $\tfrac12t^2$:
+
+$$
+\begin{align*}
+\int_0^t(\vb{v}_0+\vb{a}\,\tau)\dd{\tau}&=\vb{v}_0\,t+\vb{a}\cdot\tfrac12t^2.
+\end{align*}
+$$
+
+Add the position at the start:
 
 <Key role="result" says="Only for constant acceleration. Each component has an equation like this.">
 
@@ -44,19 +52,25 @@ $$
 
 In the drawing you can see both terms. The rectangle, $v_0t$, is how far you would have got without accelerating. The triangle has the width $t$ and the height $a\,t$, so its area is $\tfrac12\cdot t\cdot at=\tfrac12at^2$. That is what the acceleration adds.
 
-The same area is also the width times the average height. The velocity rises evenly from $v_0$ to $v$, so its average is halfway between: $\Delta x=\tfrac12(v_0+v)\,t$. For other motions you can't rely on this.
+The same area is also the width times the average height. The velocity rises evenly from $v_0$ to $v$, so its average is halfway between: $\Delta x=\tfrac12(v_0+v)\,t$. It is the same result as before. Put in $v=v_0+a\,t$, and you get it back:
+
+$$
+\tfrac12(v_0+v_0+a\,t)\,t=v_0\,t+\tfrac12a\,t^2.
+$$
+
+For other motions you can't rely on this average.
 
 <Label is="maths" />
 
 ## Without the time
 
-Our question about the car doesn't mention time. So get rid of it. From $v=v_0+a\,t$ we have $t=(v-v_0)/a$. Put that into the formula with the average velocity:
+Our question about the car doesn't mention time. So get rid of it. From $v=v_0+a\,t$ we have $t=(v-v_0)/a$, as long as $a$ isn't zero. Put that into the formula with the average velocity:
 
 $$
 \Delta x=\frac{v_0+v}{2}\cdot\frac{v-v_0}{a}=\frac{v^2-v_0^2}{2a}.
 $$
 
-The top is $(v+v_0)(v-v_0)$, the difference of two squares. Multiply by $2a$ and rearrange:
+The top is $(v+v_0)(v-v_0)$, the difference of two squares. Multiply both sides by $2a$, which gives $2a\,\Delta x=v^2-v_0^2$, and take $v_0^2$ to the other side:
 
 <Key role="result" says="Velocity and displacement along a line, with constant acceleration.">
 
@@ -66,11 +80,20 @@ $$
 
 </Key>
 
+Which of the equations do you need? Look for the one that has what you know and what you want, and nothing else:
+
+| Equation | What it leaves out |
+| --- | --- |
+| $v=v_0+a\,t$ | the displacement |
+| $\Delta x=v_0\,t+\tfrac12a\,t^2$ | the velocity at the end |
+| $\Delta x=\tfrac12(v_0+v)\,t$ | the acceleration |
+| $v^2=v_0^2+2a\,\Delta x$ | the time |
+
 <Label is="means" />
 
 ## Stopping
 
-Count forward as positive. The car stops, so $v=0$, and it brakes, so $a=\qty{-7}{m/s^2}$. Then $0=v_0^2-14\,\Delta x$, and
+Count forward as positive. The car stops, so $v=0$, and it brakes, so $a=\qty{-7}{m/s^2}$. Put both into the equation without the time: $0=v_0^2+2\cdot(-7)\,\Delta x=v_0^2-14\,\Delta x$. So $14\,\Delta x=v_0^2$, and
 
 $$
 \Delta x=\frac{v_0^2}{14}.
@@ -78,7 +101,7 @@ $$
 
 First turn the speed into metres per second: $\qty{50}{km/h}$ is $50/3.6\approx\qty{13.9}{m/s}$. That gives $13.9^2/14\approx\qty{14}{m}$. For $\qty{100}{km/h}$ it is $27.8^2/14\approx\qty{55}{m}$, four times as much.
 
-The speed counts squared, for a reason you can follow. At twice the speed it takes twice as long to stop. And during that time you are, on average, twice as fast.
+The speed counts squared, for a reason you can follow. At twice the speed it takes twice as long to stop. And during that time you are, on average, twice as fast. Twice the time at twice the average speed is four times the way.
 
 Before any of this, the driver has to react. In one second at $\qty{100}{km/h}$ the car goes another 28 metres at full speed.
 
@@ -97,21 +120,21 @@ $$
 \end{align*}
 $$
 
-The terms with $v_0$ leave $v_0$. And $n^2-(n-1)^2=2n-1$, so
+The terms with $v_0$ leave $v_0n-v_0n+v_0=v_0$. For the others, multiply out $(n-1)^2=n^2-2n+1$. So $n^2-(n-1)^2=2n-1$, and $\tfrac12a\,(2n-1)=a\,(n-\tfrac12)$. Together:
 
 $$
-\Delta x_n=v_0+a\,(n-\tfrac12),
+\Delta x_n=v_0+a\,(n-\tfrac12).
 $$
 
-times one second. The right side is the velocity in the middle of that second, and it is also the average. Try it from rest with $a=\qty{2}{m/s^2}$: in the third second the thing goes $2\cdot2.5=\qty{5}{m}$, and from the positions it is $9-4=5$ as well. Each second adds $a$ more metres than the one before. You can use this as a test: if the steps don't grow by equal amounts, the acceleration isn't constant. If they do, try again with shorter times, because one choice of times can hide what happens in between.
+The right side is the velocity in the middle of the $n$th second, and that is also the average velocity in it. To get metres, multiply it by the time, which is one second. That doesn't change the number, only the unit. Try it from rest with $a=\qty{2}{m/s^2}$: in the third second the thing goes $2\cdot2.5=\qty{5}{m}$, and the positions agree: $\tfrac12\cdot2\cdot t^2=t^2$ gives 4 metres after 2 seconds and 9 metres after 3, and $9-4=5$. Each second adds $a$ more metres than the one before. You can use this as a test: if the steps don't grow by equal amounts, the acceleration isn't constant. If they do, try again with shorter times, because one choice of times can hide what happens in between.
 
 <Label is="limit" />
 
 ## Formulas don't know when to stop
 
-The equations are true only while the acceleration is constant. Put $t=\qty{10}{s}$ into the braking car's equation, and it says that the car now drives backwards. A real car stops, and then its acceleration is zero. So first find out how long the constant acceleration lasts.
+The equations are true only while the acceleration is constant. Put $t=\qty{10}{s}$ into the braking car's equation, and it says that the car now drives backwards: $v=13.9-7\cdot10\approx\qty{-56}{m/s}$. A real car stops, and then its acceleration is zero. So first find out how long the constant acceleration lasts.
 
-It is a model for other reasons too. A car that sets off accelerates less and less as it gets faster, because its engine has a limited power, and near its top speed also because of the air. Over a short time, treating the acceleration as constant is often good enough. Over a long one it isn't.
+It is a model for other reasons too. A car that sets off accelerates less and less as it gets faster, because the faster it goes, the less hard its engine can push it on, and near its top speed also because of the air. Over a short time, treating the acceleration as constant is often good enough. Over a long one it isn't.
 
 <Label is="check" />
 
@@ -123,9 +146,18 @@ A car runs at $\qty{20}{m/s}$ and then brakes at $\qty{5}{m/s^2}$. How far has i
 
 First find when it stops: $20-5t=0$ gives $t=\qty{4}{s}$. So after 6 seconds it has been standing for 2. The way until it stops is $v_0^2/(2\cdot5)=400/10=\qty{40}{m}$, and that is the answer.
 
-If you put $t=6$ straight into the formula, you get $120-\tfrac12\cdot5\cdot36=\qty{30}{m}$. That would mean the car had come back 10 metres.
+If you put $t=6$ straight into $v_0\,t+\tfrac12a\,t^2$, you get $20\cdot6-\tfrac12\cdot5\cdot36=120-90=\qty{30}{m}$. That would mean the car had come back 10 metres.
 
-In the third second, $\Delta x_3=20-5\cdot2.5=\qty{7.5}{m}$. Check it with positions: after 3 seconds $60-22.5=37.5$ and after 2 seconds $40-10=30$. The difference is 7.5.
+In the third second, $n=3$ and $a=-5$:
+
+$$
+\begin{align*}
+\Delta x_3&=20-5\cdot(3-\tfrac12)\\
+&=20-5\cdot2.5=\qty{7.5}{m}.
+\end{align*}
+$$
+
+Check it with positions: after 3 seconds $60-22.5=37.5$ and after 2 seconds $40-10=30$. The difference is 7.5.
 
 </Answer>
 

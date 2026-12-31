@@ -15,11 +15,11 @@ Is the phone moving?
 
 ## Two rulers, two answers
 
-Each of you can measure. You lay a ruler along the table, and your friend lays one along the platform. When the phone passes the zero of the platform, you both start a stopwatch, and then you both write down where the phone is.
+Each of you can measure. You lay a ruler along the table, with its zero at the phone, and your friend lays one along the platform. When the phone passes the zero of the platform, you both start a stopwatch, and then you both write down where the phone is.
 
 <Drawing name="two-frames">One phone, measured from the platform and from the train.</Drawing>
 
-For your friend it moves on by 30 metres every second. For you it stays at zero. Neither of you has made a mistake. You measured from different things.
+For your friend it moves on by 30 metres every second. After $t$ seconds it is at $x=30\,t$ metres on the platform's ruler. For you it stays at zero: on your ruler $x'=0$ at every moment. (The dash is only a mark. It says that this number was measured in the other frame.) Neither of you has made a mistake. You measured from different things.
 
 <Label is="idea" />
 
@@ -29,7 +29,9 @@ For your friend it moves on by 30 metres every second. For you it stays at zero.
 
 So "Is it moving?" isn't a complete question. We have to add "compared with what?" The thing we compare with is a **reference frame**. To be at rest in a frame means that the position in that frame doesn't change. To move means that it does.
 
-People often say **observer** for someone who measures in a certain frame. An observer needn't sit in one spot and look. Think of the whole frame as full of rulers and clocks, and the observer reads the ones next to the thing.
+People often say **observer** for someone who measures in a certain frame. An observer needn't sit in one spot and look. Think of the whole frame as full of rulers and clocks, and the observer reads the ones next to the thing. The reason is that seeing takes time. Light from a distant thing arrives a little late, and by then the thing may have moved. A ruler and a clock right beside it have no such delay.
+
+Why must a frame keep its shape? Suppose your ruler were made of rubber and somebody slowly stretched it. The numbers next to a cup on the table would change, although nobody touched the cup. You could no longer say whether the cup moved or the ruler did. In a frame that keeps its shape, a changing number always means that the thing has moved compared with the frame.
 
 A frame isn't a place. Your friend, the platform and the station clock are in different places and at rest in the same frame.
 
@@ -50,7 +52,7 @@ These choices don't change the frame. Say a lift hangs $\qty{12}{m}$ above the g
 | Up from the ground | 12 m | 15 m | +3 m |
 | Down from the roof | 28 m | 25 m | −3 m |
 
-The numbers differ, and even the sign of the change. But both are at rest in the building, and both say that the lift moved 3 metres towards the roof. A minus sign means nothing until you say which way is positive.
+The second person's numbers are $40-12=28$ and $40-15=25$, and the change is $25-28=-3$. The numbers differ, and even the sign of the change. But both are at rest in the building, and both say that the lift moved 3 metres towards the roof. A minus sign means nothing until you say which way is positive.
 
 How many numbers a position needs depends on how free the thing is:
 
@@ -60,7 +62,7 @@ How many numbers a position needs depends on how free the thing is:
 | Two-dimensional | A ship on a small piece of sea | $x,\ y$ |
 | Three-dimensional | A drone | $x,\ y,\ z$ |
 
-A train on a winding track needs only one: the distance along the track.
+A train on a winding track needs only one: the distance along the track. The track bends to the left and right, but the train can't leave it. If you know that it is 12 kilometres from the start of the line, you can find the place on a map. What counts is in how many independent ways the thing can move, not how bent its path is.
 
 <Label is="idea" />
 
@@ -72,13 +74,13 @@ $$
 \Delta t=t_2-t_1.
 $$
 
-If something begins at 14:20:08 and ends at 14:20:13, then it lasted $\qty{5}{s}$. On the stopwatch it went from 3 to 8, which is $\qty{5}{s}$ again. The zero of the clock cancels, just as the origin does in a [displacement](/notes/vectors#where-you-are-and-how-far-you-moved).
+If something begins at 14:20:08 and ends at 14:20:13, then it lasted $\qty{5}{s}$. On the stopwatch it went from 3 to 8, because the stopwatch is always behind by the same amount. That is $\qty{5}{s}$ again. The zero of the clock cancels, just as the origin does in a [displacement](/notes/vectors#where-you-are-and-how-far-you-moved).
 
 <Label is="limit" />
 
 ## Nothing is at rest for everyone
 
-Isn't the platform *really* at rest? It is at rest on the ground. But the Earth turns. A platform at the equator goes round a circle of $\qty{40000}{km}$ once a day, about $\qty{460}{m/s}$, in a frame that has the Earth's centre at rest and doesn't turn with the Earth. And the Earth goes round the Sun. No measurement has ever picked out one frame as the one that stands still.
+Isn't the platform *really* at rest? It is at rest on the ground. But the Earth turns. A platform at the equator goes round a circle of $\qty{40000}{km}$ once a day, which is $\qty{4.0e7}{m}$ in $\qty{86400}{s}$, about $\qty{460}{m/s}$, in a frame that has the Earth's centre at rest and doesn't turn with the Earth. And the Earth goes round the Sun. No measurement has ever picked out one frame as the one that stands still.
 
 We also took it for granted that both stopwatches keep agreeing after they start together. For trains they do, as well as any stopwatch can tell. At speeds close to that of light they don't, and that is where relativity begins.
 
@@ -92,7 +94,7 @@ The train still runs at $\qty{30}{m/s}$. You get up and walk towards the back at
 
 In the train you go $1.5\cdot4=\qty{6}{m}$ backwards, so the change is $\qty{-6}{m}$.
 
-In the same 4 seconds the train goes $30\cdot4=\qty{120}{m}$ forward along the platform. You lose 6 of them, so your change is $120-6=\qty{+114}{m}$. You walk backwards and still move forward.
+In the same 4 seconds the train goes $30\cdot4=\qty{120}{m}$ forward along the platform. You lose 6 of them, so your change is $120-6=\qty{+114}{m}$. The same with velocities: you go at $30-1.5=\qty{28.5}{m/s}$ along the platform, and $28.5\cdot4=114$. You walk backwards and still move forward.
 
 Anyone in a seat is at rest in the frame of the train, and your friend is at rest in the frame of the platform. You are at rest in neither. But there is a third frame, one that moves along with you, and in that one you are at rest.
 

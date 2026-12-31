@@ -29,6 +29,8 @@ $$
 
 </Key>
 
+Why this way round? To get from the origin to $B$, you can go to $A$ first and then from $A$ to $B$. So $\vb{r}_B=\vb{r}_A+\vb{r}_{BA}$. Take $\vb{r}_A$ to the other side, and you have the first line. The end of the arrow comes first in the subtraction, and the place you look from is subtracted.
+
 Read $\vb{v}_{BA}$ as "the velocity of $B$ relative to $A$". The second line follows from the first by differentiating, because the derivative of a difference is the difference of the derivatives. Once more gives the third.
 
 In components, subtract each one by itself. With $x$ east and $y$ north:
@@ -40,7 +42,7 @@ $$
 \end{align*}
 $$
 
-So from the deck of $A$, ship $B$ moves south-west, although no one on $B$ is steering south. The size is $\sqrt{15^2+20^2}=\qty{25}{km/h}$.
+So from the deck of $A$, ship $B$ moves west and south, although no one on $B$ is steering south. The part to the south is the northward motion of $A$ itself, turned round. The angle from south has the tangent $15/20$, so it is about 37°. The size is $\sqrt{15^2+20^2}=\qty{25}{km/h}$.
 
 <Drawing name="two-ships">Both ships at four equal steps of time. The thin lines join their places at the same moment.</Drawing>
 
@@ -48,13 +50,13 @@ So from the deck of $A$, ship $B$ moves south-west, although no one on $B$ is st
 
 ## How close they come
 
-As long as both keep their course and speed, the relative velocity is constant. So on the radar $B$ follows a straight line. It starts at $(10,0)$, and after $t$ hours it is at
+As long as both keep their course and speed, the relative velocity is constant. So on the radar $B$ follows a straight line. Put the origin of the map where $A$ is at the start. After $t$ hours $A$ is at $(0,\ 20\,t)$ and $B$ is at $(10-15\,t,\ 0)$. Subtract:
 
 $$
 \vb{r}_{BA}=(10-15\,t,\ -20\,t).
 $$
 
-Now it is the old question of how close a [straight line](/notes/vector-equations-of-lines#closest-approach) comes to the origin. At the closest point, the line from us to the other ship is at a right angle to its motion, so the scalar product is zero:
+Now it is the old question of how close a [straight line](/notes/vector-equations-of-lines#closest-approach) comes to the origin. At the closest point, the line from us to the other ship is at a right angle to its motion. If it weren't, a part of the relative velocity would point towards us or away from us, and the distance would still be changing. At a right angle the scalar product is zero. Multiply the components in pairs, $(10-15\,t)\cdot(-15)$ and $(-20\,t)\cdot(-20)$, and add:
 
 $$
 \begin{align*}
@@ -65,7 +67,7 @@ $$
 \end{align*}
 $$
 
-So $t=\qty{0.24}{h}$, a little over 14 minutes. Then $B$ is at $(10-3.6,\ -4.8)=(6.4,\ -4.8)$ relative to us, and the distance is $\sqrt{6.4^2+4.8^2}=\qty{8}{km}$. That is far enough.
+So $t=150/625=\qty{0.24}{h}$, a little over 14 minutes. Before that the scalar product is negative. Then a part of the relative velocity points from $B$ back towards us, and the ships come closer. After it the product is positive, that part points away from us, and they move apart. Then $B$ is at $(10-3.6,\ -4.8)=(6.4,\ -4.8)$ relative to us, and the distance is $\sqrt{6.4^2+4.8^2}=\qty{8}{km}$. That is far enough.
 
 On the map we would have had two moving points, and a distance between them that is hard to see. On the radar there is one point that moves and one that doesn't.
 
@@ -79,9 +81,18 @@ $$
 \vb{v}_{AB}=\vb{v}_A-\vb{v}_B=-\vb{v}_{BA}.
 $$
 
-From $B$, ship $A$ seems to go north-east at $\qty{25}{km/h}$. The two crews disagree about who moves which way. They agree about the distance at each moment and about the relative speed.
+That is $(15,\ 20)$. From $B$, ship $A$ seems to go east and north at $\qty{25}{km/h}$. The two crews disagree about who moves which way. They agree about the distance at each moment and about the relative speed.
 
-When you add relative velocities, the inner letters have to match: $\vb{v}_{CA}=\vb{v}_{CB}+\vb{v}_{BA}$. A passenger $C$ who walks on ship $B$ has a velocity relative to $B$. Add that of $B$ relative to $A$, and you know how $A$ sees the passenger.
+When you add relative velocities, the inner letters have to match: $\vb{v}_{CA}=\vb{v}_{CB}+\vb{v}_{BA}$. Write out both differences, and you see why. The $\vb{v}_B$ in the middle cancels:
+
+$$
+\begin{align*}
+\vb{v}_{CB}+\vb{v}_{BA}&=(\vb{v}_C-\vb{v}_B)+(\vb{v}_B-\vb{v}_A)\\
+&=\vb{v}_C-\vb{v}_A.
+\end{align*}
+$$
+
+ A passenger $C$ who walks on ship $B$ has a velocity relative to $B$. Add that of $B$ relative to $A$, and you know how $A$ sees the passenger.
 
 <Label is="idea" />
 
@@ -90,6 +101,18 @@ When you add relative velocities, the inner letters have to match: $\vb{v}_{CA}=
 You drop a stone from a bridge, and one second later another. Does the gap between them stay the same while they fall?
 
 If the air doesn't matter, both have the same acceleration, $\qty{9.8}{m/s^2}$ downwards. So their relative acceleration is $9.8-9.8=0$, and the relative velocity is constant. When you let go of the second stone, the first already falls at $\qty{9.8}{m/s}$. It keeps that lead. Seen from the second stone, the first moves away at a steady $\qty{9.8}{m/s}$, and the gap grows by 9.8 metres each second.
+
+You can check it with the distances. A stone that falls from rest covers $\tfrac12g\,t^2$ in the time $t$, where $g$ stands for the $\qty{9.8}{m/s^2}$ from above. (A later note shows [why](/notes/constant-acceleration-motion#the-position).) When the second stone has fallen for the time $t$, the first has fallen for $t+1$:
+
+$$
+\begin{align*}
+\text{gap}&=\tfrac12g\,(t+1)^2-\tfrac12g\,t^2\\
+&=\tfrac12g\,(t^2+2t+1-t^2)\\
+&=g\,t+\tfrac12g.
+\end{align*}
+$$
+
+In numbers, $9.8\,t+4.9$ metres. The gap is 4.9 metres when you let go of the second stone, and from then on it grows by 9.8 metres each second.
 
 <Label is="limit" />
 
@@ -105,9 +128,9 @@ Ship $A$ sails north at $\qty{12}{km/h}$. Ship $B$ is at $(6,8)$, in kilometres 
 
 <Answer>
 
-$\vb{v}_{BA}=(-9,0)-(0,12)=(-9,-12)$. The relative position after $t$ hours is $(6-9t,\ 8-12t)$. Both components become zero at $t=\tfrac23$. So the ships collide after 40 minutes.
+$\vb{v}_{BA}=(-9,0)-(0,12)=(-9,-12)$. The relative position after $t$ hours is $(6-9t,\ 8-12t)$. The first component is zero at $t=6/9=\tfrac23$, and the second at $t=8/12=\tfrac23$. It is the same moment. So the ships collide after 40 minutes.
 
-Until then the relative position is $(1-\tfrac32t)$ times $(6,8)$. It gets shorter and never changes its direction. The sailor sees $B$ always in the same direction, only larger and larger. Sailors use this as a warning: if the bearing stays the same and the distance shrinks, you are going to meet, unless somebody turns or changes speed.
+Look at the relative position until then. Take 6 out of the first component and 8 out of the second: $6-9t=6(1-\tfrac32t)$ and $8-12t=8(1-\tfrac32t)$. So it is $(1-\tfrac32t)$ times $(6,8)$. It gets shorter and never changes its direction. The sailor sees $B$ always in the same direction, only larger and larger. Sailors use this as a warning: if the bearing stays the same and the distance shrinks, you are going to meet, unless somebody turns or changes speed.
 
 </Answer>
 

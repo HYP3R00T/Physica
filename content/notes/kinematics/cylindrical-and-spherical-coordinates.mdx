@@ -19,7 +19,7 @@ With $x$, $y$ and $z$ this question is a mess. The Earth is round, so let's use 
 
 <Drawing name="two-systems">The same kind of point, given in cylindrical coordinates on the left and in spherical ones on the right.</Drawing>
 
-**Cylindrical coordinates** are plane polar coordinates with a height. The distance from the upright axis is $\rho$, the angle round the axis is $\varphi$, and the height is $z$. Think of a step on a spiral staircase: how far from the pillar, how far round, how high.
+**Cylindrical coordinates** are plane polar coordinates with a height. The distance from the upright axis is $\rho$, the angle round the axis is $\varphi$, and the height is $z$. (In the drawing the upright axis is the one marked $z$.) Think of a step on a spiral staircase: how far from the pillar, how far round, how high.
 
 **Spherical coordinates** use one distance and two angles. The distance from the origin is $r$. The angle down from the upright axis is $\theta$, and the angle round the axis is $\varphi$.
 
@@ -33,13 +33,15 @@ The letters have shifted a little since the last note. In the plane, the angle r
 
 ## Back to x, y and z
 
-For the cylinder, look at the floor from above. It is a right-angled triangle with the long side $\rho$:
+For the cylinder, look at the floor from above. The line from the axis to the point, and its two parts along $x$ and $y$, make a right-angled triangle with the long side $\rho$:
 
 $$
 x=\rho\cos\varphi,\qquad y=\rho\sin\varphi,\qquad z=z.
 $$
 
-For the sphere, look at the upright triangle. Its long side is $r$, and $\theta$ is the angle between $r$ and the upright axis. The side next to $\theta$ is the height, $r\cos\theta$. The side opposite is the distance from the axis, $r\sin\theta$, and it plays the part of $\rho$. So
+The other way round, Pythagoras in the same triangle gives $\rho=\sqrt{x^2+y^2}$. The angle has the tangent $y/x$, but that leaves two choices. The points $(3,4)$ and $(-3,-4)$ both give $\tfrac43$, and their angles are 53° and 233°. So look at the signs of $x$ and $y$ as well, to see on which side of the axis the point is.
+
+For the sphere, look at another triangle, one that stands upright. Its corners are the origin, the point, and the place on the upright axis that is level with the point. Its long side is $r$, and $\theta$ is the angle between $r$ and the upright axis. The side next to $\theta$ is the height, $r\cos\theta$. The side opposite is the distance from the axis, $r\sin\theta$, and it plays the part of $\rho$. Put $\rho=r\sin\theta$ into the lines above:
 
 <Key role="definition" says="Spherical coordinates: θ from the upright axis, φ around it.">
 
@@ -53,15 +55,17 @@ $$
 
 </Key>
 
+Back again, the upright triangle gives $r=\sqrt{\rho^2+z^2}$ and $\cos\theta=z/r$.
+
 A quick test: at the North Pole $\theta=0$, so $x=y=0$ and $z=r$. At the equator $\theta=90^\circ$ and $z=0$.
 
 <Label is="maths" />
 
 ## Directions and velocities
 
-Each coordinate has a direction of its own: the way you move when only that coordinate grows. The three are at right angles to each other at every point. All of them turn as you move about, except the upright one, $\vu{z}$.
+Each coordinate has a direction of its own: the way you move when only that coordinate grows. The three are at right angles to each other at every point. For the cylinder these are outwards from the axis, round it and up. Outwards and round are at a right angle, as in the plane, and both are level, so they are at a right angle to the upright one. For the sphere, stand on a globe: $r$ grows straight up, $\theta$ grows to the south and $\varphi$ to the east. All of them turn as you move about, except the upright one, $\vu{z}$.
 
-To get the velocity, ask how far you move when each coordinate grows a little. A change of a distance is a length already. A change of an angle, in radians, has to be multiplied by the radius of the circle you move on. In cylindrical coordinates that radius is $\rho$:
+To get the velocity, ask how far you move when each coordinate grows a little. A change of a distance is a length already. A change of an angle, in radians, has to be multiplied by the radius of the circle you move on. That gives the length you move, and divided by the time it is a velocity. In cylindrical coordinates the radius is $\rho$:
 
 $$
 \vb{v}=\dv{\rho}{t}\,\vu{\rho}+\rho\,\dv{\varphi}{t}\,\vu{\varphi}+\dv{z}{t}\,\vu{z}.
@@ -73,13 +77,25 @@ $$
 \vb{v}=\dv{r}{t}\,\vu{r}+r\,\dv{\theta}{t}\,\vu{\theta}+r\sin\theta\,\dv{\varphi}{t}\,\vu{\varphi}.
 $$
 
-The drone from [Derivatives in kinematics](/notes/derivatives-in-kinematics) shows what this is good for. It climbs in a spiral round a tower, at $(8\cos\tfrac12t,\ 8\sin\tfrac12t,\ 0.6\,t)$. In cylindrical coordinates that is $\rho=8$, $\varphi=\tfrac12t$ and $z=0.6\,t$. Its velocity is $0$ outwards, $8\cdot\tfrac12=4$ round and 0.6 up. That is the whole calculation.
+The drone from [Derivatives in kinematics](/notes/derivatives-in-kinematics) shows what this is good for. It climbs in a spiral round a tower, at $(8\cos\tfrac12t,\ 8\sin\tfrac12t,\ 0.6\,t)$. In cylindrical coordinates that is $\rho=8$, $\varphi=\tfrac12t$ and $z=0.6\,t$. Its velocity is $0$ outwards, $8\cdot\tfrac12=4$ round and 0.6 up. That is the whole calculation. The speed is $\sqrt{4^2+0.6^2}\approx4.04$, as before.
+
+The acceleration in cylindrical coordinates is nearly free. The upright direction never turns, so the height only adds $\dv[2]{z}{t}$. The other two parts are those of the last note, with the new letters. There $r$ was the distance from the origin and $\omega$ the rate of the angle. Here they are called $\rho$ and $\dv{\varphi}{t}$, so the rate of $\omega$ becomes $\dv[2]{\varphi}{t}$:
+
+$$
+\begin{align*}
+a_\rho&=\dv[2]{\rho}{t}-\rho\left(\dv{\varphi}{t}\right)^2\\
+a_\varphi&=\rho\,\dv[2]{\varphi}{t}+2\,\dv{\rho}{t}\dv{\varphi}{t}\\
+a_z&=\dv[2]{z}{t}
+\end{align*}
+$$
+
+For the drone only one term isn't zero: $a_\rho=-8\cdot(\tfrac12)^2=-2$, so $\qty{2}{m/s^2}$ towards the axis. In spherical coordinates all three directions turn, and the acceleration gets many terms. We leave it until a problem needs it.
 
 <Label is="means" />
 
 ## The aircraft and the Sun
 
-The aircraft keeps its height and its latitude, so only $\varphi$ changes. At 60° north, $\theta=30^\circ$, and the circle has the radius $6371\cdot\sin30^\circ\approx\qty{3186}{km}$, half the radius of the Earth. We leave out the height of the aircraft, which is small. How fast does its longitude change?
+The aircraft keeps its height and its latitude, so only $\varphi$ changes. At 60° north, $\theta=90^\circ-60^\circ=30^\circ$, and the radius of the Earth is $\qty{6371}{km}$. So the circle has the radius $6371\cdot\sin30^\circ\approx\qty{3186}{km}$, half the radius of the Earth. We leave out the height of the aircraft, which is small. In the formula for the velocity only the last term is left, so $v=r\sin\theta\,\dv{\varphi}{t}$. Solve for the rate of the longitude:
 
 $$
 \begin{align*}
@@ -88,9 +104,9 @@ $$
 \end{align*}
 $$
 
-This is the size. The longitude $\varphi$ is counted towards the east, so for a flight to the west it gets a minus.
+To turn radians into degrees, multiply by $360/2\pi\approx57.3$. This is the size. The longitude $\varphi$ is counted towards the east, so for a flight to the west it gets a minus.
 
-The Sun goes round the sky once in 24 hours, which is 15° per hour. So the aircraft keeps up, and even gains a little. For its passengers the Sun moves slowly back towards the east. At the equator the circle is twice as large, and the same aircraft manages only 8° per hour.
+The Sun goes round the sky once in 24 hours, which is $360/24=15$ degrees per hour. So the aircraft keeps up, and even gains a little. The Sun moves west across the sky, and the aircraft overtakes it. So for its passengers the Sun falls behind and moves slowly back towards the east. At the equator the circle is twice as large, and the same aircraft manages only $900/6371\approx\qty{0.14}{rad}$, or 8°, per hour.
 
 <Label is="idea" />
 
@@ -118,7 +134,7 @@ A lamp hangs at $x=\qty{3}{m}$, $y=\qty{4}{m}$, $z=\qty{12}{m}$. Find $\rho$, $r
 
 <Answer>
 
-From above, $\rho=\sqrt{3^2+4^2}=\qty{5}{m}$. With the height, $r=\sqrt{5^2+12^2}=\qty{13}{m}$. And $\cos\theta=12/13$, so $\theta\approx23^\circ$.
+First the lamp. From above, $\rho=\sqrt{3^2+4^2}=\qty{5}{m}$. With the height, $r=\sqrt{5^2+12^2}=\qty{13}{m}$. And $\cos\theta=12/13$, so $\theta\approx23^\circ$.
 
 Flying north changes only $\theta$. The circle through the poles has the full radius of the Earth, so $900/6371\approx\qty{0.14}{rad}$ in an hour, about 8°. It is the same wherever it starts, as long as it doesn't pass the pole.
 

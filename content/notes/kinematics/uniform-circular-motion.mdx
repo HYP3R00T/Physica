@@ -19,27 +19,27 @@ In **uniform circular motion** a thing goes round a circle at a steady speed. Se
 
 <Aside kind="quantity" name="Angular speed">Symbol ω, in radians per second. Every point of a turning drum has the same one.</Aside>
 
-The **frequency** $f$ is the number of turns per second. Here it is $1200/60=\qty{20}{Hz}$. The **period** $T$ is the time for one turn, $1/f=\qty{0.05}{s}$.
+The **frequency** $f$ is the number of turns per second. Here it is $1200/60=\qty{20}{Hz}$. (Hz, hertz, means “per second”.) The **period** $T$ is the time for one turn, $1/f=\qty{0.05}{s}$.
 
-The **angular position** $\theta$ is the angle it has reached, in radians. The **angular speed** $\omega$ is how fast this angle grows. One turn is $2\pi$ radians and takes the time $T$, so
+The **angular position** $\theta$ is the angle it has reached, in radians. The **angular speed** $\omega$ is how fast this angle grows. At a steady speed the angle grows by the same amount every second. One turn is $2\pi$ radians and takes the time $T$, so
 
 $$
 \omega=\dv{\theta}{t}=\frac{2\pi}{T}=2\pi f.
 $$
 
-For the drum that is $2\pi\cdot20\approx\qty{126}{rad/s}$.
+The last step uses $f=1/T$. For the drum that is $2\pi\cdot20\approx\qty{126}{rad/s}$. If we count the angle from where the thing starts, then after the time $t$ it is $\theta=\omega t$.
 
 <Label is="maths" />
 
 ## The speed
 
-In one turn a sock at the wall goes once round the circle, $2\pi r$, in the time $T$. So
+In one turn a sock at the wall goes once round the circle, $2\pi r$, in the time $T$. Speed is distance divided by time, and $2\pi/T$ is $\omega$. So
 
 $$
 v=\frac{2\pi r}{T}=\omega\,r.
 $$
 
-Here $126\cdot0.25\approx\qty{31}{m/s}$. That is about $\qty{110}{km/h}$, inside a machine in the bathroom. A sock halfway to the middle would have the same $\omega$ and half the speed.
+Here $126\cdot0.25\approx\qty{31}{m/s}$. Times 3.6, that is about $\qty{110}{km/h}$, inside a machine in the bathroom. A sock halfway to the middle would have the same $\omega$ and half the speed.
 
 <Label is="maths" />
 
@@ -51,7 +51,7 @@ $$
 \vb{r}=(r\cos\omega t,\ r\sin\omega t).
 $$
 
-Differentiate each component. The chain rule brings out an $\omega$ each time:
+Differentiate each component. The cosine becomes minus the sine, and the sine becomes the cosine. The inside is $\omega t$, so the chain rule brings out an $\omega$ each time. Do it once for the velocity and again for the acceleration:
 
 $$
 \begin{align*}
@@ -61,7 +61,7 @@ $$
 \end{align*}
 $$
 
-Look at the last line. The acceleration is a negative number times the position. The position points from the centre outwards, so the acceleration points from the thing straight to the centre. It is also called the **centripetal** acceleration, which means seeking the centre. Its size is $\omega^2r$. With $\omega=v/r$ we can write it in another way:
+Look at the last line. The acceleration is a negative number times the position. The position points from the centre outwards, so the acceleration points from the thing straight to the centre. It is also called the **centripetal** acceleration, which means seeking the centre. The arrow $\vb{r}$ has the length $r$, so the size of the acceleration is $\omega^2r$. With $\omega=v/r$ we can write it in another way: $\omega^2r=\frac{v^2}{r^2}\cdot r=\frac{v^2}{r}$.
 
 <Key role="result" says="The acceleration in uniform circular motion points to the centre.">
 
@@ -73,7 +73,7 @@ $$
 
 It is the normal component $v^2/R$ from the note on acceleration. There is no tangential one, because the speed doesn't change.
 
-For the sock, $a=125.7^2\cdot0.25\approx\qty{3900}{m/s^2}$. Divide by 9.8: about 400 times $g$.
+For the sock, with one more digit, $\omega=\qty{125.7}{rad/s}$ and $a=125.7^2\cdot0.25\approx\qty{3900}{m/s^2}$. Divide by 9.8: about 400 times $g$.
 
 <Label is="means" />
 
@@ -81,11 +81,11 @@ For the sock, $a=125.7^2\cdot0.25\approx\qty{3900}{m/s^2}$. Divide by 9.8: about
 
 <Drawing name="round-and-round">Three moments of the same motion.</Drawing>
 
-The velocity lies along the circle. Check it with the scalar product of $\vb{r}$ and $\vb{v}$: the two terms are $-\omega r^2\cos\omega t\sin\omega t$ and $+\omega r^2\sin\omega t\cos\omega t$, and they cancel. So the two are at a right angle.
+The velocity lies along the circle. Check it with the scalar product of $\vb{r}$ and $\vb{v}$: the two terms are $-\omega r^2\cos\omega t\sin\omega t$ and $+\omega r^2\sin\omega t\cos\omega t$, and they cancel. So the two are at a right angle. The acceleration lies on the same line as $\vb{r}$, so it is at a right angle to the velocity too. That is why it only turns the velocity and never changes the speed.
 
-The wall of the drum pushes the sock inwards and keeps bending its path. At the holes there is no wall. A drop of water there isn't pushed, so it stops going round. It flies off **along the tangent**, not straight outwards, just as a [stone on a string](/notes/implicit-differentiation) does when you let go.
+The wall of the drum pushes the sock inwards and keeps bending its path. The drum is full of small holes, to let the water out, and at a hole there is no wall. A drop of water there isn't pushed. A thing that nothing pushes keeps its velocity, as the next unit explains, so the drop stops going round and goes straight on. It flies off **along the tangent**, not straight outwards, just as a [stone on a string](/notes/implicit-differentiation) does when you let go.
 
-If you sat in the drum, you'd feel pressed outwards. That is what it is like when a wall keeps pushing you inwards. A later unit describes it from inside the turning frame.
+If you sat in the drum, you'd feel pressed outwards. But nothing pushes you outwards. Your body would go straight on, and the wall is in the way and keeps pushing you inwards. You feel that push on your back, just as if something pressed you against the wall. A later unit describes it from inside the turning frame.
 
 <Label is="idea" />
 
@@ -93,8 +93,8 @@ If you sat in the drum, you'd feel pressed outwards. That is what it is like whe
 
 Does the acceleration grow with the radius, as $\omega^2r$ says, or get smaller, as $v^2/r$ says? It depends on what stays the same.
 
-- On one turning wheel all points share $\omega$. Further out means more acceleration.
-- For cars at the same speed $v$, a wider bend means less.
+- On one turning wheel all points share $\omega$. Further out means more acceleration. At twice the radius, $\omega^2r$ is twice as large. The speed has doubled too, so $v^2/r$ gives $4/2=2$, the same answer.
+- For cars at the same speed $v$, a wider bend means less. At twice the radius, $v^2/r$ is half as large. The car now turns half as quickly, so $\omega^2r$ gives $\tfrac14\cdot2=\tfrac12$, the same answer again.
 
 Before you say "if $r$ is doubled", say what you keep.
 
@@ -114,7 +114,7 @@ The Moon goes round the Earth in 27.3 days, on nearly a circle with a radius of 
 
 <Answer>
 
-The period is $27.3\cdot86400\approx\qty{2.36e6}{s}$, so $\omega=2\pi/T\approx\qty{2.66e-6}{rad/s}$. Then
+A day has 86 400 seconds, so the period is $27.3\cdot86400\approx\qty{2.36e6}{s}$, so $\omega=2\pi/T\approx\qty{2.66e-6}{rad/s}$. Then
 
 $$
 \begin{align*}
@@ -123,7 +123,7 @@ a&=\omega^2r=(\num{2.66e-6})^2\cdot\num{3.84e8}\\
 \end{align*}
 $$
 
-Now $9.8/0.0027\approx3600$, and that is $60^2$. At 60 times the distance, the acceleration is $60^2$ times smaller. Newton made this comparison, and it suggests that what makes an apple fall also keeps the Moon on its path. The unit on gravitation takes it from there.
+Now $9.8/0.0027\approx3600$, and that is $60^2$. At 60 times the distance, the acceleration is $60^2$ times smaller. Suppose the Earth pulls on everything, and the pull gets weaker with the square of the distance. Then at 60 times the distance it should give $60^2$ times less acceleration, and that is just what the Moon has. Newton made this comparison. It suggests that what makes an apple fall also keeps the Moon on its path. The unit on gravitation takes it from there.
 
 </Answer>
 

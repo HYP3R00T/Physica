@@ -21,7 +21,7 @@ $$
 340\cdot6=\qty{2040}{m}.
 $$
 
-About two kilometres. The light needs so little time for this that we can forget it: at $\qty{3e8}{m/s}$ it takes 7 millionths of a second. For a quick answer, take one kilometre for every three seconds.
+About two kilometres. The light needs so little time for this that we can forget it: at $\qty{3e8}{m/s}$ it takes $2040/(3\times10^8)$, about 7 millionths of a second. For a quick answer, take one kilometre for every three seconds, since $340\cdot3=1020$.
 
 <Label is="maths" />
 
@@ -29,7 +29,13 @@ About two kilometres. The light needs so little time for this that we can forget
 
 <Aside kind="model" name="Constant velocity">Both the speed and the direction stay the same. Many motions come close for a while.</Aside>
 
-When the velocity never changes, the acceleration is zero. We can get the position by integrating. Say the thing starts at $\vb{r}_0$, and its velocity is always $\vb{v}$. A constant comes out of an integral, and what is left is the time:
+When the velocity never changes, the acceleration is zero. We can get the position by integrating. Say the thing starts at $\vb{r}_0$, and its velocity is always $\vb{v}$. The position is the start plus the integral of the velocity. A constant comes out of an integral, and what is left is the time:
+
+$$
+\int_0^t\vb{v}\dd{\tau}=\vb{v}\int_0^t\dd{\tau}=\vb{v}\,t.
+$$
+
+So
 
 <Key role="result" says="Position at the start, plus velocity times time. It holds only while the velocity stays the same.">
 
@@ -39,9 +45,9 @@ $$
 
 </Key>
 
-If the velocity isn't zero, this is the [equation of a straight line](/notes/vector-equations-of-lines), with the time as its parameter. So constant velocity always means a straight path. The reverse isn't true: a train on a straight track can speed up. And a constant *speed* isn't enough either. A runner on a round track has that, and the direction changes all the time.
+If the velocity isn't zero, this is the [equation of a straight line](/notes/vector-equations-of-lines), with the time as its parameter. It starts at $\vb{r}_0$ and goes on in the direction of $\vb{v}$, and each second it moves on by the same arrow $\vb{v}$. So constant velocity always means a straight path. The reverse isn't true: a train on a straight track can speed up. And a constant *speed* isn't enough either. A runner on a round track has that, and the direction changes all the time.
 
-If the velocity is zero, only $\vb{r}=\vb{r}_0$ is left. The thing stays where it is. So **rest** isn't a different kind of thing from motion. It is the case $\vb{v}=0$ of the same equation. And it depends on the frame. For somebody who travels along at the same velocity, a thing that moves steadily is at rest.
+If the velocity is zero, only $\vb{r}=\vb{r}_0$ is left. The thing stays where it is. So **rest** isn't a different kind of thing from motion. It is the case $\vb{v}=0$ of the same equation. And it depends on the frame. For somebody who travels along at the same velocity, a thing that moves steadily is at rest: in their frame its velocity is $\vb{v}-\vb{v}=0$.
 
 <Label is="means" />
 
@@ -49,7 +55,7 @@ If the velocity is zero, only $\vb{r}=\vb{r}_0$ is left. The thing stays where i
 
 <Aside drawing="straight-graphs">Position against time for three things. Which one is at rest, and which one is fastest?</Aside>
 
-Draw position against time. Constant velocity gives a straight line, and its slope is the velocity. A level line is rest. A line that goes down is a motion towards smaller $x$. A steeper line is a faster motion.
+Draw position against time. Constant velocity gives a straight line, and its slope is the velocity. A level line is rest. A line that goes down is a motion towards smaller $x$. A steeper line is a faster motion. In the drawing, the level black line is the thing at rest. The red one is the steepest, so it is the fastest, and the blue one comes back.
 
 The velocity graph is a level line, and the area under it, height times width, is $v\,t$ again.
 
@@ -59,7 +65,7 @@ $$
 v=\frac{57-12}{0.5}=\qty{90}{km/h},
 $$
 
-and after $t$ hours it is at $x=12+90\,t$. At 9:50, $\tfrac56$ of an hour after nine, it will be at $12+75=\qty{87}{km}$. The formula also works backwards. It passed the zero when $12+90\,t=0$, so $t=-\tfrac{12}{90}$ of an hour. That is 8 minutes before nine.
+and after $t$ hours it is at $x=12+90\,t$. The 0.5 is the half hour between the readings, and the 12 is where it was at 9:00, when we start counting. At 9:50 it is $\tfrac{50}{60}=\tfrac56$ of an hour after nine, and it will be at $12+90\cdot\tfrac56=12+75=\qty{87}{km}$. The formula also works backwards. It passed the zero when $12+90\,t=0$, so $t=-\tfrac{12}{90}$ of an hour. That is $\tfrac{12}{90}\cdot60=8$ minutes, and the minus means before nine.
 
 <Label is="limit" />
 
@@ -75,9 +81,9 @@ With more readings, closer together, you can be more certain. You can never be s
 
 ## Rarer than it sounds
 
-Almost nothing around us keeps moving steadily by itself. A ball rolls to a stop, and a bicycle slows down when you stop pedalling. For two thousand years people concluded that motion needs something to keep it going, and that rest is what things do when they are left alone.
+Almost nothing around us keeps moving steadily by itself. A ball rolls to a stop, and a bicycle slows down when you stop pedalling. For two thousand years most people concluded that motion needs something to keep it going, and that rest is what things do when they are left alone.
 
-But rest and steady motion are one equation, and from another frame each turns into the other. So whatever explains why a thing stays at rest should also explain why it keeps moving. That thought leads to Newton's first law, in the next unit.
+But rest and steady motion are one equation, and from another frame each turns into the other. A cup at rest on a table in a smooth train moves steadily for somebody on the platform. It is one cup, and one thing happens to it. So if nothing is needed to keep it at rest, nothing is needed to keep it moving either. That thought leads to Newton's first law, in the next unit.
 
 <Label is="check" />
 

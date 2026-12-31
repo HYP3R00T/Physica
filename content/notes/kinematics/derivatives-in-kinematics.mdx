@@ -13,13 +13,21 @@ $$
 \vb{r}(t)=(8\cos\tfrac12t,\ 8\sin\tfrac12t,\ 0.6\,t).
 $$
 
+The first two numbers are the point at the angle $\tfrac12t$ on a circle with a radius of 8 metres, and the third is the height. So the angle grows by half a radian every second, and the height by 0.6 metres.
+
 How fast does it fly? And does it accelerate, although it flies so evenly?
 
 <Label is="idea" />
 
 ## One axis at a time
 
-Velocity is the limit of $\Delta\vb{r}/\Delta t$. Vectors are subtracted one component at a time, and dividing by a number also works on each component by itself. So the limit does too:
+Velocity is the limit of $\Delta\vb{r}/\Delta t$. Vectors are subtracted one component at a time, and dividing by a number also works on each component by itself:
+
+$$
+\frac{\Delta\vb{r}}{\Delta t}=\left(\frac{\Delta x}{\Delta t},\ \frac{\Delta y}{\Delta t},\ \frac{\Delta z}{\Delta t}\right).
+$$
+
+Let the time go to zero. Each of the three goes to a derivative of its own, so the limit works on each component too:
 
 <Key role="result" says="Differentiate each component by itself. The axes have to stay fixed.">
 
@@ -32,15 +40,22 @@ $$
 
 </Key>
 
-The acceleration is the derivative of the velocity, and so it is the **second derivative** of the position. We never need to think about all three directions together.
+The acceleration is the derivative of the velocity, and so it is the **second derivative** of the position. We never need to think about all three directions together. The axes have to stay fixed because $x$, $y$ and $z$ are lengths along them. If an axis turned, the arrow could change while its three numbers stay the same. [Plane polar coordinates](/notes/plane-polar-coordinates) shows what to do then.
 
 <Label is="maths" />
 
 ## The velocity
 
-**Along x.** In $8\cos\tfrac12t$ the inside is $\tfrac12t$, so the chain rule brings out a factor $\tfrac12$. The derivative of the cosine is minus the sine: $-8\cdot\tfrac12\sin\tfrac12t=-4\sin\tfrac12t$.
+**Along x.** In $8\cos\tfrac12t$ the inside is $\tfrac12t$, and the chain rule says: differentiate the outside, then multiply by the derivative of the inside. The derivative of the cosine is minus the sine, and the derivative of $\tfrac12t$ is $\tfrac12$:
 
-**Along y.** In the same way, $8\sin\tfrac12t$ gives $4\cos\tfrac12t$.
+$$
+\begin{align*}
+\dv{t}\left(8\cos\tfrac12t\right)&=8\cdot(-\sin\tfrac12t)\cdot\tfrac12\\
+&=-4\sin\tfrac12t.
+\end{align*}
+$$
+
+**Along y.** In the same way, and since the derivative of the sine is the cosine, $8\sin\tfrac12t$ gives $8\cdot\cos\tfrac12t\cdot\tfrac12=4\cos\tfrac12t$.
 
 **Along z.** $0.6\,t$ gives 0.6. Together:
 
@@ -48,7 +63,7 @@ $$
 \vb{v}=(-4\sin\tfrac12t,\ 4\cos\tfrac12t,\ 0.6).
 $$
 
-For the speed, square the components and add. The first two make $16\sin^2\tfrac12t+16\cos^2\tfrac12t$, which is 16 at every moment. So
+For the speed, square the components and add. The first two make $16\sin^2\tfrac12t+16\cos^2\tfrac12t$. For any angle $\alpha$, $\sin^2\alpha+\cos^2\alpha=1$, so this is 16 at every moment. So
 
 $$
 v=\sqrt{16+0.6^2}=\sqrt{16.36}\approx\qty{4.04}{m/s}.
@@ -60,27 +75,38 @@ The time has dropped out. The drone's speed is constant.
 
 ## The acceleration
 
-Differentiate once more. Each of the first two components brings out another $\tfrac12$, and the 0.6 is steady and gives nothing:
+Differentiate once more. Each of the first two components brings out another $\tfrac12$:
+
+$$
+\begin{align*}
+\dv{t}\left(-4\sin\tfrac12t\right)&=-4\cdot\tfrac12\cos\tfrac12t\\
+&=-2\cos\tfrac12t\\
+\dv{t}\left(4\cos\tfrac12t\right)&=-4\cdot\tfrac12\sin\tfrac12t\\
+&=-2\sin\tfrac12t
+\end{align*}
+$$
+
+The 0.6 is steady, so its derivative is zero. Together:
 
 $$
 \vb{a}=(-2\cos\tfrac12t,\ -2\sin\tfrac12t,\ 0).
 $$
 
-Square and add as before: $4\cos^2\tfrac12t+4\sin^2\tfrac12t=4$. So its size is $\sqrt{4}=\qty{2}{m/s^2}$, all the time. So the drone accelerates while its speed stays the same. The third component is zero, so the acceleration is level. Compare the other two with the position: they are $-\tfrac14$ times $(8\cos\tfrac12t,\ 8\sin\tfrac12t)$. The acceleration points from the drone straight towards the axis of its spiral, at the same height.
+Square and add as before: $4\cos^2\tfrac12t+4\sin^2\tfrac12t=4$. So its size is $\sqrt{4}=\qty{2}{m/s^2}$, all the time. So the drone accelerates while its speed stays the same. The third component is zero, so the acceleration is level. Compare the other two with the position: they are $-\tfrac14$ times $(8\cos\tfrac12t,\ 8\sin\tfrac12t)$. Those two numbers are the arrow from the axis of the spiral out to the drone, seen from above. A negative multiple points the other way. So the acceleration points from the drone straight towards the axis of its spiral, at the same height.
 
-<Drawing name="climbing-drone">The drone 2 seconds after the start. The arrows for velocity and acceleration aren't to the same scale.</Drawing>
+<Drawing name="climbing-drone">The drone 2 seconds after the start. The arrows for velocity and acceleration aren't to the same scale, and in the view from the side the height is stretched to twice its size.</Drawing>
 
 <Label is="means" />
 
 ## How to see whether the speed changes
 
-We found that $\vb{v}$ changes and $v$ doesn't. There is a quick test for this. The square of the speed is $v^2=\vb{v}\cdot\vb{v}$. Differentiate both sides, with the product rule on the right:
+We found that $\vb{v}$ changes and $v$ doesn't. There is a quick test for this. A speed is never negative, so it grows exactly when its square grows. And the square is easier, because it has no root. The square of the speed is $v^2=\vb{v}\cdot\vb{v}$. Differentiate both sides, with the product rule on the right. (It works for a scalar product too, because that is only a sum of ordinary products, $v_xv_x+v_yv_y+v_zv_z$.)
 
 $$
 \dv{t}(v^2)=\vb{a}\cdot\vb{v}+\vb{v}\cdot\vb{a}=2\,\vb{v}\cdot\vb{a}.
 $$
 
-If the [scalar product](/notes/scalar-product) $\vb{v}\cdot\vb{a}$ is positive, the speed grows. If it is negative, the speed falls. If it is zero, the acceleration is at a right angle to the motion and only turns it. For the drone,
+If the [scalar product](/notes/scalar-product) $\vb{v}\cdot\vb{a}$ is positive, the speed grows. If it is negative, the speed falls. If it is zero while the drone moves and accelerates, the acceleration is at a right angle to the motion and only turns it. For the drone, multiply the components in pairs. The first pair is $(-4\sin\tfrac12t)(-2\cos\tfrac12t)$, the second is $(4\cos\tfrac12t)(-2\sin\tfrac12t)$, and the third is $0.6\cdot0$:
 
 $$
 \begin{align*}
@@ -89,13 +115,27 @@ $$
 \end{align*}
 $$
 
+The two terms cancel, so the speed doesn't change, as we found before.
+
 <Label is="limit" />
 
 ## Two ways to go wrong
 
-**The rate of the distance isn't the speed.** The drone's distance from the foot of the tower is $\abs{\vb{r}}=\sqrt{64+0.36\,t^2}$. The chain rule gives its rate, half of $0.72\,t$ over the root: $0.36\,t/\abs{\vb{r}}$. After 10 seconds the distance is $\qty{10}{m}$, and it grows at only $3.6/10=\qty{0.36}{m/s}$. The drone flies at 4.04. Most of its motion is round the tower and doesn't take it further away. Differentiate the vector first, and take the size afterwards.
+**The rate of the distance isn't the speed.** How far is the drone from the foot of the tower? Square the components of $\vb{r}$ and add. The first two make 64, and the third is $0.6^2t^2$:
 
-**Real data shake.** A drone knows its position from satellites, perhaps to a metre. If one reading is a metre too far ahead and the next, a second later, a metre too far back, the velocity from these two is wrong by $\qty{2}{m/s}$. A derivative makes small shakes large, and a second derivative makes them larger still. That is why drones and phones also carry sensors for acceleration. (Even at rest these show $\qty{9.8}{m/s^2}$ upwards, because of gravity, and that has to be taken away.)
+$$
+\abs{\vb{r}}=\sqrt{64+0.36\,t^2}.
+$$
+
+Now its rate. The derivative of a root $\sqrt{u}$ is $\frac{1}{2\sqrt{u}}$, times the derivative of $u$, which is $0.72\,t$ here:
+
+$$
+\dv{\abs{\vb{r}}}{t}=\frac{0.72\,t}{2\sqrt{64+0.36\,t^2}}=\frac{0.36\,t}{\abs{\vb{r}}}.
+$$
+
+After 10 seconds the distance is $\sqrt{64+36}=\qty{10}{m}$, and it grows at only $3.6/10=\qty{0.36}{m/s}$. The drone flies at 4.04. Most of its motion is round the tower and doesn't take it further away. Differentiate the vector first, and take the size afterwards.
+
+**Real data shake.** A drone knows its position from satellites, perhaps to a metre. If one reading is a metre too far ahead and the next, a second later, a metre too far back, the velocity from these two is wrong by $\qty{2}{m/s}$. A derivative makes small shakes large, and a second derivative makes them larger still. That is one reason why drones and phones also carry sensors for acceleration. (Such a sensor holds a tiny weight on a spring, and measures how far the weight lags behind. At rest on a table, gravity pulls the weight down a little, just as if the sensor were speeding up upwards. So it shows $\qty{9.8}{m/s^2}$ upwards even at rest. In free fall the weight and the sensor fall together, and it shows nothing. So to get the acceleration of the drone, these $\qty{9.8}{m/s^2}$ upwards have to be taken away from the reading.)
 
 <Label is="check" />
 
@@ -107,11 +147,11 @@ A toy car moves on a floor with $\vb{r}(t)=(t^2,\ t^3-3t)$, in metres and second
 
 Differentiate each component: $\vb{v}=(2t,\ 3t^2-3)$ and $\vb{a}=(2,\ 6t)$.
 
-The car moves along the x axis when $v_y=0$ and $v_x$ isn't. $3t^2=3$ gives $t=\qty{1}{s}$.
+The car moves along the x axis when $v_y=0$ and $v_x$ isn't. $3t^2-3=0$ gives $t^2=1$, so $t=\qty{1}{s}$. (If the car was already moving before we started the clock, the same happens at $t=-1$.)
 
-Then $\vb{v}=(2,0)$ and $\vb{a}=(2,6)$. The scalar product is $4+0=4$. It is positive, so the speed is growing.
+Put in $t=1$: $\vb{v}=(2,0)$ and $\vb{a}=(2,6)$. The scalar product is $2\cdot2+0\cdot6=4$. It is positive, so the speed is growing.
 
-At that moment the path runs along the x axis. So the 2 in $\vb{a}$ lies along the path, and the 6 lies across it. From $a_\text{n}=v^2/R$ we get $R=v^2/a_\text{n}=4/6\approx\qty{0.67}{m}$.
+At that moment the path runs along the x axis. So the 2 in $\vb{a}$ lies along the path, and the 6 lies across it. The speed is 2, so $v^2=4$. From $a_\text{n}=v^2/R$ we get $R=v^2/a_\text{n}=4/6\approx\qty{0.67}{m}$.
 
 </Answer>
 

@@ -23,6 +23,14 @@ $$
 
 It is less than 20, because you spend three times as long at the lower speed. An average over time counts each speed for as long as it lasts.
 
+You can see this if you write the same calculation in another way. In 0.6 hours at 10 and 0.2 hours at 30 you cover $0.6\cdot10+0.2\cdot30=6+6$ kilometres. So
+
+$$
+\frac{0.6\cdot10+0.2\cdot30}{0.6+0.2}=15.
+$$
+
+The 10 has the weight 0.6 and the 30 only 0.2. The plain average, 20, would be right if you had ridden for equal *times* at the two speeds. Here the *distances* were equal, and that isn't the same.
+
 <Label is="idea" />
 
 ## Two kinds of how fast
@@ -56,13 +64,21 @@ $$
 \end{align*}
 $$
 
-Subtract the position at 1 second and divide by $h$, one component at a time:
+Now subtract the position at 1 second, which is $(2,1)$. The 2 and the 1 drop out, and what is left is the displacement $(2h,\ 2h+h^2)$. Divide it by the time $h$, one component at a time:
 
 $$
 \frac{\Delta\vb{r}}{h}=\frac{(2h,\ 2h+h^2)}{h}=(2,\ 2+h).
 $$
 
-As $h$ goes to zero this becomes $(2,2)$. In general,
+This is the average velocity between 1 second and $1+h$ seconds. Look at it for shorter and shorter times:
+
+| $h$ | Average velocity |
+| --- | --- |
+| 1 s | $(2,\ 3)$ |
+| 0.1 s | $(2,\ 2.1)$ |
+| 0.01 s | $(2,\ 2.01)$ |
+
+It closes in on $(2,2)$. We couldn't have put $h=0$ at the start, because that would be a displacement of zero in a time of zero, $0/0$, which says nothing. But after dividing, nothing stands in the way, and we can see where the values are going. In general,
 
 <Key role="definition" says="Velocity is the limit of the average velocity over a shorter and shorter time.">
 
@@ -72,7 +88,9 @@ $$
 
 </Key>
 
-The components of $\vb{v}$ say how fast the boat moves along each axis. Both are at a right angle to each other, so Pythagoras gives the size, and this is the **speed**:
+This is the derivative of the position, and you can take it with the usual rules, one component at a time. The derivative of $2t$ is 2 and that of $t^2$ is $2t$, so $\vb{v}=(2,\ 2t)$ at every moment. At 1 second it is $(2,2)$, as we found.
+
+The components of $\vb{v}$ say how fast the boat moves along each axis. They are at a right angle to each other, so Pythagoras gives the size, and this is the **speed**:
 
 $$
 \begin{align*}
@@ -91,7 +109,15 @@ A speedometer shows this number. It never shows a direction, and never a minus.
 
 Each displacement cuts across the bend. The shorter the time, the closer it lies to the path, and its direction turns to that of the [tangent](/notes/average-and-instantaneous-rates-of-change#shorter-and-shorter). So **the velocity always points along the path**, the way the thing is going. For the boat it is $(2,2)$, halfway between across and up.
 
-The shorter the piece, the straighter it is, and the less the path and its shortcut differ in length. In the limit nothing of the difference is left. That is why the size of the velocity is the same as the speed you get from the distance: $v=\dv{s}{t}$. For long times the two averages can differ a lot. At one moment they agree.
+The shorter the piece, the straighter it is, and the less the path and its shortcut differ in length. Take a piece of a circle and its shortcut, for a smaller and smaller angle:
+
+| Angle | Shortcut divided by arc |
+| --- | --- |
+| 60° | 0.955 |
+| 10° | 0.9987 |
+| 1° | 0.99999 |
+
+In the limit nothing of the difference is left, and the ratio of the two lengths is 1. So it makes no difference whether you divide the shortcut $\abs{\Delta\vb{r}}$ or the piece of path $\Delta s$ by the short time. That is why the size of the velocity is the same as the speed you get from the distance: $v=\dv{s}{t}$. For long times the two averages can differ a lot. At one moment they agree.
 
 <Label is="limit" />
 
@@ -113,7 +139,7 @@ A runner does one lap of a circular track, $\qty{400}{m}$ round, in $\qty{80}{s}
 
 For the whole lap the average speed is $400/80=\qty{5}{m/s}$. The runner is back at the start, so the average velocity is zero.
 
-For half the lap the distance is 200 m and the time 40 s, so the average speed is $\qty{5}{m/s}$ again. The displacement is the width of the circle, $400/\pi\approx\qty{127}{m}$. The average velocity has the size $127/40\approx\qty{3.2}{m/s}$.
+For half the lap the distance is 200 m and the time 40 s, so the average speed is $\qty{5}{m/s}$ again. After half a lap the runner is right across the track, so the displacement is the diameter $d$ of the circle. The way round is $\pi d=400$, so $d=400/\pi\approx\qty{127}{m}$. The average velocity has the size $127/40\approx\qty{3.2}{m/s}$.
 
 At each moment the size of the velocity is the speed, $\qty{5}{m/s}$. Only its direction changes.
 

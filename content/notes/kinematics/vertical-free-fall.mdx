@@ -39,7 +39,7 @@ $$
 
 </Key>
 
-The ruler starts from rest, so $v_0=0$. In the time $t$ it falls the distance $d=\tfrac12g\,t^2$. Solve for the time: multiply by 2, divide by $g$ and take the root.
+The ruler starts from rest, so $v_0=0$. Then $y=y_0-\tfrac12g\,t^2$. The distance it has fallen is the height at the start minus the height now, $d=y_0-y=\tfrac12g\,t^2$. Solve for the time: multiply by 2, divide by $g$ and take the root.
 
 $$
 t=\sqrt{\frac{2d}{g}}=\sqrt{\frac{2\cdot0.20}{9.8}}\approx\qty{0.20}{s}
@@ -59,7 +59,9 @@ $$
 t_\text{down}=\sqrt{\frac{2\cdot0.40}{9.8}}\approx\qty{0.29}{s}.
 $$
 
-The way up takes just as long. At each height you have the same speed going up as coming down, so the second half is the first half played backwards. Together that is $\qty{0.57}{s}$. You leave the ground at $v_0=g\cdot0.29\approx\qty{2.8}{m/s}$ and come back at the same speed.
+The way up takes just as long. At each height you have the same speed going up as coming down, as we saw with [the trolley](/notes/straight-line-motion#the-same-place-twice). So the second half is the first half played backwards, and the same distances at the same speeds take the same time. With one more digit, one way takes 0.286 seconds, so together that is $\qty{0.57}{s}$.
+
+How fast do you leave the ground? At the top $v=0$, so $0=v_0-g\,t$. The way up takes $t=\qty{0.286}{s}$, and that gives $v_0=9.8\cdot0.286\approx\qty{2.8}{m/s}$. You come back at the same speed.
 
 At the highest point your velocity is zero. Your acceleration is still $g$, downwards. If it were zero as well, you would stay up there.
 
@@ -69,7 +71,13 @@ At the highest point your velocity is zero. Your acceleration is still $g$, down
 
 <Drawing name="jump">Height against time for a jump of 40 cm. The red part is above half the height.</Drawing>
 
-How much of the time do you spend in the upper half, more than 20 centimetres up? Look at the way down. The upper half is the first half of the fall, and it takes $\sqrt{\tfrac12}\approx0.71$ of the time for the whole height, because the time goes with the root of the distance. The way up is the same. So you spend 71 % of your jump in the upper half of it.
+How much of the time do you spend in the upper half, more than 20 centimetres up? Look at the way down. The upper half is the first half of the fall. For the whole height $h$ the fall takes $\sqrt{2h/g}$, and for the first half of it $\sqrt{2(h/2)/g}$. Divide the second by the first, and everything but the half cancels:
+
+$$
+\frac{\sqrt{2(h/2)/g}}{\sqrt{2h/g}}=\sqrt{\tfrac12}\approx0.71.
+$$
+
+So half the height takes 71 % of the time, and not half of it. For us that is $0.71\cdot0.286\approx\qty{0.20}{s}$. The way up is the same, which makes 0.40 seconds in all. So you spend 71 % of your jump in the upper half of it. The result has no $h$ in it, so it holds for a jump of any height.
 
 You are slow near the top and fast near the ground. This is why good jumpers seem to hang in the air. Nothing holds them up. We just see them longest where they are slowest.
 
@@ -77,9 +85,9 @@ You are slow near the top and fast near the ground. This is why good jumpers see
 
 ## Air, and great heights
 
-Drop a sheet of paper and a coin. The coin wins easily. Now crumple the paper into a tight ball, and they land almost together. The paper has the same weight as before, but the air doesn't get in its way as much. For a coin, a ruler or a person, over a metre or two, leaving out the air is fine. A skydiver who falls for a minute reaches a speed where the air holds back just as strongly as gravity pulls, and stops getting faster.
+Drop a sheet of paper and a coin. The coin wins easily. Now crumple the paper into a tight ball, and they land almost together. The paper has the same weight as before, but the air doesn't get in its way as much. For a coin, a ruler or a person, over a metre or two, leaving out the air is fine. A skydiver who falls for a minute reaches a speed where the air holds back just as strongly as gravity pulls, and stops getting faster. The two then cancel, and with nothing left over the velocity doesn't change.
 
-Gravity also gets weaker with height, but slowly. You'd have to go up about 32 kilometres for $g$ to fall by one per cent.
+Gravity also gets weaker with height, but slowly. You'd have to go up about 32 kilometres for $g$ to fall by one per cent. What counts is the distance from the centre of the Earth, and that is some 6400 kilometres already when you stand on the ground. The unit on gravitation shows that $g$ falls with the square of this distance. At 32 kilometres the distance is $32/6400$ larger, half a per cent, and the square of it one per cent.
 
 <Label is="check" />
 
@@ -91,7 +99,7 @@ You drop a stone into a well and hear the splash after $\qty{2.0}{s}$. How deep 
 
 Without the sound: $d=\tfrac12\cdot9.8\cdot2.0^2\approx\qty{19.6}{m}$.
 
-The sound needs about $19.6/340\approx\qty{0.06}{s}$ to come up. So the stone fell for only about $\qty{1.94}{s}$, and the depth is nearer to $4.9\cdot1.94^2\approx\qty{18.5}{m}$. For that depth the sound takes $18.5/340\approx\qty{0.05}{s}$, which hardly changes anything.
+The 2.0 seconds are the fall of the stone and the way of the sound together. The sound needs about $19.6/340\approx\qty{0.058}{s}$ to come up. So the stone fell for only about $2.0-0.058=\qty{1.942}{s}$, and the depth is nearer to $4.9\cdot1.942^2\approx\qty{18.5}{m}$. For that depth the sound takes $18.5/340\approx\qty{0.05}{s}$, which hardly changes anything.
 
 The first answer was a metre too deep. Whether that is fair depends on you: if you measured the 2.0 seconds by hand, your reaction time alone matters more.
 

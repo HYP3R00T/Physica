@@ -7,7 +7,7 @@ description: A car goes round a bend while its speedometer stays at 50. It is ac
 
 <Label is="question" />
 
-A car goes round a bend. The speedometer stays at $\qty{50}{km/h}$, about $\qty{14}{m/s}$, all the way.
+A car goes round a bend. The speedometer stays at $\qty{50}{km/h}$ all the way. That is 50 000 metres in 3600 seconds, about $\qty{14}{m/s}$.
 
 Is the car accelerating? Its passengers would say that something is going on.
 
@@ -27,13 +27,13 @@ $$
 
 </Key>
 
-On a straight road, driving forward, only the speed can change. A car that goes from 0 to $\qty{28}{m/s}$ in 10 seconds has an average acceleration of $\qty{2.8}{m/s^2}$. Each second it gains about $\qty{2.8}{m/s}$.
+On a straight road, driving forward, only the speed can change. A car that goes from 0 to $\qty{28}{m/s}$ in 10 seconds has an average acceleration of $28/10=\qty{2.8}{m/s^2}$. On average it gains $\qty{2.8}{m/s}$ each second. That is what the unit says: metres per second, gained per second.
 
 <Label is="maths" />
 
 ## Round the bend
 
-Now the bend. The car first drives to the right, and 5 seconds later it drives down the page, as fast as before. With $x$ to the right and $y$ up the page, subtract the first velocity from the second:
+Now the bend. The car first drives to the right, and 5 seconds later it drives down the page, as fast as before. Between the two, the road is a quarter of a circle. With $x$ to the right and $y$ up the page, subtract the first velocity from the second:
 
 $$
 \Delta\vb{v}=(0,-14)-(14,0)=(-14,-14).
@@ -41,21 +41,23 @@ $$
 
 <Drawing name="bend">The same two velocities, on the road and drawn from one point.</Drawing>
 
-Divide each component by 5 seconds. The average acceleration is $(-2.8,-2.8)$, and its size is $\sqrt{2.8^2+2.8^2}\approx\qty{4.0}{m/s^2}$. That is more than the car on the straight road had. So yes, the car accelerates, although its speed never changes. The acceleration points into the bend.
+Divide each component by 5 seconds. The average acceleration is $(-2.8,-2.8)$, and its size is $\sqrt{2.8^2+2.8^2}\approx\qty{4.0}{m/s^2}$. That is more than the car on the straight road had. So yes, the car accelerates, although its speed never changes. The acceleration points to the left and down the page. The road first runs across the page and then bends down, so the middle of the bend lies down and to the left of the road. The acceleration points into the bend.
 
 <Label is="maths" />
 
 ## Along the path and across it
 
-It helps to split the acceleration into two parts at a right angle, as in [Vector resolution](/notes/vector-resolution). One lies along the path and one across it.
+It helps to split the acceleration into two parts at a right angle, as in [Vector resolution](/notes/vector-resolution). One lies along the path and one across it. The velocity is an arrow, and there are two ways to change an arrow a little: make it longer or shorter, or turn it. Each part does one of the two.
 
-The part along the path changes how fast you go. It is the rate of change of the speed, $\dv{v}{t}$, and it is called the **tangential** component, $a_\text{t}$. It is negative when you brake.
+The part along the path changes how fast you go. It is the rate of change of the speed, $\dv{v}{t}$, and it is called the **tangential** component, $a_\text{t}$. It is negative when you brake. To lengthen the velocity arrow without turning it, you have to add something in its own direction, and that is why this part lies along the path.
 
 The part across the path changes which way you go. It is called the **normal** component, $a_\text{n}$, and it always points to the inside of the bend. How large is it? Take a short time $\dd{t}$.
 
-1. The car moves on by $v\dd{t}$. On a circle with radius $R$, that turns its direction by the angle $\dd{\theta}=v\dd{t}/R$, in radians.
-2. The velocity arrow has the length $v$ and turns by the same angle. So its tip moves sideways by $v\dd{\theta}$.
-3. That is the change of velocity. Divide by the time: $v\dd{\theta}/\dd{t}=v\cdot v/R$.
+1. The car moves on by $v\dd{t}$. On a circle an arc is the radius times the angle in radians. So with the radius $R$, the line from the centre to the car turns by $\dd{\theta}=v\dd{t}/R$. The car always drives at a right angle to that line, so its direction turns by the same angle.
+2. The velocity arrow has the length $v$ and turns by the same angle. So its tip moves along a small arc with the radius $v$, and that arc is $v\dd{\theta}$ long. For a very small angle the arc is as good as straight, at a right angle to the arrow, towards the side to which the car turns.
+3. That is the change of velocity. Divide by the time. From the first step, $\dd{\theta}/\dd{t}=v/R$, so $v\dd{\theta}/\dd{t}=v\cdot v/R=v^2/R$.
+
+What if the car brakes at the same time? Then in the time $\dd{t}$ the arrow is turned a little and also gets a little shorter. The two small changes are at a right angle, and both belong to the change of velocity, so we add them as arrows. The turning is worked out with the length $v$, although the length changes a little meanwhile. That makes a difference of a small part of something that is small already, and it vanishes when $\dd{t}$ goes to zero. So each part can be found by itself:
 
 <Key role="result" says="One part changes the speed, the other changes the direction.">
 
@@ -65,7 +67,7 @@ $$
 
 </Key>
 
-Together they give the size of the acceleration, $a=\sqrt{a_\text{t}^2+a_\text{n}^2}$. For our car, a quarter of a circle was $14\cdot5=\qty{70}{m}$ long, so the whole circle would be 280 m and its radius $280/2\pi\approx\qty{45}{m}$. At each moment $a_\text{n}=14^2/45\approx\qty{4.4}{m/s^2}$. This is a little more than the average of 4.0, because the acceleration itself turned on the way, and arrows that point in different directions partly cancel.
+The two are at a right angle, so together they give the size of the acceleration, $a=\sqrt{a_\text{t}^2+a_\text{n}^2}$. For our car $a_\text{t}=0$, because its speed stays the same. To find $a_\text{n}$ we need the radius. In 5 seconds it drove a quarter of a circle, $14\cdot5=\qty{70}{m}$ long. The whole circle would be 280 m, which is $2\pi R$, so its radius is $280/2\pi\approx\qty{45}{m}$. At each moment $a_\text{n}=14^2/45\approx\qty{4.4}{m/s^2}$. This is a little more than the average of 4.0, because the acceleration itself turned on the way, and arrows that point in different directions partly cancel.
 
 <Label is="means" />
 
@@ -73,15 +75,17 @@ Together they give the size of the acceleration, $a=\sqrt{a_\text{t}^2+a_\text{n
 
 <Aside drawing="two-parts">Braking in a bend. The two blue parts add up to the red acceleration. The dashed circle fits the road at this place.</Aside>
 
-Few roads are exact circles. But near any one place, there is a circle that fits the bend best. Its radius $R$ is the **radius of curvature** there, and $1/R$ is the **curvature**. A sharp bend has a small radius and a large curvature. On a straight piece the curvature is zero, and so is $a_\text{n}$.
+Few roads are exact circles. But near any one place, there is a circle that fits the bend best. To find it, take three points of the road close together. One circle goes through all three. Let the points move closer still, and the circle settles down to one size. Its radius $R$ is the **radius of curvature** there, and $1/R$ is the **curvature**. A sharp bend has a small radius and a large curvature. The straighter the road, the larger the circle that fits it, and the closer $1/R$ is to zero. On a straight piece no circle fits, however large. There we say that the curvature is zero, and so is $a_\text{n}$. The three steps above used only a very short piece of the road. So $v^2/R$ holds on any bend, with the radius of curvature at that place.
 
-The speed counts twice in $v^2/R$. Take the same bend twice as fast, and $a_\text{n}$ is four times as large.
+The speed counts twice in $v^2/R$. Take the same bend twice as fast, and $a_\text{n}$ is four times as large. The velocity arrow is twice as long, and it also turns twice as quickly, because the car gets round the bend in half the time.
 
 <Label is="limit" />
 
 ## Zero velocity, and corners
 
-Can you accelerate while your velocity is zero? The two are different things: one is an amount, the other is how fast that amount changes. Let go of a stone. In the first instant its velocity is zero, but its acceleration is $\qty{9.8}{m/s^2}$ already. That is why it doesn't stay where it is. A stone thrown up, at the top of its flight, is [another case](/notes/rates-of-change-in-motion#zero-but-not-staying-zero).
+Can you accelerate while your velocity is zero? The two are different things: one is an amount, the other is how fast that amount changes. Let go of a stone. In the first instant its velocity is zero, but its acceleration is $\qty{9.8}{m/s^2}$ already, the value for everything that falls near the ground. That is why it doesn't stay where it is. A stone thrown up, at the top of its flight, is [another case](/notes/rates-of-change-in-motion#zero-but-not-staying-zero).
+
+The other way round is possible too. A car at a steady $\qty{28}{m/s}$ on a straight road has a large velocity and no acceleration at all.
 
 And what about a sharp corner, with $R=0$? There the direction would have to change in no time at all. At any speed that takes an acceleration without limit, so nothing can go round a perfect corner without stopping there. Real paths round the corner off.
 
@@ -95,7 +99,7 @@ A car enters a bend with a radius of $\qty{50}{m}$ at $\qty{15}{m/s}$. It brakes
 
 Along the path, $a_\text{t}=\qty{-2}{m/s^2}$. Across it, $a_\text{n}=15^2/50=\qty{4.5}{m/s^2}$.
 
-The size is $\sqrt{2^2+4.5^2}\approx\qty{4.9}{m/s^2}$. It points inwards and backwards. The angle from straight inwards has the tangent $2/4.5\approx0.44$, so it is about 24°.
+The size is $\sqrt{2^2+4.5^2}\approx\qty{4.9}{m/s^2}$. It points inwards and backwards. Draw the two parts as the short sides of a right-angled triangle, 4.5 inwards and 2 backwards. The angle from straight inwards has the tangent $2/4.5\approx0.44$, so it is about 24°.
 
 </Answer>
 

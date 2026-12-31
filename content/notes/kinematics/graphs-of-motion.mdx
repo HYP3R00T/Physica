@@ -34,7 +34,7 @@ $$
 \frac{\Delta x}{\Delta t}=\frac{8-0}{4-0}=\qty{2}{m/s}.
 $$
 
-That is your velocity there. In the last piece it is $(4-8)/(10-6)=\qty{-1}{m/s}$, with a minus because you walk back. Put these slopes in a graph of their own and you have the lower one.
+The slope is the change of position divided by the time it took, and that is how velocity was defined. So the slope of a position graph is the velocity, here $\qty{2}{m/s}$ away from the door. In the middle piece the position doesn't change, and the slope is 0. In the last piece the slope is $(4-8)/(10-6)=\qty{-1}{m/s}$, with a minus because you walk back. Put these slopes in a graph of their own and you have the lower one.
 
 For the whole walk, join the first point to the last with a straight line, a secant. Its slope is $(4-0)/(10-0)=\qty{0.4}{m/s}$, your average velocity. On a curved graph, the slope of the **secant** gives the average velocity between two moments, and the slope of the **tangent** gives the velocity at one.
 
@@ -42,7 +42,11 @@ For the whole walk, join the first point to the last with a straight line, a sec
 
 ## Area: from velocity to displacement
 
-Now go the other way. For 4 seconds the velocity was 2 metres per second, which makes a rectangle of $2\cdot4=\qty{8}{m}$ under the graph. The last piece lies below the axis, 1 high and 4 wide, so it counts as $\qty{-4}{m}$:
+Now go the other way. For 4 seconds the velocity was 2 metres per second. The displacement is velocity times time, $2\cdot4=\qty{8}{m}$. On the velocity graph, 2 is the height of the piece and 4 is its width. So the displacement is the area of the rectangle under the graph.
+
+What if the velocity changes all the time? Cut the time into strips so narrow that the velocity hardly changes in any of them. Each strip is nearly a rectangle, and its area is the small displacement in that time. Add all the strips, and you have the whole displacement and the whole area. So the rule holds for a graph of any shape. It is what a [definite integral](/notes/definite-integrals-and-signed-area) does.
+
+Back to the walk. The first piece gives 8. In the second the velocity is zero, and so is the area. The last piece lies below the axis, 1 high and 4 wide, so it counts as $\qty{-4}{m}$:
 
 $$
 \Delta x=8+0-4=\qty{4}{m}.
@@ -52,7 +56,7 @@ This is your displacement. Does it tell you where you are? Only if you know wher
 
 For the distance you walked, count both areas as positive: $8+4=\qty{12}{m}$. This is the area under a graph of the **speed**, which is the velocity graph with everything below the axis folded up.
 
-The same two steps lead from velocity to acceleration and back:
+The same two steps lead from velocity to acceleration and back. Acceleration is the change of velocity divided by time, so it is the slope of the velocity graph. And acceleration times time is a change of velocity, so that is the area under an acceleration graph:
 
 | Graph | Its slope | Its area |
 | --- | --- | --- |
@@ -61,13 +65,17 @@ The same two steps lead from velocity to acceleration and back:
 | Speed | Tangential acceleration | Distance |
 | Acceleration | not used | Change of velocity |
 
+The slope of the speed graph is only the tangential part, because a graph of the speed doesn't know about turning. Two places say "not used". The slope of an acceleration graph and the area under a position graph can be worked out too, but we have no use for them here.
+
 <Label is="means" />
 
 ## How the line bends
 
-On a position graph you can see the acceleration too, in the way the line bends. If it bends upwards, like a bowl, its slope grows, so the velocity grows and the acceleration is positive. If it bends downwards, like an arch, the acceleration is negative. On a straight piece the velocity is constant and the acceleration is zero.
+On a position graph you can see the acceleration too, in the way the line bends. If it bends upwards, like a bowl, its slope grows, so the velocity grows and the acceleration is positive. Take $x=t^2$. After 0, 1, 2 and 3 seconds it is at 0, 1, 4 and 9 metres. In each second it gains more than in the one before: 1, 3, then 5 metres. A bowl has a falling side too. Take $x=(t-3)^2$. After 0, 1, 2 and 3 seconds it is at 9, 4, 1 and 0 metres, so in each second it changes by −5, −3 and −1. The slope still grows, from −5 to −1, and the acceleration is positive. But the thing gets slower. A positive acceleration means that the velocity grows, and a negative velocity that grows comes closer to zero.
 
-Don't mix up height and slope. A line that is high up means far away, not fast. If two walkers' position graphs cross, they are at the same place at that moment. They have the same velocity only where the two lines are equally steep.
+If the line bends downwards, like an arch, the slope falls from second to second, and the acceleration is negative. On a straight piece the velocity is constant and the acceleration is zero.
+
+Don't mix up height and slope. A line that is high up means far away, not fast. If two walkers' position graphs cross, they are at the same place at that moment. They have the same velocity only where the two lines have the same slope, with the same sign.
 
 <Label is="limit" />
 
@@ -87,11 +95,11 @@ A cyclist starts from rest on a straight road. The velocity rises steadily to $\
 
 The accelerations are the slopes: $6/3=\qty{2}{m/s^2}$, then 0, then $(-6-6)/4=\qty{-3}{m/s^2}$.
 
-For the displacement, add the areas. The first is a triangle, $\tfrac12\cdot3\cdot6=\qty{9}{m}$. The second is a rectangle, $4\cdot6=\qty{24}{m}$. In the third piece the velocity crosses zero halfway, after 2 seconds. Before that there is a triangle of $\tfrac12\cdot2\cdot6=\qty{6}{m}$ above the axis, and after it an equal one below. They cancel, so the displacement is $9+24=\qty{33}{m}$.
+For the displacement, add the areas. The first is a triangle, $\tfrac12\cdot3\cdot6=\qty{9}{m}$. The second is a rectangle, $4\cdot6=\qty{24}{m}$. In the third piece the velocity falls by 3 each second. From 6 it takes $6/3=2$ seconds to reach zero, which is halfway through the piece. Before that there is a triangle of $\tfrac12\cdot2\cdot6=\qty{6}{m}$ above the axis, and after it an equal one below. They cancel, so the displacement is $9+24=\qty{33}{m}$.
 
 The distance counts both: $9+24+6+6=\qty{45}{m}$.
 
-The cyclist is furthest away when the velocity changes from plus to minus, at $3+4+2=\qty{9}{s}$. The distance from the start is then $9+24+6=\qty{39}{m}$.
+As long as the velocity is positive, the cyclist gets further away. When it is negative, they come back. So the cyclist is furthest away when it changes from plus to minus, at $3+4+2=\qty{9}{s}$. The distance from the start is then $9+24+6=\qty{39}{m}$.
 
 </Answer>
 

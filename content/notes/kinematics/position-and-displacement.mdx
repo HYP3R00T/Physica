@@ -23,7 +23,7 @@ It walked $3+4=\qty{7}{cm}$. But it ended up 3 cm further right and 4 cm further
 
 ## Position at every moment
 
-Put the origin at the corner of the sheet. The arrow from there to the ant is its **position vector** $\vb{r}$. The ant moves, so this arrow changes with time. We write $\vb{r}(t)$ and mean: give me a time, and I'll give you a position.
+Put the origin at the corner of the sheet. The arrow from there to the ant is its **position vector** $\vb{r}$. The ant moves, so this arrow changes with time. We write $\vb{r}(t)$ and mean: give me a time, and I'll give you a position. Its two components are the coordinates of the ant, $x$ to the right and $y$ up.
 
 For the first 3 seconds, $x$ grows by 1 cm each second and $y$ stays at 1. After that $x$ stays at 4, and $y$ grows from 1. The time since the turn is $t-3$. In centimetres and seconds:
 
@@ -31,7 +31,7 @@ $$
 \vb{r}(t)=\begin{cases}(1+t,\ 1)&\text{from 0 to 3}\\(4,\ 1+(t-3))&\text{from 3 to 7}\end{cases}
 $$
 
-At 5 seconds the second rule holds, and the ant is at $(4,\ 1+2)=(4,3)$. At 3 seconds both rules give $(4,1)$. They have to agree there, because the ant can't jump.
+In the second line we have to use $t-3$ and not $t$, because the ant has been walking upwards only since the turn. At 5 seconds that is 2 seconds. The second rule holds, and the ant is at $(4,\ 1+2)=(4,3)$. At 3 seconds both rules give $(4,1)$. They have to agree there, because the ant can't jump.
 
 This one function holds everything about the motion. The path is all the places it passes through, and the function also says when.
 
@@ -58,9 +58,20 @@ $$
 \end{align*}
 $$
 
-in centimetres, and its size is $\abs{\Delta\vb{r}}=\qty{5}{cm}$. If you had put the origin in another corner, both positions would be different, and the difference would be the same.
+in centimetres, and its size is $\abs{\Delta\vb{r}}=\sqrt{3^2+4^2}=\qty{5}{cm}$.
 
-The **distance travelled**, or **path length**, is the length of the line it followed. We call it $s$. It is a number and never negative, and it never shrinks.
+What if you had put the origin somewhere else, say at a point $\vb{c}$ on the sheet? Then you'd count every position from there, so $\vb{c}$ is subtracted from each one:
+
+$$
+\begin{align*}
+\Delta\vb{r}&=(\vb{r}(t_2)-\vb{c})-(\vb{r}(t_1)-\vb{c})\\
+&=\vb{r}(t_2)-\vb{r}(t_1).
+\end{align*}
+$$
+
+The $\vb{c}$ cancels. Both positions are different, and the displacement is the same. That is why it says something about the ant alone, and a position doesn't.
+
+The **distance travelled**, or **path length**, is the length of the line it followed. We call it $s$. It is a number and never negative, and it never shrinks. Each step adds its own length, whichever way it goes. If the path is bent, cut it into pieces so short that each is nearly straight, and add up their lengths. The shorter the pieces, the closer you get.
 
 <Aside kind="quantity" name="Path length">In metres. An odometer in a car measures it. A map and a ruler, held against the start and the end, measure the size of the displacement.</Aside>
 
@@ -73,6 +84,8 @@ $$
 $$
 
 </Key>
+
+Both conditions under "equal" are needed. The ant's path had a corner, so 7 was more than 5. But a straight path isn't enough either. If an ant walks 3 cm to the right and then the same 3 cm back, its path is straight, and it has walked 6 cm. Its displacement is zero.
 
 <Label is="limit" />
 
@@ -88,7 +101,7 @@ Say it had noted the ant only at 0 and 7 seconds. It would report 5 cm. With one
 
 There are two things you can do with bars, and they look alike. $\abs{\Delta\vb{r}}$ is the size of the displacement. $\Delta\abs{\vb{r}}$ is how much further the ant is from the origin than before.
 
-Let the ant go from $(3,4)$ to $(5,0)$. At both places it is 5 cm from the corner, since $\sqrt{3^2+4^2}=5$. So $\Delta\abs{\vb{r}}=0$. But the displacement is $(2,-4)$, with a size of $\sqrt{4+16}\approx\qty{4.5}{cm}$. Something can keep its distance from you and still move all the time. Think of a dog that runs in a circle on its lead.
+Let the ant go from $(3,4)$ to $(5,0)$. At both places it is 5 cm from the corner, since $\sqrt{3^2+4^2}=5$. So $\Delta\abs{\vb{r}}=0$. But the displacement is $(5,0)-(3,4)=(2,-4)$, with a size of $\sqrt{4+16}\approx\qty{4.5}{cm}$. For $\Delta\abs{\vb{r}}$ you find two lengths and subtract them. For $\abs{\Delta\vb{r}}$ you subtract two arrows and then find the length. The order matters. Something can keep its distance from you and still move all the time. Think of a dog that runs in a circle on its lead.
 
 <Label is="check" />
 
@@ -98,9 +111,9 @@ The second hand of a clock is $\qty{10}{cm}$ long. How far does its tip travel i
 
 <Answer>
 
-In 60 seconds the tip goes once round, $2\pi\cdot10\approx\qty{62.8}{cm}$. In 15 seconds it goes a quarter of that and in 30 seconds half.
+In 60 seconds the tip goes once round, $2\pi\cdot10\approx\qty{62.8}{cm}$. In 15 seconds it goes a quarter of that, $62.8/4=15.7$, and in 30 seconds half, $31.4$.
 
-After a quarter of a turn, the old and the new position make a right angle, so the displacement is $\sqrt{10^2+10^2}\approx\qty{14.1}{cm}$. After half a turn it is the whole width of the clock. After a full turn the tip is back.
+After a quarter of a turn, the old and the new position make a right angle, and each is 10 cm long. The displacement joins their tips, so by Pythagoras it is $\sqrt{10^2+10^2}\approx\qty{14.1}{cm}$. After half a turn it is the whole width of the clock. After a full turn the tip is back.
 
 | Time | Distance | Size of displacement |
 | --- | --- | --- |
