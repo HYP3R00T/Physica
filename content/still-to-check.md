@@ -115,13 +115,13 @@ What somebody should look at before a note is called reviewed. Readers never see
 ## [Vector product in three dimensions](notes/vectors-and-vector-operations/vector-product-in-three-dimensions.mdx)
 
 - The wrong ideas this note works on are that the product points along one of the two arrows, and that order and brackets don't matter.
-- That brackets open over a sum is stated without proof.
+- Why brackets open over a sum is argued with a drawing and in words: keep the part across, turn it, stretch it. Check that a reader can follow it.
 - Where a later note could answer the question left open at the end: a note on the weak interaction, through the experiment of Wu on beta decay in 1957.
 
 ## [Triple products](notes/vectors-and-vector-operations/triple-products.mdx)
 
 - The wrong idea this note works on is that a leaning box holds less than a straight one.
-- The formula for the vector triple product is stated without proof.
+- The formula for the vector triple product is worked out with axes chosen along the arrows. It takes for granted that lengths, angles and the right-hand rule don't depend on the axes.
 
 ## [Points and displacements](notes/vectors-and-vector-operations/points-and-displacements.mdx)
 

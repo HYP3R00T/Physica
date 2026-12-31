@@ -17,7 +17,7 @@ Where is it after $t$ minutes? How close does it come to the foot of the tower?
 
 <Drawing name="flight">The path from above. The height can't be seen here.</Drawing>
 
-Start at $\vb{p}$ and go $t$ times the step $\vb{d}$:
+Start at $\vb{p}$ and go $t$ times the step $\vb{d}$, which may be any arrow except the zero vector:
 
 <Key role="result" says="Each value of t gives one point of the line.">
 
@@ -27,33 +27,61 @@ $$
 
 </Key>
 
-This is the **vector equation of a line**. For the aircraft it is $\vb{r}=(-10,-5,1)+t\,(4,3,0)$. Negative $t$ gives the places it was before noon.
+This is the **vector equation of a line**. For the aircraft it is $\vb{r}=(-10,-5,1)+t\,(4,3,0)$. Each component is an equation of its own:
+
+$$
+\begin{align*}
+\text{east}&:\quad x=-10+4t\\
+\text{north}&:\quad y=-5+3t\\
+\text{up}&:\quad z=1
+\end{align*}
+$$
+
+After 2 minutes it is at $(-10+8,\ {-5}+6,\ 1)=(-2,1,1)$. Negative $t$ gives the places it was before noon.
 
 Any point of the line can serve as $\vb{p}$, and any stretched or reversed $\vb{d}$ gives the same line. So two equations that look different may describe one line.
+
+If you know two points of a line, $\vb{a}$ and $\vb{b}$, you have both things it needs. Take $\vb{p}=\vb{a}$ and $\vb{d}=\vb{b}-\vb{a}$, the arrow from one to the other. That is the formula for [any part of the way](/notes/points-and-displacements#any-part-of-the-way), with $t$ now free to go below 0 and above 1.
 
 <Label is="maths" />
 
 ## Closest approach
 
-At the closest point, the arrow from the tower to the aircraft is at a right angle to the path. If it weren't, a place a little further along or a little further back would be closer. The tower is the origin, so that arrow is $\vb{r}$ itself:
+At the closest point, the arrow from the tower to the aircraft is at a right angle to the path. From the tower, go straight to the path so that you meet it at a right angle. To reach any other place on the path, you would go along the slanted side of a right-angled triangle, and that is its longest side. So every other place is further away. The foot of the tower is the origin, so that arrow is $\vb{r}$ itself. A right angle means that its [scalar product](/notes/scalar-product#what-the-number-tells-you) with $\vb{d}$ is zero. Multiply column by column; the third column gives $1\times0=0$. Then open the brackets:
 
 $$
 \begin{align*}
 \vb{r}\cdot\vb{d}&=0\\
 4(-10+4t)+3(-5+3t)&=0\\
+-40+16t-15+9t&=0\\
 25t&=55
 \end{align*}
 $$
 
-So $t=2.2$ minutes, and the aircraft is then at $(-1.2,\ 1.6,\ 1)$. Its distance is $\sqrt{1.2^2+1.6^2+1^2}=\sqrt5\approx\qty{2.2}{km}$.
+So $t=55/25=2.2$ minutes. Put that into the equation of the line, and the aircraft is at $(-10+8.8,\ {-5}+6.6,\ 1)$, which is $(-1.2,\ 1.6,\ 1)$. Its distance is the length of this arrow, $\sqrt{1.44+2.56+1}=\sqrt5\approx\qty{2.2}{km}$.
 
-There is also a shortcut that skips the time. Let $\vb{q}$ be the point we measure from, here the foot of the tower. The part of $\vb{q}-\vb{p}$ across the line is the distance, and a vector product picks out just that part:
+<Drawing name="across-path">The distance is the part of **q** − **p** across the line.</Drawing>
+
+There is also a shortcut that skips the time. Let $\vb{q}$ be the point we measure from, here the foot of the tower. The arrow from $\vb{p}$ to it is $\vb{q}-\vb{p}$. If it makes an angle $\theta$ with the line, the part of it across the line is $\abs{\vb{q}-\vb{p}}\sin\theta$, and this is the distance. The length of a vector product has just this in it, times the length of $\vb{d}$:
+
+$$
+\abs{(\vb{q}-\vb{p})\times\vb{d}}=\abs{\vb{q}-\vb{p}}\,\abs{\vb{d}}\sin\theta.
+$$
+
+Divide by $\abs{\vb{d}}$, and the distance is left:
 
 $$
 \text{distance}=\frac{\abs{(\vb{q}-\vb{p})\times\vb{d}}}{\abs{\vb{d}}}.
 $$
 
-For the aircraft, $(10,5,-1)\times(4,3,0)=(3,-4,10)$. Its length is $\sqrt{125}$, and $\sqrt{125}/5=\sqrt5$ again.
+For the aircraft, $\vb{q}$ is $(0,0,0)$ and $\vb{p}$ is $(-10,-5,1)$, so $\vb{q}-\vb{p}=(10,5,-1)$. Its vector product with $\vb{d}=(4,3,0)$ is
+
+$$
+\begin{pmatrix}5\cdot0-(-1)\cdot3\\(-1)\cdot4-10\cdot0\\10\cdot3-5\cdot4\end{pmatrix}
+=\begin{pmatrix}3\\-4\\10\end{pmatrix}.
+$$
+
+Its length is $\sqrt{9+16+100}=\sqrt{125}$, and the length of $\vb{d}$ is $\sqrt{16+9}=5$. The distance is $\sqrt{125}/5=\sqrt{125/25}=\sqrt5$ again.
 
 <Label is="means" />
 
@@ -71,13 +99,21 @@ $$
 \vb{p}_1+t\,\vb{d}_1=\vb{p}_2+s\,\vb{d}_2.
 $$
 
-On a flat map this is two equations for two numbers, one for each component. Lines that aren't parallel always meet there.
+On a flat map this is two equations for two numbers, one for each component. Bring the steps to one side and the points to the other:
+
+$$
+t\,\vb{d}_1-s\,\vb{d}_2=\vb{p}_2-\vb{p}_1.
+$$
+
+The right side is some arrow on the map, and the left side is a combination of the two steps. If the lines aren't parallel, the steps are [independent](/notes/linear-combinations#mixing-vectors), and their combinations reach every point of the map. So some $t$ and $s$ fit, and the lines meet. Parallel lines never meet, unless they are the same line.
 
 <Label is="limit" />
 
 ## Lines that miss each other
 
-In space there is a third component, so there are three equations and still only two numbers. Usually no pair fits all three. A road and the road on a bridge above it aren't parallel, and they never meet. Such lines are called **skew**.
+In space there is a third component, so there are three equations and still only two numbers. Usually no pair fits all three. If the lines aren't parallel, two of the equations settle $t$ and $s$. The third is then right only by luck.
+
+Let our aircraft fly on at a height of $\qty{1}{km}$, and let another cross its path at $\qty{2}{km}$. East and north can agree. The heights would need $1=2$, whatever $t$ and $s$ are. A road and the road on a bridge above it aren't parallel, and they never meet. Such lines are called **skew**.
 
 <Label is="check" />
 
@@ -87,18 +123,27 @@ A second aircraft flies at the same height. At noon it is at $(10,-5,1)$, and ev
 
 <Answer>
 
-The first path is $(-10,-5,1)+t\,(4,3,0)$ and the second is $(10,-5,1)+s\,(-3,4,0)$. The heights agree. Setting the other two components equal gives
+The first path is $(-10,-5,1)+t\,(4,3,0)$ and the second is $(10,-5,1)+s\,(-3,4,0)$. The heights agree. Set the other two components equal:
 
 $$
 \begin{align*}
-4t+3s&=20\\
-3t-4s&=0
+-10+4t&=10-3s\\
+-5+3t&=-5+4s
 \end{align*}
 $$
 
-so $t=3.2$ and $s=2.4$. The paths cross at $(2.8,\ 4.6,\ 1)$. The scalar product of the steps is $-12+12=0$, so they cross at a right angle.
+The second gives $3t=4s$, so $t=\tfrac43s$. The first says $4t+3s=20$. Put $t$ into it:
 
-The aircraft don't collide. The second one is at the crossing 2.4 minutes after noon and the first one 3.2 minutes after noon, 48 seconds later. This is why each line needs a number of its own. With one $t$ for both, we would have found no crossing at all.
+$$
+\begin{align*}
+\tfrac{16}{3}s+3s&=20\\
+\tfrac{25}{3}s&=20
+\end{align*}
+$$
+
+So $s=60/25=2.4$ and $t=\tfrac43\times2.4=3.2$. The first aircraft is then at $(-10+12.8,\ {-5}+9.6,\ 1)$, which is $(2.8,\ 4.6,\ 1)$. The second path gives the same point, $(10-7.2,\ {-5}+9.6,\ 1)$. So the paths cross there. The scalar product of the steps is $4\times(-3)+3\times4=-12+12=0$, so they cross at a right angle.
+
+The aircraft don't collide. The second one is at the crossing 2.4 minutes after noon and the first one 3.2 minutes after noon, 48 seconds later. This is why each line needs a number of its own. With one $t$ for both, the second equation would be $-5+3t=-5+4t$, which gives $t=0$. The first would be $-10+4t=10-3t$, so $7t=20$ and $t=20/7$. No $t$ fits both, and we would have found no crossing at all.
 
 </Answer>
 

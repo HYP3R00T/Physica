@@ -36,12 +36,32 @@ $$
 
 </Key>
 
-The other operations go the same way, one column at a time:
+The reason is in what the numbers stand for. Write both arrows as sums along the axes. The order of a sum doesn't matter, so we can put the parts along $\vu{x}$ together and the parts along $\vu{y}$ together:
+
+$$
+\begin{align*}
+\vb{a}+\vb{b}&=(a_x\vu{x}+a_y\vu{y})+(b_x\vu{x}+b_y\vu{y})\\
+&=(a_x\vu{x}+b_x\vu{x})+(a_y\vu{y}+b_y\vu{y})\\
+&=(a_x+b_x)\,\vu{x}+(a_y+b_y)\,\vu{y}.
+\end{align*}
+$$
+
+The last step is the [rule for two numbers and one arrow](/notes/scalar-multiplication#scaling-a-whole-walk). The other operations go the same way, one column at a time:
 
 $$
 \begin{align*}
 \vb{a}-\vb{b}&=(a_x-b_x,\ a_y-b_y)\\
 k\,\vb{a}&=(k\,a_x,\ k\,a_y)
+\end{align*}
+$$
+
+For example, take the first two legs of the walk:
+
+$$
+\begin{align*}
+(4,1)-(-1,3)&=(4+1,\ 1-3)\\
+&=(5,-2)\\
+2\,(4,1)&=(8,2)
 \end{align*}
 $$
 
@@ -51,7 +71,7 @@ Two vectors are equal when every component agrees, and a vector is zero only whe
 
 ## The calculator points the wrong way
 
-The distance is $\sqrt{(-3)^2+3^2}\approx\qty{4.2}{km}$. For the direction, call $\theta$ the angle from east, turning towards north. Then $\tan\theta$ is north over east:
+The distance is $\sqrt{(-3)^2+3^2}=\sqrt{18}\approx\qty{4.2}{km}$. For the direction, call $\theta$ the angle from east, turning towards north. In a right-angled triangle, the tangent of an angle is the side opposite it over the side next to it. For an arrow at any angle, it is the component up over the component across, signs included. Here that is north over east:
 
 $$
 \tan\theta=\frac{3}{-3}=-1.
@@ -63,17 +83,17 @@ Ask a calculator which angle has the tangent −1, and it says −45°. That is 
 
 The calculator can't know better. The arrow $(3,-3)$ has the same ratio, −1, because the two minus signs look alike once we divide. So look at the signs before dividing. West and north means that the arrow lies in the north-west quarter, and the angle is $-45^\circ+180^\circ=135^\circ$.
 
-The rule is short: if the first component is negative, add 180°. If it is zero, there is nothing to divide by. The arrow then points straight up or straight down, unless it is the zero vector.
+The rule is short: if the first component is negative, add 180°. If it is positive, the calculator is right. If it is zero, we can't divide by it. The arrow then points straight up, at 90°, or straight down, at −90°, unless it is the zero vector.
 
 <Label is="maths" />
 
 ## A sum at any angle
 
-Components also answer a question that was left over from [Vector addition](/notes/vector-addition#every-answer-from-1-to-7). Walk $a$, turn through an angle $\theta$, and walk $b$. How far away are you?
+Components also answer a question that was left over from [Vector addition](/notes/vector-addition#every-answer-from-1-to-7). Walk $a$, turn through an angle $\theta$, and walk $b$. How far away are you? (This $\theta$ is a new angle, and not the hiker's.)
 
 <Drawing name="split-walk">The first axis lies along the first walk. Here you turn through 50°.</Drawing>
 
-We may choose the axes, so let the first walk run along one of them. The second walk then has <Term color="blue">two parts</Term>, one along the first walk and one across it:
+We may choose the axes, so let the first walk run along one of them. The second walk then has <Term color="blue">two parts</Term>, one along the first walk and one across it. It has the length $b$ and is turned through $\theta$ from the first axis, so [its components](/notes/cartesian-components#angles-also-above-90) are $b\cos\theta$ and $b\sin\theta$:
 
 $$
 \begin{align*}
@@ -83,7 +103,21 @@ $$
 \end{align*}
 $$
 
-Square both parts and add them. Since $\cos^2\theta+\sin^2\theta=1$,
+If you turn through more than 90°, the cosine is negative. Then the part along the first walk leads back, as it should.
+
+Now we need the length of the sum. Square both of its components, add them, and multiply out:
+
+$$
+\begin{align*}
+\abs{\vb{a}+\vb{b}}^2&=(a+\blue{b\cos\theta})^2+(\blue{b\sin\theta})^2\\
+&=a^2+2ab\cos\theta\\
+&\quad+b^2\cos^2\theta+b^2\sin^2\theta\\
+&=a^2+2ab\cos\theta\\
+&\quad+b^2(\cos^2\theta+\sin^2\theta)
+\end{align*}
+$$
+
+The last bracket is 1 for every angle. The two are the components of an arrow of length 1. So $b^2$ is all that remains of the last term, and the square root gives
 
 <Key role="result" says="θ is the angle you turn through, from the direction of a to the direction of b.">
 
@@ -93,7 +127,13 @@ $$
 
 </Key>
 
-For walks of 3 km and 4 km it gives 7 km straight on, 5 km at a right angle and 1 km if you turn back, as it should. The rule for triangles in geometry has a minus sign, because it uses the angle inside the triangle. That is $180^\circ-\theta$, and its cosine has the opposite sign.
+Try it on walks of 3 km and 4 km. Then $a^2+b^2=9+16=25$ and $2ab=24$, so the distance is $\sqrt{25+24\cos\theta}$:
+
+- Straight on, $\cos0^\circ=1$, and it is $\sqrt{49}=\qty{7}{km}$.
+- At a right angle, $\cos90^\circ=0$, and it is $\sqrt{25}=\qty{5}{km}$.
+- If you turn back, $\cos180^\circ=-1$, and it is $\sqrt{1}=\qty{1}{km}$.
+
+These are the three answers we had. In geometry this is the **law of cosines**, and there it has a minus sign: $c^2=a^2+b^2-2ab\cos\gamma$. The reason is that $\gamma$ is the angle inside the triangle. If you turn through $\theta$, the angle inside is $180^\circ-\theta$. An arrow at this angle leads as far back as one at $\theta$ leads forward, so the two cosines have opposite signs, and the rules agree.
 
 <Label is="check" />
 
@@ -103,9 +143,16 @@ Which vector takes the hiker straight home, and in which direction is it? Halfwa
 
 <Answer>
 
-Home is $(0,0)-(-3,3)=(3,-3)$ away, 4.2 km to the south-east. This time the calculator's −45° is right, because the first component is positive.
+The way home is the end minus the start, $(0,0)-(-3,3)=(3,-3)$. Its length is again $\sqrt{18}\approx\qty{4.2}{km}$, and it leads 3 km east and 3 km south, to the south-east. This time the calculator's −45° is right, because the first component is positive.
 
-Halfway is $(-3,3)+\tfrac12(3,-3)=(-1.5,\ 1.5)$.
+Halfway, the hiker has done half of this arrow. Add that to where they started:
+
+$$
+\begin{align*}
+(-3,3)+\tfrac12(3,-3)&=(-3+1.5,\ 3-1.5)\\
+&=(-1.5,\ 1.5).
+\end{align*}
+$$
 
 </Answer>
 

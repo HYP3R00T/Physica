@@ -17,7 +17,7 @@ The sledge can only slide forward. How much of your pull is moving it along? Mor
 
 <Drawing name="sledge">The pull and the two parts that replace it.</Drawing>
 
-Forces [add like walks](/notes/vector-addition#pulls-add-like-walks), so we can also go the other way and replace one force by two that add up to it. Take one part forward and one straight up. With the rope they make a right-angled triangle:
+Forces [add like walks](/notes/vector-addition#pulls-add-like-walks), so we can also go the other way and replace one force by two that add up to it. Take one part forward and one straight up. With the pull they make a right-angled triangle. The pull is its longest side, the forward part lies next to the angle of 30°, and the upward part lies opposite it. So the forward part takes the cosine and the upward part the sine:
 
 $$
 \begin{align*}
@@ -26,7 +26,7 @@ $$
 \end{align*}
 $$
 
-So 43 N moves the sledge along. The other 25 N lifts a little of its weight off the snow. The two sizes add up to more than 50, as the sides of a triangle do.
+So 43 N moves the sledge along. The other 25 N lifts a little of its weight off the snow. The two sizes add up to more than 50. That is no mistake, because they are the two short sides of a triangle, and going round by them is longer than going straight. It is Pythagoras that must give 50 back. With 43.3 N for the forward part, $\sqrt{43.3^2+25^2}\approx50$.
 
 Splitting a vector into parts along chosen directions is called **resolving** it.
 
@@ -38,7 +38,7 @@ $$
 
 </Key>
 
-Here $\theta$ is the angle between the vector and that direction. At $\theta=0$ all of it counts, and at 90° none does. It is a component again, only along a direction that we chose ourselves. It falls slowly at first: a third of the way to upright takes away only 13% of the pull.
+Here $\theta$ is the angle between the vector and that direction. At $\theta=0$ all of it counts, and at 90° none does. It is a component again, only along a direction that we chose ourselves. It falls slowly at first. At 30°, a third of the way to upright, $\cos30^\circ\approx0.87$, so only 13% of the pull is lost.
 
 <Label is="idea" />
 
@@ -48,7 +48,7 @@ Here $\theta$ is the angle between the vector and that direction. At $\theta=0$ 
 
 A car that weighs $\qty{12000}{N}$ is parked on a hill that rises at 5°. Its weight points straight down. The car can't go that way, because the road is there. It can only roll along the road.
 
-So don't split the weight into across and down. Split it into a part along the road and a part straight into it. On a flat road the weight points straight into it. Tilt the road by 5° and the line into it tilts by 5° too, while the weight stays upright. So the angle between them is 5°, and
+So don't split the weight into across and down. Split it into a part along the road and a part straight into it. On a flat road the weight points straight into it. Tilt the road by 5° and the line into it tilts by 5° too, while the weight stays upright. So the angle between them is 5°. The weight is again the longest side of a right-angled triangle. The part into the road lies next to the angle of 5°, and the part along the road lies opposite it:
 
 $$
 \begin{align*}
@@ -57,7 +57,7 @@ $$
 \end{align*}
 $$
 
-The road holds up the first part. The brakes have to hold the second. The weight never changed. We only chose to look at it along directions that matter to a car.
+The road holds up the first part. The brakes have to hold the second, which points downhill. It is small only because the hill is gentle. On a flat road $\sin0^\circ=0$, and nothing is left to hold. The weight never changed. We only chose to look at it along directions that matter to a car.
 
 <Label is="maths" />
 
@@ -67,9 +67,22 @@ Some towns have streets that cross at a slant. You can still get anywhere by fol
 
 <Drawing name="skew-streets">These streets cross at 60°. Every crossing has its own pair of numbers.</Drawing>
 
-From the end of the arrow, draw a line back parallel to one street until it meets the other. This can be done in exactly one way. So in a plane, any vector splits into parts along two directions that aren't parallel, and it does so in **only one way**.
+Two of these streets start where the arrow starts. Take the one that runs to the right and follow it. At some corner you have to turn into a slanted street that leads to the tip of the arrow. The slanted street through the tip meets your street in exactly one point, because the two aren't parallel. So there is one right corner, and the drawing shows it.
 
-The rule $F\cos\theta$ needs the right angle, so it doesn't give these parts. Read them off the drawing, or solve for them as in the next note.
+You could also take the slanted street first. Then you walk round the other side of a parallelogram, and its opposite sides are equally long. So the two numbers are the same. If the place lies behind you, a number is negative. So in a plane, any vector splits into parts along two directions that aren't parallel, and it does so in **only one way**.
+
+To calculate the parts, use ordinary components. Let the first street run along $\vu{x}$, and count in blocks. One block along the first street is $(1,0)$. One block along the second is $(\cos60^\circ,\sin60^\circ)\approx(0.5,\ 0.866)$. The arrow in the drawing ends at about $(5,\ 3.46)$. Say that this takes $m$ blocks of the first street and $n$ of the second:
+
+$$
+\begin{align*}
+m+0.5\,n&=5\\
+0.866\,n&=3.46
+\end{align*}
+$$
+
+Only the second street leads upward, so the second line gives $n=3.46/0.866\approx4$ by itself. Put that into the first, $m+2=5$, and $m=3$.
+
+The rule $F\cos\theta$ needs the right angle, so it doesn't give these parts. For the first street it would give 5, because the first component of the arrow is 5. That is how far it reaches in that direction. But you walk only 3 blocks there, because the slanted street covers the other 2.
 
 <Label is="check" />
 
@@ -79,7 +92,9 @@ With a shorter rope the angle becomes 60°, and you still pull with $\qty{50}{N}
 
 <Answer>
 
-Forward is $\qty{50}{N}\times\cos 60^\circ=\qty{25}{N}$, down from 43 N. At 90° you would only be lifting, and nothing would pull the sledge along.
+Forward is $\qty{50}{N}\times\cos 60^\circ=\qty{50}{N}\times0.5=\qty{25}{N}$, down from 43 N. The angle doubled, and the forward part didn't halve. It follows the cosine, not the angle.
+
+At 90° the cosine is 0. You would only be lifting, and nothing would pull the sledge along.
 
 </Answer>
 

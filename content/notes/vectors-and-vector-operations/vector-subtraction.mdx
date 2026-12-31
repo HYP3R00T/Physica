@@ -17,7 +17,7 @@ In which direction is that, roughly, and how far?
 
 <Drawing name="two-friends">Both walks start at the door. The red arrow goes from the first friend to the second.</Drawing>
 
-The way leads north-west, more north than west. The two walks make a right angle, so it is $\sqrt{3^2+4^2}=\qty{5}{km}$ long.
+The first friend is $\qty{3}{km}$ too far east and $\qty{4}{km}$ too far south. So the way leads north-west, more north than west. The two walks make a right angle, and by Pythagoras it is $\sqrt{3^2+4^2}=\sqrt{25}=\qty{5}{km}$ long.
 
 Call the walks $\vb{a}$ and $\vb{b}$. The first friend has done $\vb{a}$ and wants to end where $\vb{b}$ ends. The red arrow is what has to be added:
 
@@ -45,9 +45,19 @@ $$
 \vb{b}-\vb{a}=\vb{b}+(-\vb{a}).
 $$
 
-Subtracting a vector is adding its opposite. Nothing new has to be learned about it.
+We can check it without the drawing. The difference is whatever has to be added to $\vb{a}$ to get $\vb{b}$. So add the right side to $\vb{a}$, and change the order and the brackets, which [addition allows](/notes/vector-addition#does-the-order-matter):
 
-The order now matters. $\vb{a}-\vb{b}$ goes from the second friend to the first, which is the same line walked the other way.
+$$
+\begin{align*}
+\vb{a}+\big(\vb{b}+(-\vb{a})\big)&=\vb{b}+\big(\vb{a}+(-\vb{a})\big)\\
+&=\vb{b}+\vb{0}\\
+&=\vb{b}
+\end{align*}
+$$
+
+In the second line, going out along $\vb{a}$ and straight back leaves you where you were. So subtracting a vector is adding its opposite. Every rule we have for adding can be used for it.
+
+In a subtraction the order does matter. $\vb{a}-\vb{b}$ goes from the second friend to the first, which is the same line walked the other way.
 
 <Label is="means" />
 
@@ -61,6 +71,8 @@ $$
 
 It is the end minus the start. A displacement works the same way: new position minus old.
 
+Try it on one street. A lamp stands $\qty{20}{m}$ east of a door and a tree $\qty{50}{m}$ east of it. The tree minus the lamp is $\qty{50}{m}$ east and $\qty{20}{m}$ west together, which is $\qty{30}{m}$ east. Standing at the lamp, that is where you see the tree. The lamp minus the tree is $\qty{30}{m}$ west, which is where the lamp is, seen from the tree.
+
 <Label is="means" />
 
 ## What changed when the ball came back
@@ -69,17 +81,24 @@ It is the end minus the start. A displacement works the same way: new position m
 
 A ball hits a wall at $\qty{5}{m/s}$ and comes straight back at $\qty{5}{m/s}$. Its speed is the same as before. Has its velocity changed?
 
-Take the new velocity minus the old one. The old one points at the wall, so its opposite points away from it, and so does the new one. Together they make $\qty{10}{m/s}$ away from the wall. The change is twice the speed, and it points the way the wall pushed. Looking only at the speeds, we would have said that nothing happened.
+Take the new velocity minus the old one, which is the new one plus the opposite of the old one:
+
+- The new velocity is $\qty{5}{m/s}$ away from the wall.
+- The old velocity was $\qty{5}{m/s}$ towards the wall, so its opposite is $\qty{5}{m/s}$ away from the wall.
+
+The two point the same way. Together they make $\qty{10}{m/s}$ away from the wall. The change is twice the speed, and it points the way the wall pushed. Looking only at the speeds, we would have said that nothing happened.
 
 <Label is="check" />
 
 ## Wind on a bicycle
 
-The air moves east at $\qty{30}{km/h}$. You ride east at $\qty{20}{km/h}$. The wind you feel is the velocity of the air minus your own. What do you feel? And what if you turn round and ride west just as fast?
+The air moves east at $\qty{30}{km/h}$, and you ride east at $\qty{20}{km/h}$.
+
+The wind you feel is how the air moves as seen from you. Think of a feather that drifts with the air and starts beside you. After an hour, its position seen from you is where it is minus where you are. You both started at one place, so this is its displacement minus yours. That holds for every hour, so the wind you feel is the velocity of the air minus your own. What do you feel? And what if you turn round and ride west just as fast?
 
 <Answer>
 
-Riding east, you feel $30-20=\qty{10}{km/h}$ from behind.
+Riding east, your velocity is $\qty{20}{km/h}$ east, and its opposite is $\qty{20}{km/h}$ west. Added to the wind of $\qty{30}{km/h}$ east, that leaves $30-20=\qty{10}{km/h}$ towards the east. You ride east too, so you feel it from behind.
 
 Riding west, your velocity is $\qty{20}{km/h}$ west, and its opposite is $\qty{20}{km/h}$ east. So the difference is $30+20=\qty{50}{km/h}$ towards the east, straight into your face.
 

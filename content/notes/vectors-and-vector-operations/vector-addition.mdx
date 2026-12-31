@@ -15,7 +15,7 @@ Settle on an answer before you read on.
 
 ## Every answer from 1 to 7
 
-If you said $\qty{7}{km}$, you kept straight on. If you turned round, you passed your own door and stopped $\qty{1}{km}$ beyond it. If you turned through a right angle, the two walks are the short sides of a right-angled triangle, and you are $\sqrt{3^2+4^2}=\qty{5}{km}$ from home.
+If you said $\qty{7}{km}$, you kept straight on. If you turned round, you passed your own door and stopped $\qty{1}{km}$ beyond it. If you turned through a right angle, the two walks are the short sides of a right-angled triangle, and the way home is its longest side. By Pythagoras its square is $3^2+4^2=9+16=25$, so you are $\sqrt{25}=\qty{5}{km}$ from home.
 
 <Drawing name="second-walk">The first walk is fixed. The second can end anywhere on the circle, 4 km from where the first one stopped.</Drawing>
 
@@ -35,7 +35,7 @@ $$
 
 </Key>
 
-The two arrows and their sum make a triangle, so this is called the **triangle law**.
+The two arrows and their sum make a triangle, so this is called the **triangle law**. For a turn that isn't a right angle, Pythagoras is no help, but the drawing is. Draw both walks to scale, measure the third side with a ruler, and you have the distance. [Component operations](/notes/component-operations#a-sum-at-any-angle) finds it by calculation.
 
 <Label is="maths" />
 
@@ -45,7 +45,7 @@ With numbers, $3+4$ and $4+3$ are the same. Suppose you make the $\qty{4}{km}$ w
 
 <Drawing name="either-order">Left: either order leads to the same corner. Right: one arrow replaces a whole row of walks.</Drawing>
 
-Draw both arrows from home. Slide $\vb{b}$ until its tail is at the tip of $\vb{a}$, or slide $\vb{a}$ to the tip of $\vb{b}$. The four arrows make a parallelogram, and both routes end at its far corner:
+Draw both arrows from home. Slide $\vb{b}$ until its tail is at the tip of $\vb{a}$, or slide $\vb{a}$ to the tip of $\vb{b}$. Sliding changes neither length nor direction. So in the figure with four sides, the opposite sides are equally long and parallel. That makes it a parallelogram, and both routes end at its far corner:
 
 $$
 \vb{a}+\vb{b}=\vb{b}+\vb{a}.
@@ -53,7 +53,7 @@ $$
 
 The sum is the diagonal from home. This is the **parallelogram law**. It gives the same answer as the triangle, and it is handy when both arrows start at one point.
 
-With more walks, keep going tip to tail. The single arrow from the first tail to the last tip is the **resultant**. It makes no difference which walks we group together, since the last tip stays where it is:
+With more walks, keep going tip to tail. The single arrow from the first tail to the last tip is the **resultant**. It makes no difference which walks we group together. Suppose the walks lead from home to $P$, on to $Q$ and on to $R$. Then $\vb{a}+\vb{b}$ is the arrow from home to $Q$, and $\vb{c}$ takes it on to $R$. Or $\vb{b}+\vb{c}$ is the arrow from $P$ to $R$, and $\vb{a}$ goes before it. Both lead from home to $R$:
 
 $$
 (\vb{a}+\vb{b})+\vb{c}=\vb{a}+(\vb{b}+\vb{c}).
@@ -69,7 +69,7 @@ If the last tip lands back on the first tail, you are home again, and the result
 
 For walks, the rule is only geometry. A force has a size and a direction too, but nobody walks anywhere when two people pull on a ring. Whether two pulls do the same as one, and which one, is a question for nature.
 
-Newton found the answer from his laws of motion, and it is the diagonal of the parallelogram[^newton-forces]. You can test it with three spring balances hooked to one ring. If two of them pull with $\qty{3}{N}$ and $\qty{4}{N}$ at a right angle, the third must read $\qty{5}{N}$ to hold the ring still, not $\qty{7}{N}$.
+Newton showed from his laws of motion that they do, and that the one pull is the diagonal of the parallelogram[^newton-forces]. You can test it with three spring balances that lie flat on a table, hooked to one ring. If two of them pull with $\qty{3}{N}$ and $\qty{4}{N}$ at a right angle, their sum is a pull of $\sqrt{3^2+4^2}=\qty{5}{N}$ along the diagonal. To hold the ring still, the third has to be the opposite of that sum. So it reads $\qty{5}{N}$, not $\qty{7}{N}$, and points back along the diagonal.
 
 <Label is="limit" />
 
@@ -77,9 +77,9 @@ Newton found the answer from his laws of motion, and it is the diagonal of the p
 
 A turn has a size, the angle, and a direction, the line it turns about. It looks like a vector. Take a book and try to add two of them.
 
-Lay the book on the table, cover up, with its title the right way round for you. Raise its far edge by a quarter turn, so that it stands and the cover faces you. Then turn it a quarter turn to the left about the vertical, as a door swings. It stands upright, facing sideways.
+Lay the book on the table, cover up, with its title the right way round for you. Raise its far edge by a quarter turn, so that it stands and the cover faces you. Then turn it a quarter turn to the left about a vertical line, as a door swings. It stands upright, facing sideways.
 
-Start again and do the same two turns in the other order. Now the book stands on its long edge, with its cover facing you. The order mattered, and for arrows it never does. So turns like these are not vectors. A vector needs a size, a direction, and one thing more: it has to add as walks do.
+Start again and do the same two turns in the other order. First turn it a quarter turn to the left about a vertical line. It is lying flat, so it only spins on the table. Then raise the edge that is now far from you. This time the book stands on its long edge, with its cover facing you. The order mattered, and for arrows it never does. So turns like these are not vectors. A vector needs a size, a direction, and one thing more: it has to add as walks do.
 
 <Label is="check" />
 

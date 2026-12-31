@@ -7,7 +7,7 @@ description: Say how a flat surface is tilted with one arrow, and find how far a
 
 <Label is="question" />
 
-You want to tell someone exactly how a solar panel is tilted, using arrows. Two arrows along its edges would do.
+You want to tell someone which way the surface of a solar panel faces, using arrows. Two arrows along its edges would do.
 
 Is one arrow enough? Which one?
 
@@ -17,9 +17,9 @@ Is one arrow enough? Which one?
 
 <Aside kind="concept" name="Normal vector" drawing="tabletop">Every arrow in the surface is at a right angle to it.</Aside>
 
-An arrow along the panel isn't enough, because the panel could still turn about it. So stand a pencil upright on the panel. Whichever way you go on the surface, you move at a right angle to the pencil. Tilt the panel and the pencil tilts with it.
+An arrow along the panel isn't enough, because the panel could still turn about it. Even the arrow straight down the slope works only if you also say which way is up, and an upright panel shows its limit: it can face north or east with the same arrow down. So stand a pencil upright on the panel. Whichever way you go on the surface, you move at a right angle to the pencil. Tilt the panel and the pencil tilts with it. You can still spin the panel about the pencil, but then its surface faces the same way as before.
 
-An arrow like this is a **normal vector**, $\vb{n}$. It says how the surface is turned, and one known point $\vb{p}$ says where it is. A point $\vb{r}$ is in the plane when the way to it from $\vb{p}$ has no part along $\vb{n}$:
+An arrow like this is a **normal vector**, $\vb{n}$. It says how the surface is turned, and one known point $\vb{p}$ says where it is. Now take any point $\vb{r}$ and look at the arrow that leads to it from $\vb{p}$, which is $\vb{r}-\vb{p}$. If $\vb{r}$ is in the plane, this arrow lies in the surface, so it is at a right angle to $\vb{n}$. If $\vb{r}$ is above or below the plane, the arrow has a part along $\vb{n}$. So the points of the plane are those for which the [scalar product](/notes/scalar-product#what-the-number-tells-you) is zero:
 
 <Key role="result" says="The equation of a plane.">
 
@@ -29,25 +29,45 @@ $$
 
 </Key>
 
-Open the bracket and it says $\vb{n}\cdot\vb{r}=\vb{n}\cdot\vb{p}$, where the right side is just a number. Take $\vb{n}=(1,2,2)$ and $\vb{p}=(1,2,2)$, and write $\vb{r}=(x,y,z)$. Then the plane is
+Open the bracket and it says $\vb{n}\cdot\vb{r}=\vb{n}\cdot\vb{p}$, where the right side is just a number. Take the normal $\vb{n}=(1,2,2)$ and the known point $\vb{p}=(1,3,1)$. Write $\vb{r}=(x,y,z)$. The left side is $1x+2y+2z$, and the right side is $1\times1+2\times3+2\times1=9$. Then the plane is
 
 $$
 x+2y+2z=9.
 $$
 
-The numbers in front are the normal, and 9 is $\vb{n}\cdot\vb{p}$.
+The numbers in front are the normal, and 9 is $\vb{n}\cdot\vb{p}$. To test a point, put it in. $(9,0,0)$ gives 9, so it is in the plane. The origin gives 0, so it isn't.
 
-The two arrows along the edges work as well. Call them $\vb{u}$ and $\vb{v}$ and go any amount of each: $\vb{r}=\vb{p}+s\,\vb{u}+t\,\vb{v}$. That is their [span](/notes/linear-combinations#mixing-vectors), moved to start at $\vb{p}$. From them you get a normal, $\vb{u}\times\vb{v}$.
+A longer normal or a reversed one describes the same plane. With $(2,4,4)$ we would get $2x+4y+4z=18$, which is the same condition, doubled.
+
+The two arrows along the edges work as well, as long as they aren't collinear. Call them $\vb{u}$ and $\vb{v}$ and go any amount of each: $\vb{r}=\vb{p}+s\,\vb{u}+t\,\vb{v}$. That is their [span](/notes/linear-combinations#mixing-vectors), moved to start at $\vb{p}$. To get a normal from them, we need an arrow at a right angle to both, and that is what $\vb{u}\times\vb{v}$ gives.
+
+To find two such arrows in our plane, look for arrows at a right angle to $(1,2,2)$. There are many, so set one component to 0 and choose the other two so that the product is zero. That gives, for example, $\vb{u}=(2,-1,0)$ and $\vb{v}=(0,1,-1)$, since $\vb{n}\cdot\vb{u}=2-2+0=0$ and $\vb{n}\cdot\vb{v}=0+2-2=0$. Their vector product leads back to it:
+
+$$
+\vb{u}\times\vb{v}=
+\begin{pmatrix}
+(-1)\cdot(-1)-0\cdot1\\
+0\cdot0-2\cdot(-1)\\
+2\cdot1-(-1)\cdot0
+\end{pmatrix}
+=\begin{pmatrix}1\\2\\2\end{pmatrix}.
+$$
+
+This also gives the plane through three points. The [sail](/notes/vector-product-in-three-dimensions#a-sail-in-three-corners) was tied at $(1,0,0)$, $(0,1,0)$ and $(0,0,1)$, and the vector product of two of its edges was $(1,1,1)$. That is a normal. The first corner gives $\vb{n}\cdot\vb{p}=1$, so the sail lies in the plane $x+y+z=1$. The other two corners fit as well.
 
 <Label is="maths" />
 
 ## How far from the plane
 
-The distance of a point $\vb{q}$ from the plane is the part of $\vb{q}-\vb{p}$ along the normal:
+The shortest way from a point $\vb{q}$ to the plane goes straight at it, along the normal. Any other way would be the slanted side of a right-angled triangle, and so longer.
+
+We know one arrow from the plane to $\vb{q}$, and that is $\vb{q}-\vb{p}$. It may run at a slant. Split it into a part in the plane and a part along the normal. The part along the normal is the distance. It is a [scalar projection](/notes/scalar-product#the-shadow-as-an-arrow), so take the product with the unit vector $\vu{n}=\vb{n}/\abs{\vb{n}}$. The bars drop the sign, which only says on which side $\vb{q}$ lies:
 
 $$
 \text{distance}=\frac{\abs{\vb{n}\cdot(\vb{q}-\vb{p})}}{\abs{\vb{n}}}.
 $$
+
+How far is the origin from the plane $x+2y+2z=9$? Here $\vb{q}=\vb{0}$ and $\vb{q}-\vb{p}=(-1,-3,-1)$. Its product with $\vb{n}$ is $-1-6-2=-9$, and $\abs{\vb{n}}=\sqrt{1+4+4}=3$. So the distance is $9/3=3$.
 
 <Label is="means" />
 
@@ -60,9 +80,43 @@ A plane is turned the way its normal is, and a line the way its step $\vb{d}$ is
 | Two planes | $\vb{n}_1$ and $\vb{n}_2$ are collinear | $\vb{n}_1\cdot\vb{n}_2=0$ |
 | A line and a plane | $\vb{d}\cdot\vb{n}=0$ | $\vb{d}$ and $\vb{n}$ are collinear |
 
-The second row looks the wrong way round, because the normal stands at a right angle to its own plane. For the same reason, the scalar product of $\vb{d}$ and $\vb{n}$ gives the angle between the line and the normal. The angle between the line and the plane is 90° minus that.
+The second row looks the wrong way round, because the normal stands at a right angle to its own plane. A line that is at a right angle to the normal runs along the plane, and a line along the normal stands straight up from it.
 
-Two planes that aren't parallel always meet, in a line. To find where a line meets a plane, put the line into the equation of the plane. The line $\vb{r}=t\,(1,1,1)$ meets $x+2y+2z=9$ when $5t=9$, at $t=1.8$.
+Angles in between come from the scalar product. As with two lines, always use the size of the product, because either arrow could be reversed.
+
+For two planes, take the angle between their normals. Start with two planes that lie flat on each other, so that their normals agree. Tilt one of them by some angle, and its normal tilts by just as much. How steep is our plane, compared with a level floor? The normal of the floor is $(0,0,1)$. The product is $(1,2,2)\cdot(0,0,1)=2$ and the lengths are 3 and 1, so the cosine is $2/3$ and the angle about 48°.
+
+For a line and a plane, the product of $\vb{d}$ and $\vb{n}$ gives the angle between the line and the normal. The normal stands at 90° to the plane, so the angle between the line and the plane is 90° minus that.
+
+Take the direction $\vb{d}=(1,1,1)$ and our plane. The product is $\vb{d}\cdot\vb{n}=1+2+2=5$, and the lengths are $\sqrt3$ and 3. So the cosine is $5/(3\sqrt3)\approx0.96$, and the line is about 16° from the normal. That makes $90^\circ-16^\circ=74^\circ$ from the plane.
+
+<Label is="maths" />
+
+## Where they meet
+
+Two planes that aren't parallel always meet, in a line, as two walls meet in the corner of a room. This line lies in both planes, so it is at a right angle to both normals. Its direction is $\vb{n}_1\times\vb{n}_2$.
+
+A line needs a point too. Take our plane and the floor, $z=0$. The direction is
+
+$$
+\begin{pmatrix}1\\2\\2\end{pmatrix}\times\begin{pmatrix}0\\0\\1\end{pmatrix}
+=\begin{pmatrix}2\cdot1-2\cdot0\\2\cdot0-1\cdot1\\1\cdot0-2\cdot0\end{pmatrix}
+=\begin{pmatrix}2\\-1\\0\end{pmatrix}.
+$$
+
+For a point we need $x$, $y$ and $z$ that fit both equations. That is two conditions for three numbers, so we may choose one of them. With $y=0$ and $z=0$, the first plane says $x=9$. So the line is $\vb{r}=(9,0,0)+t\,(2,-1,0)$. To check it, put $x=9+2t$, $y=-t$ and $z=0$ into the plane: $9+2t-2t=9$ for every $t$. If your choice leads to no answer, choose another of the three numbers.
+
+To find where a line meets a plane, put the line into the equation of the plane. Take the line through the origin with the direction $(1,1,1)$. Its points are $\vb{r}=t\,(1,1,1)=(t,t,t)$, so $x$, $y$ and $z$ are all $t$:
+
+$$
+\begin{align*}
+t+2t+2t&=9\\
+5t&=9\\
+t&=1.8
+\end{align*}
+$$
+
+They meet at $(1.8,\ 1.8,\ 1.8)$. If the line is parallel to the plane, $t$ drops out of this equation. What is left is either false, and they never meet, or true for every $t$, and the line lies in the plane.
 
 <Label is="check" />
 
@@ -72,9 +126,9 @@ A hillside is the plane $x+2y+2z=9$, with lengths in metres and $z$ pointing up.
 
 <Answer>
 
-The normal is $(1,2,2)$, with length 3. At the lamp $\vb{n}\cdot\vb{q}=3+6+6=15$, and $\vb{n}\cdot\vb{p}=9$. The distance is $(15-9)/3=\qty{2}{m}$.
+The numbers in front give the normal, $(1,2,2)$, with length $\sqrt{1+4+4}=3$. The formula needs $\vb{n}\cdot(\vb{q}-\vb{p})$, which is $\vb{n}\cdot\vb{q}-\vb{n}\cdot\vb{p}$. At the lamp $\vb{n}\cdot\vb{q}=3+6+6=15$, and $\vb{n}\cdot\vb{p}$ is the 9 on the right side of the plane. The distance is $(15-9)/3=\qty{2}{m}$.
 
-For the cable, $\vb{d}\cdot\vb{n}=2-2+0=0$, so it runs parallel to the hillside. At its starting point $x+2y+2z=12$, so it stays $(12-9)/3=\qty{1}{m}$ clear of the ground, on the same side as the lamp, and never touches it.
+For the cable, $\vb{d}\cdot\vb{n}=2-2+0=0$, so it runs parallel to the hillside. At its starting point $(0,0,6)$ we have $x+2y+2z=0+0+12=12$, so it stays $(12-9)/3=\qty{1}{m}$ clear of the ground, on the same side as the lamp, and never touches it.
 
 </Answer>
 

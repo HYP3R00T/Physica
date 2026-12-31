@@ -27,9 +27,11 @@ $$
 
 </Key>
 
+In words, the new length is the old length times the size of $k$, without its sign. If $\vb{a}$ is $\qty{3}{km}$ to the east, then $-2\vb{a}$ has the length $2\times\qty{3}{km}=\qty{6}{km}$, and the minus sign turns it to the west.
+
 The number $k$ stretches or shrinks the arrow. It can't turn it to a new direction, only reverse it.
 
-In physics $k$ often has a unit. If $\vb{v}$ is the boat's velocity, then in a time $t$ it moves by $t\,\vb{v}$. A velocity went in and a displacement came out. They are different things, and they point the same way.
+In physics $k$ often has a unit. If $\vb{v}$ is the boat's velocity, then in a time $t$ it moves by $t\,\vb{v}$. A velocity went in and a displacement came out. They are different things, and for a positive $t$ they point the same way. At $\qty{4}{km/h}$ to the east, half an hour gives $\qty{0.5}{h}\times\qty{4}{km/h}=\qty{2}{km}$ to the east.
 
 <Label is="maths" />
 
@@ -39,7 +41,9 @@ Make a walk of $\vb{a}$ and then $\vb{b}$. Now double every part of it. Do you e
 
 <Drawing name="enlarged">The second triangle is an enlarged copy of the first.</Drawing>
 
-You do, because doubling two sides of a triangle and keeping the angle between them doubles the third side too. The same holds for any number $k$, and two numbers add as you would hope:
+You do, because doubling two sides of a triangle and keeping the angle between them gives an enlarged copy of it. The third side doubles too, and it keeps its direction. The same holds for any number $k$. A negative one also turns the whole triangle half round.
+
+Two numbers add as you would hope. If the boat drifts for two hours and then for three more, it has moved by $2\vb{a}+3\vb{a}$. It has drifted for five hours, so that is $5\vb{a}$. Negative numbers fit in as well. If it drifts for five hours and is then towed back along two hours' worth, it has moved by $5\vb{a}+(-2)\vb{a}$, and that leaves $3\vb{a}$. In letters, the two rules are
 
 $$
 \begin{align*}
@@ -60,7 +64,7 @@ $$
 \vb{b}=k\,\vb{a}\qquad\text{for some number }k.
 $$
 
-The sign of $k$ tells you which of the two it is.
+The sign of $k$ tells you which of the two it is, and its size is the length of $\vb{b}$ divided by the length of $\vb{a}$. Take $\vb{a}$ as $\qty{6}{km}$ to the east and $\vb{b}$ as $\qty{2}{km}$ to the west. The lengths give $2/6=\tfrac13$, the directions are opposite, and so $\vb{b}=-\tfrac13\vb{a}$.
 
 <Label is="means" />
 
@@ -76,7 +80,15 @@ $$
 
 </Key>
 
-This is called **normalising**. The result is a unit vector, and the units cancel as well, so the walk and the pull give the same $\vu{a}$. Turned round, it says that $\vb{a}=\abs{\vb{a}}\,\vu{a}$: how much, times which way. Only the zero vector can't be normalised, because we would have to divide by zero, and it has no direction to find.
+This is called **normalising**. Dividing by the length is multiplying by the positive number $k=1/\abs{\vb{a}}$, so the direction stays. The new length is $k$ times the old one:
+
+$$
+\abs{\vu{a}}=\frac{1}{\abs{\vb{a}}}\,\abs{\vb{a}}=1.
+$$
+
+The result is a unit vector. The units cancel as well: $\qty{5}{km}/\qty{5}{km}=1$ for the walk and $\qty{8}{N}/\qty{8}{N}=1$ for the pull. So both give the same $\vu{a}$.
+
+Multiply both sides by the length, and it says that $\vb{a}=\abs{\vb{a}}\,\vu{a}$: how much, times which way. Only the zero vector can't be normalised, because we would have to divide by zero, and it has no direction to find.
 
 <Label is="check" />
 
@@ -86,7 +98,11 @@ A path runs from a hut to a lake, $\qty{6}{km}$ away. The displacement from hut 
 
 <Answer>
 
-The direction is $\vu{d}=\vb{d}/\qty{6}{km}$. The first has moved by $\qty{4}{km}\ \vu{d}=\tfrac23\vb{d}$, and the second by $-\qty{3}{km}\ \vu{d}=-\tfrac12\vb{d}$.
+The path is $\qty{6}{km}$ long, so its direction is $\vu{d}=\vb{d}/\qty{6}{km}$.
+
+The first person has gone $\qty{4}{km}$ in this direction. That is $\qty{4}{km}\ \vu{d}=\tfrac46\vb{d}=\tfrac23\vb{d}$.
+
+The second has gone $\qty{3}{km}$ in the opposite direction. That is $-\qty{3}{km}\ \vu{d}=-\tfrac36\vb{d}=-\tfrac12\vb{d}$.
 
 </Answer>
 

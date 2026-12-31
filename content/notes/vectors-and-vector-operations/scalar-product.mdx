@@ -15,7 +15,7 @@ Physics calls the force times the distance the work done, when the two point the
 
 ## Only the part along the way counts
 
-The upward part of the pull moves nothing upward. The forward part is $\qty{50}{N}\times\cos 30^\circ\approx\qty{43.3}{N}$, and it acts over all of the $\qty{10}{m}$. So the work is about $\qty{433}{J}$. One joule is one newton times one metre.
+The sledge doesn't rise, so the upward part of the pull moves it no distance and does no work. The forward part is $\qty{50}{N}\times\cos 30^\circ\approx\qty{43.3}{N}$, and it acts over all of the $\qty{10}{m}$. So the work is about $\qty{43.3}{N}\times\qty{10}{m}=\qty{433}{J}$. One joule is one newton times one metre.
 
 Two arrows went in, a force and a displacement. One number came out, with no direction. This happens so often that it has a name and a sign.
 
@@ -29,7 +29,9 @@ $$
 
 </Key>
 
-This is the **scalar product**, or **dot product**. For a steady force on a straight way, the work is $W=\vb{F}\cdot\Delta\vb{r}$, where $\Delta\vb{r}$ is the displacement. It makes no difference which arrow we lay the shadow on: $a\cos\theta$ times $b$ is the same as $b\cos\theta$ times $a$.
+This is the **scalar product**, or **dot product**. Here $a$ and $b$ are the two lengths, and $\theta$ is the angle between the arrows when both start at one point. It lies between 0° and 180°. For the sledge the three are 50 N, 10 m and 30°.
+
+ For a steady force on a straight way, the work is $W=\vb{F}\cdot\Delta\vb{r}$, where $\Delta\vb{r}$ is the displacement. It makes no difference which arrow we lay the shadow on: $a\cos\theta$ times $b$ is the same as $b\cos\theta$ times $a$. So $\vb{a}\cdot\vb{b}=\vb{b}\cdot\vb{a}$.
 
 <Label is="means" />
 
@@ -37,29 +39,43 @@ This is the **scalar product**, or **dot product**. For a steady force on a stra
 
 <Aside>Carry a bag along a level road at a steady pace. You hold it up, it moves sideways, and your upward force does no work on it.</Aside>
 
-- The product is positive when the arrows point partly the same way, and largest when they are parallel.
-- It is **zero when they are at a right angle**. For arrows that aren't zero themselves, this is the quickest test for a right angle there is.
-- It is negative when they point partly against each other. Friction on the sledge does negative work.
+The lengths are never negative, so the sign comes from the cosine:
 
-An arrow with itself gives $\vb{a}\cdot\vb{a}=a^2$, since $\cos 0=1$.
+- The product is positive when the arrows point partly the same way, and largest when they are parallel. The angle is below 90°, where the cosine is positive, and $\cos0^\circ=1$ is the most it can be.
+- It is **zero when they are at a right angle**. It works the other way too. If neither arrow is zero, the product can be zero only when $\cos\theta=0$, and that means 90°. So this is a quick test for a right angle.
+- It is negative when they point partly against each other. The angle is above 90°, where the cosine is negative. Friction on the sledge points straight back, at 180°. If it is $\qty{20}{N}$, its work over the $\qty{10}{m}$ is $20\times10\times(-1)=\qty{-200}{J}$.
+
+An arrow with itself gives $\vb{a}\cdot\vb{a}=a^2$, since the angle is 0° and $\cos0^\circ=1$.
 
 <Label is="maths" />
 
 ## Without an angle
 
-Often we know the components and not the angle. We already have [the length of a sum](/notes/component-operations#a-sum-at-any-angle), and it contains just the term we want:
+Often we know the components and not the angle. We already have [the length of a sum](/notes/component-operations#a-sum-at-any-angle). Squared, it is $a^2+b^2+2ab\cos\theta$, and it contains just what we want, because $ab\cos\theta$ is the scalar product:
 
 $$
 \abs{\vb{a}+\vb{b}}^2=a^2+b^2+\plum{2\,\vb{a}\cdot\vb{b}}.
 $$
 
-Work out the same length from components. For the first column,
+We worked that out on a sheet of paper. It holds in space too, because two arrows always lie on one flat sheet.
+
+Now work out the same length from components. The sum has the components $a_x+b_x$, $a_y+b_y$ and $a_z+b_z$, and we have to square each and add. The first one gives
 
 $$
 (a_x+b_x)^2=a_x^2+b_x^2+\plum{2\,a_xb_x},
 $$
 
-and the other columns look alike. The squares make up $a^2$ and $b^2$. What is left over on the two sides, <Term color="plum">the terms with a 2</Term>, must be equal:
+and the other two look alike. Put the three together and sort them:
+
+$$
+\begin{align*}
+\abs{\vb{a}+\vb{b}}^2&=(a_x^2+a_y^2+a_z^2)\\
+&\quad+(b_x^2+b_y^2+b_z^2)\\
+&\quad+\plum{2\,(a_xb_x+a_yb_y+a_zb_z)}.
+\end{align*}
+$$
+
+The first bracket is $a^2$ and the second is $b^2$, by Pythagoras. So both ways of finding the length begin with $a^2+b^2$. What is left over in each, <Term color="plum">the terms with a 2</Term>, must be equal. Divide by 2:
 
 <Key role="result" says="Multiply column by column, then add.">
 
@@ -69,35 +85,82 @@ $$
 
 </Key>
 
-From this form you can read off that brackets open as usual: $\vb{a}\cdot(\vb{b}+\vb{c})=\vb{a}\cdot\vb{b}+\vb{a}\cdot\vb{c}$.
+Try it on the sledge. With one axis forward and one up, the pull is about $(43.3,\ 25)$ in newtons and the displacement $(10,\ 0)$ in metres. The product is $43.3\times10+25\times0=433$, the same work as before.
 
-Put the two forms together and you can find an angle that nobody measured:
+From this form you can also see that brackets open as usual. The first column of $\vb{a}\cdot(\vb{b}+\vb{c})$ is $a_x(b_x+c_x)=a_xb_x+a_xc_x$, and the others go the same way. So
+
+$$
+\vb{a}\cdot(\vb{b}+\vb{c})=\vb{a}\cdot\vb{b}+\vb{a}\cdot\vb{c}.
+$$
+
+A number in front can be taken out, because it stands in every column: $(k\vb{a})\cdot\vb{b}=k\,(\vb{a}\cdot\vb{b})$.
+
+Now put the two forms together. If neither arrow is the zero vector, we can divide $\vb{a}\cdot\vb{b}=ab\cos\theta$ by both lengths, and you can find an angle that nobody measured:
 
 $$
 \cos\theta=\frac{\vb{a}\cdot\vb{b}}{ab}.
 $$
 
-For $\vb{a}=(3,4)$ and $\vb{b}=(4,3)$ this is $24/25$, so the angle is about 16°.
+Take $\vb{a}=(3,4)$ and $\vb{b}=(4,3)$. The product is $3\times4+4\times3=24$. Both lengths are $\sqrt{9+16}=5$. So $\cos\theta=24/25=0.96$, and the angle is about 16°.
 
 <Label is="maths" />
 
 ## The shadow as an arrow
 
-The part of $\vb{a}$ along $\vb{b}$ is $\vb{a}\cdot\vu{b}$, where $\vu{b}$ is the [unit vector](/notes/scalar-multiplication#keeping-only-the-direction) along $\vb{b}$. It is called the **scalar projection**. Its size is the length of the shadow, and it is negative when the shadow falls backwards, away from the tip of $\vb{b}$. To make it an arrow along $\vb{b}$, multiply by the direction once more. This is the **vector projection**, $(\vb{a}\cdot\vu{b})\,\vu{b}$. What remains of $\vb{a}$ is at a right angle to $\vb{b}$.
+The part of $\vb{a}$ along $\vb{b}$ is $a\cos\theta$. We get just this from a product with the [unit vector](/notes/scalar-multiplication#keeping-only-the-direction) $\vu{b}$ along $\vb{b}$, because its length is 1: $\vb{a}\cdot\vu{b}=a\times1\times\cos\theta$. It is called the **scalar projection**. Its size is the length of the shadow, and it is negative when the shadow falls backwards, away from the tip of $\vb{b}$. To make it an arrow along $\vb{b}$, multiply by the direction once more. This is the **vector projection**, $(\vb{a}\cdot\vu{b})\,\vu{b}$.
 
-A shadow made this way is never longer than the arrow. Therefore
+What remains of $\vb{a}$ is always at a right angle to $\vb{b}$. To see it, take its product with $\vu{b}$ and open the bracket. A unit vector times itself is $\vu{b}\cdot\vu{b}=1\times1\times\cos0^\circ=1$, so
 
 $$
-\abs{\vb{a}\cdot\vb{b}}\le ab,
+\begin{align*}
+&\bigl(\vb{a}-(\vb{a}\cdot\vu{b})\,\vu{b}\bigr)\cdot\vu{b}\\
+&\quad=\vb{a}\cdot\vu{b}-(\vb{a}\cdot\vu{b})\,(\vu{b}\cdot\vu{b})\\
+&\quad=\vb{a}\cdot\vu{b}-\vb{a}\cdot\vu{b}=0.
+\end{align*}
 $$
 
-which is the **Cauchy–Schwarz inequality**. So $\abs{\vb{a}+\vb{b}}^2$ is at most $a^2+b^2+2ab=(a+b)^2$. That is $\abs{\vb{a}+\vb{b}}\le a+b$, the **triangle inequality**: no detour is shorter than the straight way.
+Take $\vb{a}=(3,4)$ and $\vb{b}=(4,3)$ again:
+
+$$
+\begin{align*}
+\vu{b}&=\tfrac15(4,3)=(0.8,\ 0.6)\\
+\vb{a}\cdot\vu{b}&=3\times0.8+4\times0.6=4.8\\
+(\vb{a}\cdot\vu{b})\,\vu{b}&=4.8\,(0.8,\ 0.6)\\
+&=(3.84,\ 2.88)
+\end{align*}
+$$
+
+The rest of $\vb{a}$ is $(3,4)-(3.84,\ 2.88)=(-0.84,\ 1.12)$. Its product with $\vb{b}$ is $-0.84\times4+1.12\times3=-3.36+3.36=0$, so it is indeed at a right angle.
+
+<Label is="means" />
+
+## Never longer than the arrow
+
+The shadow, 4.8, is a little shorter than the arrow, 5. A shadow made this way is never longer than its arrow, because a cosine lies between $-1$ and 1. So $ab\cos\theta$ lies between $-ab$ and $ab$:
+
+$$
+\abs{\vb{a}\cdot\vb{b}}\le ab.
+$$
+
+This is the **Cauchy–Schwarz inequality**. It tells us something about walks. In the length of a sum, put the largest value that the product can have:
+
+$$
+\begin{align*}
+\abs{\vb{a}+\vb{b}}^2&=a^2+b^2+2\,\vb{a}\cdot\vb{b}\\
+&\le a^2+b^2+2ab\\
+&=(a+b)^2.
+\end{align*}
+$$
+
+Lengths aren't negative, so we may take the square root of both sides: $\abs{\vb{a}+\vb{b}}\le a+b$. This is the **triangle inequality**: no detour is shorter than the straight way.
 
 <Label is="limit" />
 
 ## What you can't do with it
 
-The result is a number, so $\vb{a}\cdot\vb{b}\cdot\vb{c}$ has no meaning. And you can't cancel. If $\vb{a}\cdot\vb{b}=\vb{a}\cdot\vb{c}$ and $\vb{a}$ isn't zero, then $\vb{b}$ and $\vb{c}$ have the same shadow on $\vb{a}$, and they may still be different arrows.
+The result is a number, so $\vb{a}\cdot\vb{b}\cdot\vb{c}$ has no meaning. Once $\vb{a}\cdot\vb{b}$ is worked out, there is only one arrow left, and the dot needs two.
+
+And you can't cancel. If $\vb{a}\cdot\vb{b}=\vb{a}\cdot\vb{c}$ and $\vb{a}$ isn't zero, then $\vb{b}$ and $\vb{c}$ have the same shadow on $\vb{a}$, and they may still be different arrows. For $\vb{a}=(1,0)$, both $\vb{b}=(2,1)$ and $\vb{c}=(2,5)$ give 2. The product with $\vb{a}$ never sees their second component.
 
 <Label is="check" />
 
@@ -109,7 +172,7 @@ You mark out a rectangular field. From one corner, the first side goes $(6,8)$ a
 
 $(6,8)\cdot(-12,9)=-72+72=0$, so it is a right angle.
 
-With $(-12,10)$ the product is $-72+80=8$. The lengths are 10 and about 15.6, so $\cos\theta\approx 8/156\approx 0.05$ and the angle is about 87°.
+With $(-12,10)$ the product is $-72+80=8$. It is positive, so the angle is a little less than 90°. The lengths are $\sqrt{36+64}=10$ and $\sqrt{144+100}\approx15.6$, so $\cos\theta\approx 8/156\approx 0.05$ and the angle is about 87°.
 
 </Answer>
 

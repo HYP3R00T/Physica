@@ -25,7 +25,7 @@ $$
 
 Left and down count as negative. The arrow from the tip back to the tail is $(-4,-3)$.
 
-For this we had to agree on two directions at a right angle, called **axes**, and on the size of a square. Components belong to that choice. Lay a turned grid under the same arrow and the numbers change, though the arrow is [as long as before](/notes/physical-quantities#some-quantities-have-a-direction).
+For this we had to agree on two directions at a right angle, called **axes**, and on the size of a square. Components belong to that choice. Lay a turned grid under the same arrow and the numbers change, though the arrow is [as long as before](/notes/physical-quantities#some-quantities-have-a-direction). Turn it until the first axis runs along the arrow, for example. The arrow is 5 squares long, as we'll see below, so its components are now $(5,0)$.
 
 <Label is="idea" />
 
@@ -39,17 +39,31 @@ $$
 \vb{a}=4\,\vu{x}+3\,\vu{y}.
 $$
 
-This says no more than $(4,3)$ does, but it shows what the numbers mean. Each component is how much to take of one direction.
+This is a sum of two arrows, tip to tail: first $4\,\vu{x}$ across, then $3\,\vu{y}$ up. It says no more than $(4,3)$ does, but it shows what the numbers mean. Each component is how much to take of one direction.
+
+Here we count in squares. When a square stands for something, the unit goes with the number. On a map with squares of $\qty{1}{km}$, the arrow is $\qty{4}{km}\ \vu{x}+\qty{3}{km}\ \vu{y}$.
 
 <Label is="maths" />
 
-## Back to length and direction
+## Back to the length
 
-The parts across and up make a right angle, so the length follows from Pythagoras: $\sqrt{4^2+3^2}=5$ squares.
+The parts across and up make a right angle, and the arrow is the longest side of the triangle. So its length follows from Pythagoras: $\sqrt{4^2+3^2}=\sqrt{16+9}=5$ squares.
 
 <Aside drawing="box-diagonal">First the diagonal of the floor, then the red one.</Aside>
 
-In space there is a third axis, $\vu{z}$, and a third component. Take a box with sides $a_x$, $a_y$ and $a_z$. The diagonal of its floor is $\sqrt{a_x^2+a_y^2}$. That diagonal and the upright edge make another right angle, so we use Pythagoras once more:
+In space there is a third axis, $\vu{z}$, and a third component. Take a box with sides $a_x$, $a_y$ and $a_z$, so that the arrow runs from one corner to the opposite one. Call the diagonal of its floor $f$. The sides of the floor make a right angle, so
+
+$$
+f^2=a_x^2+a_y^2.
+$$
+
+The upright edge makes a right angle with everything on the floor, so with this diagonal too. The arrow is the longest side of the triangle that these two make:
+
+$$
+\abs{\vb{a}}^2=f^2+a_z^2=a_x^2+a_y^2+a_z^2.
+$$
+
+Take the square root:
 
 <Key role="result" says="Pythagoras, used twice.">
 
@@ -59,7 +73,35 @@ $$
 
 </Key>
 
-The direction is in the numbers too. If $\alpha$ is the angle between the arrow and the first axis, then $a_x=\abs{\vb{a}}\cos\alpha$. The same goes for the other two axes, with angles $\beta$ and $\gamma$:
+<Label is="maths" />
+
+## Angles, also above 90°
+
+The direction is in the numbers too. To get at it we need the cosine and the sine, and not only for the angles that fit into a right-angled triangle.
+
+<Aside drawing="unit-arrow">Both arrows have length 1. At 130° the part across leads back, so the cosine is negative.</Aside>
+
+Take an arrow of length 1 that points along the first axis, and turn it through an angle $\theta$. Below 90° it is the longest side of a right-angled triangle. The cosine is the side next to the angle divided by the longest side. That is 1 here, so the side itself is $\cos\theta$. In the same way the side opposite is $\sin\theta$. So the components of this arrow are $(\cos\theta,\sin\theta)$.
+
+Beyond 90° there is no such triangle, but the arrow still has components. So we let them say what the cosine and the sine are:
+
+<Key role="definition" says="The components of an arrow of length 1, turned through the angle θ from the first axis.">
+
+$$
+(\cos\theta,\ \sin\theta)
+$$
+
+</Key>
+
+At 90° the arrow points straight up, so $\cos90^\circ=0$ and $\sin90^\circ=1$. Beyond that it leans back, and the cosine is negative. At 180° it points backwards, so $\cos180^\circ=-1$ and $\sin180^\circ=0$. At every angle its length is 1, so by Pythagoras $\cos^2\theta+\sin^2\theta=1$.
+
+An arrow of another length is this one, stretched. So an arrow of length 5 at the angle $\theta$ has the components $(5\cos\theta,\ 5\sin\theta)$.
+
+<Label is="maths" />
+
+## Reading the direction
+
+Call $\alpha$ the angle between the arrow $\vb{a}$ and the first axis. By what we just said, its component along that axis is $a_x=\abs{\vb{a}}\cos\alpha$. This holds in space too, because the arrow and the axis always lie on one flat sheet. Divide by the length, and do the same for the other two axes, with angles $\beta$ and $\gamma$:
 
 $$
 \cos\alpha=\frac{a_x}{\abs{\vb{a}}},\ \
@@ -67,13 +109,15 @@ $$
 \cos\gamma=\frac{a_z}{\abs{\vb{a}}}.
 $$
 
-These are the **direction cosines**. They are the components of the unit vector $\vu{a}$, so their squares add up to 1.
+These are the **direction cosines**. For the arrow $(4,3)$ on paper they are $4/5=0.8$ and $3/5=0.6$. A calculator turns them into angles: about 37° from the first axis and 53° from the second. For the arrow back, $(-4,-3)$, the first is $-0.8$, and the calculator says 143°. That arrow leans away from the first axis.
+
+They are also the components of the unit vector $\vu{a}$. That is the arrow divided by its length, $\tfrac15(4\,\vu{x}+3\,\vu{y})=0.8\,\vu{x}+0.6\,\vu{y}$. Its length is 1, so their squares must add up to 1. For our arrow, $0.8^2+0.6^2=0.64+0.36=1$.
 
 <Label is="means" />
 
 ## More numbers than directions
 
-Nothing stops us from writing a list of four numbers, or of $n$. The colour of a dot on a screen is a list of three: how much red, green and blue. We can't point an arrow at "more green", and yet lists can be added and scaled in the same way. Mathematics calls them vectors as well. When $n$ is more than 3 we lose the picture and keep the arithmetic.
+Nothing stops us from writing a list of four numbers, or of $n$. A baker who sells bread, rolls, cakes and pies can write the change of the stock in a day as four numbers, such as $(-20,-35,2,-4)$. We can't point an arrow at "more cakes". Still, the changes of two days add, bread to bread and cakes to cakes. Two days like this one double every number, and a day that undoes it has every sign reversed. These lists can be added and scaled as arrows can. Mathematics calls them vectors as well. When $n$ is more than 3 we lose the picture and keep the arithmetic.
 
 <Label is="check" />
 
@@ -83,10 +127,13 @@ A cupboard is $\qty{1.2}{m}$ wide, $\qty{0.9}{m}$ deep and $\qty{1.4}{m}$ high i
 
 <Answer>
 
-The longest straight line inside runs from a bottom corner to the opposite top corner:
+The longest straight line inside runs from a bottom corner to the opposite top corner. In metres, its length is
 
 $$
-\sqrt{1.2^2+0.9^2+1.4^2}\ \unit{m}=\sqrt{4.21}\ \unit{m}\approx\qty{2.05}{m}.
+\begin{align*}
+\sqrt{1.2^2+0.9^2+1.4^2}&=\sqrt{1.44+0.81+1.96}\\
+&=\sqrt{4.21}\approx2.05.
+\end{align*}
 $$
 
 The first pole fits, just. The second doesn't.

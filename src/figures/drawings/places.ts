@@ -1,6 +1,6 @@
 // Drawings for "Points and displacements" and the vector equations of lines and planes.
 import { arrow, type Drawing, dot, panel, path, range, through, word } from "./ink.ts"
-import { from, type Place } from "./vectors.ts"
+import { from, middle, type Place } from "./vectors.ts"
 
 /** The two homes of the note, in kilometres on the map. */
 const [HOME_A, HOME_B]: Place[] = [
@@ -52,6 +52,32 @@ const flight = () => {
   )
 }
 
+const acrossPath = () => {
+  const [p, q]: Place[] = [
+    [110, 190],
+    [430, 50],
+  ]
+  const foot: Place = [q[0], p[1]]
+  const turn = Math.atan2(p[1] - q[1], q[0] - p[0])
+  return panel(
+    660,
+    236,
+    path(`M30 ${p[1]}H620`, "blue"),
+    path(`M${p[0] + 74} ${p[1]}A74 74 0 0 0 ${p[0] + 74 * Math.cos(turn)} ${p[1] - 74 * Math.sin(turn)}`, "thin"),
+    arrow(p, q),
+    arrow(p, from(p, 170, 0), "blue"),
+    path(through([q, foot]), "red dash"),
+    dot(...p),
+    dot(...q),
+    word("p", p[0], p[1] + 30, "bold mid"),
+    word("q", q[0] + 14, q[1] + 2, "bold"),
+    word("d", p[0] + 150, p[1] + 30, "b bold mid"),
+    word("θ", p[0] + 86, p[1] - 12, "i"),
+    word("q − p", middle(p, q)[0] - 16, middle(p, q)[1] - 10, "bold end"),
+    word("distance", q[0] + 14, middle(q, foot)[1] + 8, "r"),
+  )
+}
+
 const tabletop = () => {
   const at: Place = [118, 142]
   return panel(
@@ -77,6 +103,11 @@ export const places: Record<string, Drawing> = {
     description:
       "The straight path of an aircraft seen from above, with its place marked at every minute from 0 to 4. The arrow d is the step of one minute. A dashed line from a tower meets the path at a right angle, a little after 2 minutes.",
     panels: [flight()],
+  },
+  "across-path": {
+    description:
+      "A line with the point p and the step d on it. The arrow q − p leads from p to a point q above the line, at the angle θ to d. A dashed line from q meets the line at a right angle, and its length is the distance.",
+    panels: [acrossPath()],
   },
   tabletop: {
     description: "A flat surface with three arrows lying in it, and an arrow n standing at a right angle to it.",

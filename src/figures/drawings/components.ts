@@ -179,7 +179,32 @@ const twoLevers = () => {
   )
 }
 
+const unitArrow = () => {
+  const [at, long]: [Place, number] = [[135, 150], 100]
+  const tip = (degrees: number) => from(at, long * Math.cos(degrees * RIGHT), long * Math.sin(degrees * RIGHT))
+  const foot = (degrees: number) => from(at, long * Math.cos(degrees * RIGHT), 0)
+  return panel(
+    270,
+    200,
+    path(`M12 ${at[1]}H258M${at[0]} ${at[1]}V30`, "faint"),
+    path(`M${at[0] + long} ${at[1]}A${long} ${long} 0 0 0 ${at[0] - long} ${at[1]}`, "faint"),
+    [40, 130].map((turn) => path(through([tip(turn), foot(turn)]), "dash")),
+    [40, 130].map((turn) => path(through([at, foot(turn)]), "red")),
+    [40, 130].map((turn) => arrow(at, tip(turn), "blue")),
+    dot(...at),
+    word("40°", tip(40)[0] + 6, tip(40)[1] - 8, "b"),
+    word("130°", tip(130)[0] - 6, tip(130)[1] - 8, "b end"),
+    word("0.77", (at[0] + foot(40)[0]) / 2, at[1] + 26, "r mid"),
+    word("−0.64", (at[0] + foot(130)[0]) / 2, at[1] + 26, "r mid"),
+  )
+}
+
 export const components: Record<string, Drawing> = {
+  "unit-arrow": {
+    description:
+      "Two arrows of length 1 from one point, turned 40° and 130° from the first axis. A dashed line drops from each tip to the axis. The first reaches 0.77 forward along it, the second 0.64 backwards.",
+    panels: [unitArrow()],
+  },
   "across-and-up": {
     description: "An arrow a on squared paper. It goes 4 squares across and 3 squares up.",
     panels: [acrossAndUp()],

@@ -17,7 +17,7 @@ Has its volume changed?
 
 <Drawing name="stacks">The same sheets, straight and leaning.</Drawing>
 
-It is still the same paper, so the volume is the same. What counts is the area of the base and the height straight up. The slanted edge got longer, and that makes no difference.
+It is still the same paper, so the volume is the same. The base is the same sheet as before, and the stack is as high as before, because every sheet is as thick as it was. What counts is the area of the base times the height straight up. The slanted edge got longer, and that makes no difference.
 
 <Label is="maths" />
 
@@ -25,7 +25,13 @@ It is still the same paper, so the volume is the same. What counts is the area o
 
 Let $\vb{a}$ and $\vb{b}$ be the edges of the base and $\vb{c}$ the slanted edge. A box like this is called a **parallelepiped**.
 
-The base has the area $\abs{\vb{a}\times\vb{b}}$, and the arrow $\vb{a}\times\vb{b}$ stands straight up from it. The height is the part of $\vb{c}$ along that arrow. Area times the part along it is just what a scalar product gives:
+The base has the area $\abs{\vb{a}\times\vb{b}}$, and the arrow $\vb{a}\times\vb{b}$ stands straight up from it. The height is the part of $\vb{c}$ along that arrow. With $\varphi$ for the angle between them, it is $c\cos\varphi$, so the volume is
+
+$$
+\abs{\vb{a}\times\vb{b}}\;c\cos\varphi.
+$$
+
+That is the length of one arrow, times the length of another, times the cosine of the angle between them. It is just what a scalar product gives:
 
 <Key role="result" says="The size of this number is the volume of the box.">
 
@@ -35,43 +41,120 @@ $$
 
 </Key>
 
-This is the **scalar triple product**. It is positive if $\vb{c}$ is on the side of the thumb and negative if it is on the other side.
+This is the **scalar triple product**. It is positive if $\vb{c}$ is on the side of the thumb. It is negative if $\vb{c}$ is on the other side, where the cosine is negative. The volume is then the number without its sign.
 
-We could have stood the box on any of its faces, and the volume is the same. The sign stays the same as well, if we move the letters round in a ring. The right-hand rule goes round in the same ring for the axes. So
+Take $\vb{a}=(2,0,0)$, $\vb{b}=(1,3,0)$ and $\vb{c}=(1,1,4)$. The base lies flat on the floor, and its product is
+
+$$
+\vb{a}\times\vb{b}=
+\begin{pmatrix}
+0\cdot0-0\cdot3\\
+0\cdot1-2\cdot0\\
+2\cdot3-0\cdot1
+\end{pmatrix}
+=\begin{pmatrix}0\\0\\6\end{pmatrix}.
+$$
+
+So the base has the area 6. Then $(0,0,6)\cdot(1,1,4)=24$. That is the base times the height, $6\times4$, and how far $\vb{c}$ leans sideways never came in.
+
+We could have stood the box on any of its faces, and the volume is the same. The sign stays the same as well, if we move the letters round in a ring. To see why, think of the corner of a room, where two edges run along the floor and one goes up. Look into it from inside the room, so that all three arrows come towards you. If the number is positive, $\vb{c}$ is on the side of the thumb of $\vb{a}\times\vb{b}$. This thumb then points towards you, and a right hand held like that curls anticlockwise. So you see $\vb{a}$, $\vb{b}$ and $\vb{c}$ follow each other anticlockwise. Start the round at $\vb{b}$ instead, and you still go anticlockwise. So
 
 $$
 (\vb{a}\times\vb{b})\cdot\vb{c}=(\vb{b}\times\vb{c})\cdot\vb{a}=(\vb{c}\times\vb{a})\cdot\vb{b}.
 $$
 
-Swap just two of the letters and you change hands, so the sign changes.
+For our box the second form gives
+
+$$
+\vb{b}\times\vb{c}=
+\begin{pmatrix}
+3\cdot4-0\cdot1\\
+0\cdot1-1\cdot4\\
+1\cdot1-3\cdot1
+\end{pmatrix}
+=\begin{pmatrix}12\\-4\\-2\end{pmatrix}.
+$$
+
+Its product with $\vb{a}=(2,0,0)$ is $12\times2+0+0=24$ again.
+
+Swap just two of the letters and you go round clockwise, so the sign changes.
 
 <Label is="means" />
 
 ## Flat boxes
 
-If the three arrows lie on one flat sheet, the box has no height and its volume is zero. It works the other way too, so three arrows are coplanar exactly when
+If the three arrows lie on one flat sheet, the box has no height and its volume is zero. It works the other way too. If the volume is zero, either the base has no area, and then $\vb{a}$ and $\vb{b}$ lie on one line, or there is no height, and then $\vb{c}$ lies on the sheet of the base. In both cases one sheet holds all three. So three arrows are coplanar exactly when
 
 $$
 (\vb{a}\times\vb{b})\cdot\vb{c}=0.
 $$
 
-That is the same as saying that they are linearly dependent.
+That is the same as saying that they are [linearly dependent](/notes/linear-combinations#two-for-a-sheet-three-for-a-room).
 
-A table with three legs never wobbles, because any three points lie on a flat floor. The fourth foot has to lie in the plane of the other three, and now we can test it.
+A table with three legs never wobbles, because any three points lie on a flat floor. The fourth foot has to lie in the plane of the other three, and now we can test it. Draw arrows from one foot to the other three. The four feet lie on one flat floor exactly when these three arrows are coplanar.
 
 <Label is="maths" />
 
 ## Two crosses
 
-We can also cross twice, $\vb{a}\times(\vb{b}\times\vb{c})$. This **vector triple product** is an arrow, and we can say where it lies without calculating. Take $\vb{b}$ and $\vb{c}$ that aren't collinear. The result is at a right angle to $\vb{b}\times\vb{c}$. That arrow stands up from the sheet of $\vb{b}$ and $\vb{c}$, so the result lies back in the sheet. It must be a combination of $\vb{b}$ and $\vb{c}$:
+We can also cross twice, $\vb{a}\times(\vb{b}\times\vb{c})$. This **vector triple product** is an arrow, and we can say where it lies without calculating. Take $\vb{b}$ and $\vb{c}$ that aren't collinear. The result is at a right angle to $\vb{b}\times\vb{c}$. That arrow stands up from the sheet of $\vb{b}$ and $\vb{c}$, so the result lies back in the sheet. It must be a combination of $\vb{b}$ and $\vb{c}$, and it is this one:
 
-<Key role="result" says="Working out the components shows which one. We only state it here.">
+<Key role="result" says="So much of b, less so much of c.">
 
 $$
 \vb{a}\times(\vb{b}\times\vb{c})=\vb{b}\,(\vb{a}\cdot\vb{c})-\vb{c}\,(\vb{a}\cdot\vb{b})
 $$
 
 </Key>
+
+To see where it comes from, work out the components of both sides. The arrows are what they are, whatever axes we choose, so let us choose easy ones. Lay the first axis along $\vb{b}$ and the second in the sheet of $\vb{b}$ and $\vb{c}$. Then
+
+$$
+\begin{align*}
+\vb{b}&=(b,0,0)\\
+\vb{c}&=(c_x,c_y,0)\\
+\vb{a}&=(a_x,a_y,a_z).
+\end{align*}
+$$
+
+The left side takes two vector products. The first is
+
+$$
+\vb{b}\times\vb{c}=
+\begin{pmatrix}
+0\cdot0-0\cdot c_y\\
+0\cdot c_x-b\cdot0\\
+b\cdot c_y-0\cdot c_x
+\end{pmatrix}
+=\begin{pmatrix}0\\0\\b\,c_y\end{pmatrix}.
+$$
+
+Put that into the second, $\vb{a}\times(\vb{b}\times\vb{c})$:
+
+$$
+\begin{pmatrix}
+a_y\,b\,c_y-a_z\cdot0\\
+a_z\cdot0-a_x\,b\,c_y\\
+a_x\cdot0-a_y\cdot0
+\end{pmatrix}
+=\begin{pmatrix}a_y\,b\,c_y\\-a_x\,b\,c_y\\0\end{pmatrix}.
+$$
+
+The right side needs two scalar products, $\vb{a}\cdot\vb{c}=a_xc_x+a_yc_y$ and $\vb{a}\cdot\vb{b}=a_xb$. Take one component at a time:
+
+$$
+\begin{align*}
+\text{first}&:\quad b(a_xc_x+a_yc_y)-c_x\,a_xb\\
+&\qquad=a_y\,b\,c_y\\
+\text{second}&:\quad 0-c_y\,a_xb\\
+&\qquad=-a_x\,b\,c_y\\
+\text{third}&:\quad 0
+\end{align*}
+$$
+
+The two sides agree in every component, so they are the same arrow. If $\vb{b}$ and $\vb{c}$ are collinear, the formula holds as well. Then $c_y=0$, and both sides are the zero vector.
+
+The formula saves work, because two scalar products are quicker than two vector products. It turns up whenever something goes round in a circle, because the vector product is used twice there.
 
 Try it on a case we know. For $\vu{x}\times(\vu{x}\times\vu{y})$ the right side is $\vu{x}\,(\vu{x}\cdot\vu{y})-\vu{y}\,(\vu{x}\cdot\vu{x})=-\vu{y}$, as [before](/notes/vector-product-in-three-dimensions#habits-to-give-up).
 
@@ -88,12 +171,27 @@ The feet of a table are at $(0,0,0)$, $(80,0,0)$, $(0,60,1)$ and $(80,60,1)$, in
 From the first foot, the arrows to the others are $\vb{a}=(80,0,0)$, $\vb{b}=(0,60,1)$ and $\vb{c}=(80,60,1)$. The vector product is
 
 $$
-\vb{a}\times\vb{b}=(0,\,-80,\,4800),
+\vb{a}\times\vb{b}=
+\begin{pmatrix}
+0\cdot1-0\cdot60\\
+0\cdot0-80\cdot1\\
+80\cdot60-0\cdot0
+\end{pmatrix}
+=\begin{pmatrix}0\\-80\\4800\end{pmatrix}.
 $$
 
-and $(\vb{a}\times\vb{b})\cdot\vb{c}=-4800+4800=0$. The four feet are coplanar. The table leans a little, but it doesn't wobble. You could have seen it from $\vb{c}=\vb{a}+\vb{b}$.
+Then
 
-If only the last foot were too high, at $(80,60,1)$ with the third at $(0,60,0)$, the product would be 4800. That table wobbles.
+$$
+\begin{align*}
+(\vb{a}\times\vb{b})\cdot\vb{c}&=0\cdot80-80\cdot60+4800\cdot1\\
+&=-4800+4800=0.
+\end{align*}
+$$
+
+The four feet are coplanar. The table leans a little, but it doesn't wobble. You could have seen it from $\vb{c}=\vb{a}+\vb{b}$.
+
+If only the last foot were too high, at $(80,60,1)$ with the third at $(0,60,0)$, then $\vb{a}\times\vb{b}=(0,0,4800)$, and the product with $\vb{c}$ would be $4800\times1=4800$. That isn't zero, so the feet aren't coplanar and the table wobbles.
 
 </Answer>
 

@@ -17,7 +17,9 @@ Which turns the bolt best? And if the turning effect is to be an arrow, where co
 
 <Drawing name="spanner">The part of the pull along the spanner only tugs at the bolt.</Drawing>
 
-Pull along the spanner and nothing turns. Pull straight across and you do the most. In between, only the part across the spanner counts, and that is $F\sin\theta$, where $\theta$ is the angle between the spanner and the pull. A longer spanner helps too. With a length $r$ from the bolt to your hand, the turning effect is $rF\sin\theta$. Here:
+Pull along the spanner and nothing turns. Pull straight across and you do the most. In between, split the pull into a part along the spanner and a part across it, as we did [with the sledge](/notes/vector-resolution#one-pull-does-two-jobs). Only the part across counts. It lies opposite the angle $\theta$ between the spanner and the pull, so it is $F\sin\theta$. A longer spanner helps too, and twice the length gives twice the effect. Think of the [work](/notes/scalar-product) you do. To turn the bolt by the same small angle, a hand twice as far out moves twice as far. With the same pull it does twice the work, and all of it goes into turning the bolt.
+
+With a length $r$ from the bolt to your hand, the turning effect is $rF\sin\theta$. Here:
 
 $$
 \begin{align*}
@@ -25,6 +27,8 @@ $$
 \text{at }30^\circ&:\quad 0.30\times20\times\tfrac12=\qty{3}{N.m}
 \end{align*}
 $$
+
+So pulling at 30° has only half the effect that the same pull could have. The unit is written as newton metre, and not as joule, because this isn't work.
 
 The spanner and the pull both lie flat above the surface. The bolt turns about neither of them. It turns about its own line, which stands at a right angle to both. We could draw a curved arrow, but this straight line already says everything about which way the bolt turns, except which of the two ways round. So we let the arrow point along it.
 
@@ -48,7 +52,7 @@ A line has two ends, so we had to agree on one. That is the **right-hand rule**:
 
 This is what was missing when we [pushed a door](/notes/vectors#what-the-arrow-leaves-out). The force alone didn't say where it acts, and $\vb{r}$ does.
 
-The axes of space are drawn so that the rule goes round in a ring:
+Try it on the unit vectors along the axes. $\vu{x}$ and $\vu{y}$ have length 1 and stand at a right angle, so the length of their product is $1\times1\times\sin90^\circ=1$. It stands at a right angle to both, so it is $\vu{z}$ or $-\vu{z}$. The axes of space are drawn so that the right hand gives $\vu{z}$, and then the rule goes round in a ring:
 
 $$
 \vu{x}\times\vu{y}=\vu{z},\quad \vu{y}\times\vu{z}=\vu{x},\quad \vu{z}\times\vu{x}=\vu{y}.
@@ -58,9 +62,9 @@ $$
 
 ## It is also an area
 
-Draw the parallelogram with sides $\vb{a}$ and $\vb{b}$. Its base is $a$ and its height is $b\sin\theta$, so its area is $ab\sin\theta$, the magnitude of $\vb{a}\times\vb{b}$. Two lengths multiplied give an area, so this arrow is measured in square metres when $\vb{a}$ and $\vb{b}$ are in metres. Half of that is the area of the triangle.
+Draw the parallelogram with sides $\vb{a}$ and $\vb{b}$. Its area is base times height. Its base is $a$. Its height is the part of $\vb{b}$ across the base, $b\sin\theta$. That holds above 90° too, where $\vb{b}$ leans back over the base and still rises by $b\sin\theta$. So its area is $ab\sin\theta$, the magnitude of $\vb{a}\times\vb{b}$. Two lengths multiplied give an area, so this arrow is measured in square metres when $\vb{a}$ and $\vb{b}$ are in metres. A diagonal cuts the parallelogram into two equal triangles. So half of the length is the area of the triangle with sides $\vb{a}$ and $\vb{b}$.
 
-If the two are collinear, the parallelogram is flat, and $\vb{a}\times\vb{b}=\vb{0}$. In particular $\vb{a}\times\vb{a}=\vb{0}$.
+If the two are collinear, the parallelogram is flat and has no area. The angle is 0° or 180°, its sine is 0, and $\vb{a}\times\vb{b}=\vb{0}$. In particular $\vb{a}\times\vb{a}=\vb{0}$.
 
 <Label is="limit" />
 
@@ -72,24 +76,73 @@ $$
 \vb{b}\times\vb{a}=-\,\vb{a}\times\vb{b}.
 $$
 
-**The brackets matter.** With the unit vectors along the axes, $\vu{x}\times\vu{x}=\vb{0}$, so $(\vu{x}\times\vu{x})\times\vu{y}=\vb{0}$. But $\vu{x}\times(\vu{x}\times\vu{y})=\vu{x}\times\vu{z}=-\vu{y}$.
+**The brackets matter.** With the unit vectors along the axes, $\vu{x}\times\vu{x}=\vb{0}$, so $(\vu{x}\times\vu{x})\times\vu{y}=\vb{0}$. Start with the other bracket instead, and use the ring twice:
 
-Opening brackets over a sum still works, as long as you keep the order: $\vb{a}\times(\vb{b}+\vb{c})=\vb{a}\times\vb{b}+\vb{a}\times\vb{c}$. We use this here without proving it.
+$$
+\begin{align*}
+\vu{x}\times(\vu{x}\times\vu{y})&=\vu{x}\times\vu{z}\\
+&=-\,\vu{z}\times\vu{x}\\
+&=-\vu{y}.
+\end{align*}
+$$
+
+The two results are different, so $\vb{a}\times\vb{b}\times\vb{c}$ without brackets has no meaning.
+
+**Opening brackets over a sum still works**, as long as you keep the order:
+
+$$
+\vb{a}\times(\vb{b}+\vb{c})=\vb{a}\times\vb{b}+\vb{a}\times\vb{c}.
+$$
+
+<Drawing name="quarter-turn">The arrow **a** points straight at you. The triangle on the right is the one on the left, turned and stretched.</Drawing>
+
+To see why, make $\vb{a}\times\vb{b}$ out of $\vb{b}$ in three steps:
+
+1. Hold the arrows so that $\vb{a}$ points straight at you. You then see only the part of $\vb{b}$ across it, which has the length $b\sin\theta$. Keep this part.
+2. Turn it by a quarter turn about $\vb{a}$, anticlockwise. It is now at a right angle to both. It is also on the side that the right hand shows: point your right thumb at your eye, and the fingers curl anticlockwise.
+3. Stretch it $a$ times, so that its length is $ab\sin\theta$.
+
+Now do the same three steps to the whole triangle made by $\vb{b}$, $\vb{c}$ and their sum. With $\vb{a}$ pointing at you it is still a triangle, perhaps a flat one. Turned, it is still a triangle, and stretched as well. So the third side is still the sum of the other two, and that is what the equation says.
+
+A sum in front opens in the same way. Swap the order, open the bracket, and swap back. The two minus signs cancel:
+
+$$
+\begin{align*}
+(\vb{a}+\vb{b})\times\vb{c}&=-\,\vb{c}\times(\vb{a}+\vb{b})\\
+&=-\,\vb{c}\times\vb{a}-\vb{c}\times\vb{b}\\
+&=\vb{a}\times\vb{c}+\vb{b}\times\vb{c}.
+\end{align*}
+$$
+
+**A number can be taken out.** Stretch one of the arrows and the product is stretched as much. Reverse it and the thumb turns round, so the product is reversed too. So $(k\vb{a})\times\vb{b}=k\,(\vb{a}\times\vb{b})$, and the same for a number in front of $\vb{b}$.
 
 <Label is="maths" />
 
 ## From components
 
-Write both vectors with $\vu{x}$, $\vu{y}$ and $\vu{z}$ and open the brackets. There are nine products. Three of them, such as $\vu{x}\times\vu{x}$, are zero. Of the other six, just two point along $\vu{x}$:
+Write both vectors with $\vu{x}$, $\vu{y}$ and $\vu{z}$, so that $\vb{a}\times\vb{b}$ is
+
+$$
+\begin{align*}
+&(a_x\vu{x}+a_y\vu{y}+a_z\vu{z})\\
+&\quad\times(b_x\vu{x}+b_y\vu{y}+b_z\vu{z}).
+\end{align*}
+$$
+
+Open both brackets and take the numbers out. Each of the three parts of $\vb{a}$ meets each of the three parts of $\vb{b}$, so there are nine products. Three of them, such as $\vu{x}\times\vu{x}$, are zero. The ring gives the other six, with a minus sign where the order goes against it:
 
 $$
 \begin{align*}
 a_yb_z\;\vu{y}\times\vu{z}&=a_yb_z\,\vu{x}\\
-a_zb_y\;\vu{z}\times\vu{y}&=-a_zb_y\,\vu{x}
+a_zb_y\;\vu{z}\times\vu{y}&=-a_zb_y\,\vu{x}\\
+a_zb_x\;\vu{z}\times\vu{x}&=a_zb_x\,\vu{y}\\
+a_xb_z\;\vu{x}\times\vu{z}&=-a_xb_z\,\vu{y}\\
+a_xb_y\;\vu{x}\times\vu{y}&=a_xb_y\,\vu{z}\\
+a_yb_x\;\vu{y}\times\vu{x}&=-a_yb_x\,\vu{z}
 \end{align*}
 $$
 
-Together they are the first component. Two more point along $\vu{y}$ and two along $\vu{z}$. We write the three components in a column, because a row would be too long:
+The first two lines together are the first component, the next two the second, and the last two the third. We write the three components in a column, because a row would be too long:
 
 <Key role="result" says="Each component uses the other two.">
 
@@ -104,7 +157,19 @@ $$
 
 </Key>
 
-The first line leads to the others: replace $x$ by $y$, $y$ by $z$ and $z$ by $x$. A good check afterwards is that the scalar product with $\vb{a}$ must be zero, and with $\vb{b}$ too.
+The first line leads to the others: replace $x$ by $y$, $y$ by $z$ and $z$ by $x$. Take $\vb{a}=(1,2,3)$ and $\vb{b}=(4,5,6)$:
+
+$$
+\vb{a}\times\vb{b}=
+\begin{pmatrix}
+2\cdot6-3\cdot5\\
+3\cdot4-1\cdot6\\
+1\cdot5-2\cdot4
+\end{pmatrix}
+=\begin{pmatrix}-3\\6\\-3\end{pmatrix}.
+$$
+
+It is easy to slip here, and there is a good check. The result stands at a right angle to both arrows, so its scalar product with each must be zero. With $\vb{a}$ it is $-3+12-9=0$, and with $\vb{b}$ it is $-12+30-18=0$.
 
 <Label is="check" />
 
@@ -114,13 +179,13 @@ A triangular sail is tied at three points, $(1,0,0)$, $(0,1,0)$ and $(0,0,1)$, i
 
 <Answer>
 
-Two of its edges, both from the first point, are $(-1,1,0)$ and $(-1,0,1)$. Their vector product is
+The sail is a triangle, so we need two of its edges as arrows. From the first point to the second it is $(0,1,0)-(1,0,0)=(-1,1,0)$, and to the third it is $(0,0,1)-(1,0,0)=(-1,0,1)$. Their vector product is
 
 $$
 \begin{pmatrix}1\cdot1-0\cdot0\\0\cdot(-1)-(-1)\cdot1\\(-1)\cdot0-1\cdot(-1)\end{pmatrix}=\begin{pmatrix}1\\1\\1\end{pmatrix}.
 $$
 
-Its length is $\sqrt3$, so the sail has an area of $\tfrac12\sqrt3\approx\qty{0.87}{m^2}$. It faces along $(1,1,1)$, equally towards all three axes, or the opposite way if you look at its back.
+Its length is $\sqrt{1+1+1}=\sqrt3$. That is the area of the parallelogram, and the sail is half of it: $\tfrac12\sqrt3\approx\qty{0.87}{m^2}$. It faces along $(1,1,1)$, equally towards all three axes, or the opposite way if you look at its back.
 
 </Answer>
 

@@ -17,7 +17,7 @@ The car slows down and parks. What does the arrow look like now, and which way d
 
 As the car slows, the arrow gets shorter. When the car stands still the length is zero, and only a dot is left. A dot doesn't point anywhere.
 
-We still count it as a vector. It is the **zero vector**, $\vb{0}$, and it is the only one without a direction. Without it, "how fast, and which way?" would have no answer for a parked car. It is printed in bold because "not moving" is still a velocity, not the number 0.
+We still count it as a vector. It is the **zero vector**, $\vb{0}$, and it is the only one without a direction. This is an exception that people agreed on, because it is useful. Every car then has a velocity, a parked one too, and we needn't leave out the moment when a car stops. It is printed in bold because "not moving" is still a velocity, not the number 0.
 
 <Label is="idea" />
 
@@ -31,7 +31,9 @@ $$
 \abs{\vu{n}}=1.
 $$
 
-Any direction you can point in has a unit vector.
+Any direction you can point in has a unit vector, and only one, because its length and its direction are both fixed.
+
+It lets us write "how far" and "which way" as separate things. If $\vu{n}$ points north, a walk of $\qty{3}{km}$ to the north is written $\qty{3}{km}\ \vu{n}$ and read "3 km in the direction $\vu{n}$", and a wind that blows to the north at $\qty{30}{km/h}$ is $\qty{30}{km/h}\ \vu{n}$. The direction is the same in both. The number and its unit stand in front. [Scalar multiplication](/notes/scalar-multiplication#keeping-only-the-direction) says more about it.
 
 <Label is="idea" />
 
@@ -39,7 +41,7 @@ Any direction you can point in has a unit vector.
 
 <Drawing name="special-pairs">Only the directions count here. The lengths may differ.</Drawing>
 
-Two cars in the same lane have **parallel** velocities, even when one is faster. A car coming the other way has a velocity **antiparallel** to theirs. A car on a street that crosses at a right angle has a velocity **orthogonal** to all of these, which is another word for perpendicular.
+On a straight road, two cars in the same lane have **parallel** velocities, even when one is faster. A car coming the other way has a velocity **antiparallel** to theirs. A car on a street that crosses at a right angle has a velocity **orthogonal** to all of these, which is another word for perpendicular.
 
 If two antiparallel vectors are also equally long, they are **opposite**. The opposite of $\vb{a}$ is written $-\vb{a}$. If $\vb{a}$ is the walk to school, $-\vb{a}$ is the walk straight back.
 
@@ -51,7 +53,7 @@ Parallel and antiparallel vectors are together called **collinear**, because we 
 
 <Aside drawing="room-corner">The two blue arrows lie on the floor. No flat sheet holds all three.</Aside>
 
-Vectors are **coplanar** when we can slide them onto one flat sheet. Two always are. Hold two pencils any way you like, bring their ends together, and a sheet of card can lie along both.
+Vectors are **coplanar** when we can slide them onto one flat sheet. Two always are. Hold two pencils any way you like and slide them until their ends touch. The point where they touch and the two free ends are three points, and a flat sheet can always be laid through three points. Both pencils then lie along it.
 
 A third pencil may stick out. In the corner of a room, two edges run along the floor and one goes up the wall. Those three directions are not coplanar, and that is what it means for a room to have three dimensions.
 
@@ -63,7 +65,7 @@ Think of the two hands of a clock as arrows from the centre. How do they lie at 
 
 <Answer>
 
-At three they are orthogonal. At six they are antiparallel, but not opposite, because the minute hand is longer. For the same reason they never are opposite. They are always coplanar: any two vectors are, and here the clock face is the sheet.
+At three the minute hand points to the 12 and the hour hand to the 3. That is a quarter of the way round, so they are orthogonal. At six the minute hand points straight up and the hour hand straight down. They are antiparallel, but not opposite, because the minute hand is longer. For the same reason they never are opposite. They are always coplanar: any two vectors are, and here the clock face is the sheet.
 
 </Answer>
 

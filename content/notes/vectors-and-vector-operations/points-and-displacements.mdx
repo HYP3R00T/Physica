@@ -23,9 +23,11 @@ $$
 \vb{b}-\vb{a}=(7,10)-(1,2)=(6,8).
 $$
 
-Its length is $\sqrt{6^2+8^2}=\qty{10}{km}$, so each has to go $\qty{5}{km}$. This is how to find the **distance between two points**: the length of the difference, $\abs{\vb{b}-\vb{a}}$.
+Its length is $\sqrt{6^2+8^2}=\sqrt{100}=\qty{10}{km}$, so each has to go $\qty{5}{km}$. This is how to find the **distance between two points**: the length of the difference, $\abs{\vb{b}-\vb{a}}$. It doesn't matter which you subtract from which, because $\vb{a}-\vb{b}$ is just as long.
 
-For the meeting place, start at $A$ and go half of the arrow: $(1,2)+\tfrac12(6,8)=(4,6)$. In letters,
+For the meeting place, start at $A$ and go half of the arrow. Half of $(6,8)$ is $(3,4)$, so they meet at $(1+3,\ 2+4)=(4,6)$.
+
+In letters this is $\vb{a}+\tfrac12(\vb{b}-\vb{a})$. Open the bracket and you have $\vb{a}+\tfrac12\vb{b}-\tfrac12\vb{a}$. A whole $\vb{a}$ less half of it leaves half:
 
 <Key role="result" says="The midpoint is the average of the two positions.">
 
@@ -39,17 +41,29 @@ $$
 
 ## Any part of the way
 
-Now suppose that the friend from $B$ comes by bicycle, three times as fast. If they leave together, they meet when $A$ has done a quarter of the way: $(1,2)+\tfrac14(6,8)=(2.5,\ 4)$.
+Now suppose that the friend from $B$ comes by bicycle, three times as fast. They leave together and ride or walk towards each other. For every kilometre that the friend from $A$ walks, the other rides three. Of every four kilometres, one is walked. So they meet when the friend from $A$ has done a quarter of the way. A quarter of $(6,8)$ is $(1.5,\ 2)$, so that is at $(1+1.5,\ 2+2)=(2.5,\ 4)$.
 
-For any part $t$ of the way from $A$ to $B$,
+For any part $t$ of the way from $A$ to $B$, start at $\vb{a}$ and add that part of the arrow. Then open the bracket and put the two terms with $\vb{a}$ together:
 
 $$
-\vb{r}=\vb{a}+t(\vb{b}-\vb{a})=(1-t)\,\vb{a}+t\,\vb{b}.
+\begin{align*}
+\vb{r}&=\vb{a}+t(\vb{b}-\vb{a})\\
+&=\vb{a}-t\,\vb{a}+t\,\vb{b}\\
+&=(1-t)\,\vb{a}+t\,\vb{b}.
+\end{align*}
 $$
 
-At $t=0$ you are at $A$, and at $t=1$ you are at $B$. Books often say that a point divides the line in the ratio $m:n$, counted from $A$. Then $t=m/(m+n)$. The friends met at $1:3$, so $t=\tfrac14$.
+At $t=0$ you are at $A$, and at $t=1$ you are at $B$. Books often say that a point divides the line in the ratio $m:n$, counted from $A$. The way is then cut into $m+n$ equal parts, and the point has $m$ of them behind it. So $t=m/(m+n)$. The friends met at $1:3$, which gives $t=1/(1+3)=\tfrac14$.
 
-The second form is a weighted average. The nearer you are to $B$, the more $\vb{b}$ counts.
+The last form is a **weighted average**. The numbers $1-t$ and $t$ are the weights. They say how much each position counts, and they always add up to 1. The nearer you are to $B$, the more $\vb{b}$ counts. At the meeting place $\vb{a}$ counts three times as much as $\vb{b}$, and we get the same place as before:
+
+$$
+\begin{align*}
+&\tfrac34(1,2)+\tfrac14(7,10)\\
+&\quad=(0.75+1.75,\ 1.5+2.5)\\
+&\quad=(2.5,\ 4).
+\end{align*}
+$$
 
 <Label is="limit" />
 
@@ -57,9 +71,19 @@ The second form is a weighted average. The nearer you are to $B$, the more $\vb{
 
 The sum $\vb{a}+\vb{b}=(8,12)$ is a place on the map too. What is it?
 
-Nothing useful. Draw the same map with the origin one square further to the left. Both houses get 1 added to their first number, so $\vb{a}+\vb{b}$ gets 2, and it now marks a different place in the town. The midpoint gets just 1, like the houses, so it stays where it was.
+Nothing useful. Draw the same map with the origin one square further to the left. Everything in the town gets 1 added to its first number. The houses are now at $(2,2)$ and $(8,10)$, and their sum is $(10,12)$. But look at the spot on the ground that the first sum marked. It was at $(8,12)$, and like everything else it has 1 added to its first number, so it is now at $(9,12)$. So the sum marks a different place than before, though no house has moved.
+
+The midpoint is now $\tfrac12(10,12)=(5,6)$. The place that was at $(4,6)$ is now at $(5,6)$ too, so the midpoint stays where it was.
 
 This is the difference between a point and a displacement. A displacement is the same for every choice of origin, and we may add as many as we like. Positions can be subtracted, which gives a displacement, or averaged, with weights that add up to 1, which gives a position. Just add them, as in $\vb{a}+\vb{b}$, and the result depends on where someone happened to put the origin.
+
+The weights show why. Move the origin, and every position gets the same extra arrow $\vb{s}$. In the average it comes in once with weight $1-t$ and once with weight $t$:
+
+$$
+(1-t)\,\vb{s}+t\,\vb{s}=\vb{s}.
+$$
+
+So the average gets $\vb{s}$ just once, like every real place. In a plain sum it comes in twice. In a difference it cancels. With three or more positions it is the same: the arrow $\vb{s}$ comes in once if the weights add up to 1.
 
 <Label is="check" />
 
@@ -71,7 +95,16 @@ A third friend lives at $C=(10,3)$. They try the average of the three positions.
 
 The average is $\tfrac13(1+7+10,\ 2+10+3)=(6,5)$.
 
-From $C$ to the midpoint $(4,6)$ is $(-6,3)$. Two thirds of that is $(-4,2)$, and $(10,3)+(-4,2)=(6,5)$. The same is true from each of the other corners, so the three lines cross at one point, the **centroid** of the triangle.
+From $C$ to the midpoint $(4,6)$ is $(-6,3)$. Two thirds of that is $(-4,2)$, and $(10,3)+(-4,2)=(6,5)$. This is no accident of the numbers. In letters, go from $\vb{c}$ two thirds of the way to $\tfrac12(\vb{a}+\vb{b})$:
+
+$$
+\begin{align*}
+\tfrac13\,\vb{c}+\tfrac23\cdot\tfrac12(\vb{a}+\vb{b})&=\tfrac13\,\vb{c}+\tfrac13(\vb{a}+\vb{b})\\
+&=\tfrac13(\vb{a}+\vb{b}+\vb{c}).
+\end{align*}
+$$
+
+The result treats the three corners alike. So the same is true from each of the other corners, and the three lines cross at one point, the **centroid** of the triangle.
 
 </Answer>
 

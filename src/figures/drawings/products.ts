@@ -89,7 +89,55 @@ const stacks = () => {
   )
 }
 
+/** Three arrows in a triangle, seen from the tip of a: as they are, and turned a quarter turn and stretched. */
+const quarterTurn = () => {
+  const [b, c]: Place[] = [
+    [130, 16],
+    [-14, 84],
+  ]
+  const turned = ([x, y]: Place): Place => [-y * 1.25, x * 1.25]
+  const triangle = (at: Place, first: Place, second: Place) => {
+    const corner = from(at, ...first)
+    const tip = from(corner, ...second)
+    return {
+      corner,
+      tip,
+      drawn: [
+        arrow(at, corner, "blue"),
+        arrow(corner, tip, "blue"),
+        arrow(at, tip, "red"),
+        `<circle class="" cx="${at[0]}" cy="${at[1]}" r="10"/>`,
+        dot(...at),
+      ],
+    }
+  }
+  const [left, right]: Place[] = [
+    [80, 196],
+    [500, 196],
+  ]
+  const [before, after] = [triangle(left, b, c), triangle(right, turned(b), turned(c))]
+  return panel(
+    660,
+    244,
+    before.drawn,
+    after.drawn,
+    word("a", left[0] - 18, left[1] + 30, "bold end"),
+    word("a", right[0] + 18, right[1] + 30, "bold"),
+    word("b", middle(left, before.corner)[0] + 6, middle(left, before.corner)[1] + 30, "b bold mid"),
+    word("c", before.corner[0] + 8, before.corner[1] - 34, "b bold"),
+    word("b + c", middle(left, before.tip)[0] - 14, middle(left, before.tip)[1] - 10, "r bold end"),
+    word("a × b", middle(right, after.corner)[0] + 14, middle(right, after.corner)[1] + 8, "b bold"),
+    word("a × c", middle(after.corner, after.tip)[0], after.corner[1] - 8, "b bold mid"),
+    word("a × (b + c)", middle(right, after.tip)[0] - 18, middle(right, after.tip)[1] + 20, "r bold end"),
+  )
+}
+
 export const products: Record<string, Drawing> = {
+  "quarter-turn": {
+    description:
+      "A view with the arrow a pointing straight at you. On the left, b and then c make a triangle with their sum. On the right is the same triangle after a quarter turn anticlockwise, a little larger. Its sides are a × b, a × c and a × (b + c).",
+    panels: [quarterTurn()],
+  },
   shadow: {
     description:
       "Arrows a and b start at one point with the angle θ between them. A dashed line drops from the tip of a onto b at a right angle, and marks off the length a cos θ along b.",
